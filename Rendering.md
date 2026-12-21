@@ -1,0 +1,116 @@
+# Rendering
+
+## CPU SURFACE EXTRACTION
+
+buildChunkSurface receives a global chunk address, scans its cells and emits descriptors only for blocks owned by that chunk. ExposedFace stores the global block address, FaceDirection and BlockType. There are no GPU vertices, UVs or handles in this module.
+
+Grass and Dirt are the two supported full opaque cubes. Each owner checks only its six face-adjacent World neighbors. A known opaque neighbor hides the face even when its material differs. Known Air exposes it; diagonal contact does not cover a face. Transparent or partial shapes need separate coverage rules.
+
+Missing neighbors expose provisional exterior faces and increment missingNeighborFaces. This is an explicit construction policy, not a claim that absent terrain is known Air. Ready means extraction succeeded under that policy and can include provisional faces. A missing target region instead returns RegionMissing with no invented geometry.
+
+Chunk origin products and neighbor additions use long long before checking the int block-coordinate range. A whole target chunk that cannot fit returns CoordinateOutOfRange. A valid block face pointing outside the current int-addressable domain is emitted and counted in coordinateBoundaryFaces without an invalid query.
+
+The returned std::vector still owns a snapshot; the extractor does not mutate a previously returned result. The WorldChanges/renderer layer now invalidates affected cached meshes and reruns extraction after notified changes. Greedy merging, visibility culling and background meshing remain unimplemented. The extractor scans a complete target chunk using World queries; no performance optimum is claimed.
+
+### Default fixture
+
+| Chunk | Opaque blocks | Faces |
+| --- | ---: | ---: |
+| (-1,0,-1) | 4 | 12 |
+| (0,0,-1) | 6 | 17 |
+| (-1,0,0) | 6 | 17 |
+| (0,0,0) | 11 | 32 |
+| Total | 27 | 78 |
+
+The 5 × 5 × 1 base contributes 70 unit faces. The two pillar blocks add 12 faces before their two contacts remove four: 70 + 12 - 4 = 78. The base is now at global Y=8, so its lower neighbors are known Air in the existing regions. All 78 faces remain exposed, but missingNeighborFaces and coordinateBoundaryFaces are both zero for the default fixture. The earlier Y=0 fixture had 25 provisional bottom faces; that remains historical context, not the current count.
+
+The game now consumes these descriptors through voxel_mesh. Each exposed unit face becomes four vertices and six indices; the 78-face fixture therefore produces 312 vertices, 468 indices and 156 triangles. Material grouping across the four nonempty chunk meshes produces 12 indexed world draws. The crosshair and optional outline add one or two line draws. Face count, triangle count and total draw-call count remain separate quantities.
+
+## TEXTURED CHUNK MESHES
+
+I build ChunkMeshData from each chunk surface, keeping this conversion independent of OpenGL. MeshVertex stores local x/y/z and u/v. Indices use std::uint32_t. GrassSideMaterial, GrassTopMaterial and DirtMaterial identify three contiguous index ranges; empty ranges are not drawn. Dirt uses its material on every face, while Grass uses side, top and dirt on the corresponding directions.
+
+Each quad uses four complete vertices and the local index pattern 0,1,2,2,3,0, shifted by its first vertex. faceCorners preserves the original cube UV orientation and outward counterclockwise winding. UVs span 0..1 for each unit face, so a 64 × 64 tile still covers one block face. Neighboring quads are not merged.
+
+The CPU positions are chunk-local. A per-chunk model translation places them in the existing scene frame, preserving its centering. For ChunkSize = 16, global x = -1 has local x = 15 in chunk -1 and is translated by -16 before the fixture framing adjustment. Local mesh positions do not by themselves solve floating-point precision for a distant camera; floating-origin support remains future work.
+
+initializeRenderer receives World&, marks present chunks and synchronizes their initial geometry, skipping empty results. It creates one VAO, VBO and EBO for each nonempty chunk mesh. The VBO contains MeshVertex records; the EBO contains indices grouped by material. sizeof(MeshVertex) defines the stride, and offsetof(MeshVertex, u) defines the UV offset. The EBO is attached while the correct VAO is active.
+
+IndexRange stores firstIndex and indexCount in index units. drawFrame converts firstIndex to a byte offset with sizeof(std::uint32_t) for glDrawElements, while indexCount remains a number of indices. It uses GL_UNSIGNED_INT. View/projection are updated per frame, model and VAO per chunk, and texture plus draw call per nonempty material range.
+
+GpuChunkMesh holds passive records of resource handles. RendererState alone owns and releases those resources, and its copying remains disabled. A record is registered in the staging list before GL allocation so partial failures can be cleaned. Preparation checks byte/count conversions, object creation, OpenGL errors and allocation failure. shutdownRenderer releases all mesh buffers/VAOs, textures and the shader program while the context is still current, clears the records and resets handles. Reinitialization requires a fresh or already-shut-down state.
+
+drawFrame still does not receive World and performs no block queries, extraction or buffer uploads. main synchronizes notified mutations before drawing, and drawFrame reuses the resulting cached buffers. Direct writes bypassing the World mutation interface do not trigger reconstruction.
+
+### Default GPU geometry and submission scopes
+
+| Measure | Previous full-cube submissions | Current chunk meshes |
+| --- | ---: | ---: |
+| Represented blocks in the fixture | 27 | 27 |
+| Indexed world draw calls per frame | 79 | 12 |
+| Submitted indices per frame | 972 | 468 |
+| Submitted triangles per frame | 324 | 156 |
+| Shared cube / nonempty chunk meshes | One shared cube | Four chunk meshes |
+| World-mesh buffer content | 624 bytes | 8,112 bytes |
+
+Each of the four nonempty fixture chunks contains three material groups, giving 12 indexed world calls before selection visuals. Totals by material are 144 side indices, 150 top indices and 174 dirt indices. The default startup diagnostic is:
+
+```text
+Chunk meshes: 4; vertices: 312; indices: 468; faces: 78; provisional faces: 0; represented blocks: 27
+```
+
+opaqueBlocks counts all processed opaque cells. representedBlocks counts distinct cells with at least one face in the submitted mesh; the frame's blocks counter now sums this second quantity. Fully covered cells are absent from that counter. It is not an on-screen visibility count: no frustum culling is implemented.
+
+With the current 20-byte MeshVertex and four-byte indices, the new geometry contains 312 × 20 + 468 × 4 = 8,112 bytes. The previous 624-byte cube was reused for every block, so fewer submissions do not imply smaller geometry buffers in this scene. These figures exclude textures, driver allocations, metadata and temporary CPU storage; they are not total RAM/VRAM measurements. Back-face culling, texture arrays/atlases, greedy merging, lighting and asynchronous meshing remain unimplemented.
+
+## SELECTIVE MESH RECONSTRUCTION
+
+WorldChanges stores a std::set<ChunkKey>, where each key is a global chunk address. setBlock marks a changed owner and any face neighbor touched by local coordinate 0 or ChunkSize-1. A local corner marks four chunks, not a diagonal cube of eight. Changing opaque material still invalidates geometry/material data. Identical writes succeed without notification; missing writes, absent removals, duplicate region creation and capacity rejection add no work.
+
+ensureRegion/removeRegion mark the region volume and its six exterior face slabs. The default 2-cubed region produces 32 unique keys before overlap with other notifications. Some keys address absent regions or empty chunks and therefore produce no GPU upload. Missing-to-known-Air transitions can preserve the visible shape while changing provisional-face metadata.
+
+Marking happens before storage mutation. Set allocation failure may leave conservative extra pending work, but a completed mutation must not silently bypass notification. clearWorld marks current regions before clearing; initializeTestWorld uses it on reset and failure. Callers must mutate a World through its functions: direct edits of public maps/cells or regions.clear() bypass this teaching interface.
+
+markChunk uses wider arithmetic and queues only complete chunks within the existing Surface block-coordinate domain. The change set is graphics-independent and has one consumer at this stage. Multiple edits before synchronization share one key and rebuild from final data; editing and undoing before the flush may still cause a rebuild.
+
+synchronizeMeshes returns immediately for an empty set. Otherwise it reserves staging/final record capacity, builds CPU results for pending keys and uploads only nonempty replacements. Missing/empty results remove old geometry without creating empty buffers. Existing active GL objects remain intact while the batch is prepared.
+
+On preparation failure, temporary objects are released, active meshes remain, and pending keys are retained. The World edit itself is not rolled back. main reports the failure, leaves the loop, cleans resources while the context is valid and returns 1. On success, the renderer retires affected old records, transfers staged ownership and clears the set. Unaffected mesh handles are reused.
+
+| MeshUpdateStats field | Scope |
+| --- | --- |
+| queuedChunks | Pending keys considered, including absent chunks. |
+| rebuiltChunks | Present chunks rebuilt on the CPU, including empty results. |
+| uploadedMeshes | Nonempty replacement meshes confirmed by this synchronization. |
+| removedMeshes | Retired old GPU records, including replaced versions; not the net decrease in mesh count. |
+
+The non-queued fields report committed work and remain zero after a failed preparation. These values are separate from frame draw counters and cadence statistics. In the demo, they are logged only when queuedChunks is nonzero.
+
+The batch is synchronous and single-threaded. Old/new GPU resources temporarily coexist, increasing peak geometry storage. There is no per-frame rebuild budget, background job system, versioned multi-consumer change log or in-place buffer-capacity reuse yet. The active mesh vector is scanned/erased for affected keys; a larger world may need indexed lookup and measured scheduling changes. WorldRegionLimit does not independently bound pending history accumulated before synchronization.
+
+## CAMERA-RAY BLOCK SELECTION
+
+castBlockRay queries World without changing block data, creating regions or rebuilding meshes. It traverses the centered unit-cell grid in ray order using incremental boundary distances. The origin is converted from camera/render coordinates to global World coordinates; the finite nonzero direction is normalized, so distance and reach use world units. Grass and Dirt are the supported full-cube targets.
+
+BlockSelectionReach is 6.0. The endpoint is inclusive, and distance is to the entry surface. Cells are centered at integer coordinates: ordinary ownership uses floor(coordinate+0.5), with the forward-side initial cell chosen at an exact moving-axis boundary. A zero direction component does not advance on that axis. Exactly equal computed crossing distances advance together; cells touched only at an edge/point are skipped, and a tied entry normal uses X, then Y, then Z priority. Near ties are not merged with an arbitrary epsilon.
+
+RaycastResult reports status, global block, type, entry normal, distance, visitedCells and startedInBlock. Hit/NoHit, RegionMissing, CoordinateOutOfRange, InvalidRay and TraversalLimit are distinct. Selection stops at the first unknown region; missing is not treated as known Air. The default budget is 128 queried cells, with a hard parameter limit of 4096. Invalid input is rejected, direction normalization is scaled to avoid numerical overflow, and coordinate additions are checked before narrowing to int.
+
+A solid initial cell returns Hit at distance 0, normal (0,0,0) and startedInBlock=true, including boundary cases covered by the ownership convention. The CPU result is retained, but drawSelectionLines suppresses the outline for this state. The camera currently has no collision, so this is a deliberate visual rule for free flight. A zero normal does not define a valid placement face; BlockEditing rejects initial-solid hits.
+
+SceneSpace shares inverse translations between World positions and the centered fixture frame. The data origin moved to (-2,8,-2) to provide known Air below the platform without adding regions or changing its rendered placement. A point below the known region boundary, around render Y=-8.5, can still produce RegionMissing; a target beyond six units can still produce NoHit. This finite fixture is not streaming or an infinite empty world.
+
+The query runs after notified edits and mesh synchronization, before drawing. The title appends the current result at its existing report cadence. F9 prints it immediately on a press transition, including framebuffer width/height. Merely looking at blocks does not enqueue changes. BlockEditing separately casts a fresh ray when an edit is requested. The visual query runs after that mutation and synchronization, so it highlights the state that will actually be drawn.
+
+### Crosshair, outline and depth
+
+A separate flat-color program and static VAO/VBO contain 24 position vertices for twelve unit-cube edges, followed by four vertices for two crosshair segments. glDrawArrays uses GL_LINES; its first/count values are vertex units, not EBO byte offsets. The 28 positions occupy 336 bytes of vertex-buffer content, excluding driver allocations and other resource storage.
+
+The outline uses the exact unit cube translated to the selected global block through SceneSpace. Filled world triangles use polygon-offset depth, which is disabled before the line pass. This preserves shared borders without enlarging edges into the floor or adjacent cubes. The outline retains a depth test without depth writes; genuinely occluded edges remain hidden. The crosshair is white, drawn in clip space without depth testing and scaled using actual framebuffer pixels. Depth write/test/LESS state is restored afterward; all new resources are covered by partial-initialization and shutdown cleanup.
+
+| Default-scene visual state | Total calls | Triangle indices / triangles | Line vertices |
+| --- | ---: | ---: | ---: |
+| Crosshair only: no hit, unknown data or initial solid cell. | 13 | 468 / 156 | 4 |
+| Exterior Hit with outline and crosshair. | 14 | 468 / 156 | 28 |
+
+draws includes both indexed triangle calls and line calls. tris counts only triangle indices divided by three. line verts counts only vertices submitted as lines. Therefore 13 draws does not universally imply NoHit: the inside-block rule can retain Hit while drawing only the crosshair. Demo edits can change the world submission counts; add one crosshair draw and an outline draw only when its exterior-hit condition is satisfied.

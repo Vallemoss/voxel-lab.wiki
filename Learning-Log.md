@@ -1,0 +1,118 @@
+# Learning Log
+
+## WHAT I'VE LEARNED SO FAR
+
+- The difference between source code, object files and executables.
+- How to compile C and C++ source files and link the results.
+- How header search paths differ from library linking.
+- How to initialize GLFW, create a window and select its OpenGL context.
+- How pointers and null checks participate in resource management.
+- How GLAD loads OpenGL function addresses.
+- How clear color, buffer clearing and buffer swapping produce a frame.
+- How event processing keeps a window responsive.
+- How to store vertex positions in arrays and upload them to a VBO.
+- How a VAO records vertex input configuration.
+- How to compile and link GLSL shaders with runtime diagnostics.
+- How to draw triangles and release their GPU resources.
+- How an EBO shares four vertices through six indices to assemble a square.
+- How a centered square viewport preserves pixel proportions.
+- Why a missing array comma can compile successfully while corrupting geometry.
+- How UV attributes map an image onto indexed geometry.
+- How to decode a PNG, upload RGBA pixels, bind a texture unit and set its sampler.
+- How nearest filtering, repeating UVs and image row orientation affect the result.
+- How CPU image memory and GPU texture resources have separate lifetimes.
+- How project licensing differs from third-party licensing and public repository visibility.
+- Why a cube can require 24 complete vertex entries despite having eight geometric corners.
+- How depth testing and clearing the depth buffer control opaque face visibility.
+- How indexed draw counts differ from byte offsets into an EBO.
+- How multiple material groups share textures and reuse one texture unit.
+- How to release partially loaded resources when initialization fails.
+- How model, view and projection matrices separate object placement, camera reference and perspective.
+- How homogeneous coordinates and division by w participate in perspective rendering.
+- How camera distance, field of view and near/far clipping affect the visible scene.
+- How to upload GLM matrices to shader uniforms.
+- How framebuffer aspect ratio and zero-area handling preserve valid projection updates.
+- How structs group related state and how camera data differs from platform input state.
+- How references, const references and non-owning user pointers affect state access and lifetime.
+- How yaw, pitch and vector products define camera orientation and lateral movement.
+- Why keyboard movement uses elapsed time while mouse displacement does not need another time multiplier.
+- Why combined movement must be normalized and zero input handled separately.
+- How input transitions differ from held keys and operating-system key repeat.
+- How capture, initial mouse samples and focus handling prevent unexpected camera changes.
+- How a continuous event loop differs from waiting for events in an idle scene.
+- Why a capped camera interval and VSync are separate from fixed-step simulation.
+- How declarations, definitions, include guards and forward declarations support separate compilation.
+- How the linker resolves calls between object files and why signatures must match.
+- How unnamed namespaces keep implementation helpers local to a translation unit.
+- Why non-owning callback pointers and non-copyable GPU state require explicit lifetime rules.
+- How to keep comments focused on block purpose, ownership and constraints.
+- Why native texel detail differs from file dimensions and how to review texture repetition.
+- How ignored local art sources differ from runtime assets tracked in Git.
+- How enum class names cell types and constexpr dimensions define a fixed std::array.
+- How a 3D cell coordinate maps to a linear index and why bounds must be checked before unsigned conversion.
+- How occupied cells differ from rendered meshes and shared GPU resources.
+- How per-block model transforms reuse geometry while view/projection remain frame-wide.
+- How independent data tests verify bounds, replacement, removal, counts and initialization without graphics.
+- How CMake describes targets, Ninja executes build rules and CTest runs registered tests.
+- How target usage requirements propagate includes, definitions and library dependencies.
+- How static libraries reuse compiled code and how header dependencies drive incremental builds.
+- How source/build directories and Debug/Release configurations keep generated outputs separate.
+- Why Release data tests need assertions kept active and how CTest reports process failures.
+- How a data-only build verifies independence from graphics dependencies.
+- How compile_commands.json connects IntelliSense to the actual compilation commands.
+- How to separate cell types, coordinate conversion, chunk storage, regions and world rules.
+- How floor-style integer grouping keeps local coordinates valid for negative world addresses.
+- How to check coordinate reconstruction at signed integer extremes using a wider type.
+- How logical scene bounds differ from reserved capacity and occupied-cell counts.
+- How a stable access interface lets the renderer survive a storage change.
+- How to validate region borders and make a coordinate regression observable through CTest.
+- How frame interval counts and elapsed time produce aggregate FPS and mean frame duration.
+- Why maximum frame time and average FPS describe different aspects of a run.
+- Why performance samples must remain separate from camera delta clamping.
+- How to count actual indexed submissions and distinguish submitted from visible geometry.
+- How report windows, active-session totals and pause/resume baselines differ.
+- How deterministic timing tests avoid depending on machine speed.
+- How an associative container maps region positions to owned storage.
+- How to separate explicit allocation from read/write queries and preserve entry limits.
+- Why known Air and missing region data need different query results.
+- How iterator pairs, non-owning lookup pointers and entry lifetime affect access.
+- How global world data and a finite displayed fixture can have different bounds and counts.
+- How to test neighboring-region transitions, removal/recreation and capacity failures.
+- How six face-neighbor queries identify exposed surfaces of opaque full cubes.
+- How face ownership and global queries prevent internal seams across chunks and regions.
+- Why missing neighbors need a provisional construction policy and later reconstruction.
+- How descriptor vectors and independent invariants test geometry before GPU integration.
+- How to validate whole-chunk coordinate ranges and neighbor additions before narrowing to int.
+- Why CPU face counts, submitted triangles and draw calls describe different stages.
+- How to retain checkpoint measurements without inventing missing context or comparative conclusions.
+- How to convert exposed-face descriptors to chunk-local textured vertices and 32-bit indices.
+- How outward winding, UV orientation and material ranges define complete indexed quads.
+- How to separate index counts from EBO byte offsets and describe a vertex with sizeof/offsetof.
+- How to upload nonempty chunk meshes once and reuse them without per-frame World queries.
+- How explicit ownership and context lifetime cover partial GPU allocation and cleanup.
+- Why represented blocks differ from all opaque cells and from actual screen visibility.
+- Why fewer calls/triangles can increase geometry storage and leave VSync-limited FPS unchanged.
+- How separately labeled Debug/Release summaries preserve useful context without proving causation.
+- How to deduplicate pending chunk work and derive face-neighbor invalidation from local coordinates.
+- Why region-presence transitions and tracked resets affect both old geometry and provisional boundaries.
+- How no-op and rejected mutations differ from successful data changes that need notification.
+- How staged GPU replacement preserves active resources and pending work on preparation failure.
+- Why synchronizing derived geometry is separate from rolling back World data or committing with Git.
+- How incremental caches can be checked against a complete reconstruction.
+- How a conditional CMake option isolates development-only test inputs from normal builds.
+- Why a running maximum and final sample count do not locate a frame-time spike or establish its cause.
+- How a normalized camera ray measures reach in world units and traverses centered cells in entry order.
+- How zero components, exact ties, negative coordinates, numerical limits and unknown data affect ray results.
+- How an independent ray/box oracle can validate a grid traversal algorithm.
+- Why inverse scene translations must be shared between drawing, picking and selection visuals.
+- How GL_LINES vertex counts differ from triangle indices while both contribute draw calls.
+- How exact outline geometry, polygon-offset filled depth and restored depth state handle shared borders.
+- Why Hit from an initial solid cell can be retained without drawing its outline.
+- How targeted visual regression checks complement passing CPU tests and historical benchmarks.
+- How to separate input intent, gameplay validation, World mutation and derived GPU data.
+- Why a detected press differs from a held button and why cursor capture must not edit the world.
+- How checked entry-normal addition, availability, occupancy and camera-point overlap constrain placement.
+- Why edits need a fresh query and the visual target must be queried again after mutation and synchronization.
+- How rejected commands preserve existing data/notifications and how typed results differ from allocation exceptions.
+- Why edited scenes and last-frame counters require separate benchmark workload records.
+- How to test changes, investigate errors and record progress with Git.

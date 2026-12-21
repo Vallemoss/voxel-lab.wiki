@@ -1,0 +1,1 @@
+Copyright (c) 2026 Vallemoss. Original project material: [LICENSE](https://github.com/Vallemoss/voxel-lab/blob/main/LICENSE). Dependencies: [third-party notices](https://github.com/Vallemoss/voxel-lab/blob/main/THIRD_PARTY_NOTICES.md).

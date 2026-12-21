@@ -1,0 +1,98 @@
+# Roadmap
+
+## ROAD MAP
+
+Features will be checked off after implementing and testing them. Unchecked items are planned work, and I may adjust their order as the project develops.
+
+### Foundation and first frame
+
+- [x] Set up the C++ toolchain and Git repository.
+- [x] Initialize GLFW and handle initialization failures.
+- [x] Create a window and an OpenGL Core context.
+- [x] Report the GLFW and OpenGL context versions.
+- [x] Load OpenGL functions with GLAD 2.
+- [x] Present a solid-color background.
+- [x] Process window events and shut down cleanly.
+
+### Next rendering milestones
+
+- [x] Write vertex and fragment shaders and draw the first triangle.
+- [x] Draw an indexed square using two triangles.
+- [x] Adjust the rendering viewport when the framebuffer is resized.
+- [x] Display the first 64 × 64 pixel-art texture.
+- [x] Author block tiles at native 64 × 64 and keep editable masters in a private local art folder.
+- [x] Draw a cube with independent materials on its faces.
+- [x] Enable depth testing and clear the depth buffer each frame.
+- [x] Add explicit model, view and perspective projection transforms.
+- [x] Add a controllable 3D camera.
+- [x] Base camera movement on elapsed time and normalize combined movement.
+- [x] Handle mouse capture, release, focus changes and camera reset.
+- [x] Separate camera, input and rendering responsibilities into source and header files.
+- [x] Automate the build with CMake and Ninja.
+- [x] Run independent world-data tests with CTest in Debug and Release.
+- [x] Support a data-only build without game or graphics dependencies.
+
+### Voxel world and interaction
+
+- [x] Define basic block types independently of their meshes.
+- [x] Store and draw a small finite block grid with shared geometry and textures.
+- [x] Test world access, bounds, initialization and occupied-cell counts independently of graphics.
+- [ ] Add block-specific states independently of their meshes.
+- [x] Store the finite scene through chunk-backed storage.
+- [x] Group chunks into a finite in-memory region.
+- [x] Test signed global/local coordinate conversion and chunk/region boundaries.
+- [x] Route world queries across a collection of neighboring regions.
+- [x] Distinguish known Air from missing region data without allocating on queries.
+- [x] Bound explicit region creation and test removal, recreation and cross-region access.
+- [x] Extract exposed unit-face descriptors for full opaque cubes on the CPU.
+- [x] Test face ownership, materials, directions, provisional boundaries and signed chunk/region seams.
+- [x] Build textured GPU chunk meshes from the verified surface descriptors.
+- [x] Select full opaque blocks with a bounded camera ray and explicit missing-data rules.
+- [x] Display a centered crosshair and depth-tested block outline, including shared-edge and underside checks.
+- [x] Break and place selected blocks through tracked World mutations.
+- [x] Update affected chunk meshes after edits, including chunk and region borders.
+- [x] Validate fixed block edits, region removal/recreation and resets through an optional development demo.
+- [ ] Add partial block shapes and volumetric objects.
+- [ ] Add player collision and movement.
+- [ ] Add an inventory and item previews.
+
+### Procedural generation and persistence
+
+- [ ] Generate repeatable terrain from a world seed.
+- [ ] Add ore distribution.
+- [ ] Add biome variation.
+- [ ] Save and load worlds.
+- [ ] Version save files and test migrations with sample worlds.
+
+### Characters and animation
+
+- [ ] Create an original character model and skeleton.
+- [ ] Support skins with raised 3D layers.
+- [ ] Implement idle and walk cycles with smooth transitions.
+- [ ] Add mining and building actions.
+- [ ] Review weight, foot contact and movement timing.
+
+### Lighting, performance and maintenance
+
+- [ ] Add basic material lighting.
+- [ ] Add directional sunlight and shadows.
+- [ ] Explore atmosphere and water effects with adjustable quality settings.
+- [x] Record FPS and average/maximum frame times in a throttled window title and console summary.
+- [ ] Export frame-time samples and run summaries for repeatable comparisons.
+- [x] Count submitted blocks, draw calls and triangles per frame, and report reserved world-data capacity.
+- [ ] Measure process memory and CPU usage with explicitly labeled scopes.
+- [ ] Add a compact, toggleable in-game statistics overlay anchored in the bottom-right corner.
+- [ ] Add frame-time history graphs and percentile reports.
+- [ ] Add asynchronous GPU timing and optional hardware-monitoring integration.
+- [ ] Build repeatable frame-time and memory benchmarks.
+- [ ] Measure the cost of generating and rebuilding chunks.
+- [ ] Optimize confirmed bottlenecks and record before-and-after results.
+- [ ] Compare against a documented Minecraft Java setup with optimization mods.
+- [ ] Validate releases from a clean checkout.
+- [ ] Maintain dependency records, release notes and compatibility tests.
+
+## NEXT DEVELOPMENT MILESTONES
+
+Define a player body volume and CPU collision queries before adding gravity. Extend placement safety from the camera point to the player's occupied volume, then develop movement resolution through separate tested milestones. The current free-flight camera and point-overlap guard do not implement body collision.
+
+Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, culling, lighting and background/budgeted rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube. The compact statistics panel remains planned for the bottom-right corner.

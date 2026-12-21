@@ -1,0 +1,153 @@
+# Getting Started
+
+## ENVIRONMENT
+
+- Windows 11.
+- GCC 16.2.0 from MSYS2 UCRT64, available on PATH.
+- C++20 for project code and C11 for the generated GLAD source.
+- CMake 4.5.1 and CTest 4.5.1; the build recipe requires CMake 3.26 or later.
+- Ninja 1.13.2.
+- GLFW 3.5.1.
+- GLAD 2.0.8, generated for OpenGL 3.3 Core with no extensions.
+- GLM 1.0.3, installed through MSYS2 UCRT64 and used through its headers.
+- stb_image v2.34, pinned to commit 1da9ade1e66195252114f5da497f244704a6c58d and compiled with PNG support only.
+
+The OpenGL context version reported at runtime may be newer than 3.3.
+
+## SETTING UP THE WINDOWS TOOLCHAIN
+
+Install the compiler, build tools, GLFW and GLM from the MSYS2 UCRT64 terminal:
+
+```bash
+pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja mingw-w64-ucrt-x86_64-glfw mingw-w64-ucrt-x86_64-glm
+```
+
+Use the UCRT64 packages consistently. With the default installation, add `C:\msys64\ucrt64\bin` to your user PATH and open a new terminal if necessary. The environment section records the versions used for this milestone; package-manager versions may change.
+
+GLAD and stb_image are already included in external/ with their notices. GLFW and GLM are discovered through their installed CMake package configurations.
+
+## GLAD DEPENDENCY
+
+The generated GLAD source and headers are included under `external/glad`.
+
+```text
+external/glad/
+  include/
+    glad/gl.h
+    KHR/khrplatform.h
+  src/gl.c
+```
+
+These files were generated with the [GLAD 2 generator](https://gen.glad.sh/) using these settings.
+
+- Generator set to C/C++.
+- API set to gl 3.3 with the Core profile.
+- No extensions.
+- All optional switches disabled, including loader and header only.
+
+GLFW supplies the function-address lookup used by GLAD. Preserve the notices included in the generated source and headers.
+
+## GLM DEPENDENCY
+
+Using GLM 1.0.3 for vector and matrix calculations, including a right-handed view matrix and a perspective projection with OpenGL's normalized depth range of -1 to +1. The headers are installed in the UCRT64 compiler's standard include path.
+
+GLM is used through its headers, so the build does not require a separate glm.o or -lglm. Its license is preserved in licenses/GLM.txt, and the dependency is listed in THIRD_PARTY_NOTICES.md.
+
+## BUILD, TEST AND RUN
+
+Close the corresponding game executable before rebuilding. Run these commands one at a time from PowerShell in the project root and check `$LASTEXITCODE` after each process; continue when it is 0.
+
+### Debug
+
+Configure the Ninja build with the UCRT64 compilers and installed package prefix:
+
+```powershell
+cmake -S . -B build/debug -G Ninja "-DCMAKE_BUILD_TYPE=Debug" "-DCMAKE_C_COMPILER=C:/msys64/ucrt64/bin/gcc.exe" "-DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe" "-DCMAKE_MAKE_PROGRAM=C:/msys64/ucrt64/bin/ninja.exe" "-DCMAKE_PREFIX_PATH=C:/msys64/ucrt64" -DBUILD_TESTING=ON -DVOXEL_BUILD_GAME=ON -DVOXEL_ENABLE_MESH_EDIT_DEMO=OFF
+```
+
+Build and run all eight registered data tests:
+
+```powershell
+cmake --build build/debug --parallel 2
+ctest --test-dir build/debug --output-on-failure --no-tests=error
+```
+
+Expected: world_data, chunk_data, performance_data, surface_data, mesh_data, world_changes_data, raycast_data and editing_data pass; eight tests are executed and CTest returns 0. Launch the game from the project root:
+
+```powershell
+.\build\debug\voxel.exe
+```
+
+The executable path does not change its working directory. The game still loads assets/textures/blocks/ relative to that directory, so start it from the project root. Assets are not copied into build/. A root-level voxel.exe left from manual compilation is a different build output.
+
+### Release
+
+Use a separate build directory:
+
+```powershell
+cmake -S . -B build/release -G Ninja "-DCMAKE_BUILD_TYPE=Release" "-DCMAKE_C_COMPILER=C:/msys64/ucrt64/bin/gcc.exe" "-DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe" "-DCMAKE_MAKE_PROGRAM=C:/msys64/ucrt64/bin/ninja.exe" "-DCMAKE_PREFIX_PATH=C:/msys64/ucrt64" -DBUILD_TESTING=ON -DVOXEL_BUILD_GAME=ON -DVOXEL_ENABLE_MESH_EDIT_DEMO=OFF
+cmake --build build/release --parallel 2
+ctest --test-dir build/release --output-on-failure --no-tests=error
+.\build\release\voxel.exe
+```
+
+Release uses the toolchain's optimized configuration. world_tests, chunk_tests, performance_tests, surface_tests, mesh_tests, world_changes_tests, raycast_tests and editing_tests add -UNDEBUG after the configuration flags to keep assert active, including in Release. The scene and control rules remain the same; build configuration alone is not a performance benchmark.
+
+### Optional mesh-edit development demo
+
+Normal Debug/Release builds keep VOXEL_ENABLE_MESH_EDIT_DEMO=OFF. The separate build below enables fixed-scene test keys; it is not ray-based selection, persistence or the gameplay editing interface.
+
+```powershell
+cmake -S . -B build/mesh-demo -G Ninja "-DCMAKE_BUILD_TYPE=Debug" "-DCMAKE_C_COMPILER=C:/msys64/ucrt64/bin/gcc.exe" "-DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe" "-DCMAKE_MAKE_PROGRAM=C:/msys64/ucrt64/bin/ninja.exe" "-DCMAKE_PREFIX_PATH=C:/msys64/ucrt64" -DBUILD_TESTING=ON -DVOXEL_BUILD_GAME=ON -DVOXEL_ENABLE_MESH_EDIT_DEMO=ON
+cmake --build build/mesh-demo --parallel 2
+ctest --test-dir build/mesh-demo --output-on-failure --no-tests=error
+.\build\mesh-demo\voxel.exe
+```
+
+The configuration enables MeshEditDemo.cpp and its compile definition only for the game target. All eight data tests remain available. Keep the default scene dimensions for the fixed demo positions.
+
+| Key | Development action |
+| --- | --- |
+| F5 | Toggle the top block at (0,10,0) between Grass and Air, derived from the fixture origin. |
+| F6 | Toggle the boundary block at (-1,8,-1), derived from the fixture origin; a missing region rejects the edit without allocation. |
+| F7 | Remove region (-1,0,-1), or recreate it with its four default fixture blocks. This does not restore a saved edit history. |
+| F8 | Reinitialize the entire default fixture through the tracked World interface. |
+
+One press triggers one action; holding a key does not repeat the edit every frame. The ordinary camera and ray-based edit controls remain available; the demo action is applied before the mouse edit if both occur in one frame. Mesh updates diagnostics are printed only for pending batches; the frame title still updates at its existing cadence.
+
+### Incremental builds and target options
+
+After editing source, build again and run the tests. Ninja rebuilds the affected translation units and dependent targets; an unchanged build reports no work to do. Include dependencies track header changes. Register a new .cpp in the appropriate CMake target when adding source files.
+
+World.cpp, WorldChanges.cpp, Coordinates.cpp, SceneSpace.cpp, Raycast.cpp, BlockEditing.cpp, Chunk.cpp and Region.cpp belong to voxel_world. Each is compiled once per configuration for reuse by the game, world_tests and chunk_tests. Performance.cpp is compiled in voxel_diagnostics, shared by the game and performance_tests. Surface.cpp is compiled in voxel_surface, which publicly depends on voxel_world. Mesh.cpp is compiled in voxel_mesh, which publicly depends on voxel_surface and is consumed by the game and mesh_tests. surface_tests continues to test the extractor directly. The game links voxel_mesh and receives its surface/world dependency chain. GLAD is compiled as C11; stb_image is implemented in one C++ translation unit. Imported glfw/glm targets provide their usage requirements, including GLFW_DLL from the installed glfw target. The game defines GLFW_INCLUDE_NONE.
+
+| Option | Default used here | Purpose |
+| --- | --- | --- |
+| CMAKE_BUILD_TYPE | Debug or Release in separate directories | Select configuration-specific compiler options. |
+| BUILD_TESTING | ON | Build the world, chunk, performance, surface, mesh, world-change, raycast and editing test executables and register their eight CTest cases. |
+| VOXEL_BUILD_GAME | ON | Build the OpenGL application and its dependencies. Set OFF for data-only work. |
+| VOXEL_ENABLE_MESH_EDIT_DEMO | OFF | Add MeshEditDemo.cpp and its compile definition to the game. Use ON only in the separate development-demo build. |
+
+Build caches belong to their build directories. Use a new directory under build/ when selecting a different compiler or generator. The UCRT64 PATH entry supplies the GLFW DLL and compiler runtime libraries for this setup. PNG edits take effect after restarting the application.
+
+## EDITOR CONFIGURATION
+
+CMake generates build/debug/compile_commands.json with the commands used for each translation unit. I use it to configure C/C++ IntelliSense. In the existing configuration in .vscode/c_cpp_properties.json, the property is:
+
+```json
+"compileCommands": "${workspaceFolder}/build/debug/compile_commands.json"
+```
+
+This is a property inside the configuration object, not a complete JSON file. Generate build/debug first, and preserve valid JSON commas when editing. The compilation database and machine-specific editor configuration remain ignored; CMakeLists.txt is the versioned build description.
+
+## Data-only build
+
+For a configuration that needs only world data, diagnostics, CPU surfaces and CPU meshes:
+
+```powershell
+cmake -S . -B build/data-only -G Ninja "-DCMAKE_BUILD_TYPE=Release" "-DCMAKE_C_COMPILER=C:/msys64/ucrt64/bin/gcc.exe" "-DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe" "-DCMAKE_MAKE_PROGRAM=C:/msys64/ucrt64/bin/ninja.exe" "-DCMAKE_PREFIX_PATH=C:/msys64/ucrt64" -DBUILD_TESTING=ON -DVOXEL_BUILD_GAME=OFF -DVOXEL_ENABLE_MESH_EDIT_DEMO=OFF
+cmake --build build/data-only --parallel 2
+ctest --test-dir build/data-only --output-on-failure --no-tests=error
+```
+
+This mode skips graphics-package discovery and game targets. It builds voxel_world, voxel_diagnostics, voxel_surface and voxel_mesh plus all eight test executables, with no voxel.exe or graphics dependencies.
