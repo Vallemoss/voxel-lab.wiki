@@ -18,7 +18,7 @@ The grass-and-dirt material uses three approved PNG tiles authored natively at 6
 
 Using Aseprite 1.3.18.7 with layered masters and 1:1 PNG export. The current tiles were composed directly on the 64 × 64 grid using Lua-assisted bases and editable detail layers. The earlier concept was explored with ImageGen; these replacement tiles were produced locally in Aseprite without resampling the earlier images.
 
-Editable .aseprite masters and earlier .xcf/review files remain in my local art/textures/blocks/ folder. The entire art/ directory is ignored and is not part of the public source tree. I maintain a separate private backup because ignored files are not protected by normal Git commits. A clean checkout needs only the exported PNGs to run.
+Editable .aseprite masters and earlier .xcf/review files remain locally under art/textures/blocks/. The entire art/ directory is ignored and is not part of the public source tree. A separate private backup protects these ignored files, which normal Git commits do not preserve. A clean checkout needs only the exported PNGs to run.
 
 Texture review includes native size, integer nearest-neighbor enlargement, repeated tiles and the material on the cube. Image dimensions alone do not establish the scale or quality of its drawn details. Production PNGs keep their native dimensions; enlargement is used only for review.
 

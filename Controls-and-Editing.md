@@ -15,25 +15,25 @@ The camera starts with a free cursor. A left click captures it without editing. 
 | A / D | Move left / right relative to the camera. |
 | Space / Shift | Move up / down along the world's Y axis. Either Shift key works; holding both counts as one downward input. |
 | Escape | Release the cursor and stop movement/edit control. |
-| R | Restore the initial camera pose, including with a free cursor; it does not reset edited blocks. |
-| F9 | Print the current selection, entry face, distance, visited-cell count and actual framebuffer dimensions. |
+| R | Request the initial player/camera pose, including with a free cursor. Refuse if the full destination body is not known free; preserve edited blocks. |
+| F9 | Print selection and framebuffer details, global player feet, applied displacement, blocked X/Y/Z flags, last obstacle and controller lookup count. |
 | Window close button | Exit normally. |
 
-Each detected press requests at most one edit; holding a button does not repeat. Both buttons down in the same sample suppress editing, and releasing one does not create a new press of the other. A new R reset press suppresses editing in that frame. Focus loss, minimization and a zero-area framebuffer clear the intent; activation/resume absorbs both current button states. Input polling may miss a complete press/release between samples. The material label in the title follows the existing diagnostic refresh interval.
+Each detected press requests at most one edit; holding a button does not repeat. Both buttons down in the same sample suppress editing, and releasing one does not create a new press of the other. A new R reset press suppresses movement and editing in that frame. Focus loss, minimization and a zero-area framebuffer clear the intent; activation/resume absorbs both current button states. Input polling may miss a complete press/release between samples. The material label in the title follows the existing diagnostic refresh interval.
 
 ## RAY-BASED BLOCK EDITING
 
-Input produces EditAction::None, Break or Place and retains the selected placement material; it does not mutate World. Each active update clears the previous intent before reading button transitions. main applies the requested edit after camera input and the optional development demo, before synchronizeMeshes, then casts the visual ray again before drawing. Frames without an edit do not perform the additional editing ray.
+Input produces requestedMove, resetRequested, EditAction and the selected material; it does not write World or the camera position. Movement combines camera-relative forward/right and world up, normalizes simultaneous input and scales it by speed and clamped active-frame time. main resolves the player body and synchronizes the camera before applying a mouse edit, then synchronizes meshes and refreshes visual selection. Frames without an edit do not cast an additional editing ray.
 
-applyBlockEdit receives World&, the action, global ray origin/direction, material, reach and traversal budget. It returns EditResult with a typed status, the fresh ray result and position/before/after fields for confirmed Applied changes. It never trusts a prior-frame hit. renderToWorldPoint converts the camera origin; the direction is unchanged by the scene translation.
+Runtime applyPlayerBlockEdit requires World&, a valid PlayerBody, action, direction, material, reach and budget. It derives the global ray origin from playerEyePosition and performs a fresh query. EditResult reports a typed status, the ray and confirmed change fields. Invalid body geometry returns InvalidPlayerBody without falling back to camera-point protection. The generic applyBlockEdit API remains point-guarded for tools and the original editing_data tests.
 
-Break replaces the exterior hit cell with Air. Place computes hit.block + hit.normal using a checked wider integer addition, accepting only one of six unit face normals. The candidate must be in the int domain, belong to a present region, contain known Air and not contain or touch the camera point within its closed unit box. Grass and Dirt are the supported placement materials. A candidate is queried independently because a tied diagonal entry can identify a face neighbor the traversal did not visit. Initial-solid hits are rejected for both actions.
+Break replaces the exterior hit cell with Air. Place computes hit.block + hit.normal with checked integer arithmetic and accepts only six unit face normals. The destination must be in range, in a present region, known Air and free of positive-volume overlap with the complete body AABB. Exact face/edge/corner contact is allowed; overlap returns PlayerOverlap even when the eye is outside the candidate cube. Grass and Dirt are supported. The candidate is queried independently, including tied diagonal entries. Initial-solid hits are rejected for both actions.
 
-No target, unknown data, occupancy, camera overlap, invalid input/domain and query limits produce explicit results and leave blocks and pending notifications unchanged. All writes use setBlock, so the existing owner/face-neighbor notifications and staged GPU reconstruction apply across chunk/region borders. The editor neither creates regions implicitly nor clears the renderer's pending work.
+No target, unknown data, occupancy, body overlap, invalid body/input/domain and query limits produce explicit results and leave blocks and pending notifications unchanged. All writes use setBlock, so the existing owner/face-neighbor notifications and staged GPU reconstruction apply across chunk/region borders. The editor neither creates regions implicitly nor clears the renderer's pending work.
 
 If allocation fails while World marks chunks before writing, the block is not written but conservative pending keys may remain. AllocationFailed causes controlled shutdown through the existing cleanup path. GPU synchronization failure also ends the application; it does not roll World back. Edit messages are diagnostics, not an undo log.
 
-The console reports applied edits and rejection reasons; the title appends place Grass/Dirt at its normal refresh cadence. There is no inventory, mining duration, hold-repeat, full player collision, save/load or undo yet. Closing and reopening reinitializes the fixture.
+The console reports applied edits and rejection reasons; the title appends place Grass/Dirt at its normal refresh cadence. There is no inventory, mining duration, hold-repeat, gravity, jumping, save/load or undo yet. Closing and reopening reinitializes the fixture.
 
 ## USEFUL SETTINGS
 
@@ -45,7 +45,7 @@ These settings are edited in source and take effect after rebuilding the corresp
 | mouseSensitivity | src/Input.hpp, InputState | 0.10f degrees/cursor unit | 0.05f halves mouse-look sensitivity. |
 | verticalFovDegrees | src/Renderer.hpp, RendererState | 45.0f degrees | 60.0f gives a wider vertical field of view. Keep it strictly between 0 and 180 degrees. |
 | nearPlane / farPlane | src/Renderer.hpp, RendererState | 0.1f / 100.0f world units | Increase farPlane to see farther. Keep 0 < nearPlane < farPlane; very small near values reduce depth precision. |
-| Startup/reset position | src/Camera.cpp, resetCameraPose | (6.0f, 5.0f, 8.0f) | Startup and R call this function. Keep CameraState::position in Camera.hpp aligned when editing; reset aims at the origin, so choose a nonzero position. |
+| Startup/reset position | src/Camera.cpp, resetCameraPose | (6.0f, 5.0f, 8.0f) | Defines the proposed render-space eye and orientation. main validates the complete body before accepting startup/reset. Keep the CameraState default aligned and choose a nonzero position; reset aims at the origin. |
 | Window dimensions | main.cpp, glfwCreateWindow arguments | 960 × 540 | Try 1280 × 720. These are initial window dimensions; framebuffer size is queried every frame. |
 | VSync request | main.cpp, glfwSwapInterval argument | 1 | 0 disables requested synchronization for a timing experiment; the driver may override it. Record this setting with measurements. Movement remains time-based. |
 | Diagnostic report interval | src/Performance.hpp, PerformanceReportIntervalSeconds | 0.5 seconds | Try 1.0 for a less frequent title update. Use a positive finite value. Every active frame interval is still sampled; this is not a frame-rate limiter. |
@@ -63,9 +63,9 @@ These settings are edited in source and take effect after rebuilding the corresp
 
 VOXEL_ENABLE_MESH_EDIT_DEMO is a CMake build option, OFF for normal builds and ON for build/mesh-demo. It controls development test keys, not a runtime gameplay setting. Restore temporary experiments before committing. Input flags, GPU handles, pending change keys and mesh-layout constants are implementation state rather than appearance or control settings.
 
-## CPU player-body settings
+## Player-body and movement settings
 
-These parameters belong to the tested [Player and Collision](https://github.com/Vallemoss/voxel-lab/wiki/Player-and-Collision) API. They do not yet change the free-flight camera or the runtime placement guard.
+These parameters belong to the tested [Player and Collision](https://github.com/Vallemoss/voxel-lab/wiki/Player-and-Collision) API. They now control runtime body bounds, collision and placement protection. Space/Shift remains vertical flight, not jumping/crouching.
 
 | Parameter | Location | Default | Contract |
 | --- | --- | --- | --- |
@@ -75,3 +75,8 @@ These parameters belong to the tested [Player and Collision](https://github.com/
 | feet | PlayerBody instance | (0,0,0) | Global bottom-center, not render-space eye position; default is not a runtime spawn. |
 | CollisionDefaultCellLimit | src/Collision.hpp | 256 | Default maximum candidate count for a query. |
 | CollisionHardCellLimit | src/Collision.hpp | 4096 | Maximum accepted budget parameter, not World capacity. |
+| PlayerAxisStep | src/PlayerMovement.hpp | 0.25 world units | Maximum component displacement per subdivision; exact one-axis sweeps still validate the entire segment. |
+| PlayerMaxMoveSteps | src/PlayerMovement.hpp | 64 | Bounds subdivisions; with the current step, requests longer than 16 units in Euclidean length are rejected. |
+| PlayerContactAdjustments | src/PlayerMovement.hpp | 8 | Bounds representable-coordinate contact checks/retractions; numerical safeguard, not a general penetration tolerance. |
+
+Movement resolves X, then Y, then Z within each subdivision. Blocked axes stop at contact while other components may slide. Unknown space blocks movement. Invalid input, query failures or precision failures preserve the original body. F9 blocked flags describe this move's constrained axes, not a persistent grounded state; the last obstacle is a query witness. Its cell count covers movement-controller World lookups, excluding editing, selection and meshing.

@@ -4,7 +4,7 @@ These observations were migrated from the project README without changing the re
 
 ### Initial VSync-enabled observation
 
-During a run of the 27-block scene with VSync requested, I recorded this summary:
+A run of the 27-block scene with VSync requested produced this recorded summary:
 
 ```text
 Performance summary (active sampled intervals): Voxel Lab | 60.0 FPS | avg 16.69 ms | max 127.37 ms | blocks 27 | draws 79 | tris 324 | samples 3062
@@ -12,11 +12,11 @@ Performance summary (active sampled intervals): Voxel Lab | 60.0 FPS | avg 16.69
 
 The maximum of 127.37 ms shows at least one longer interval despite the near-60 average; this result does not establish uniform frame pacing. The maximum alone does not identify its cause or frequency.
 
-The quoted line is retained as recorded. Its rounded 16.69 ms mean implies about 59.9 FPS with the current N/T formula, so I will verify the 60.0 FPS field against a fresh unchanged capture. Build configuration, actual framebuffer resolution, driver, warm-up procedure and camera route were not recorded with this sample. It is an initial diagnostic observation rather than a reproducible cross-version or cross-game benchmark.
+The quoted line is retained as recorded. Its rounded 16.69 ms mean implies about 59.9 FPS with the current N/T formula, so the 60.0 FPS field requires verification against a fresh unchanged capture. Build configuration, actual framebuffer resolution, driver, warm-up procedure and camera route were not recorded with this sample. It is an initial diagnostic observation rather than a reproducible cross-version or cross-game benchmark.
 
 ### Multi-region observation
 
-With the same 27-block fixture distributed across four regions and VSync requested, I recorded these summary fields:
+The same 27-block fixture distributed across four regions, with VSync requested, produced these recorded summary fields:
 
 ```text
 Voxel Lab | 59.9 FPS | avg 16.68 ms | max 98.45 ms | blocks 27 | draws 79 | tris 324 | samples 3073
@@ -28,7 +28,7 @@ Build configuration, actual framebuffer resolution, driver, warm-up procedure an
 
 ### CPU-surface checkpoint observation
 
-I ran Debug and Release and used the code-defined default window size of 960 × 540. This single recorded summary was not labeled with its originating build, so it remains one measurement rather than separate results for both configurations. main.cpp still requests swap interval 1.
+Debug and Release were executed using the code-defined default window size of 960 × 540. This single recorded summary was not labeled with its originating build, so it remains one measurement rather than separate results for both configurations. main.cpp still requests swap interval 1.
 
 ```text
 Voxel Lab | 60.1 FPS | avg 16.64 ms | max 17.08 ms | blocks 27 | draws 79 | tris 324 | samples 901
@@ -40,7 +40,7 @@ The submitted counts remain 27/79/324 because CPU surface extraction is not cons
 
 ### Textured chunk-mesh checkpoint observations
 
-I recorded separate summaries for Debug and Release in 960 × 540 windows. main.cpp requests swap interval 1; actual framebuffer dimensions and driver presentation behavior were not recorded for these runs.
+Separate summaries were recorded for Debug and Release in 960 × 540 windows. main.cpp requests swap interval 1; actual framebuffer dimensions and driver presentation behavior were not recorded for these runs.
 
 Debug, launched with `.\build\debug\voxel.exe`:
 
@@ -65,7 +65,7 @@ The Debug maximum shows at least one longer interval; the summaries do not revea
 
 ### Selective-reconstruction checkpoint observations
 
-I recorded three separate summaries, all with the window maximized. Actual window/client and framebuffer dimensions were not recorded; these readings must not be labeled 960 × 540 or treated as directly matching the previous fixed-window runs. main.cpp still requests swap interval 1; actual driver behavior was not measured.
+Three separate summaries were recorded, all with the window maximized. Actual window/client and framebuffer dimensions were not recorded; these readings must not be labeled 960 × 540 or treated as directly matching the previous fixed-window runs. main.cpp still requests swap interval 1; actual driver behavior was not measured.
 
 Debug:
 
@@ -103,7 +103,7 @@ VSync-related presentation waiting can be part of ordinary intervals too; the ma
 
 ### Camera-ray selection observations before the visual corrections
 
-I recorded these three maximized-window runs before correcting shared outline edges, moving the data fixture to Y=8 and suppressing the outline for an initial solid cell. They describe the earlier uncommitted source snapshot and must not be attributed to the final corrected source. No replacement benchmark summary has been recorded for that final state yet.
+These three maximized-window runs were recorded before the shared-outline-edge correction, the data-fixture move to Y=8 and outline suppression for an initial solid cell. They describe the earlier uncommitted source snapshot and must not be attributed to the final corrected source. No replacement benchmark summary has been recorded for that final state yet.
 
 Debug:
 
@@ -133,11 +133,11 @@ Estimated times use the rounded mean, not measured wall-session duration. Exact 
 
 All three last sampled frames submitted only the crosshair: 13 draws and four line vertices. This does not describe every earlier frame. The Debug maximum came from a longer observation than the other two; the different maxima do not identify the cause of a delay or establish a throughput comparison. The shorter Release/demo captures also contain long intervals before 3,000 samples. The visual regressions were reproduced and corrected separately from these timing summaries.
 
-After the fixes, I repeated the data and visual acceptance checks, including the inside-block rule. Those checks establish functional behavior; they do not create new performance measurements or recover missing metadata from the earlier runs.
+After the fixes, data and visual acceptance checks were repeated, including the inside-block rule. Those checks establish functional behavior; they do not create new performance measurements or recover missing metadata from the earlier runs.
 
 ### Ray-based editing checkpoint observations
 
-I recorded the following checkpoint 3.21 summaries after completing the break/place tests. Debug and Release used maximized windows; I did not record their actual framebuffer dimensions. The mesh-demo window state and framebuffer size were not recorded. The source requests swap interval 1; actual driver presentation behavior was not measured.
+The following checkpoint 3.21 summaries were recorded after the break/place tests passed. Debug and Release used maximized windows; their actual framebuffer dimensions were not recorded. The mesh-demo window state and framebuffer size were not recorded. The source requests swap interval 1; actual driver presentation behavior was not measured.
 
 Debug:
 
@@ -167,11 +167,11 @@ The time estimates use sample count multiplied by the rounded mean; they are not
 
 The final represented-block/triangle counts are 59/408, 42/340 and 53/336. These differ from the 27/156 initial fixture and from one another, so the runs do not share a controlled geometry workload. The summary keeps the last sampled frame's submission counters, not the number of edits, all occupied cells or a session-wide geometry average. Thirteen draws and four line vertices indicate only the crosshair was submitted in that last frame, not that no outline appeared earlier.
 
-All three rounded averages are near 60 FPS, while the maxima show longer individual active intervals. These summaries do not establish uniform frame pacing, measure GPU throughput, isolate mesh-rebuild cost or rank Debug against Release. A final sample count above 3,000 does not locate or explain a peak. I will use a fresh unchanged fixture for comparable baseline captures and record edited scenarios separately with a specified edit sequence.
+All three rounded averages are near 60 FPS, while the maxima show longer individual active intervals. These summaries do not establish uniform frame pacing, measure GPU throughput, isolate mesh-rebuild cost or rank Debug against Release. A final sample count above 3,000 does not locate or explain a peak. Comparable baseline captures require a fresh unchanged fixture; edited scenarios require separate captures with a specified edit sequence.
 
 ### CPU player-volume and collision-query checkpoint observations
 
-I recorded these checkpoint 3.22 summaries after completing the tests, all with the window maximized. Actual framebuffer dimensions, warm-up, camera route and edit sequence were not recorded. The current source requests swap interval 1; actual driver presentation behavior was not measured. The collision APIs are not called from the game loop yet, so these are edited-scene runtime observations rather than timings of collision queries.
+These checkpoint 3.22 summaries were recorded after the tests passed, all with the window maximized. Actual framebuffer dimensions, warm-up, camera route and edit sequence were not recorded. The current source requests swap interval 1; actual driver presentation behavior was not measured. The collision APIs are not called from the game loop yet, so these are edited-scene runtime observations rather than timings of collision queries.
 
 Debug:
 
@@ -202,3 +202,39 @@ Estimated times use the rounded mean and sample count, not measured wall-session
 All three last sampled frames have 49 represented blocks and 332 triangles, rather than the initial fixture's 27/156. Equal geometry totals do not establish the same arrangement, camera route or complete session workload. Debug's final frame has only the crosshair (13 draws/four line vertices); Release and demo also have an exterior outline (14/28). Those fields describe the last sample, not outline use throughout the session or an average geometry load.
 
 The rounded means are near 60 FPS, with longer individual intervals reflected in the maxima. Debug spans about 153 seconds of sampled active time, while the other captures span about 44 and 41 seconds. These different durations and unrecorded workloads do not support a throughput ranking or identify a cause for the maxima. A final count above or below 3,000 does not locate the peak. An unchanged baseline and a documented edit sequence remain separate future capture workloads; collision-query cost needs its own measurement scope.
+
+### Checkpoint 3.23: colliding flight and body-aware placement
+
+The three runs below were recorded after checkpoint acceptance, all with the window maximized. Actual framebuffer dimensions, warm-up, camera route, edit sequence and peak sample indices were not recorded. The source requests swap interval 1; actual driver presentation behavior was not measured. Unlike checkpoint 3.22, body collision queries now participate in runtime movement. These summaries measure overall cadence rather than isolated controller cost.
+
+Source baseline: [checkpoint 3.23, 1b3aeee](https://github.com/Vallemoss/voxel-lab/tree/1b3aeee166da6fd7305a2c97fd2d91ae4dd097dc). This association verifies the accepted source snapshot against the committed files; it is not a binary fingerprint of the historical runs.
+
+Debug:
+
+```text
+Voxel Lab | 60.0 FPS | avg 16.68 ms | max 96.39 ms | blocks 41 | draws 14 | tris 204 | line verts 28 | samples 2159
+```
+
+Release:
+
+```text
+Voxel Lab | 60.0 FPS | avg 16.66 ms | max 47.24 ms | blocks 41 | draws 14 | tris 204 | line verts 28 | samples 2341
+```
+
+mesh-demo:
+
+```text
+Voxel Lab | 60.0 FPS | avg 16.67 ms | max 52.35 ms | blocks 41 | draws 14 | tris 204 | line verts 28 | samples 1880
+```
+
+| Profile | FPS | Mean interval | Maximum interval | Samples | Estimated sampled active time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Debug | 60.0 | 16.68 ms | 96.39 ms | 2,159 | 36.01 s |
+| Release | 60.0 | 16.66 ms | 47.24 ms | 2,341 | 39.00 s |
+| mesh-demo | 60.0 | 16.67 ms | 52.35 ms | 1,880 | 31.34 s |
+
+The time estimates multiply sample count by the rounded mean; they are not measured wall-session durations. The current mesh-demo cache is Debug with development controls enabled, which supplies configuration context without independently establishing the historical run's build type.
+
+All three final samples contain 41 represented blocks, 14 draws, 204 triangles and 28 line vertices. These describe edited scenes with an exterior outline and crosshair in the last sampled frame, compared with the unchanged fixture's 27 represented blocks and 156 triangles. Equal final counters do not establish identical block arrangements, camera routes, collision-query counts or complete-session workloads.
+
+Rounded means remain near 60 FPS; individual intervals reach 96.39, 47.24 and 52.35 ms. These maxima do not identify their cause or support a Debug/Release throughput ranking. None of these runs exceeds 3,000 samples, yet each has a longer maximum interval; the final sample count does not locate a peak. Controlled baseline/edit sequences and separate collision timing remain future measurement work.

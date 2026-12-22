@@ -28,7 +28,7 @@ The game now consumes these descriptors through voxel_mesh. Each exposed unit fa
 
 ## TEXTURED CHUNK MESHES
 
-I build ChunkMeshData from each chunk surface, keeping this conversion independent of OpenGL. MeshVertex stores local x/y/z and u/v. Indices use std::uint32_t. GrassSideMaterial, GrassTopMaterial and DirtMaterial identify three contiguous index ranges; empty ranges are not drawn. Dirt uses its material on every face, while Grass uses side, top and dirt on the corresponding directions.
+ChunkMeshData is built from each chunk surface independently of OpenGL. MeshVertex stores local x/y/z and u/v. Indices use std::uint32_t. GrassSideMaterial, GrassTopMaterial and DirtMaterial identify three contiguous index ranges; empty ranges are not drawn. Dirt uses its material on every face, while Grass uses side, top and dirt on the corresponding directions.
 
 Each quad uses four complete vertices and the local index pattern 0,1,2,2,3,0, shifted by its first vertex. faceCorners preserves the original cube UV orientation and outward counterclockwise winding. UVs span 0..1 for each unit face, so a 64 × 64 tile still covers one block face. Neighboring quads are not merged.
 
@@ -90,17 +90,17 @@ The batch is synchronous and single-threaded. Old/new GPU resources temporarily 
 
 ## CAMERA-RAY BLOCK SELECTION
 
-castBlockRay queries World without changing block data, creating regions or rebuilding meshes. It traverses the centered unit-cell grid in ray order using incremental boundary distances. The origin is converted from camera/render coordinates to global World coordinates; the finite nonzero direction is normalized, so distance and reach use world units. Grass and Dirt are the supported full-cube targets.
+castBlockRay queries World without changing block data, creating regions or rebuilding meshes. It traverses the centered unit-cell grid in ray order using incremental boundary distances. The runtime origin comes directly from the global double-precision player eye; the finite nonzero direction is normalized, so distance and reach use world units. Grass and Dirt are the supported full-cube targets.
 
 BlockSelectionReach is 6.0. The endpoint is inclusive, and distance is to the entry surface. Cells are centered at integer coordinates: ordinary ownership uses floor(coordinate+0.5), with the forward-side initial cell chosen at an exact moving-axis boundary. A zero direction component does not advance on that axis. Exactly equal computed crossing distances advance together; cells touched only at an edge/point are skipped, and a tied entry normal uses X, then Y, then Z priority. Near ties are not merged with an arbitrary epsilon.
 
 RaycastResult reports status, global block, type, entry normal, distance, visitedCells and startedInBlock. Hit/NoHit, RegionMissing, CoordinateOutOfRange, InvalidRay and TraversalLimit are distinct. Selection stops at the first unknown region; missing is not treated as known Air. The default budget is 128 queried cells, with a hard parameter limit of 4096. Invalid input is rejected, direction normalization is scaled to avoid numerical overflow, and coordinate additions are checked before narrowing to int.
 
-A solid initial cell returns Hit at distance 0, normal (0,0,0) and startedInBlock=true, including boundary cases covered by the ownership convention. The CPU result is retained, but drawSelectionLines suppresses the outline for this state. The camera currently has no collision, so this is a deliberate visual rule for free flight. A zero normal does not define a valid placement face; BlockEditing rejects initial-solid hits.
+A solid initial cell returns Hit at distance 0, normal (0,0,0) and startedInBlock=true, including boundary cases covered by the ownership convention. The CPU result is retained, but drawSelectionLines suppresses the outline for this state. The runtime body now prevents ordinary entry into solids. The visual rule remains defensive behavior for initial-solid CPU hits, which are still valid query results. A zero normal does not define a valid placement face; BlockEditing rejects initial-solid hits.
 
 SceneSpace shares inverse translations between World positions and the centered fixture frame. The data origin moved to (-2,8,-2) to provide known Air below the platform without adding regions or changing its rendered placement. A point below the known region boundary, around render Y=-8.5, can still produce RegionMissing; a target beyond six units can still produce NoHit. This finite fixture is not streaming or an infinite empty world.
 
-The query runs after notified edits and mesh synchronization, before drawing. The title appends the current result at its existing report cadence. F9 prints it immediately on a press transition, including framebuffer width/height. Merely looking at blocks does not enqueue changes. BlockEditing separately casts a fresh ray when an edit is requested. The visual query runs after that mutation and synchronization, so it highlights the state that will actually be drawn.
+The query runs after notified edits and mesh synchronization, before drawing. The title appends the current result at its existing report cadence. F9 prints it on a press transition, alongside framebuffer dimensions, player feet and the latest movement result. Merely looking at blocks does not enqueue changes. BlockEditing separately casts a fresh ray when an edit is requested. The visual query runs after that mutation and synchronization, so it highlights the state that will actually be drawn.
 
 ### Crosshair, outline and depth
 
@@ -114,3 +114,5 @@ The outline uses the exact unit cube translated to the selected global block thr
 | Exterior Hit with outline and crosshair. | 14 | 468 / 156 | 28 |
 
 draws includes both indexed triangle calls and line calls. tris counts only triangle indices divided by three. line verts counts only vertices submitted as lines. Therefore 13 draws does not universally imply NoHit: the inside-block rule can retain Hit while drawing only the crosshair. Demo edits can change the world submission counts; add one crosshair draw and an outline draw only when its exterior-hit condition is satisfied.
+
+Player movement does not change cached world geometry. CameraState holds a float render-space eye derived from the authoritative double body position; picking/editing use the global body eye without a float round trip. A floating origin for very distant rendering is not implemented.

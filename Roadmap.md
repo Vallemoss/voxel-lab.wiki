@@ -2,7 +2,7 @@
 
 ## ROAD MAP
 
-Features will be checked off after implementing and testing them. Unchecked items are planned work, and I may adjust their order as the project develops.
+Checked features have been implemented and tested. Unchecked items are planned work; their order may change as the project develops.
 
 ### Foundation and first frame
 
@@ -55,7 +55,10 @@ Features will be checked off after implementing and testing them. Unchecked item
 - [ ] Add partial block shapes and volumetric objects.
 - [x] Define a player-body volume with global feet/eye/bounds conversion.
 - [x] Test bounded read-only CPU collision queries across known/missing regions and signed borders.
-- [ ] Add player collision and movement.
+- [x] Integrate body-authoritative flight with swept collision, sliding and blocked unknown boundaries.
+- [x] Protect block placement against body overlap and validate player/camera reset destinations.
+- [ ] Add gravity, grounded state and jumping.
+- [ ] Develop grounded movement and explicit step/slope behavior.
 - [ ] Add an inventory and item previews.
 
 ### Procedural generation and persistence
@@ -95,6 +98,6 @@ Features will be checked off after implementing and testing them. Unchecked item
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Integrate the tested player body with camera/movement and extend placement safety to the body's volume. A destination occupancy query alone does not validate the path; movement must prevent crossing intervening solids and resolve contact. Gravity and grounded-state behavior will follow through separate tested milestones. The current runtime still uses free flight and point-based placement protection.
+Checkpoint 3.23 completes colliding flight and body-aware editing. The next planned milestone is vertical velocity and gravity with a defined grounded-state contract, followed by jump input and reproducible time-step tests. Contact flags from the current controller do not establish persistent grounded state. Walking, stepping and slope behavior need explicit rules rather than implicit changes to the existing flight controller.
 
 Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, culling, lighting and background/budgeted rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube. The compact statistics panel remains planned for the bottom-right corner.

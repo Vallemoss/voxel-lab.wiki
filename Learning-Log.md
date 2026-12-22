@@ -1,6 +1,6 @@
 # Learning Log
 
-## WHAT I'VE LEARNED SO FAR
+## DEVELOPMENT CONCEPTS
 
 - The difference between source code, object files and executables.
 - How to compile C and C++ source files and link the results.
@@ -123,3 +123,9 @@
 - Why missing data, invalid geometry and exhausted budgets cannot prove a free volume.
 - How checked cell-range products bound work without integer overflow or World mutation.
 - How an independent occupied-block oracle tests a spatial query, and why static occupancy does not validate a movement path.
+
+- Separation between input intent, authoritative body position and derived camera pose.
+- Swept paths versus endpoint tests, nearest-obstacle ordering and sliding through axis resolution.
+- Transactional movement rollback and bounded numerical contact adjustments.
+- Body-volume placement protection, exact-contact rules and safe reset validation.
+- Independent sweep oracles, randomized invariant checks and controller-specific diagnostic scopes.

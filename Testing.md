@@ -2,7 +2,7 @@
 
 ## DATA TESTS
 
-CTest runs nine independent executables from the selected build directory. Add -V to see their output on success:
+CTest runs eleven independent executables from the selected build directory. Add -V to see their output on success:
 
 ```powershell
 ctest --test-dir build/debug -V --no-tests=error
@@ -22,6 +22,8 @@ World change tests passed; deduplication, face neighbors, region transitions, re
 Raycast tests passed; centered cells, reach, normals, ties, signed borders, availability, limits and independent box oracle
 Editing data tests passed
 Collision data tests passed; player bounds, strict overlap, availability, budgets, borders and 500 oracle queries
+Movement tests passed; swept paths, contact, sliding, unknown data, budgets and safe spawn
+Player editing tests passed; body-required origin, shoulder protection, allowed contact and no mutation on refusal
 ```
 
 world_data checks empty collections, known Air versus RegionMissing, read/write operations without implicit allocation, duplicate region requests without data loss, border routing on every axis, distinct region keys, neighbor availability, the region limit, removal/recreation, int extremes and repeatable fixture initialization. Writes to present cells outside the displayed fixture now participate in the world-wide occupied-cell count.
@@ -42,6 +44,8 @@ editing_data checks successful removal and Grass/Dirt placement, fresh targets a
 
 collision_data verifies valid/invalid AABBs, strict overlap versus face/edge/corner contact, body bounds and feet/eye conversion, output preservation on failure, tiny half-cell penetrations, missing-data policy and read-only behavior. It checks exact budgets up to 4096 cells, overflow-safe rejection of larger candidate products, int-domain faces and signed chunk/region borders. Five hundred queries are compared against an independent brute-force solid-block interval oracle. Assertions remain active in Release; CTest gives collision_data a 30-second safety timeout for accidental unbounded loops.
 
+movement_data tests six-direction swept contact, nearest obstacles, unknown boundaries, sliding, long paths, stable contact, signed seams, rollback, budgets and safe spawn, plus 500 independent sweep-oracle queries and 1,000 random moves. player_editing_data tests the body-eye ray origin, full-body placement protection, exact contact and unchanged data/queues on refusal. Both retain assertions in Release and have 30-second CTest timeouts.
+
 These tests do not open a window or depend on GLFW, GLAD, GLM, stb_image or runtime assets. Build before testing after source changes. CTest treats nonzero process status as failure; --no-tests=error also rejects an empty test run.
 
 For a configuration that needs only world data, diagnostics, CPU surfaces and CPU meshes:
@@ -52,20 +56,24 @@ cmake --build build/data-only --parallel 2
 ctest --test-dir build/data-only --output-on-failure --no-tests=error
 ```
 
-This mode skips graphics-package discovery and game targets. It builds voxel_world, voxel_diagnostics, voxel_surface and voxel_mesh plus all nine test executables, with no voxel.exe or graphics dependencies.
+This mode skips graphics-package discovery and game targets. It builds voxel_world, voxel_diagnostics, voxel_surface and voxel_mesh plus all eleven test executables, with no voxel.exe or graphics dependencies.
 
 ## CURRENT MILESTONE CHECKS
 
-I completed checkpoint 3.22: player-body geometry and read-only collision queries, plus the existing camera, editing, selection, mesh and lifecycle regressions. The body is not yet connected to the game loop.
+Checkpoint 3.23 acceptance checks passed: swept body movement, camera synchronization, body-aware placement and safe pose reset, alongside the existing editing, mesh, selection and lifecycle regressions.
 
 | Test | Expected result |
 | --- | --- |
-| Build/test Debug, Release, data-only and mesh-demo. | All nine data cases pass with assertions active. |
+| Build/test Debug, Release, data-only and mesh-demo. | All eleven data cases pass with assertions active. |
 | Player bounds and eye conversion. | Width 0.6, height 1.8 and eye height 1.62 produce the documented global limits; failed calculations preserve outputs. |
 | Contact and small penetrations. | Contact is separated; positive-volume overlap is detected, including adjacent representable values near half-cell faces. |
 | Occupancy availability and budgets. | Only Clear proves known Air; missing/invalid/out-of-domain/over-budget results never imply free space or create regions. |
 | Signed seams and independent oracle. | Borders behave consistently; 500 queries agree with complete solid-block interval checks. |
-| Runtime movement. | Free flight remains unchanged; CPU queries do not yet constrain movement or replace point-based placement protection. |
+| Runtime movement. | Known solids and missing regions block the complete body; free components slide. Space/Shift remains flight. |
+| Long movement path with clear endpoints. | Intervening full blocks remain blocking; endpoint-only tunneling is rejected by movement_data. |
+| R with an obstructed reset volume. | Refused without changing the current body/camera pose or edited World. |
+| Move without editing, including signed seams. | No implicit region creation or new mesh work from movement. |
+| F9 during contact. | Feet, applied displacement, blocked X/Y/Z, obstacle label and controller lookups accompany selection/framebuffer details. |
 | Open an unchanged scene. | 27 represented blocks and 156 triangles; 13 draws/four line vertices with only the crosshair, or 14/28 with an exterior outline. |
 | Capture from a free cursor. | Cursor captured without editing; activation input can be absorbed. |
 | Break once and hold the button. | Exactly one detected-press edit; no repeated removal while held. |
@@ -73,14 +81,14 @@ I completed checkpoint 3.22: player-body geometry and read-only collision querie
 | Reposition safely above the Dirt, select Grass and replace the top. | Initial position and material restored: 27 blocks and 156 triangles. |
 | Choose 1/2 and place on free faces. | Grass/Dirt material selection and correct face textures; one placement per new press. |
 | Place then remove a block between camera and target. | New/remaining target selected in the same frame; no stale outline or ghost mesh. |
-| Place into a cell containing or touching the camera point. | CameraOverlap; no block or pending-work change. |
-| Start the ray in a solid block. | No edit and no outline; the read-only CPU Hit semantics remain intact. |
+| Place a cube overlapping the body, even with the eye outside it. | PlayerOverlap; no block or pending-work change. Exact body contact without penetration remains allowed. |
+| Start a CPU test ray in a solid block. | No edit and no outline; read-only Hit semantics remain intact. Normal runtime body movement prevents entry. |
 | Query no target, missing data, occupied candidates or invalid coordinates. | Explicit rejection without implicit region creation or ordinary data/queue mutation; difficult corner/domain cases are covered by editing_data. |
 | Edit at signed chunk/region borders and from below in known Air. | Correct neighbor updates and entry normals; no stale internal faces. |
 | Escape, reset, change focus, minimize and resume. | Capture/transition guards prevent accidental edits; existing movement and pause behavior preserved. |
 | Press both mouse buttons in one sample. | No action for that sample; releasing one while holding the other does not generate a new press. |
-| Use F5-F8 in the optional demo. | Existing tracked demo/reset behavior preserved alongside mouse edits. |
+| Use F5-F8 in the optional demo. | Tracked mutations and mesh updates remain correct; a body invalidated by the demo recovers to a known-free initial pose or exits through controlled cleanup if recovery is impossible. |
 | Move/look without edits. | No new dirty notifications or mesh uploads from selection alone. |
 | Close normally and reopen. | Exit 0; default fixture restored because edits are not saved yet. |
 
-Check `$LASTEXITCODE` after each process. Counts after arbitrary construction can differ from the initial fixture: exposed faces, material ranges and fully hidden blocks affect the submitted geometry. The camera-overlap check protects a point, not a player body; free flight still passes through solids.
+Check `$LASTEXITCODE` after each process. Counts after arbitrary construction can differ from the initial fixture: exposed faces, material ranges and fully hidden blocks affect the submitted geometry. Runtime placement protects the full body and movement is colliding flight. Gravity, grounded state, jumping and step climbing require separate acceptance checks when implemented.

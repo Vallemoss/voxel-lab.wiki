@@ -2,15 +2,15 @@
 
 Official documentation for Voxel Lab project.
 
-I use this wiki for the detailed documentation of Voxel Lab, my C++ voxel-game study project. The repository README provides a short introduction and quick start.
+This wiki contains the detailed technical documentation for Voxel Lab, a C++ voxel-game study project. The repository README provides a short introduction and quick start.
 
 ## Current documentation baseline
 
-The current documentation covers checkpoint 3.22: a player-body volume and bounded CPU collision queries, alongside ray-based breaking/placement and textured chunk meshes. I completed all nine data tests and the regression checks. The runtime still uses free flight and camera-point placement protection; integrating the body with movement and placement safety is next.
+The current documentation covers checkpoint 3.23: player-body integration, swept flight with collision, wall sliding, body-aware block placement and safe pose reset. Eleven independent CPU tests and interactive regressions passed. Gravity, jumping and grounded locomotion remain separate milestones.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current code baseline: [checkpoint 3.22, 07780cc](https://github.com/Vallemoss/voxel-lab/tree/07780cc19ef95ec03b7e3265e30c65187660c778).
+Current code baseline: [checkpoint 3.23, 1b3aeee](https://github.com/Vallemoss/voxel-lab/tree/1b3aeee166da6fd7305a2c97fd2d91ae4dd097dc).
 
 ## Documentation
 
@@ -19,7 +19,7 @@ Current code baseline: [checkpoint 3.22, 07780cc](https://github.com/Vallemoss/v
 | [Getting Started](https://github.com/Vallemoss/voxel-lab/wiki/Getting-Started) | Install dependencies, configure CMake, build, run and set up IntelliSense. |
 | [Architecture](https://github.com/Vallemoss/voxel-lab/wiki/Architecture) | Source tree, module boundaries and technical direction. |
 | [World and Regions](https://github.com/Vallemoss/voxel-lab/wiki/World-and-Regions) | Known/missing data, signed coordinates, storage and mutation contracts. |
-| [Player and Collision](https://github.com/Vallemoss/voxel-lab/wiki/Player-and-Collision) | Body dimensions, contact/overlap rules and read-only occupancy queries. |
+| [Player and Collision](https://github.com/Vallemoss/voxel-lab/wiki/Player-and-Collision) | Body dimensions, read-only queries, swept movement, safe placement and reset contracts. |
 | [Rendering](https://github.com/Vallemoss/voxel-lab/wiki/Rendering) | CPU surfaces, textured meshes, synchronization and selection visuals. |
 | [Controls and Editing](https://github.com/Vallemoss/voxel-lab/wiki/Controls-and-Editing) | Camera controls, break/place rules and useful settings. |
 | [Testing](https://github.com/Vallemoss/voxel-lab/wiki/Testing) | Data tests and current interactive acceptance checks. |

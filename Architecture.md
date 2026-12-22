@@ -10,7 +10,7 @@
 - Keep world data independent of rendering details.
 - Develop through small, working milestones with explicit tests and Git history.
 
-The long-term performance goal of this project is lower resource consumption in scenarios comparable to Minecraft Java Edition with optimization mods. I have not made that comparison yet. I will document hardware, settings, scene complexity and simulation differences when measuring it.
+The long-term performance goal is lower resource consumption in comparable scenarios than Minecraft Java Edition with optimization mods. No controlled comparison has been made. Such comparisons require documented hardware, settings, scene complexity and simulation differences.
 
 ## PROJECT STRUCTURE
 
@@ -32,6 +32,8 @@ voxel-lab/
     Collision.cpp
     PlayerBody.hpp
     PlayerBody.cpp
+    PlayerMovement.hpp
+    PlayerMovement.cpp
     Chunk.hpp
     Chunk.cpp
     Region.hpp
@@ -64,6 +66,8 @@ voxel-lab/
     raycast_tests.cpp
     editing_tests.cpp
     collision_tests.cpp
+    movement_tests.cpp
+    player_editing_tests.cpp
   assets/textures/blocks/
   external/glad/
   external/stb/
@@ -81,15 +85,16 @@ voxel-lab/
 | Coordinates | Integer grid positions and signed block/chunk/region address conversion. |
 | SceneSpace | Inverse position translations between global World data and the fixture rendering frame; standard-library only. |
 | Raycast | Bounded read-only centered-cell traversal, hit/availability/limit results, entry normals and English diagnostic formatting. |
-| BlockEditing | Fresh ray queries, checked placement neighbors, mutation validation and typed edit results; standard-library/world data only. |
-| Collision | Finite AABBs, strict positive-volume overlap and bounded read-only World occupancy queries; no graphics dependency. |
-| PlayerBody | Global bottom-center feet, dimensions and validated feet/eye/bounds conversion; not yet owned by the runtime controller. |
+| BlockEditing | Fresh body-eye rays, full-body placement protection, checked neighbors, mutation validation and typed results; standard-library/world data only. |
+| Collision | Finite AABBs, strict overlap, bounded occupancy queries and nearest-contact one-axis sweeps; no graphics dependency. |
+| PlayerBody | Authoritative global double-precision feet, body dimensions and validated feet/eye/bounds conversion. |
+| PlayerMovement | Bounded transactional body movement, swept path validation, axis sliding and whole-body spawn/reset validation. |
 | Chunk | Fixed cell storage with checked local block access and occupied-cell counts. |
 | Region | Positioned chunk grouping; resolves global block coordinates within that region. |
 | World | Owned region collection, explicit allocation/removal, global queries, mutation notifications, tracked clear/reset and world-wide occupied-cell counts. |
 | WorldChanges | Deduplicated changed-chunk keys; block-face and region-face invalidation rules, independent of graphics. |
-| Camera | Pose, direction, normalized movement and rotation math; depends on GLM. |
-| Input | Camera controls, capture/focus/activity state, single-press edit intent and persistent Grass/Dirt selection; it does not write World data. |
+| Camera | Render-space eye pose, direction, rotation and timing helpers; position derives from the player body. Depends on GLM. |
+| Input | Mouse orientation, capture/focus state, normalized time-based displacement, reset/edit intents and material selection; no direct position or World writes. |
 | Renderer | Textured chunk draws, staged mesh synchronization, a static line pass for crosshair/outline, depth-state control and complete GPU resource cleanup. |
 | MeshEditDemo | Optional development-only F5-F8 key transitions for fixed-scene block/region edits; excluded from normal builds. |
 | Performance | Frame-duration aggregation, report/session statistics and counters for indexed triangles plus line draws/vertices; standard-library only. |
@@ -104,7 +109,15 @@ voxel-lab/
 | tests/raycast_tests.cpp | Centered cells, reach, normals, exact ties, signed borders, unknown data, numerical/traversal limits, underside selection and an independent ray/box oracle. |
 | tests/editing_tests.cpp | Break/place results, current-world targets, rejected edits without mutation, candidate availability/occupancy, camera-point overlap, reach and signed chunk/region borders. |
 | tests/collision_tests.cpp | Player bounds/eyes, contact/penetration, availability and purity, budgets, signed borders, int limits and 500 independent occupancy-oracle queries. |
+| tests/movement_tests.cpp | Swept path and nearest contact, six axes, sliding, unknown data, signed seams, budgets/rollback, safe spawn, 500 sweep-oracle queries and 1,000 random moves. |
+| tests/player_editing_tests.cpp | Required body-eye origin, body overlap despite an exterior eye, allowed exact contact, fresh break targets and mutation-free refusals. |
 
-Only runtime assets are included in this public tree. I keep editable art masters locally under art/textures/blocks/, which is ignored by Git and backed up separately. They are not required to build or run the program.
+Only runtime assets are included in the public tree. Editable art masters remain locally under art/textures/blocks/, which is ignored by Git and backed up separately. They are not required to build or run the program.
 
 Headers declare interfaces and shared types. Each implementation is compiled separately and linked once. Personal checkpoint guides and reference solutions remain outside this repository.
+
+## Runtime ownership and update order
+
+Input requests displacement instead of moving CameraState::position. main owns PlayerBody, resolves movement, and derives the camera eye from that body through SceneSpace. A frame processes input and optional demo mutations, handles a safe reset, resolves movement, synchronizes the camera, applies body-protected editing, synchronizes dirty meshes, refreshes selection from the global body eye and renders. A new reset request suppresses movement/editing for that frame.
+
+World storage and mesh invalidation remain unchanged. Collision queries do not write World or allocate regions. The generic point-guarded applyBlockEdit remains available for tools and its existing tests; runtime editing uses applyPlayerBlockEdit and requires a valid body.
