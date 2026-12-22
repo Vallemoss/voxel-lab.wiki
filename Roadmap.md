@@ -90,7 +90,10 @@ Checked features have been implemented and tested. Unchecked items are planned w
 - [ ] Add directional sunlight and shadows.
 - [ ] Explore atmosphere and water effects with adjustable quality settings.
 - [x] Record FPS and average/maximum frame times in a throttled window title and console summary.
-- [ ] Export frame-time samples and run summaries for repeatable comparisons.
+- [x] Export raw frame-interval samples and contextual run summaries for repeatable render comparisons.
+- [x] Add deterministic overview/away render-only capture cases with warmup and interruption policies.
+- [x] Cache tight geometry bounds for chunk meshes, including flat surfaces.
+- [ ] Reject chunks outside the camera frustum with conservative bounds tests.
 - [x] Count submitted blocks, draw calls and triangles per frame, and report reserved world-data capacity.
 - [ ] Measure process memory and CPU usage with explicitly labeled scopes.
 - [ ] Add a compact, toggleable in-game statistics overlay anchored in the bottom-right corner.
@@ -105,6 +108,6 @@ Checked features have been implemented and tested. Unchecked items are planned w
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Checkpoint 3.25 completes safe visual interpolation and camera/picking consistency. The next planned work establishes repeatable performance workloads and explicit chunk-visibility bounds before adding frustum-based visibility decisions. Advanced locomotion, automatic stepping, slopes, coyote time and landing buffers remain separate contracts with their own tests.
+Checkpoint 3.26 completes tight chunk-mesh bounds and controlled render-only CSV/summary capture. The next planned rendering checkpoint adds conservative frustum tests and repeats the same overview/away cases for correctness and workload comparisons. Occlusion culling, memory measurements and GPU execution timing remain separate work. Advanced locomotion, automatic stepping, slopes, coyote time and landing buffers retain their own contracts and tests.
 
 Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, frustum/occlusion culling, lighting and background/budgeted rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube. The compact statistics panel remains planned for the bottom-right corner.

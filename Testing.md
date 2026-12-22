@@ -2,7 +2,7 @@
 
 ## DATA TESTS
 
-CTest runs fourteen independent executables from the selected build directory. Add -V to see their output on success:
+CTest runs sixteen independent executables from the selected build directory. Add -V to see their output on success:
 
 ```powershell
 ctest --test-dir build/debug -V --no-tests=error
@@ -27,6 +27,8 @@ Player editing tests passed; body-required origin, shoulder protection, allowed 
 Physics tests passed; fixed ticks, gravity, solid-only support, jump edges, ceiling, pause and rollback
 Player scene tests passed; 1055 blocks; 2270 faces; 4540 triangles; 12 indexed draws; four regions; independent original fixture
 View tests passed; adjacent ticks, alpha, safe fallback, visual rays, dual placement guards and unchanged physics
+Bounds tests passed; empty/flat geometry, finite inputs, translations, signed chunks and tight mesh bounds
+Benchmark tests passed; CLI, warm-up, bounded capture, aborts, raw CSV and non-overwriting reports
 ```
 
 world_data checks empty collections, known Air versus RegionMissing, read/write operations without implicit allocation, duplicate region requests without data loss, border routing on every axis, distinct region keys, neighbor availability, the region limit, removal/recreation, int extremes and repeatable fixture initialization. Writes to present cells outside the displayed fixture now participate in the world-wide occupied-cell count.
@@ -53,6 +55,10 @@ physics_data checks gravity, stable rest, jumps, ceilings, support changes, unkn
 
 view_data covers adjacent/zero/multiple ticks, alpha, disabled/reset/mismatched history, blocked and unknown envelopes, rounded-result safety, view-ray targeting, both placement guards, exact contact, sampling purity and committed-history rollback. Assertions stay active in Release and CTest applies a 30-second safety timeout.
 
+bounds_data checks empty/point/flat bounds, finite/ordered values, inclusive containment, checked translations, output preservation, signed chunks, tight arena vertices and add/remove reconstruction. A top-only planar mesh is valid geometry but not a positive-volume collision box.
+
+benchmark_data checks command parsing, valid plans, reserved capacity, warmup crossing, uncapped intervals, exact known statistics, terminal states, changed counters, sample limits, interruptions, raw CSV values, unique exports and invalid metadata. These use synthetic intervals and file fixtures, not machine-performance measurements.
+
 These tests do not open a window or depend on GLFW, GLAD, GLM, stb_image or runtime assets. Build before testing after source changes. CTest treats nonzero process status as failure; --no-tests=error also rejects an empty test run.
 
 For a configuration that needs only world data, diagnostics, CPU surfaces and CPU meshes:
@@ -63,15 +69,15 @@ cmake --build build/data-only --parallel 2
 ctest --test-dir build/data-only --output-on-failure --no-tests=error
 ```
 
-This mode skips graphics-package discovery and game targets. It builds voxel_world, voxel_diagnostics, voxel_surface and voxel_mesh plus all fourteen test executables, with no voxel.exe or graphics dependencies.
+This mode skips graphics-package discovery and game targets. It builds voxel_world, voxel_diagnostics, voxel_bounds, voxel_surface, voxel_mesh and voxel_benchmark plus all sixteen test executables, with no voxel.exe or graphics dependencies.
 
 ## CURRENT MILESTONE CHECKS
 
-Checkpoint 3.25 acceptance checks passed: visual interpolation, camera/ray agreement, physical/visual placement protection, reset/pause history handling and the F10 comparison control, alongside all prior physics, arena, editing, mesh and lifecycle checks.
+Checkpoint 3.26 acceptance checks passed: tight cached bounds, data-only capture/export tests, normal-game regression checks, deterministic overview/away views and lifecycle interruption policies. Prior physics, interpolation, editing, meshing and lifecycle checks remain part of regression acceptance.
 
 | Test | Expected result |
 | --- | --- |
-| Build/test Debug, Release, data-only and mesh-demo. | All fourteen data cases pass with assertions active. |
+| Build/test Debug, Release, data-only and mesh-demo. | All sixteen data cases pass with assertions active. |
 | Player bounds and eye conversion. | Width 0.6, height 1.8 and eye height 1.62 produce the documented global limits; failed calculations preserve outputs. |
 | Contact and small penetrations. | Contact is separated; positive-volume overlap is detected, including adjacent representable values near half-cell faces. |
 | Occupancy availability and budgets. | Only Clear proves known Air; missing/invalid/out-of-domain/over-budget results never imply free space or create regions. |
@@ -136,3 +142,19 @@ The independent CPU physics test also compares 30/60/144 partitions of one secon
 | Unchanged arena with either F10 mode. | 1,055 represented blocks, 4,540 triangles and 12 indexed world calls; crosshair/outline line counts follow selection. |
 
 F9 distinguishes physical/visual feet, alpha, mode and view-query count. A Ready fallback with alpha=1 is normal. Controlled ON/OFF captures require separate sessions with the mode and workload recorded; average FPS alone does not establish visual smoothness.
+
+## Controlled capture acceptance
+
+| Check | Expected result |
+| --- | --- |
+| Normal game and mesh-demo regressions. | Walking, jumping, collision, safe reset, editing, F10 and demo actions retain their contracts. |
+| F9 before/after geometry-extending edits. | Four initial mesh bounds; affected boxes grow/shrink with committed mesh reconstruction. |
+| overview versus away. | Arena versus background/crosshair, but identical 1,055 blocks / 13 draws / 4,540 triangles / four line vertices before frustum culling. |
+| Default and --no-vsync captures. | Separate summaries record requested interval 1 or 0; no independent claim of driver policy. |
+| Completed run. | Warmup crossing interval excluded; at least ten sampled seconds; unique frames.csv and summary.txt; code 0. |
+| CSV reconciliation. | Row count equals samples; sum of frame_seconds agrees with active_sampled_seconds; maximum/mean/FPS agree with raw intervals. |
+| Focus loss, size change or early close after start. | Capture aborts with a labeled reason, partial report and code 1; no automatic mixed-run resume. |
+| Help and invalid commands. | --help alone returns 0; invalid options/cases return 2 before creating a window. |
+| Local output. | git check-ignore identifies /benchmark-results/; files are excluded from source commits. |
+
+Window/minimize actions can trigger more than one lifecycle change; the first observed condition determines the reason. Sample-limit, invalid-interval, counter-change and graphics-error paths also prevent completed status. Data tests cover protocol outcomes; interactive acceptance separately covers native window behavior. Capture validation does not establish isolated GPU time, utilization, display latency or comparative performance.

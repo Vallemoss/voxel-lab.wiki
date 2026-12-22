@@ -6,11 +6,11 @@ This wiki contains the detailed technical documentation for Voxel Lab, a C++ vox
 
 ## Current documentation baseline
 
-The current documentation covers checkpoint 3.25: safe interpolation between confirmed physics ticks, matching camera/selection/edit rays, separate physical and visual placement guards, and an F10 comparison toggle. Fourteen independent CPU tests and interactive acceptance checks passed. The 32 × 32 arena, fixed-tick gravity and jumping remain unchanged; step/slope handling, procedural terrain and persistence remain separate milestones.
+The current documentation covers checkpoint 3.26: tight chunk-mesh geometry bounds, deterministic overview/away render-only captures, raw frame-interval CSV export and contextual run summaries. Sixteen independent CPU tests and interactive acceptance checks passed. Physics, visual interpolation and gameplay editing retain their existing contracts. Frustum culling is the next planned rendering step; procedural terrain and persistence remain separate milestones.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current code baseline: [checkpoint 3.25, ade91ef](https://github.com/Vallemoss/voxel-lab/tree/ade91ef00685b5544af55d30a856ddb8436f7708).
+Current code baseline: [checkpoint 3.26, 798cb9c](https://github.com/Vallemoss/voxel-lab/tree/798cb9c62230224d205b794d010420c62fcdb856).
 
 ## Documentation
 
@@ -20,12 +20,12 @@ Current code baseline: [checkpoint 3.25, ade91ef](https://github.com/Vallemoss/v
 | [Architecture](https://github.com/Vallemoss/voxel-lab/wiki/Architecture) | Source tree, module boundaries and technical direction. |
 | [World and Regions](https://github.com/Vallemoss/voxel-lab/wiki/World-and-Regions) | Known/missing data, signed coordinates, storage and mutation contracts. |
 | [Player and Collision](https://github.com/Vallemoss/voxel-lab/wiki/Player-and-Collision) | Body authority, fixed-tick physics, safe interpolation, matching visual rays and placement/reset contracts. |
-| [Rendering](https://github.com/Vallemoss/voxel-lab/wiki/Rendering) | CPU surfaces, textured meshes, synchronization and selection visuals. |
+| [Rendering](https://github.com/Vallemoss/voxel-lab/wiki/Rendering) | CPU surfaces, textured meshes, tight geometry bounds, synchronization and selection visuals. |
 | [Controls and Editing](https://github.com/Vallemoss/voxel-lab/wiki/Controls-and-Editing) | Camera controls, break/place rules and useful settings. |
 | [Testing](https://github.com/Vallemoss/voxel-lab/wiki/Testing) | Data tests and current interactive acceptance checks. |
 | [Art Direction and Assets](https://github.com/Vallemoss/voxel-lab/wiki/Art-Direction-and-Assets) | Visual commitments, native 64 × 64 textures and asset workflow. |
 | [Roadmap](https://github.com/Vallemoss/voxel-lab/wiki/Roadmap) | Completed features and planned work. |
-| [Performance Diagnostics](https://github.com/Vallemoss/voxel-lab/wiki/Performance-Diagnostics) | What the counters and timing intervals measure. |
+| [Performance Diagnostics](https://github.com/Vallemoss/voxel-lab/wiki/Performance-Diagnostics) | Interactive cadence, controlled capture commands, raw CSVs and measurement scopes. |
 | [Benchmark History](https://github.com/Vallemoss/voxel-lab/wiki/Benchmark-History) | Raw checkpoint observations and measurement limitations. |
 | [Learning Log](https://github.com/Vallemoss/voxel-lab/wiki/Learning-Log) | Concepts learned while developing the project. |
 

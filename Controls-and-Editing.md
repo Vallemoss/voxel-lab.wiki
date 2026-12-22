@@ -106,3 +106,9 @@ Interpolation is enabled by default for each new process. F10 toggles once per f
 Pause, reset and mode changes discard old visual paths. An invalidated history displays the current pose immediately; it does not animate a teleport. Mouse yaw/pitch remain immediate in both modes. Physical and visual eyes can differ while moving, so gameplay reach is explicitly measured from the visual eye used by the camera and selection. The frame keeps that origin after editing while refreshing the target against new World data.
 
 View queries counts only the display sample's current-body, envelope and rounded-result checks. The editing entry point performs another validation sample on a click, outside that counter. These values are distinct from physics queries, ray traversal and total CPU time. The default 256-cell limit applies per collision query, not to the sum for an entire frame. Disabled mode still validates the current view and captures physics history; it is not a complete code rollback to checkpoint 3.24.
+
+## Mesh-bound diagnostics and capture mode
+
+F9 also prints each resident mesh's chunk key and local/render bounds. Changes that rebuild meshes update these diagnostics with the committed geometry; ordinary movement does not rebuild or enlarge the boxes.
+
+Command-line --benchmark overview|away enters a separate static render path. It processes lifecycle events but excludes player movement, gravity, gameplay editing and selection rays, retaining only the crosshair. Development-demo keys do not alter the captured arena. During active warmup/capture, focus loss, framebuffer changes or early close abort rather than pausing/resuming a mixed run. Normal invocation without arguments retains all player/editing controls, including F9 and F10.

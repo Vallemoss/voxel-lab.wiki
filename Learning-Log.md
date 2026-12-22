@@ -144,3 +144,11 @@
 - Shared visual-eye rays for camera/selection/edit agreement without float-origin round trips.
 - Independent physical and visual placement guards with exact-contact rules.
 - Presentation delay, immediate mouse orientation and mode-segmented benchmark requirements.
+
+- Inclusive geometry bounds versus positive-volume physical collision boxes; empty and flat mesh contracts.
+- Local/global/render spaces and limits translated with the actual drawing transform.
+- Cached derived data rebuilt and committed with mesh geometry.
+- Command-line parsing, explicit warmup/capture/terminal states and bounded preallocated sampling.
+- Raw interval export, summary reconciliation, unique outputs and explicit interruption rules.
+- Build configuration versus camera case; configuration-time source context versus historical executable identity.
+- Controlled rendering cadence versus gameplay workloads, GPU execution time and driver presentation policy.

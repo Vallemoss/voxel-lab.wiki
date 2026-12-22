@@ -137,3 +137,11 @@ main constructs one PlayerView after physics and keeps it for camera conversion,
 Because a linear blend can cut a corner between the physical controller's XYZ segments, the body-box envelope and the rounded visual body are checked before display. An unsafe history path falls back to the known-free current pose. This conservative check may cause a small snap near some corners instead of allowing the camera into geometry. New placement also protects the visual volume, preventing a cube from enclosing the delayed camera even when it misses the current physical body.
 
 Interpolation adds no world meshes or draw calls. The intact arena remains 1,055 represented blocks and 4,540 triangles; selection can still add an outline line draw. Changes in frame cadence, visual smoothness and GPU throughput are separate observations.
+
+## Tight chunk-mesh bounds (checkpoint 3.26)
+
+Each CPU mesh accumulates finite inclusive local min/max coordinates from the actual emitted vertices. Bounds3 distinguishes absent geometry from a valid point at the origin. Flat meshes are valid, including a chunk with only its top surface exposed; physical collision AABBs still require positive volume. Rebuilding a mesh recomputes its bounds and successful staged GPU uploads copy them into the matching cache entry. Drawing does not rescan every vertex for bounds.
+
+F9 reports chunk keys and local/render-space boxes. In the intact arena, local Y starts at 7.5 and ends at 11.5, except chunk (0,0,-1), whose local maximum is 9.5. SceneSpace's Y translation subtracts 8: corresponding render limits are -0.5..3.5 or -0.5..1.5. Limits from different spaces must not be compared without this translation. The current chunk transform has translation only.
+
+These bounds do not yet reject any chunk draw. overview and away share render-space eye (32,36,40), pointing toward and away from the origin respectively. Both submit four cached meshes, 1,055 represented blocks, 4,540 triangles and 12 indexed calls; the crosshair adds one draw/four line vertices. Away shows only background/crosshair while retaining world submissions. OpenGL clipping and back-face culling are distinct from future CPU frustum decisions. No occlusion culling is implemented.

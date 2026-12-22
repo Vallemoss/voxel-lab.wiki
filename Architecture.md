@@ -50,6 +50,8 @@ voxel-lab/
     WorldChanges.cpp
     Surface.hpp
     Surface.cpp
+    Bounds.hpp
+    Bounds.cpp
     Mesh.hpp
     Mesh.cpp
     Camera.hpp
@@ -62,6 +64,11 @@ voxel-lab/
     MeshEditDemo.cpp
     Performance.hpp
     Performance.cpp
+    Benchmark.hpp
+    Benchmark.cpp
+    RenderBenchmark.hpp
+    RenderBenchmark.cpp
+    BuildInfo.hpp.in
   tests/
     world_tests.cpp
     chunk_tests.cpp
@@ -77,6 +84,8 @@ voxel-lab/
     physics_tests.cpp
     player_scene_tests.cpp
     view_tests.cpp
+    bounds_tests.cpp
+    benchmark_tests.cpp
   assets/textures/blocks/
   external/glad/
   external/stb/
@@ -107,7 +116,11 @@ voxel-lab/
 | WorldChanges | Deduplicated changed-chunk keys; block-face and region-face invalidation rules, independent of graphics. |
 | Camera | Render-space visual-eye pose, direction and immediate mouse rotation; presentation position derives from PlayerView. Depends on GLM. |
 | Input | Mouse orientation, capture/focus state, normalized horizontal velocity, active elapsed time, fresh jump/reset/edit intents, material selection and an edge-triggered interpolation toggle; no direct position or World writes. |
-| Renderer | Textured chunk draws, staged mesh synchronization, a static line pass for crosshair/outline, depth-state control, outward-face culling and complete GPU resource cleanup. |
+| Bounds | Finite inclusive geometry bounds, empty/flat handling and checked translations; separate from positive-volume collision rules. |
+| Benchmark | Command parsing, bounded warmup/capture state, stable counters, raw samples and unique CSV/summary export; no graphics dependency. |
+| RenderBenchmark | Fixed overview/away views, swap-return cadence, focus/size interruption checks and run metadata. |
+| BuildInfo.hpp.in | Configure-time build/Git context template; generated header stays inside build/. |
+| Renderer | Cached local mesh bounds, textured chunk draws, staged mesh synchronization, a static line pass for crosshair/outline, depth-state control, outward-face culling and complete GPU resource cleanup. |
 | MeshEditDemo | Optional development-only F5-F8 key transitions for fixed-scene block/region edits; excluded from normal builds. |
 | Performance | Frame-duration aggregation, report/session statistics and counters for indexed triangles plus line draws/vertices; standard-library only. |
 | Surface | CPU unit-face descriptors for a target chunk, using global World neighbors and explicit missing/out-of-range policies. |
@@ -144,3 +157,11 @@ The physics module has no graphics dependency. Each tick uses PlayerMovement for
 PlayerTickHistory captures before/after each confirmed tick inside the transactional physics copy. Multiple ticks keep only the final adjacent pair; zero-tick frames retain those endpoints while fractional time advances. Presentation never writes its interpolated feet back to the physical body or changes the simulation clock.
 
 The single-threaded frame performs no World writes between its initial visual sample and the fresh editing sample, so both derive the same eye. After an edit, the existing frame snapshot remains the camera/ray origin while selection is recomputed against updated data. Later frames validate history against the current World. Pause/reset, mode changes and external demo notifications invalidate old paths. Concurrent World mutation would require an explicit snapshot/version policy before relaxing this ordering.
+
+## Geometry bounds and controlled captures
+
+ChunkMeshData accumulates a tight local Bounds3 from emitted vertices. Empty geometry has present=false; point/flat geometry remains valid. GpuChunkMesh copies the bounds with its successfully committed mesh resources. Diagnostics translate the cached box with the same offset used by the model transform. Rotation or scaling of chunks is outside this translation-only contract. These boxes do not replace physical collision volumes.
+
+voxel_bounds is independent of rendering; voxel_mesh links it publicly. voxel_benchmark links voxel_diagnostics and has no graphics dependency. The game adds RenderBenchmark.cpp and consumes generated/BuildInfo.hpp from a private binary include directory. Its template records CMake configuration-time build type, revision and clean/dirty state when Git is available. It does not identify an arbitrary later executable or automatically refresh on every source edit.
+
+main validates command-line arguments before opening a window. Benchmark mode branches after world/renderer initialization, bypasses the interactive controller and releases the renderer/context through its own shutdown path. Running without options preserves the normal player loop. benchmark-results/ is ignored and contains local measurement artifacts, not required source/runtime assets.

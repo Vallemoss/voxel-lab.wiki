@@ -314,3 +314,48 @@ Each final frame has 1,024 represented blocks and 4,352 triangles, differing fro
 Debug and Release end with 13 draws/four line vertices, indicating only the crosshair in their last sampled frame. Demo ends with 14/28, also submitting an exterior outline. These counters describe final frames rather than outline use throughout the sessions. Neither the difference nor the similar geometry totals isolate interpolation cost.
 
 The rounded averages remain near the requested synchronized cadence, while maxima reach 90.18, 88.19 and 75.79 ms. Aggregate summaries do not identify a peak's location or cause, prove uniform frame pacing, quantify visual smoothness or establish a throughput ranking. No capture exceeds 3,000 samples, and all retain longer individual intervals. Without mode segmentation, these observations do not establish an ON-only baseline or an ON/OFF comparison. Controlled captures require separate stable-mode sessions, matching geometry/routes and actual framebuffer dimensions; the presentation layer's additional queries and nominal one-tick delay have distinct measurement scopes.
+
+### Checkpoint 3.26: controlled render captures and tight mesh bounds
+
+All four captures are **Release**. The original chat called the overview pair Debug and the away pair Release; local metadata and a follow-up confirmation establish that these labels describe the camera cases instead. The window and framebuffer were 960 × 540 in every report. Each completed capture used a two-second warmup target and a ten-second sampled-duration target. overview and away share render-space eye (32,36,40), with opposite look directions; physics, gameplay edits and ray selection are excluded.
+
+Accepted source baseline: [checkpoint 3.26, 798cb9c](https://github.com/Vallemoss/voxel-lab/tree/798cb9c62230224d205b794d010420c62fcdb856). The reports themselves retain source_revision_at_configure=ade91ef00685b5544af55d30a856ddb8436f7708 and source_tree_at_configure=dirty. This records configuration-time context during implementation; the later source link associates checked accepted files and does not prove historical executable identity.
+
+Release / overview / requested swap 1:
+
+```text
+Voxel Lab | 60.0 FPS | avg 16.67 ms | max 16.92 ms | blocks 1055 | draws 13 | tris 4540 | line verts 4 | samples 600
+```
+
+Release / overview / requested swap 0:
+
+```text
+Voxel Lab | 4471.9 FPS | avg 0.22 ms | max 1.17 ms | blocks 1055 | draws 13 | tris 4540 | line verts 4 | samples 44720
+```
+
+Release / away / requested swap 1:
+
+```text
+Voxel Lab | 60.0 FPS | avg 16.67 ms | max 17.25 ms | blocks 1055 | draws 13 | tris 4540 | line verts 4 | samples 600
+```
+
+Release / away / requested swap 0:
+
+```text
+Voxel Lab | 4447.9 FPS | avg 0.22 ms | max 1.21 ms | blocks 1055 | draws 13 | tris 4540 | line verts 4 | samples 44480
+```
+
+| Case | Requested swap | FPS | Mean interval | Maximum interval | Samples | Sampled duration | Peak sample (zero-based) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| overview | 1 | 60.0 | 16.66838 ms | 16.92380 ms | 600 | 10.001026 s | 418 |
+| overview | 0 | 4471.9 | 0.22362 ms | 1.17320 ms | 44,720 | 10.000172 s | 38,894 |
+| away | 1 | 60.0 | 16.66835 ms | 17.25180 ms | 600 | 10.001009 s | 366 |
+| away | 0 | 4447.9 | 0.22482 ms | 1.20920 ms | 44,480 | 10.000194 s | 20,302 |
+
+All CSVs were reconciled against their summaries: row counts, summed interval durations, maximum intervals and constant per-frame counters agree. Every sample submits 1,055 represented blocks, 13 draws, 4,540 triangles and four line vertices. The local frames.csv and summary.txt artifacts are preserved; their machine-specific paths and checksums remain in the private measurement record rather than the public Wiki.
+
+GL identification from the reports: NVIDIA Corporation; NVIDIA GeForce RTX 2060/PCIe/SSE2; 3.3.0 NVIDIA 621.47. A GL renderer string identifies the reported graphics context, not complete CPU/system hardware or independent driver behavior.
+
+Requested swap 1 runs average near 60 FPS; requested swap 0 runs average about 4,450 FPS. These are return-to-return application cadence measurements in this small static workload, not isolated GPU durations, normal gameplay throughput or a Minecraft comparison. Driver presentation overrides were not independently measured. Similar overview/away throughput does not establish a bottleneck or optimization gain, and one capture per case/setting is insufficient for a reliable ranking.
+
+The CSV now locates the sample containing each maximum; its timing alone does not identify a scheduling, driver, presentation or hardware cause. These shorter controlled runs exclude physics, edits and routes present in older interactive summaries, so their smaller maxima are not evidence that previous spikes were fixed. No frustum culling has been applied: away still sends the world meshes even though its visible image contains only the background and crosshair. Future frustum work must preserve visible geometry and repeat the same protocol before performance conclusions.
