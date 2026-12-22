@@ -238,3 +238,41 @@ The time estimates multiply sample count by the rounded mean; they are not measu
 All three final samples contain 41 represented blocks, 14 draws, 204 triangles and 28 line vertices. These describe edited scenes with an exterior outline and crosshair in the last sampled frame, compared with the unchanged fixture's 27 represented blocks and 156 triangles. Equal final counters do not establish identical block arrangements, camera routes, collision-query counts or complete-session workloads.
 
 Rounded means remain near 60 FPS; individual intervals reach 96.39, 47.24 and 52.35 ms. These maxima do not identify their cause or support a Debug/Release throughput ranking. None of these runs exceeds 3,000 samples, yet each has a longer maximum interval; the final sample count does not locate a peak. Controlled baseline/edit sequences and separate collision timing remain future measurement work.
+
+### Checkpoint 3.24: gravity, grounded jumps and the player arena
+
+The three runs below were recorded after checkpoint acceptance. All windows were maximized, as separately confirmed. Actual framebuffer dimensions, warm-up, camera route, edit sequence and peak sample indices were not recorded. The source requests swap interval 1; the capture-specific VSync state and actual driver presentation behavior were not separately confirmed.
+
+Source baseline: [checkpoint 3.24, 1c2ff90](https://github.com/Vallemoss/voxel-lab/tree/1c2ff9034855a2d9c2e4a3e7005823a358b3187f). This associates the accepted source snapshot with committed files, not a fingerprint of the historical executables. The intact new arena has 1,055 represented blocks, 4,540 submitted triangles and 12 indexed world draws before line passes. It replaces the earlier 27/156 runtime workload; the original CPU fixture is preserved separately.
+
+Debug:
+
+```text
+Voxel Lab | 59.9 FPS | avg 16.68 ms | max 118.04 ms | blocks 1077 | draws 13 | tris 4660 | line verts 4 | samples 3787
+```
+
+Release:
+
+```text
+Voxel Lab | 59.9 FPS | avg 16.68 ms | max 103.82 ms | blocks 1055 | draws 13 | tris 4628 | line verts 4 | samples 3518
+```
+
+mesh-demo:
+
+```text
+Voxel Lab | 59.9 FPS | avg 16.70 ms | max 69.62 ms | blocks 1056 | draws 13 | tris 4520 | line verts 4 | samples 2651
+```
+
+| Profile | FPS | Mean interval | Maximum interval | Samples | Last represented blocks / triangles | Estimated sampled active time |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Debug | 59.9 | 16.68 ms | 118.04 ms | 3,787 | 1,077 / 4,660 | 63.17 s |
+| Release | 59.9 | 16.68 ms | 103.82 ms | 3,518 | 1,055 / 4,628 | 58.68 s |
+| mesh-demo | 59.9 | 16.70 ms | 69.62 ms | 2,651 | 1,056 / 4,520 | 44.27 s |
+
+Estimated active times use sample count multiplied by the rounded mean, not measured wall-session duration. The current mesh-demo cache selects Debug with development controls enabled; that supplies configuration context without independently proving the historical executable configuration.
+
+The final counters differ from the intact arena: Debug has 1,077/4,660 represented blocks/triangles; Release has 1,055/4,628; demo has 1,056/4,520. In particular, Release's baseline-sized block count does not establish an unchanged scene because its triangle count differs. Edit history and arrangements were not supplied, so these captures are not labeled clean-fixture measurements. Equal counts would not by themselves establish an identical full-session workload either.
+
+All final frames have 13 draws and four line vertices: the crosshair was submitted without an outline in the last sampled frame. This does not describe outline use throughout each session. Back-face culling changes rasterization work rather than these submission counters. The larger arena, differing final geometry and unrecorded movement/edit routes prevent attributing timing differences solely to gravity, collision or culling, or ranking Debug against Release.
+
+Rounded means remain near 60 FPS, while maxima reach 118.04, 103.82 and 69.62 ms. Final sample totals do not locate the maxima or explain them; the demo also has a longer interval below 3,000 samples. Physics accepts limited active time, but cadence statistics remain uncapped. A maximum cadence interval cannot reconstruct the simulation's discarded-time field because the timing scopes differ. An unchanged arena baseline and a separate documented edit/movement workload remain necessary for controlled comparisons.

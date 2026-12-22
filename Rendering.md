@@ -10,9 +10,9 @@ Missing neighbors expose provisional exterior faces and increment missingNeighbo
 
 Chunk origin products and neighbor additions use long long before checking the int block-coordinate range. A whole target chunk that cannot fit returns CoordinateOutOfRange. A valid block face pointing outside the current int-addressable domain is emitted and counted in coordinateBoundaryFaces without an invalid query.
 
-The returned std::vector still owns a snapshot; the extractor does not mutate a previously returned result. The WorldChanges/renderer layer now invalidates affected cached meshes and reruns extraction after notified changes. Greedy merging, visibility culling and background meshing remain unimplemented. The extractor scans a complete target chunk using World queries; no performance optimum is claimed.
+The returned std::vector still owns a snapshot; the extractor does not mutate a previously returned result. The WorldChanges/renderer layer now invalidates affected cached meshes and reruns extraction after notified changes. Greedy merging, frustum/occlusion culling and background meshing remain unimplemented. The extractor scans a complete target chunk using World queries; no performance optimum is claimed.
 
-### Default fixture
+### Original CPU fixture
 
 | Chunk | Opaque blocks | Faces |
 | --- | ---: | ---: |
@@ -24,7 +24,7 @@ The returned std::vector still owns a snapshot; the extractor does not mutate a 
 
 The 5 × 5 × 1 base contributes 70 unit faces. The two pillar blocks add 12 faces before their two contacts remove four: 70 + 12 - 4 = 78. The base is now at global Y=8, so its lower neighbors are known Air in the existing regions. All 78 faces remain exposed, but missingNeighborFaces and coordinateBoundaryFaces are both zero for the default fixture. The earlier Y=0 fixture had 25 provisional bottom faces; that remains historical context, not the current count.
 
-The game now consumes these descriptors through voxel_mesh. Each exposed unit face becomes four vertices and six indices; the 78-face fixture therefore produces 312 vertices, 468 indices and 156 triangles. Material grouping across the four nonempty chunk meshes produces 12 indexed world draws. The crosshair and optional outline add one or two line draws. Face count, triangle count and total draw-call count remain separate quantities.
+The renderer consumes these descriptors through voxel_mesh; the following totals describe the original 27-block CPU fixture. Each exposed unit face becomes four vertices and six indices; the 78-face fixture therefore produces 312 vertices, 468 indices and 156 triangles. Material grouping across the four nonempty chunk meshes produces 12 indexed world draws. The crosshair and optional outline add one or two line draws. Face count, triangle count and total draw-call count remain separate quantities.
 
 ## TEXTURED CHUNK MESHES
 
@@ -42,7 +42,7 @@ GpuChunkMesh holds passive records of resource handles. RendererState alone owns
 
 drawFrame still does not receive World and performs no block queries, extraction or buffer uploads. main synchronizes notified mutations before drawing, and drawFrame reuses the resulting cached buffers. Direct writes bypassing the World mutation interface do not trigger reconstruction.
 
-### Default GPU geometry and submission scopes
+### Original CPU fixture: GPU geometry and submission scopes
 
 | Measure | Previous full-cube submissions | Current chunk meshes |
 | --- | ---: | ---: |
@@ -53,7 +53,7 @@ drawFrame still does not receive World and performs no block queries, extraction
 | Shared cube / nonempty chunk meshes | One shared cube | Four chunk meshes |
 | World-mesh buffer content | 624 bytes | 8,112 bytes |
 
-Each of the four nonempty fixture chunks contains three material groups, giving 12 indexed world calls before selection visuals. Totals by material are 144 side indices, 150 top indices and 174 dirt indices. The default startup diagnostic is:
+Each of the four nonempty fixture chunks contains three material groups, giving 12 indexed world calls before selection visuals. Totals by material are 144 side indices, 150 top indices and 174 dirt indices. For the original CPU fixture, the startup diagnostic is:
 
 ```text
 Chunk meshes: 4; vertices: 312; indices: 468; faces: 78; provisional faces: 0; represented blocks: 27
@@ -61,7 +61,7 @@ Chunk meshes: 4; vertices: 312; indices: 468; faces: 78; provisional faces: 0; r
 
 opaqueBlocks counts all processed opaque cells. representedBlocks counts distinct cells with at least one face in the submitted mesh; the frame's blocks counter now sums this second quantity. Fully covered cells are absent from that counter. It is not an on-screen visibility count: no frustum culling is implemented.
 
-With the current 20-byte MeshVertex and four-byte indices, the new geometry contains 312 × 20 + 468 × 4 = 8,112 bytes. The previous 624-byte cube was reused for every block, so fewer submissions do not imply smaller geometry buffers in this scene. These figures exclude textures, driver allocations, metadata and temporary CPU storage; they are not total RAM/VRAM measurements. Back-face culling, texture arrays/atlases, greedy merging, lighting and asynchronous meshing remain unimplemented.
+For the original CPU fixture, 20-byte MeshVertex records and four-byte indices contain 312 × 20 + 468 × 4 = 8,112 bytes. The previous 624-byte cube was reused for every block, so fewer submissions do not imply smaller geometry buffers in this scene. These figures exclude textures, driver allocations, metadata and temporary CPU storage; they are not total RAM/VRAM measurements. Texture arrays/atlases, greedy merging, lighting, frustum/occlusion culling and asynchronous meshing remain unimplemented. Back-face culling is enabled for the full opaque cube pass.
 
 ## SELECTIVE MESH RECONSTRUCTION
 
@@ -69,7 +69,7 @@ WorldChanges stores a std::set<ChunkKey>, where each key is a global chunk addre
 
 ensureRegion/removeRegion mark the region volume and its six exterior face slabs. The default 2-cubed region produces 32 unique keys before overlap with other notifications. Some keys address absent regions or empty chunks and therefore produce no GPU upload. Missing-to-known-Air transitions can preserve the visible shape while changing provisional-face metadata.
 
-Marking happens before storage mutation. Set allocation failure may leave conservative extra pending work, but a completed mutation must not silently bypass notification. clearWorld marks current regions before clearing; initializeTestWorld uses it on reset and failure. Callers must mutate a World through its functions: direct edits of public maps/cells or regions.clear() bypass this teaching interface.
+Marking happens before storage mutation. Set allocation failure may leave conservative extra pending work, but a completed mutation must not silently bypass notification. clearWorld marks current regions before clearing; both scene initializers use it on reset and failure. Callers must mutate a World through its functions: direct edits of public maps/cells or regions.clear() bypass this teaching interface.
 
 markChunk uses wider arithmetic and queues only complete chunks within the existing Surface block-coordinate domain. The change set is graphics-independent and has one consumer at this stage. Multiple edits before synchronization share one key and rebuild from final data; editing and undoing before the flush may still cause a rebuild.
 
@@ -108,11 +108,25 @@ A separate flat-color program and static VAO/VBO contain 24 position vertices fo
 
 The outline uses the exact unit cube translated to the selected global block through SceneSpace. Filled world triangles use polygon-offset depth, which is disabled before the line pass. This preserves shared borders without enlarging edges into the floor or adjacent cubes. The outline retains a depth test without depth writes; genuinely occluded edges remain hidden. The crosshair is white, drawn in clip space without depth testing and scaled using actual framebuffer pixels. Depth write/test/LESS state is restored afterward; all new resources are covered by partial-initialization and shutdown cleanup.
 
-| Default-scene visual state | Total calls | Triangle indices / triangles | Line vertices |
+| Intact player-arena visual state | Total calls | Triangle indices / triangles | Line vertices |
 | --- | ---: | ---: | ---: |
-| Crosshair only: no hit, unknown data or initial solid cell. | 13 | 468 / 156 | 4 |
-| Exterior Hit with outline and crosshair. | 14 | 468 / 156 | 28 |
+| Crosshair only: no hit, unknown data or initial solid cell. | 13 | 13620 / 4540 | 4 |
+| Exterior Hit with outline and crosshair. | 14 | 13620 / 4540 | 28 |
 
 draws includes both indexed triangle calls and line calls. tris counts only triangle indices divided by three. line verts counts only vertices submitted as lines. Therefore 13 draws does not universally imply NoHit: the inside-block rule can retain Hit while drawing only the crosshair. Demo edits can change the world submission counts; add one crosshair draw and an outline draw only when its exterior-hit condition is satisfied.
 
 Player movement does not change cached world geometry. CameraState holds a float render-space eye derived from the authoritative double body position; picking/editing use the global body eye without a float round trip. A floating origin for very distant rendering is not implemented.
+
+## Current arena and outward faces
+
+The gameplay arena uses the same chunk-mesh path and textures as the smaller fixture. Before edits it contains 1,055 represented blocks, 2,270 quads, 9,080 vertices and 13,620 indices: 4,540 triangles in 12 indexed material draws. All four meshes have zero provisional faces. The corresponding startup line is:
+
+```text
+Chunk meshes: 4; vertices: 9080; indices: 13620; faces: 2270; provisional faces: 0; represented blocks: 1055
+```
+
+With 20-byte vertices and four-byte indices, vertex/index content totals 236,080 bytes, excluding textures, metadata, driver allocations and transient CPU storage. The original 27-block fixture's 8,112-byte geometry remains a separate test/reference workload, not the current arena size.
+
+initializeRenderer enables GL_CULL_FACE, selects GL_BACK and specifies GL_CCW. Existing triangles wind counterclockwise when viewed from outside. The former inside view displayed the backs of these same surfaces, not a second interior mesh. CPU face extraction already omits opaque neighbor contacts; back-face culling separately avoids rasterizing rear-facing triangles. Vertex processing and submitted index/draw counters are not automatically reduced. Crosshair/outline GL_LINES remain unaffected. A future two-sided material needs an explicit rendering policy.
+
+The rendered camera uses the latest confirmed physics eye; visual interpolation is not implemented. Above 120 rendered frames per second, some frames can share the same physical pose. Ray selection uses that same current body eye. A new larger arena changes the workload, so before/after FPS captures cannot isolate culling or physics cost unless scene and measurement conditions match.

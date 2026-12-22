@@ -129,3 +129,11 @@
 - Transactional movement rollback and bounded numerical contact adjustments.
 - Body-volume placement protection, exact-contact rules and safe reset validation.
 - Independent sweep oracles, randomized invariant checks and controller-specific diagnostic scopes.
+
+- Position, velocity and acceleration units; semi-implicit Euler and bounded falling speed.
+- Fixed simulation ticks, fractional-time accumulation, overload limits and separation from render cadence.
+- Known-solid support versus ceilings, side walls and unknown-data barriers.
+- Edge-triggered jump intent, a next-tick queue and pause/reset momentum rules.
+- Transactional body/state updates with complete rollback after a late tick fails.
+- Independent gameplay and CPU fixtures, arena surface oracles and regional restoration.
+- Back-face orientation/culling versus hidden-neighbor extraction and submitted geometry counters.

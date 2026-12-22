@@ -2,7 +2,7 @@
 
 ## DATA TESTS
 
-CTest runs eleven independent executables from the selected build directory. Add -V to see their output on success:
+CTest runs thirteen independent executables from the selected build directory. Add -V to see their output on success:
 
 ```powershell
 ctest --test-dir build/debug -V --no-tests=error
@@ -24,13 +24,15 @@ Editing data tests passed
 Collision data tests passed; player bounds, strict overlap, availability, budgets, borders and 500 oracle queries
 Movement tests passed; swept paths, contact, sliding, unknown data, budgets and safe spawn
 Player editing tests passed; body-required origin, shoulder protection, allowed contact and no mutation on refusal
+Physics tests passed; fixed ticks, gravity, solid-only support, jump edges, ceiling, pause and rollback
+Player scene tests passed; 1055 blocks; 2270 faces; 4540 triangles; 12 indexed draws; four regions; independent original fixture
 ```
 
 world_data checks empty collections, known Air versus RegionMissing, read/write operations without implicit allocation, duplicate region requests without data loss, border routing on every axis, distinct region keys, neighbor availability, the region limit, removal/recreation, int extremes and repeatable fixture initialization. Writes to present cells outside the displayed fixture now participate in the world-wide occupied-cell count.
 
 chunk_data checks positive/negative boundaries, INT_MIN/INT_MAX conversion, recomposition using a wider integer type, complete chunk and region cell access, invalid writes without storage changes, replacement/removal and adjacent regions.
 
-performance_data checks empty statistics, unequal frame durations, elapsed-time aggregation, maximum duration, last-frame counters, indexed versus line submissions, report readiness, report-window reset without session loss, English formatting and rejection of nonpositive/nonfinite samples. A 250 ms sample remains 250 ms rather than being capped by camera timing.
+performance_data checks empty statistics, unequal frame durations, elapsed-time aggregation, maximum duration, last-frame counters, indexed versus line submissions, report readiness, report-window reset without session loss, English formatting and rejection of nonpositive/nonfinite samples. A 250 ms sample remains 250 ms rather than being capped by physics timing.
 
 surface_data checks absent versus known-empty targets, descriptor uniqueness, global owner addresses, material and direction correctness, opaque Grass/Dirt occlusion, diagonal contact, positive/negative chunk and region seams on every axis, missing-neighbor transitions, full chunks and covered halos, coordinate extremes and the 78-face fixture. The tests verify the actual descriptors as well as totals.
 
@@ -46,6 +48,8 @@ collision_data verifies valid/invalid AABBs, strict overlap versus face/edge/cor
 
 movement_data tests six-direction swept contact, nearest obstacles, unknown boundaries, sliding, long paths, stable contact, signed seams, rollback, budgets and safe spawn, plus 500 independent sweep-oracle queries and 1,000 random moves. player_editing_data tests the body-eye ray origin, full-body placement protection, exact contact and unchanged data/queues on refusal. Both retain assertions in Release and have 30-second CTest timeouts.
 
+physics_data checks gravity, stable rest, jumps, ceilings, support changes, unknown barriers, fixed-tick equivalence under constant intent, pause/clamp and late-tick rollback. player_scene_data checks arena geometry against a separate face-count oracle, regional restore behavior, spawn landing and the independent original fixture. Both enforce active assertions and a 30-second CTest timeout.
+
 These tests do not open a window or depend on GLFW, GLAD, GLM, stb_image or runtime assets. Build before testing after source changes. CTest treats nonzero process status as failure; --no-tests=error also rejects an empty test run.
 
 For a configuration that needs only world data, diagnostics, CPU surfaces and CPU meshes:
@@ -56,29 +60,29 @@ cmake --build build/data-only --parallel 2
 ctest --test-dir build/data-only --output-on-failure --no-tests=error
 ```
 
-This mode skips graphics-package discovery and game targets. It builds voxel_world, voxel_diagnostics, voxel_surface and voxel_mesh plus all eleven test executables, with no voxel.exe or graphics dependencies.
+This mode skips graphics-package discovery and game targets. It builds voxel_world, voxel_diagnostics, voxel_surface and voxel_mesh plus all thirteen test executables, with no voxel.exe or graphics dependencies.
 
 ## CURRENT MILESTONE CHECKS
 
-Checkpoint 3.23 acceptance checks passed: swept body movement, camera synchronization, body-aware placement and safe pose reset, alongside the existing editing, mesh, selection and lifecycle regressions.
+Checkpoint 3.24 acceptance checks passed: fixed-tick gravity, known-ground support, fresh-press jumping, horizontal walking, arena construction and back-face culling, alongside editing, selection, mesh and lifecycle regressions. The 27-block original fixture remains in existing CPU tests; the interactive game uses the 1,055-block arena.
 
 | Test | Expected result |
 | --- | --- |
-| Build/test Debug, Release, data-only and mesh-demo. | All eleven data cases pass with assertions active. |
+| Build/test Debug, Release, data-only and mesh-demo. | All thirteen data cases pass with assertions active. |
 | Player bounds and eye conversion. | Width 0.6, height 1.8 and eye height 1.62 produce the documented global limits; failed calculations preserve outputs. |
 | Contact and small penetrations. | Contact is separated; positive-volume overlap is detected, including adjacent representable values near half-cell faces. |
 | Occupancy availability and budgets. | Only Clear proves known Air; missing/invalid/out-of-domain/over-budget results never imply free space or create regions. |
 | Signed seams and independent oracle. | Borders behave consistently; 500 queries agree with complete solid-block interval checks. |
-| Runtime movement. | Known solids and missing regions block the complete body; free components slide. Space/Shift remains flight. |
+| Runtime movement. | Known solids and missing regions block the complete body; free components slide. WASD walks horizontally; Space jumps only on a fresh grounded press and Shift has no movement action. |
 | Long movement path with clear endpoints. | Intervening full blocks remain blocking; endpoint-only tunneling is rejected by movement_data. |
 | R with an obstructed reset volume. | Refused without changing the current body/camera pose or edited World. |
 | Move without editing, including signed seams. | No implicit region creation or new mesh work from movement. |
 | F9 during contact. | Feet, applied displacement, blocked X/Y/Z, obstacle label and controller lookups accompany selection/framebuffer details. |
-| Open an unchanged scene. | 27 represented blocks and 156 triangles; 13 draws/four line vertices with only the crosshair, or 14/28 with an exterior outline. |
+| Open an unchanged scene. | 1,055 represented blocks and 4,540 triangles; 13 draws/four line vertices with only the crosshair, or 14/28 with an exterior outline. |
 | Capture from a free cursor. | Cursor captured without editing; activation input can be absorbed. |
 | Break once and hold the button. | Exactly one detected-press edit; no repeated removal while held. |
-| Remove only the initial Grass pillar top. | 26 represented blocks and 148 triangles; selection refreshes after synchronization. |
-| Reposition safely above the Dirt, select Grass and replace the top. | Initial position and material restored: 27 blocks and 156 triangles. |
+| Remove only the initial Grass pillar top. | 1,054 represented blocks and 4,532 triangles; selection refreshes after synchronization. |
+| Reposition safely above the Dirt, select Grass and replace the top. | Initial position and material restored: 1,055 represented blocks and 4,540 triangles. |
 | Choose 1/2 and place on free faces. | Grass/Dirt material selection and correct face textures; one placement per new press. |
 | Place then remove a block between camera and target. | New/remaining target selected in the same frame; no stale outline or ghost mesh. |
 | Place a cube overlapping the body, even with the eye outside it. | PlayerOverlap; no block or pending-work change. Exact body contact without penetration remains allowed. |
@@ -89,6 +93,25 @@ Checkpoint 3.23 acceptance checks passed: swept body movement, camera synchroniz
 | Press both mouse buttons in one sample. | No action for that sample; releasing one while holding the other does not generate a new press. |
 | Use F5-F8 in the optional demo. | Tracked mutations and mesh updates remain correct; a body invalidated by the demo recovers to a known-free initial pose or exits through controlled cleanup if recovery is impossible. |
 | Move/look without edits. | No new dirty notifications or mesh uploads from selection alone. |
-| Close normally and reopen. | Exit 0; default fixture restored because edits are not saved yet. |
+| Close normally and reopen. | Exit 0; player arena restored because edits are not saved yet. |
 
-Check `$LASTEXITCODE` after each process. Counts after arbitrary construction can differ from the initial fixture: exposed faces, material ranges and fully hidden blocks affect the submitted geometry. Runtime placement protects the full body and movement is colliding flight. Gravity, grounded state, jumping and step climbing require separate acceptance checks when implemented.
+Check `$LASTEXITCODE` after each process. Counts after arbitrary construction can differ from the initial fixture: exposed faces, material ranges and fully hidden blocks affect the submitted geometry. Runtime placement protects the full body. Walking, gravity and jumps are active; visual interpolation, automatic steps and slopes remain unimplemented.
+
+## Gravity, support and timing acceptance
+
+| Test | Expected result |
+| --- | --- |
+| Start the active game with a free cursor. | Body falls from the initial pose and rests at global feet Y=8.5; grounded=1, vy=0, support=solid. |
+| Walk while looking up/down and diagonally. | Horizontal normalized movement; pitch does not create flight. |
+| Press Space once, keep it held, then release/repress. | One approximately 1.2-unit jump; no automatic repeat or air jump. |
+| Jump under the low ceiling. | Head contact stops ascent, followed by falling; ceiling is not ground. |
+| Remove support or leave the finite floor. | grounded clears and gravity applies. |
+| Fall through the pit toward missing data. | Unknown boundary blocks further travel but grounded stays false and Space cannot jump; safe R can recover. |
+| Approach a one-block step. | Walking alone does not auto-climb; a jump can reach the upper face. |
+| Change focus/minimize during a jump. | Partial time/input is dropped, vertical momentum is retained and no inactive-time catch-up occurs. |
+| Release cursor while the window stays active. | Player control stops, gravity continues. |
+| Reset with a clear or obstructed spawn. | Success resets physics state; refusal preserves pose/velocity. World edits remain. |
+| Render external cube faces with culling. | All six outward orientations remain visible; lines remain correct. |
+| Apply F7/F8 in mesh-demo. | Regional restoration preserves foreign edits; full reset restores the 1,055-block arena. |
+
+The independent CPU physics test also compares 30/60/144 partitions of one second with constant input, and verifies complete body/state rollback after a late tick exhausts its cell budget. These checks do not replace interactive focus/keyboard tests or establish a rendering benchmark.

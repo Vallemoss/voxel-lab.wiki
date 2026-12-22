@@ -6,11 +6,11 @@ The window title updates after approximately 0.5 seconds of accepted intervals a
 
 FPS is sampleCount / elapsedSeconds. Mean frame duration is 1000 × elapsedSeconds / sampleCount. The maximum is retained separately; an average of instantaneous FPS values is not used.
 
-The timer samples consecutive glfwSwapBuffers return points. It includes intervening events, input, body collision/movement, edits and synchronous mesh rebuilding when requested, rendering commands, diagnostic work and presentation waits. This measures application cadence, not exclusive CPU/GPU execution time, utilization percentage or physical display timestamps. VSync can constrain that cadence. Camera delta clamping does not affect samples.
+The timer samples consecutive glfwSwapBuffers return points. It includes intervening events, input, body collision/movement, edits and synchronous mesh rebuilding when requested, rendering commands, diagnostic work and presentation waits. This measures application cadence, not exclusive CPU/GPU execution time, utilization percentage or physical display timestamps. VSync can constrain that cadence. Physics time clamping does not affect these measured samples. Physics input elapsed time and swap-return intervals are separate scopes; a session maximum alone cannot reconstruct discarded simulation time.
 
 The first presentation after startup or resume establishes a baseline without producing an interval sample. On inactivity, the report window and previous timestamp are reset; accepted session totals remain. The title shows warming up or paused as appropriate. Counts in the title and session summary describe the last sampled frame, not total submissions across the interval.
 
-Checkpoint 3.22 introduced CPU collision APIs without calling them from the game loop. Checkpoint 3.23 uses them during runtime movement and placement protection, so their work contributes to the sampled cadence. These summaries still do not isolate query time. F9 controller lookups count World queries within the latest movement call, excluding selection, editing and meshing; they are neither elapsed time nor a frame-wide query total.
+CPU collision entered the runtime loop in checkpoint 3.23. Checkpoint 3.24 adds bounded fixed physics ticks and support queries to the sampled application cadence. F9 cell queries aggregate initial validation, support/snap and movement across this frame's ticks, excluding selection, editing and meshing. They are neither elapsed CPU time nor all frame lookups. Tick counts can be zero at high render rates; physics accepts at most 0.1 second/12 ticks per active frame while cadence samples remain uncapped.
 
 ## Recorded observations
 
@@ -23,3 +23,9 @@ Frame-time sample export, history, percentiles and repeatable benchmarks remain 
 The first graphical panel is planned as a compact overlay anchored in the bottom-right corner, with a dark background, light aligned text and a small edge margin. The current display is still the window title. The independent statistics module can feed that overlay later.
 
 Comparable captures require a Release build, source commit, scene, camera route, actual framebuffer resolution, VSync/frame-cap setting and measurement interval. GPU timing requires separate asynchronous queries; memory figures require explicit process/system and resident/private/resource scopes.
+
+## Workload changes in checkpoint 3.24
+
+The intact gameplay arena has 1,055 represented blocks and 4,540 submitted triangles, compared with the original fixture's 27/156. It uses the same four resident regions but more mesh geometry. Back-face culling can reduce rasterization/fragment work without changing submitted triangle or draw counters; FPS under a presentation cap does not isolate the saving.
+
+The three recorded 3.24 final frames differ from the intact arena and from each other. Even Release's 1,055 represented-block count accompanies 4,628 triangles, so the block count alone does not establish unchanged geometry. These are contextual runtime observations rather than controlled before/after physics or culling measurements. Raw summaries and missing metadata are retained in Benchmark History.

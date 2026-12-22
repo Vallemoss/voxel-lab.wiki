@@ -34,6 +34,10 @@ voxel-lab/
     PlayerBody.cpp
     PlayerMovement.hpp
     PlayerMovement.cpp
+    PlayerPhysics.hpp
+    PlayerPhysics.cpp
+    PlayerTestScene.hpp
+    PlayerTestScene.cpp
     Chunk.hpp
     Chunk.cpp
     Region.hpp
@@ -68,6 +72,8 @@ voxel-lab/
     collision_tests.cpp
     movement_tests.cpp
     player_editing_tests.cpp
+    physics_tests.cpp
+    player_scene_tests.cpp
   assets/textures/blocks/
   external/glad/
   external/stb/
@@ -88,14 +94,16 @@ voxel-lab/
 | BlockEditing | Fresh body-eye rays, full-body placement protection, checked neighbors, mutation validation and typed results; standard-library/world data only. |
 | Collision | Finite AABBs, strict overlap, bounded occupancy queries and nearest-contact one-axis sweeps; no graphics dependency. |
 | PlayerBody | Authoritative global double-precision feet, body dimensions and validated feet/eye/bounds conversion. |
-| PlayerMovement | Bounded transactional body movement, swept path validation, axis sliding and whole-body spawn/reset validation. |
+| PlayerMovement | Bounded transactional displacement, swept paths, axis sliding and whole-body spawn/reset validation. |
+| PlayerPhysics | Fixed-tick gravity/jump integration, solid-only support, bounded ground snap, temporal limits and body/state rollback. |
+| PlayerTestScene | Deterministic 32 × 32 gameplay arena, explicit restoration of absent arena regions and tracked whole-arena reset. |
 | Chunk | Fixed cell storage with checked local block access and occupied-cell counts. |
 | Region | Positioned chunk grouping; resolves global block coordinates within that region. |
 | World | Owned region collection, explicit allocation/removal, global queries, mutation notifications, tracked clear/reset and world-wide occupied-cell counts. |
 | WorldChanges | Deduplicated changed-chunk keys; block-face and region-face invalidation rules, independent of graphics. |
-| Camera | Render-space eye pose, direction, rotation and timing helpers; position derives from the player body. Depends on GLM. |
-| Input | Mouse orientation, capture/focus state, normalized time-based displacement, reset/edit intents and material selection; no direct position or World writes. |
-| Renderer | Textured chunk draws, staged mesh synchronization, a static line pass for crosshair/outline, depth-state control and complete GPU resource cleanup. |
+| Camera | Render-space eye pose, direction and rotation; position derives from the player body. Depends on GLM. |
+| Input | Mouse orientation, capture/focus state, normalized horizontal velocity, active elapsed time, fresh jump/reset/edit intents and material selection; no direct position or World writes. |
+| Renderer | Textured chunk draws, staged mesh synchronization, a static line pass for crosshair/outline, depth-state control, outward-face culling and complete GPU resource cleanup. |
 | MeshEditDemo | Optional development-only F5-F8 key transitions for fixed-scene block/region edits; excluded from normal builds. |
 | Performance | Frame-duration aggregation, report/session statistics and counters for indexed triangles plus line draws/vertices; standard-library only. |
 | Surface | CPU unit-face descriptors for a target chunk, using global World neighbors and explicit missing/out-of-range policies. |
@@ -111,6 +119,8 @@ voxel-lab/
 | tests/collision_tests.cpp | Player bounds/eyes, contact/penetration, availability and purity, budgets, signed borders, int limits and 500 independent occupancy-oracle queries. |
 | tests/movement_tests.cpp | Swept path and nearest contact, six axes, sliding, unknown data, signed seams, budgets/rollback, safe spawn, 500 sweep-oracle queries and 1,000 random moves. |
 | tests/player_editing_tests.cpp | Required body-eye origin, body overlap despite an exterior eye, allowed exact contact, fresh break targets and mutation-free refusals. |
+| tests/physics_tests.cpp | Gravity/rest, jump/ceiling rules, known support versus unknown barriers, time partitions, pause/clamp and late-tick rollback. |
+| tests/player_scene_tests.cpp | Arena geometry and independent face counts, spawn landing, regional restoration and preservation of the original CPU fixture. |
 
 Only runtime assets are included in the public tree. Editable art masters remain locally under art/textures/blocks/, which is ignored by Git and backed up separately. They are not required to build or run the program.
 
@@ -118,6 +128,8 @@ Headers declare interfaces and shared types. Each implementation is compiled sep
 
 ## Runtime ownership and update order
 
-Input requests displacement instead of moving CameraState::position. main owns PlayerBody, resolves movement, and derives the camera eye from that body through SceneSpace. A frame processes input and optional demo mutations, handles a safe reset, resolves movement, synchronizes the camera, applies body-protected editing, synchronizes dirty meshes, refreshes selection from the global body eye and renders. A new reset request suppresses movement/editing for that frame.
+Input requests horizontal velocity and fresh jump/reset/edit actions without moving CameraState::position. main owns PlayerBody and PlayerPhysicsState. After optional demo edits and reset validation, advancePlayerPhysics accumulates active elapsed time, runs bounded fixed ticks and commits body/state together. The camera then receives the body eye; player editing, mesh synchronization, fresh selection and rendering follow. A reset frame does not also move or edit. Inactive windows clear partial physics time and pending jump input while retaining vertical momentum.
 
 World storage and mesh invalidation remain unchanged. Collision queries do not write World or allocate regions. The generic point-guarded applyBlockEdit remains available for tools and its existing tests; runtime editing uses applyPlayerBlockEdit and requires a valid body.
+
+The physics module has no graphics dependency. Each tick uses PlayerMovement for swept displacement instead of directly changing feet through unvalidated integration. The arena initializer is separate from initializeTestWorld, which retains the 27-block fixture used by existing CPU tests. Stored chunks containing Air do not produce geometry simply because storage exists.

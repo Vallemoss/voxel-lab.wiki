@@ -11,19 +11,20 @@ The camera starts with a free cursor. A left click captures it without editing. 
 | Right click with capture active | Request one placement beside the hit face. |
 | 1 / 2 | Select Grass / Dirt for placement; Grass is the initial choice. |
 | Captured mouse movement | Change yaw and pitch. |
-| W / S | Move forward / backward along the viewing direction, including its vertical component. |
+| W / S | Walk forward / backward on XZ according to yaw; looking up/down does not produce vertical flight. |
 | A / D | Move left / right relative to the camera. |
-| Space / Shift | Move up / down along the world's Y axis. Either Shift key works; holding both counts as one downward input. |
-| Escape | Release the cursor and stop movement/edit control. |
+| Space | Request one jump on a fresh press while supported by known solid ground; holding does not repeat. |
+| Shift | No movement action; flight descent and crouching are not implemented. |
+| Escape | Release the cursor and stop player control; gravity continues while the window remains active. |
 | R | Request the initial player/camera pose, including with a free cursor. Refuse if the full destination body is not known free; preserve edited blocks. |
-| F9 | Print selection and framebuffer details, global player feet, applied displacement, blocked X/Y/Z flags, last obstacle and controller lookup count. |
+| F9 | Print selection and framebuffer details, global player feet, applied displacement, blocked X/Y/Z flags, last obstacle, controller lookup count, grounded, vertical velocity, support, ticks and discarded physics time. |
 | Window close button | Exit normally. |
 
 Each detected press requests at most one edit; holding a button does not repeat. Both buttons down in the same sample suppress editing, and releasing one does not create a new press of the other. A new R reset press suppresses movement and editing in that frame. Focus loss, minimization and a zero-area framebuffer clear the intent; activation/resume absorbs both current button states. Input polling may miss a complete press/release between samples. The material label in the title follows the existing diagnostic refresh interval.
 
 ## RAY-BASED BLOCK EDITING
 
-Input produces requestedMove, resetRequested, EditAction and the selected material; it does not write World or the camera position. Movement combines camera-relative forward/right and world up, normalizes simultaneous input and scales it by speed and clamped active-frame time. main resolves the player body and synchronizes the camera before applying a mouse edit, then synchronizes meshes and refreshes visual selection. Frames without an edit do not cast an additional editing ray.
+Input produces normalized horizontal requestedVelocity in world units/second, raw active frameSeconds, jumpRequested, resetRequested, EditAction and material selection. It never writes World or camera position. Forward/right depend on yaw; pitch only affects viewing. PlayerPhysics multiplies velocity by its fixed tick exactly once. main resolves physics and synchronizes the camera before mouse editing, mesh synchronization and fresh visual selection. Frames without an edit do not cast an additional editing ray.
 
 Runtime applyPlayerBlockEdit requires World&, a valid PlayerBody, action, direction, material, reach and budget. It derives the global ray origin from playerEyePosition and performs a fresh query. EditResult reports a typed status, the ray and confirmed change fields. Invalid body geometry returns InvalidPlayerBody without falling back to camera-point protection. The generic applyBlockEdit API remains point-guarded for tools and the original editing_data tests.
 
@@ -33,7 +34,7 @@ No target, unknown data, occupancy, body overlap, invalid body/input/domain and 
 
 If allocation fails while World marks chunks before writing, the block is not written but conservative pending keys may remain. AllocationFailed causes controlled shutdown through the existing cleanup path. GPU synchronization failure also ends the application; it does not roll World back. Edit messages are diagnostics, not an undo log.
 
-The console reports applied edits and rejection reasons; the title appends place Grass/Dirt at its normal refresh cadence. There is no inventory, mining duration, hold-repeat, gravity, jumping, save/load or undo yet. Closing and reopening reinitializes the fixture.
+The console reports applied edits and rejection reasons; the title appends place Grass/Dirt at its normal refresh cadence. There is no inventory, mining duration, hold-repeat editing, save/load or undo yet. Gravity and grounded jumping are active. Closing and reopening reinitializes the fixture.
 
 ## USEFUL SETTINGS
 
@@ -41,7 +42,7 @@ These settings are edited in source and take effect after rebuilding the corresp
 
 | Setting | Location | Default | Useful change and effect |
 | --- | --- | --- | --- |
-| moveSpeed | src/Camera.hpp, CameraState | 3.0f world units/second | 6.0f doubles flight speed. Use a positive value. |
+| PlayerWalkSpeed | src/PlayerPhysics.hpp | 3.0 world units/second | Controls normalized horizontal walking speed; use a positive value and repeat the movement tests after changes. |
 | mouseSensitivity | src/Input.hpp, InputState | 0.10f degrees/cursor unit | 0.05f halves mouse-look sensitivity. |
 | verticalFovDegrees | src/Renderer.hpp, RendererState | 45.0f degrees | 60.0f gives a wider vertical field of view. Keep it strictly between 0 and 180 degrees. |
 | nearPlane / farPlane | src/Renderer.hpp, RendererState | 0.1f / 100.0f world units | Increase farPlane to see farther. Keep 0 < nearPlane < farPlane; very small near values reduce depth precision. |
@@ -55,8 +56,8 @@ These settings are edited in source and take effect after rebuilding the corresp
 | crosshairHalfSizePixels | src/Renderer.hpp, RendererState | 6.0f framebuffer pixels | Change each half-segment of the centered crosshair. |
 | outlineDepthFactor / outlineDepthUnits | src/Renderer.hpp, RendererState | 1.0f / 1.0f | Polygon-offset parameters used on filled depth before unit-cube lines. Retest shared edges and real occlusion after changes. |
 | Face texture paths | src/Renderer.cpp, texturePaths | grass_side.png, grass_top.png, dirt.png | Assign other 64 × 64 PNGs to sides, top and bottom in that order. |
-| Test-scene dimensions | src/World.hpp, TestSceneWidth / TestSceneHeight / TestSceneDepth | 5 / 3 / 5 cells | Dimensions of the initialized fixture, not global World bounds. The renderer builds meshes across present regions. Each dimension is at least 3. Rebuild and review fixture/capacity expectations after changes. |
-| Test-scene origin | src/World.hpp, TestSceneOrigin | (-2, 8, -2) global block coordinates | Leaves known Air below the base while SceneSpace preserves rendering and picking alignment. Changes can affect region coverage, provisional faces and fixture tests. |
+| Test-scene dimensions | src/World.hpp, TestSceneWidth / TestSceneHeight / TestSceneDepth | 5 / 3 / 5 cells | Dimensions of the original CPU fixture, not the gameplay arena or global World bounds. The renderer builds meshes across present regions. Each dimension is at least 3. Rebuild and review fixture/capacity expectations after changes. |
+| Original test-scene origin | src/World.hpp, TestSceneOrigin | (-2, 8, -2) global block coordinates | Controls the original CPU fixture and SceneSpace translation; the gameplay arena has separate geometry. Changes require coordinated rendering, ray and fixture tests. |
 | Present-region limit | src/World.hpp, WorldRegionLimit | 8 regions | Bounds explicit creation. The default fixture needs four regions; the full-chunk surface halo test uses seven. Keep the default eight for this suite. Reaching the limit rejects a new key while existing keys remain available. |
 | Chunk dimensions | src/Chunk.hpp, ChunkSize | 16 blocks per edge | Capacity is ChunkSize cubed. Changing it changes region coverage and the fixture's required entry count; repeat border/capacity tests. The current local-container/test protections cap this at 16. |
 | Region dimensions | src/Region.hpp, RegionWidth / RegionHeight / RegionDepth | 2 / 2 / 2 chunks | Positive dimensions, currently at most 8 chunks in total. Changing them changes global-to-local grouping; rebuild and repeat boundary tests. |
@@ -65,7 +66,7 @@ VOXEL_ENABLE_MESH_EDIT_DEMO is a CMake build option, OFF for normal builds and O
 
 ## Player-body and movement settings
 
-These parameters belong to the tested [Player and Collision](https://github.com/Vallemoss/voxel-lab/wiki/Player-and-Collision) API. They now control runtime body bounds, collision and placement protection. Space/Shift remains vertical flight, not jumping/crouching.
+These parameters belong to the tested [Player and Collision](https://github.com/Vallemoss/voxel-lab/wiki/Player-and-Collision) API. They now control runtime body bounds, collision and placement protection. Space requests a grounded jump; Shift has no movement action. Body dimensions remain independent of a future character mesh.
 
 | Parameter | Location | Default | Contract |
 | --- | --- | --- | --- |
@@ -79,4 +80,20 @@ These parameters belong to the tested [Player and Collision](https://github.com/
 | PlayerMaxMoveSteps | src/PlayerMovement.hpp | 64 | Bounds subdivisions; with the current step, requests longer than 16 units in Euclidean length are rejected. |
 | PlayerContactAdjustments | src/PlayerMovement.hpp | 8 | Bounds representable-coordinate contact checks/retractions; numerical safeguard, not a general penetration tolerance. |
 
-Movement resolves X, then Y, then Z within each subdivision. Blocked axes stop at contact while other components may slide. Unknown space blocks movement. Invalid input, query failures or precision failures preserve the original body. F9 blocked flags describe this move's constrained axes, not a persistent grounded state; the last obstacle is a query witness. Its cell count covers movement-controller World lookups, excluding editing, selection and meshing.
+Movement resolves X, then Y, then Z within each subdivision. Blocked axes stop at contact while other components may slide. Unknown space blocks movement. Invalid input, query failures or precision failures preserve the original body. F9 blocked flags accumulate constrained axes across this frame's physics ticks; they are not the grounded state. The last obstacle remains a query witness. Cell queries include initial validation, support/snap and movement for this frame, excluding editing, selection and meshing.
+
+## Physics settings and input transitions
+
+| Setting | Location | Default | Meaning |
+| --- | --- | --- | --- |
+| PlayerGravity | src/PlayerPhysics.hpp | 20 units/s² | Downward acceleration. |
+| PlayerJumpSpeed | src/PlayerPhysics.hpp | 7 units/s | Initial upward velocity of an accepted jump. |
+| PlayerFallSpeedLimit | src/PlayerPhysics.hpp | 30 units/s | Maximum downward speed. |
+| PlayerGroundProbe | src/PlayerPhysics.hpp | 0.001 unit | Maximum validated downward ground snap; does not ignore penetration. |
+| PlayerPhysicsTick | src/PlayerPhysics.hpp | 1/120 second | Fixed simulation tick; independent of rendering frequency. |
+| PlayerPhysicsMaxTicks / PlayerPhysicsMaxFrame | src/PlayerPhysics.hpp | 12 / 0.1 second | Bounded work/accepted elapsed time per frame; excess time is discarded. |
+| PlayerSceneHalfSize / PlayerSceneFloorY | src/PlayerTestScene.hpp | 16 / 8 | Current 32 × 32 arena extent and floor center height; geometry/count tests must accompany scene edits. |
+
+A Space press can wait for the next physics tick when the current render frame executes none. At that first tick it is consumed: known solid support permits the jump; air/unknown support rejects it. There is no landing buffer, coyote time or repeated jump while held. Capture/reset/resume guards absorb input transitions.
+
+Focus loss, minimization and zero framebuffer area pause physics. pausePlayerPhysics drops partial time and pending jump input but preserves vertical velocity; resume supplies zero elapsed time. A free cursor in an active window does not pause gravity. A successful R reset clears velocity, accumulated time and pending jump. A refused reset preserves body/camera pose and vertical velocity while clearing partial time/pending jump for that reset frame. World edits are preserved in both cases.

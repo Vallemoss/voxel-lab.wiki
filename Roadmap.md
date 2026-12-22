@@ -57,8 +57,11 @@ Checked features have been implemented and tested. Unchecked items are planned w
 - [x] Test bounded read-only CPU collision queries across known/missing regions and signed borders.
 - [x] Integrate body-authoritative flight with swept collision, sliding and blocked unknown boundaries.
 - [x] Protect block placement against body overlap and validate player/camera reset destinations.
-- [ ] Add gravity, grounded state and jumping.
-- [ ] Develop grounded movement and explicit step/slope behavior.
+- [x] Add fixed-tick gravity, known-solid ground contact and fresh-press jumping.
+- [x] Expand the gameplay test arena while preserving the original CPU fixture.
+- [ ] Add visual interpolation between confirmed physics ticks.
+- [x] Add normalized horizontal walking independent of view pitch.
+- [ ] Develop explicit step/slope behavior and advanced grounded locomotion.
 - [ ] Add an inventory and item previews.
 
 ### Procedural generation and persistence
@@ -79,6 +82,8 @@ Checked features have been implemented and tested. Unchecked items are planned w
 
 ### Lighting, performance and maintenance
 
+- [x] Cull back-facing triangles of full opaque cubes.
+
 - [ ] Add basic material lighting.
 - [ ] Add directional sunlight and shadows.
 - [ ] Explore atmosphere and water effects with adjustable quality settings.
@@ -98,6 +103,6 @@ Checked features have been implemented and tested. Unchecked items are planned w
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Checkpoint 3.23 completes colliding flight and body-aware editing. The next planned milestone is vertical velocity and gravity with a defined grounded-state contract, followed by jump input and reproducible time-step tests. Contact flags from the current controller do not establish persistent grounded state. Walking, stepping and slope behavior need explicit rules rather than implicit changes to the existing flight controller.
+Checkpoint 3.24 completes the first gravity/ground/jump controller, a larger test arena and back-face culling. The next planned milestone evaluates visual interpolation between fixed ticks and its relationship to camera/picking consistency. Advanced locomotion, automatic stepping, slopes, coyote time and landing buffers require explicit contracts and separate tests.
 
-Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, culling, lighting and background/budgeted rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube. The compact statistics panel remains planned for the bottom-right corner.
+Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, frustum/occlusion culling, lighting and background/budgeted rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube. The compact statistics panel remains planned for the bottom-right corner.

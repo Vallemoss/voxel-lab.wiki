@@ -1,8 +1,8 @@
 # Player and Collision
 
-Checkpoint 3.23 integrates the CPU player volume with runtime colliding flight, body-aware block placement and a safe player/camera reset. Eleven independent data tests and interactive acceptance checks passed. Gravity, grounded state, jumping and step climbing remain unimplemented.
+Checkpoint 3.24 adds fixed-tick gravity, known-solid ground contact, fresh-press jumping and horizontal walking to the existing swept collision/body-safe editing controller. Thirteen independent CPU tests and interactive acceptance checks passed. Visual interpolation, automatic stepping, slopes and grounded animation remain separate work.
 
-Source baseline: [1b3aeee](https://github.com/Vallemoss/voxel-lab/tree/1b3aeee166da6fd7305a2c97fd2d91ae4dd097dc). CPU implementation: [Collision.cpp](https://github.com/Vallemoss/voxel-lab/blob/1b3aeee166da6fd7305a2c97fd2d91ae4dd097dc/src/Collision.cpp), [PlayerBody.cpp](https://github.com/Vallemoss/voxel-lab/blob/1b3aeee166da6fd7305a2c97fd2d91ae4dd097dc/src/PlayerBody.cpp), [PlayerMovement.cpp](https://github.com/Vallemoss/voxel-lab/blob/1b3aeee166da6fd7305a2c97fd2d91ae4dd097dc/src/PlayerMovement.cpp) and [BlockEditing.cpp](https://github.com/Vallemoss/voxel-lab/blob/1b3aeee166da6fd7305a2c97fd2d91ae4dd097dc/src/BlockEditing.cpp).
+Source baseline: [1c2ff90](https://github.com/Vallemoss/voxel-lab/tree/1c2ff9034855a2d9c2e4a3e7005823a358b3187f). CPU modules: [Collision.cpp](https://github.com/Vallemoss/voxel-lab/blob/1c2ff9034855a2d9c2e4a3e7005823a358b3187f/src/Collision.cpp), [PlayerBody.cpp](https://github.com/Vallemoss/voxel-lab/blob/1c2ff9034855a2d9c2e4a3e7005823a358b3187f/src/PlayerBody.cpp), [PlayerMovement.cpp](https://github.com/Vallemoss/voxel-lab/blob/1c2ff9034855a2d9c2e4a3e7005823a358b3187f/src/PlayerMovement.cpp), [PlayerPhysics.cpp](https://github.com/Vallemoss/voxel-lab/blob/1c2ff9034855a2d9c2e4a3e7005823a358b3187f/src/PlayerPhysics.cpp) and [BlockEditing.cpp](https://github.com/Vallemoss/voxel-lab/blob/1c2ff9034855a2d9c2e4a3e7005823a358b3187f/src/BlockEditing.cpp).
 
 ## Player body
 
@@ -42,7 +42,7 @@ Candidate ranges use comparisons against floor(coordinate) + 0.5, preserving tin
 
 collision_data covers 26 contact directions, penetrations, invalid inputs, feet/eye conversions, output preservation, half-cell neighbors, availability priority and purity. Budgets include exact 8/4096-cell cases and a full-domain overflow guard. Signed chunk/region boundaries and int extremes are tested. Five hundred queries are compared with independent brute-force interval intersections over 100 solid blocks. Assertions are active in Release, and CTest imposes a 30-second safety timeout.
 
-Static occupancy alone does not validate a movement path: two empty endpoint boxes can have a wall between them. The runtime controller therefore uses the one-axis sweep below. Neither query supplies grounded state, gravity, jumping or a character mesh.
+Static occupancy alone does not validate a movement path: two empty endpoint boxes can have a wall between them. The runtime controller therefore uses the one-axis sweep below. The queries remain geometric primitives; PlayerPhysics now adds gravity, grounded state and jumping. A character mesh remains separate.
 ## One-axis swept paths
 
 sweepWorldAxis receives const World&, a valid AABB, axis 0/1/2, finite signed distance and a cell budget. The union of start/end bounds is the exact swept volume for one-axis translation. Candidate range/domain/budget validation occurs before traversal; InvalidMotion distinguishes invalid axis/distance input. Zero distance uses the static occupancy query. The returned signed distance is the permitted travel.
@@ -63,11 +63,11 @@ Contact feet are anchored to the obstacle face and the appropriate body extent w
 | lastCollision | Latest stored obstacle/error witness; not a persistent contact manifold. |
 | queriedCells | World lookups performed by this controller call, including validation checks; not total frame lookups or elapsed time. |
 
-Input generates normalized, time-scaled flight displacement, preserving pause/capture/resume guards. Camera orientation still defines forward/right, with forward including pitch. Space/Shift is vertical flight. Position is committed only by the body controller and then converted to the render-space camera eye. Global body doubles do not implement a floating origin for distant float rendering.
+Input generates normalized horizontal velocity from yaw and separate fresh jump input. PlayerPhysics applies elapsed time through fixed ticks; PlayerMovement still accepts displacement, not velocity. Camera position is derived from the committed body, while orientation remains input-controlled. Global body doubles do not implement a floating origin for distant float rendering.
 
 ## Safe reset and block placement
 
-tryPlacePlayerAtEye validates the proposed full body and commits only after queryWorldBox returns Clear. Startup and R use this operation for the initial eye pose. R preserves World edits and refuses an obstructed or unknown destination without changing the player/camera pose; the reset frame does not also move or edit.
+tryPlacePlayerAtEye validates the proposed full body and commits only after queryWorldBox returns Clear. Startup and R use this operation for the initial eye pose. R preserves World edits and refuses an obstructed or unknown destination without changing the player/camera pose; the reset frame does not also move or edit. A successful reset clears physics velocity/time/pending jump; a refusal retains velocity and pose while dropping partial time/pending jump.
 
 Runtime applyPlayerBlockEdit requires valid body geometry, derives the ray from its global eye and rejects placement with positive-volume body overlap as PlayerOverlap. Exact contact is allowed. No-action and ordinary refusals leave World and pending mesh work unchanged. The generic point-guarded applyBlockEdit remains a separate tools/test API. Runtime movement establishes a known-free body before editing; the placement wrapper itself validates body geometry rather than resolving World occupancy.
 
@@ -78,3 +78,29 @@ The optional development demo can replace/remove geometry independently of the b
 movement_data covers all six axis directions, nearest negative-axis contact, unknown-before-solid ordering, long paths, wall sliding, repeated stable contact, floor/ceiling limits, signed chunk/region seams, invalid input, budget failures with complete rollback and safe spawn refusal. Five hundred swept queries are compared with an independent interval oracle; 1,000 reproducible moves retain known-free bounds. A unit-width contact at feet coordinate zero exercises cancellation handling.
 
 player_editing_data covers body-required ray origins, torso/shoulder overlap when the eye lies outside the candidate cube, allowed exact contact, fresh break targets, invalid bodies and unchanged data/pending queues on refusal. The original collision_data and editing_data continue to test their own APIs. Assertions remain active in Release; collision_data, movement_data and player_editing_data have 30-second CTest safety timeouts.
+
+## Fixed-tick gravity and jumping
+
+PlayerPhysicsState stores verticalVelocity, accumulator, grounded, jumpPending and GroundSupport. advancePlayerPhysics accepts finite horizontal velocity with Y=0, a fresh jump press, active frame seconds and a collision cell budget. Horizontal speed is bounded by PlayerWalkSpeed=3. Each fixed tick uses semi-implicit Euler: vy=max(vy-20*dt,-30), then dy=vy*dt. An accepted jump first sets vy=7. The resulting default height is approximately 1.2 world units; a one-block step can be reached by jumping but is not climbed automatically.
+
+The accumulator consumes PlayerPhysicsTick=1/120 second at a time. Each frame accepts at most 0.1 second and executes at most 12 ticks; discardedSeconds reports excess input time. Remaining fractional time carries to the next frame. The 1e-12 tolerance is only for clock arithmetic, never collision geometry. Render frames may execute zero ticks. Tests with the same constant intent split into 30/60/144 frame intervals produce the same 120-tick evolution over one second; this does not assert cross-machine or different-input-sampling determinism.
+
+The complete frame is transactional: candidate body and physics state are committed together only after all ticks succeed. Invalid input, query failure or movement/precision failure preserves both originals, including after earlier ticks moved the candidate. Result motion.applied is zero on error, while attempted work/tick counts may remain diagnostic. Physics never writes World, creates regions or dirties meshes.
+
+## Solid ground, ceilings and unavailable data
+
+When vertical velocity is nonpositive, a downward sweep of up to PlayerGroundProbe=0.001 searches for support. A known solid permits a bounded snap validated by PlayerMovement, then grounded=true, support=Solid and vy=0. This small downward correction does not shrink boxes or erase overlaps. Side-wall contact does not count as ground. Support is refreshed after movement, so walking beyond an edge or removing the supporting block permits falling.
+
+RegionMissing is a movement barrier but gives grounded=false/support=Unknown and never authorizes jumping. Falling toward the lower unknown boundary stops safely without treating missing data as terrain. Upward clipping against a ceiling clears vy; the body then falls instead of acquiring grounded state from a generic blocked-Y flag.
+
+A jump press waits only until the next tick and is then consumed. It succeeds with known support or is discarded in the air. Holding Space does not repeat after landing; there is no double jump, coyote time or landing buffer. The controller resolves axes in the existing X/Y/Z order and retains that prototype's corner/edge bias. No slopes, auto-step, crouching or moving platforms are implemented.
+
+On inactivity, partial time and pending jump input are cleared while vertical velocity is preserved. Resume does not simulate time spent out of focus. Gravity remains active with a free cursor in a focused, non-minimized window. The camera displays the latest confirmed body eye; rendering interpolation remains planned.
+
+## Physics and arena validation
+
+physics_data covers falling, 1,000 stable resting ticks, jump height, fresh/air requests, ceiling contact, support removal, side walls, unknown ground, finite-floor edges, terminal speed, constant-intent time partitions, queued-to-next-tick presses, pause, elapsed-time clamping, invalid input, budgets and complete rollback after a previously successful tick.
+
+player_scene_data verifies 1,055 blocks, four regions, 2,270 faces and 4,540 triangles, compares surfaces against an independent neighborhood count, checks initial spawn landing, restores a missing arena region without losing foreign edits and retains the original 27-block CPU fixture. Both tests retain assertions in Release and have 30-second CTest timeouts.
+
+F9 now reports grounded, vy, support, tick count and discarded time alongside the previous selection/framebuffer fields. Its applied displacement and blocked flags aggregate this frame's ticks; cell queries cover physics validation, support/snap and controller movement, excluding selection, editing and meshing. They do not measure CPU duration or total frame queries.
