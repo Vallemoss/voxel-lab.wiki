@@ -6,9 +6,11 @@ I use this wiki for the detailed documentation of Voxel Lab, my C++ voxel-game s
 
 ## Current documentation baseline
 
-The migrated documentation describes checkpoint 3.21: ray-based breaking and placement, textured chunk meshes, neighboring regions and independent CPU tests. Player-body volume and CPU collision queries are the next milestone; they are not implemented yet.
+The current documentation covers checkpoint 3.22: a player-body volume and bounded CPU collision queries, alongside ray-based breaking/placement and textured chunk meshes. I completed all nine data tests and the regression checks. The runtime still uses free flight and camera-point placement protection; integrating the body with movement and placement safety is next.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
+
+Current code baseline: [checkpoint 3.22, 07780cc](https://github.com/Vallemoss/voxel-lab/tree/07780cc19ef95ec03b7e3265e30c65187660c778).
 
 ## Documentation
 
@@ -17,6 +19,7 @@ Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/vox
 | [Getting Started](https://github.com/Vallemoss/voxel-lab/wiki/Getting-Started) | Install dependencies, configure CMake, build, run and set up IntelliSense. |
 | [Architecture](https://github.com/Vallemoss/voxel-lab/wiki/Architecture) | Source tree, module boundaries and technical direction. |
 | [World and Regions](https://github.com/Vallemoss/voxel-lab/wiki/World-and-Regions) | Known/missing data, signed coordinates, storage and mutation contracts. |
+| [Player and Collision](https://github.com/Vallemoss/voxel-lab/wiki/Player-and-Collision) | Body dimensions, contact/overlap rules and read-only occupancy queries. |
 | [Rendering](https://github.com/Vallemoss/voxel-lab/wiki/Rendering) | CPU surfaces, textured meshes, synchronization and selection visuals. |
 | [Controls and Editing](https://github.com/Vallemoss/voxel-lab/wiki/Controls-and-Editing) | Camera controls, break/place rules and useful settings. |
 | [Testing](https://github.com/Vallemoss/voxel-lab/wiki/Testing) | Data tests and current interactive acceptance checks. |

@@ -28,6 +28,10 @@ voxel-lab/
     Raycast.cpp
     BlockEditing.hpp
     BlockEditing.cpp
+    Collision.hpp
+    Collision.cpp
+    PlayerBody.hpp
+    PlayerBody.cpp
     Chunk.hpp
     Chunk.cpp
     Region.hpp
@@ -59,6 +63,7 @@ voxel-lab/
     world_changes_tests.cpp
     raycast_tests.cpp
     editing_tests.cpp
+    collision_tests.cpp
   assets/textures/blocks/
   external/glad/
   external/stb/
@@ -77,6 +82,8 @@ voxel-lab/
 | SceneSpace | Inverse position translations between global World data and the fixture rendering frame; standard-library only. |
 | Raycast | Bounded read-only centered-cell traversal, hit/availability/limit results, entry normals and English diagnostic formatting. |
 | BlockEditing | Fresh ray queries, checked placement neighbors, mutation validation and typed edit results; standard-library/world data only. |
+| Collision | Finite AABBs, strict positive-volume overlap and bounded read-only World occupancy queries; no graphics dependency. |
+| PlayerBody | Global bottom-center feet, dimensions and validated feet/eye/bounds conversion; not yet owned by the runtime controller. |
 | Chunk | Fixed cell storage with checked local block access and occupied-cell counts. |
 | Region | Positioned chunk grouping; resolves global block coordinates within that region. |
 | World | Owned region collection, explicit allocation/removal, global queries, mutation notifications, tracked clear/reset and world-wide occupied-cell counts. |
@@ -96,6 +103,7 @@ voxel-lab/
 | tests/world_changes_tests.cpp | Mutation footprints, no-op/failure rules, availability transitions, signed region seams and incremental-cache equivalence to a complete rebuild. |
 | tests/raycast_tests.cpp | Centered cells, reach, normals, exact ties, signed borders, unknown data, numerical/traversal limits, underside selection and an independent ray/box oracle. |
 | tests/editing_tests.cpp | Break/place results, current-world targets, rejected edits without mutation, candidate availability/occupancy, camera-point overlap, reach and signed chunk/region borders. |
+| tests/collision_tests.cpp | Player bounds/eyes, contact/penetration, availability and purity, budgets, signed borders, int limits and 500 independent occupancy-oracle queries. |
 
 Only runtime assets are included in this public tree. I keep editable art masters locally under art/textures/blocks/, which is ignored by Git and backed up separately. They are not required to build or run the program.
 

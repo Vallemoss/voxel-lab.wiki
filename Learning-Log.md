@@ -116,3 +116,10 @@
 - How rejected commands preserve existing data/notifications and how typed results differ from allocation exceptions.
 - Why edited scenes and last-frame counters require separate benchmark workload records.
 - How to test changes, investigate errors and record progress with Git.
+
+- How a player body differs from the camera point and the visible character mesh.
+- How global feet, body extents and eye offsets define an axis-aligned volume.
+- Why exact contact differs from positive-volume penetration, including representable half-cell boundaries.
+- Why missing data, invalid geometry and exhausted budgets cannot prove a free volume.
+- How checked cell-range products bound work without integer overflow or World mutation.
+- How an independent occupied-block oracle tests a spatial query, and why static occupancy does not validate a movement path.

@@ -53,6 +53,8 @@ Features will be checked off after implementing and testing them. Unchecked item
 - [x] Update affected chunk meshes after edits, including chunk and region borders.
 - [x] Validate fixed block edits, region removal/recreation and resets through an optional development demo.
 - [ ] Add partial block shapes and volumetric objects.
+- [x] Define a player-body volume with global feet/eye/bounds conversion.
+- [x] Test bounded read-only CPU collision queries across known/missing regions and signed borders.
 - [ ] Add player collision and movement.
 - [ ] Add an inventory and item previews.
 
@@ -93,6 +95,6 @@ Features will be checked off after implementing and testing them. Unchecked item
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Define a player body volume and CPU collision queries before adding gravity. Extend placement safety from the camera point to the player's occupied volume, then develop movement resolution through separate tested milestones. The current free-flight camera and point-overlap guard do not implement body collision.
+Integrate the tested player body with camera/movement and extend placement safety to the body's volume. A destination occupancy query alone does not validate the path; movement must prevent crossing intervening solids and resolve contact. Gravity and grounded-state behavior will follow through separate tested milestones. The current runtime still uses free flight and point-based placement protection.
 
 Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, culling, lighting and background/budgeted rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube. The compact statistics panel remains planned for the bottom-right corner.

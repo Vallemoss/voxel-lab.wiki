@@ -2,7 +2,7 @@
 
 ## DATA TESTS
 
-CTest runs eight independent executables from the selected build directory. Add -V to see their output on success:
+CTest runs nine independent executables from the selected build directory. Add -V to see their output on success:
 
 ```powershell
 ctest --test-dir build/debug -V --no-tests=error
@@ -21,6 +21,7 @@ Mesh tests passed; local geometry, UVs, outward winding, indices and materials
 World change tests passed; deduplication, face neighbors, region transitions, resets and incremental equivalence
 Raycast tests passed; centered cells, reach, normals, ties, signed borders, availability, limits and independent box oracle
 Editing data tests passed
+Collision data tests passed; player bounds, strict overlap, availability, budgets, borders and 500 oracle queries
 ```
 
 world_data checks empty collections, known Air versus RegionMissing, read/write operations without implicit allocation, duplicate region requests without data loss, border routing on every axis, distinct region keys, neighbor availability, the region limit, removal/recreation, int extremes and repeatable fixture initialization. Writes to present cells outside the displayed fixture now participate in the world-wide occupied-cell count.
@@ -39,6 +40,8 @@ raycast_data checks all axis directions and entry normals, inclusive reach, dire
 
 editing_data checks successful removal and Grass/Dirt placement, fresh targets after an independent edit, no-action/invalid-query cases, inclusive reach, initial-solid rejection and closed-box camera-point overlap. It verifies that normal refusals preserve occupied cells, region counts and existing pending work. Exact diagonal ties test occupied and missing placement neighbors; checked integer additions cover all six normals and overflow. Place/break sequences cover positive and negative chunk/region borders on all axes.
 
+collision_data verifies valid/invalid AABBs, strict overlap versus face/edge/corner contact, body bounds and feet/eye conversion, output preservation on failure, tiny half-cell penetrations, missing-data policy and read-only behavior. It checks exact budgets up to 4096 cells, overflow-safe rejection of larger candidate products, int-domain faces and signed chunk/region borders. Five hundred queries are compared against an independent brute-force solid-block interval oracle. Assertions remain active in Release; CTest gives collision_data a 30-second safety timeout for accidental unbounded loops.
+
 These tests do not open a window or depend on GLFW, GLAD, GLM, stb_image or runtime assets. Build before testing after source changes. CTest treats nonzero process status as failure; --no-tests=error also rejects an empty test run.
 
 For a configuration that needs only world data, diagnostics, CPU surfaces and CPU meshes:
@@ -49,15 +52,20 @@ cmake --build build/data-only --parallel 2
 ctest --test-dir build/data-only --output-on-failure --no-tests=error
 ```
 
-This mode skips graphics-package discovery and game targets. It builds voxel_world, voxel_diagnostics, voxel_surface and voxel_mesh plus all eight test executables, with no voxel.exe or graphics dependencies.
+This mode skips graphics-package discovery and game targets. It builds voxel_world, voxel_diagnostics, voxel_surface and voxel_mesh plus all nine test executables, with no voxel.exe or graphics dependencies.
 
 ## CURRENT MILESTONE CHECKS
 
-I completed checkpoint 3.21, including automated and interactive break/place checks and the existing selection, mesh, camera and lifecycle regressions.
+I completed checkpoint 3.22: player-body geometry and read-only collision queries, plus the existing camera, editing, selection, mesh and lifecycle regressions. The body is not yet connected to the game loop.
 
 | Test | Expected result |
 | --- | --- |
-| Build/test Debug, Release, data-only and mesh-demo. | All eight data cases pass with assertions active. |
+| Build/test Debug, Release, data-only and mesh-demo. | All nine data cases pass with assertions active. |
+| Player bounds and eye conversion. | Width 0.6, height 1.8 and eye height 1.62 produce the documented global limits; failed calculations preserve outputs. |
+| Contact and small penetrations. | Contact is separated; positive-volume overlap is detected, including adjacent representable values near half-cell faces. |
+| Occupancy availability and budgets. | Only Clear proves known Air; missing/invalid/out-of-domain/over-budget results never imply free space or create regions. |
+| Signed seams and independent oracle. | Borders behave consistently; 500 queries agree with complete solid-block interval checks. |
+| Runtime movement. | Free flight remains unchanged; CPU queries do not yet constrain movement or replace point-based placement protection. |
 | Open an unchanged scene. | 27 represented blocks and 156 triangles; 13 draws/four line vertices with only the crosshair, or 14/28 with an exterior outline. |
 | Capture from a free cursor. | Cursor captured without editing; activation input can be absorbed. |
 | Break once and hold the button. | Exactly one detected-press edit; no repeated removal while held. |

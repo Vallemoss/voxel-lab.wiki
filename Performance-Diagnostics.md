@@ -10,6 +10,8 @@ The timer samples consecutive glfwSwapBuffers return points. It includes interve
 
 The first presentation after startup or resume establishes a baseline without producing an interval sample. On inactivity, the report window and previous timestamp are reset; accepted session totals remain. The title shows warming up or paused as appropriate. Counts in the title and session summary describe the last sampled frame, not total submissions across the interval.
 
+The CPU collision APIs added in checkpoint 3.22 are not called from the game loop yet. Runtime FPS summaries from that checkpoint do not measure their query cost. Edited geometry, outline presence, route, presentation waits and run duration still affect these summaries; measuring query cost will require a separate workload and timing scope.
+
 ## Recorded observations
 
 I keep the raw summaries and their measurement limitations in [Benchmark History](https://github.com/Vallemoss/voxel-lab/wiki/Benchmark-History).

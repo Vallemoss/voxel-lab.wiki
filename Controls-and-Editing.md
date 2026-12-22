@@ -62,3 +62,16 @@ These settings are edited in source and take effect after rebuilding the corresp
 | Region dimensions | src/Region.hpp, RegionWidth / RegionHeight / RegionDepth | 2 / 2 / 2 chunks | Positive dimensions, currently at most 8 chunks in total. Changing them changes global-to-local grouping; rebuild and repeat boundary tests. |
 
 VOXEL_ENABLE_MESH_EDIT_DEMO is a CMake build option, OFF for normal builds and ON for build/mesh-demo. It controls development test keys, not a runtime gameplay setting. Restore temporary experiments before committing. Input flags, GPU handles, pending change keys and mesh-layout constants are implementation state rather than appearance or control settings.
+
+## CPU player-body settings
+
+These parameters belong to the tested [Player and Collision](https://github.com/Vallemoss/voxel-lab/wiki/Player-and-Collision) API. They do not yet change the free-flight camera or the runtime placement guard.
+
+| Parameter | Location | Default | Contract |
+| --- | --- | --- | --- |
+| width | src/PlayerBody.hpp | 0.6 | Equal X/Z extent; positive and representable at the position. |
+| height | src/PlayerBody.hpp | 1.8 | Positive extent above feet. |
+| eyeHeight | src/PlayerBody.hpp | 1.62 | Strictly greater than zero and less than height. |
+| feet | PlayerBody instance | (0,0,0) | Global bottom-center, not render-space eye position; default is not a runtime spawn. |
+| CollisionDefaultCellLimit | src/Collision.hpp | 256 | Default maximum candidate count for a query. |
+| CollisionHardCellLimit | src/Collision.hpp | 4096 | Maximum accepted budget parameter, not World capacity. |

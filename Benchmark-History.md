@@ -168,3 +168,37 @@ The time estimates use sample count multiplied by the rounded mean; they are not
 The final represented-block/triangle counts are 59/408, 42/340 and 53/336. These differ from the 27/156 initial fixture and from one another, so the runs do not share a controlled geometry workload. The summary keeps the last sampled frame's submission counters, not the number of edits, all occupied cells or a session-wide geometry average. Thirteen draws and four line vertices indicate only the crosshair was submitted in that last frame, not that no outline appeared earlier.
 
 All three rounded averages are near 60 FPS, while the maxima show longer individual active intervals. These summaries do not establish uniform frame pacing, measure GPU throughput, isolate mesh-rebuild cost or rank Debug against Release. A final sample count above 3,000 does not locate or explain a peak. I will use a fresh unchanged fixture for comparable baseline captures and record edited scenarios separately with a specified edit sequence.
+
+### CPU player-volume and collision-query checkpoint observations
+
+I recorded these checkpoint 3.22 summaries after completing the tests, all with the window maximized. Actual framebuffer dimensions, warm-up, camera route and edit sequence were not recorded. The current source requests swap interval 1; actual driver presentation behavior was not measured. The collision APIs are not called from the game loop yet, so these are edited-scene runtime observations rather than timings of collision queries.
+
+Debug:
+
+```text
+Voxel Lab | 60.0 FPS | avg 16.67 ms | max 77.46 ms | blocks 49 | draws 13 | tris 332 | line verts 4 | samples 9195
+```
+
+Release:
+
+```text
+Voxel Lab | 60.0 FPS | avg 16.67 ms | max 54.09 ms | blocks 49 | draws 14 | tris 332 | line verts 28 | samples 2654
+```
+
+mesh-demo:
+
+```text
+Voxel Lab | 59.9 FPS | avg 16.68 ms | max 81.46 ms | blocks 49 | draws 14 | tris 332 | line verts 28 | samples 2434
+```
+
+| Profile | FPS | Mean interval | Maximum interval | Samples | Last draws / line vertices | Estimated sampled active time |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Debug | 60.0 | 16.67 ms | 77.46 ms | 9,195 | 13 / 4 | 153.28 s |
+| Release | 60.0 | 16.67 ms | 54.09 ms | 2,654 | 14 / 28 | 44.24 s |
+| mesh-demo | 59.9 | 16.68 ms | 81.46 ms | 2,434 | 14 / 28 | 40.60 s |
+
+Estimated times use the rounded mean and sample count, not measured wall-session duration. The mesh-demo cache currently selects Debug with development controls enabled; the summary's profile name is not independent verification of that historical build configuration.
+
+All three last sampled frames have 49 represented blocks and 332 triangles, rather than the initial fixture's 27/156. Equal geometry totals do not establish the same arrangement, camera route or complete session workload. Debug's final frame has only the crosshair (13 draws/four line vertices); Release and demo also have an exterior outline (14/28). Those fields describe the last sample, not outline use throughout the session or an average geometry load.
+
+The rounded means are near 60 FPS, with longer individual intervals reflected in the maxima. Debug spans about 153 seconds of sampled active time, while the other captures span about 44 and 41 seconds. These different durations and unrecorded workloads do not support a throughput ranking or identify a cause for the maxima. A final count above or below 3,000 does not locate the peak. An unchanged baseline and a documented edit sequence remain separate future capture workloads; collision-query cost needs its own measurement scope.
