@@ -437,3 +437,101 @@ away / frustum off / requested swap 0:
 ```text
 Voxel Lab | 4429.4 FPS | avg 0.23 ms | max 1.34 ms | blocks 1055 | draws 13 | tris 4540 | line verts 4 | meshes 4/4 | culled 0 | samples 44294
 ```
+
+### Checkpoint 3.28: deterministic 8/64-mesh workloads
+
+Ten completed version-2 captures cover two legacy arena regressions and eight synthetic workload/camera/frustum combinations. All are Release at 960 × 540 window/framebuffer. Arena requested swap 1; islands8/islands64 requested swap 0. The two-second warmup target, ten-second sampled target, driver/context identification and raw cadence protocol are retained. Back-face culling remains enabled in both frustum modes.
+
+Accepted source: [checkpoint 3.28, d85a7bd](https://github.com/Vallemoss/voxel-lab/tree/d85a7bd08a46e4615974556e4cab868edf78d126). Reports retain source_revision_at_configure=c21bb4d2a2921bfe65341b6705d9acfe9c65fe6f and source_tree_at_configure=dirty, representing implementation-time configuration. The accepted source link checks committed file identity but does not independently prove the historical executable. Raw reports are preserved without replacing their context.
+
+| Workload | Case | Frustum | Requested swap | FPS | Mean interval | Maximum interval | Samples | Sampled duration | Peak sample (zero-based) |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| arena | overview | on | 1 | 60.0 | 16.66837 ms | 17.01500 ms | 600 | 10.001021 s | 542 |
+| arena | away | on | 1 | 60.0 | 16.66831 ms | 16.84220 ms | 600 | 10.000988 s | 58 |
+| islands8 | overview | on | 0 | 4355.1 | 0.22962 ms | 1.43180 ms | 43,551 | 10.000014 s | 5,844 |
+| islands8 | overview | off | 0 | 4359.9 | 0.22936 ms | 1.26920 ms | 43,600 | 10.000200 s | 43,442 |
+| islands8 | away | on | 0 | 4533.3 | 0.22059 ms | 1.33800 ms | 45,334 | 10.000168 s | 43,695 |
+| islands8 | away | off | 0 | 4298.3 | 0.23265 ms | 1.36480 ms | 42,984 | 10.000195 s | 9,302 |
+| islands64 | overview | on | 0 | 3302.7 | 0.30278 ms | 1.20500 ms | 33,028 | 10.000204 s | 12,801 |
+| islands64 | overview | off | 0 | 3394.7 | 0.29457 ms | 1.09610 ms | 33,948 | 10.000202 s | 17,716 |
+| islands64 | away | on | 0 | 4657.6 | 0.21470 ms | 1.50500 ms | 46,576 | 10.000060 s | 17,315 |
+| islands64 | away | off | 0 | 3372.6 | 0.29651 ms | 1.35030 ms | 33,726 | 10.000148 s | 7,274 |
+
+Every raw CSV was reconciled for row count, summed duration, mean/FPS/maximum, peak index and constant expected per-frame counters. Each of the following applies to every sample, rather than only the final summary frame:
+
+| Workload/mode | Blocks / draws / triangles / line vertices | Considered / submitted / culled |
+| --- | --- | --- |
+| arena overview/on | 1055 / 13 / 4540 / 4 | 4 / 4 / 0 |
+| arena away/on | 0 / 1 / 0 / 4 | 4 / 0 / 4 |
+| islands8 overview on/off; away off | 208 / 25 / 864 / 4 | 8 / 8 / 0 |
+| islands8 away on | 0 / 1 / 0 / 4 | 8 / 0 / 8 |
+| islands64 overview on/off; away off | 1664 / 193 / 6912 / 4 | 64 / 64 / 0 |
+| islands64 away on | 0 / 1 / 0 / 4 | 64 / 0 / 64 |
+
+The synthetic fixtures reserve eight regions/64 chunks each, share their extent, camera/projection and per-mesh geometry, and contain 216/1728 occupied cells versus 208/1664 represented cells. Their cache totals are 1728/13824 vertices and 2592/20736 indices. These contract/cache figures are distinct from process/GPU memory readings. Away/on retains the resident cache and only avoids submission. Numeric correctness does not by itself prove image equivalence; visual acceptance was reported passed separately.
+
+In overview, frustum on/off reports 4355.1/4359.9 FPS for islands8 and 3302.7/3394.7 for islands64. Both modes submit all geometry, so classification adds work without avoiding draws in this view. In away, the respective on/off observations are 4533.3/4298.3 and 4657.6/3372.6 FPS. Enabled away avoids 24 or 192 indexed world draws, leaving only the crosshair. These are observations from one trial per combination, not a reliable general speedup, regression percentage or bottleneck diagnosis.
+
+Scaling islands also changes vertex and fragment work; aggregate swap-return cadence cannot isolate CPU submission, GPU duration or presentation waits. Arena's camera, geometry and synchronized request differ from the new profiles, so its near-60 FPS results are regression checks rather than direct scaling comparisons. Peak sample locations are retained, but spike causes remain unknown. Historical interactive sessions have different workloads/durations and cannot establish that earlier spikes were fixed. Full local CSVs, summary metadata and checksums are archived privately; machine paths and full raw files are not published automatically.
+
+Raw formatted summaries:
+
+arena / overview / frustum on / requested swap 1:
+
+```text
+Voxel Lab | 60.0 FPS | avg 16.67 ms | max 17.02 ms | blocks 1055 | draws 13 | tris 4540 | line verts 4 | meshes 4/4 | culled 0 | samples 600
+```
+
+arena / away / frustum on / requested swap 1:
+
+```text
+Voxel Lab | 60.0 FPS | avg 16.67 ms | max 16.84 ms | blocks 0 | draws 1 | tris 0 | line verts 4 | meshes 0/4 | culled 4 | samples 600
+```
+
+islands8 / overview / frustum on / requested swap 0:
+
+```text
+Voxel Lab | 4355.1 FPS | avg 0.23 ms | max 1.43 ms | blocks 208 | draws 25 | tris 864 | line verts 4 | meshes 8/8 | culled 0 | samples 43551
+```
+
+islands8 / overview / frustum off / requested swap 0:
+
+```text
+Voxel Lab | 4359.9 FPS | avg 0.23 ms | max 1.27 ms | blocks 208 | draws 25 | tris 864 | line verts 4 | meshes 8/8 | culled 0 | samples 43600
+```
+
+islands8 / away / frustum on / requested swap 0:
+
+```text
+Voxel Lab | 4533.3 FPS | avg 0.22 ms | max 1.34 ms | blocks 0 | draws 1 | tris 0 | line verts 4 | meshes 0/8 | culled 8 | samples 45334
+```
+
+islands8 / away / frustum off / requested swap 0:
+
+```text
+Voxel Lab | 4298.3 FPS | avg 0.23 ms | max 1.36 ms | blocks 208 | draws 25 | tris 864 | line verts 4 | meshes 8/8 | culled 0 | samples 42984
+```
+
+islands64 / overview / frustum on / requested swap 0:
+
+```text
+Voxel Lab | 3302.7 FPS | avg 0.30 ms | max 1.20 ms | blocks 1664 | draws 193 | tris 6912 | line verts 4 | meshes 64/64 | culled 0 | samples 33028
+```
+
+islands64 / overview / frustum off / requested swap 0:
+
+```text
+Voxel Lab | 3394.7 FPS | avg 0.29 ms | max 1.10 ms | blocks 1664 | draws 193 | tris 6912 | line verts 4 | meshes 64/64 | culled 0 | samples 33948
+```
+
+islands64 / away / frustum on / requested swap 0:
+
+```text
+Voxel Lab | 4657.6 FPS | avg 0.21 ms | max 1.50 ms | blocks 0 | draws 1 | tris 0 | line verts 4 | meshes 0/64 | culled 64 | samples 46576
+```
+
+islands64 / away / frustum off / requested swap 0:
+
+```text
+Voxel Lab | 3372.6 FPS | avg 0.30 ms | max 1.35 ms | blocks 1664 | draws 193 | tris 6912 | line verts 4 | meshes 64/64 | culled 0 | samples 33726
+```

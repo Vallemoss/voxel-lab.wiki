@@ -118,3 +118,7 @@ Command-line --benchmark overview|away enters a separate static render path. It 
 F9 also prints considered, submitted and culled mesh counts for the current drawn frame, along with frustum on/off. The title/session summary includes meshes submitted/considered and culled. These count resident nonempty mesh records, not all reserved chunks or stored blocks.
 
 Use --no-frustum at launch for a disabled comparison, including --benchmark overview|away with or without --no-vsync. There is no new runtime toggle key. Duplicate --no-frustum is invalid; --no-vsync still requires a benchmark. Camera movement, F10 interpolation, physics, editing and demo notifications retain their existing controls and authority. Frustum mode is recorded separately from camera case, build configuration and requested swap interval.
+
+## Benchmark workload choice
+
+--benchmark-scene arena|islands8|islands64 selects the World fixture and is valid only together with --benchmark overview|away. It does not add a gameplay key or change F9/F10, movement, editing or demo controls. --no-frustum, --no-vsync, camera case, workload and build configuration remain independent recorded choices. The normal game and development demo continue using the original player arena outside capture mode.

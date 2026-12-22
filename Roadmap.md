@@ -95,6 +95,7 @@ Checked features have been implemented and tested. Unchecked items are planned w
 - [x] Cache tight geometry bounds for chunk meshes, including flat surfaces.
 - [x] Reject chunks outside the camera frustum with conservative bounds tests.
 - [x] Compare frustum on/off in one executable and export per-frame mesh decisions.
+- [x] Add deterministic 8/64-mesh workloads, explicit scene identity and cache/projection validation.
 - [x] Count submitted blocks, draw calls and triangles per frame, and report reserved world-data capacity.
 - [ ] Measure process memory and CPU usage with explicitly labeled scopes.
 - [ ] Add a compact, toggleable in-game statistics overlay anchored in the bottom-right corner.
@@ -109,6 +110,6 @@ Checked features have been implemented and tested. Unchecked items are planned w
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Checkpoint 3.27 completes conservative frustum rejection with retained mesh resources, explicit comparison modes and version-2 capture counters. The next profiling work expands repeatable workloads beyond the four-mesh arena and checks scalability before selecting another rendering optimization. Occlusion, streaming, GPU execution timing and memory measurements remain separate work; advanced locomotion keeps its own contracts and tests.
+Checkpoint 3.28 completes repeatable 8/64-mesh workloads and preserves the playable/default arena. The next profiling work adds finer timing scopes and matched repeated captures before choosing another optimization. Current application cadence cannot isolate CPU submission, GPU execution or presentation waits. Occlusion, streaming, batching, memory measurement and advanced locomotion remain separate mechanisms with their own contracts.
 
 Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, occlusion culling, lighting and background/budgeted rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube. The compact statistics panel remains planned for the bottom-right corner.

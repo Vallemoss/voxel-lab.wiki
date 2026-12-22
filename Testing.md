@@ -2,7 +2,7 @@
 
 ## DATA TESTS
 
-CTest runs seventeen independent executables from the selected build directory. Add -V to see their output on success:
+CTest runs eighteen independent executables from the selected build directory. Add -V to see their output on success:
 
 ```powershell
 ctest --test-dir build/debug -V --no-tests=error
@@ -30,6 +30,7 @@ View tests passed; adjacent ticks, alpha, safe fallback, visual rays, dual place
 Bounds tests passed; empty/flat geometry, finite inputs, translations, signed chunks and tight mesh bounds
 Benchmark tests passed; CLI, warm-up, bounded capture, aborts, raw CSV and non-overwriting reports
 Frustum tests passed; six planes, contact/flat bounds, perspective, invalid fallback and 2000 corner-oracle comparisons
+Benchmark scene tests passed; arena compatibility, 8/64 islands, exhaustive cells, tight meshes, deterministic reset and invalid preservation
 ```
 
 world_data checks empty collections, known Air versus RegionMissing, read/write operations without implicit allocation, duplicate region requests without data loss, border routing on every axis, distinct region keys, neighbor availability, the region limit, removal/recreation, int extremes and repeatable fixture initialization. Writes to present cells outside the displayed fixture now participate in the world-wide occupied-cell count.
@@ -62,6 +63,8 @@ benchmark_data checks command parsing, valid plans, reserved capacity, warmup cr
 
 frustum_data checks all six sides, contact, flat/enclosing/translated boxes, signed positions, near/far/behind-eye behavior, aspect changes, matrix scaling and invalid-input retention. Two thousand reproducible cases compare against an independent all-corner homogeneous-clip oracle. Performance/benchmark tests also check preservation of the new decision fields, stable counters, --no-frustum parsing and version-2 CSV/export fields.
 
+benchmark_scene_data checks all 262,144 known cells per synthetic fixture against a separate Grass/Air rule, all 64 CPU mesh slots, occupied/represented counts, exact faces/indices/materials/bounds, deterministic reset, invalid scene preservation and restoration of arena compatibility. Parser tests cover the three names, argument order, default arena, missing/unknown/repeated values and the benchmark-only requirement. Assertions stay active in Release; the new scene test has a 30-second CTest timeout.
+
 These tests do not open a window or depend on GLFW, GLAD, GLM, stb_image or runtime assets. Build before testing after source changes. CTest treats nonzero process status as failure; --no-tests=error also rejects an empty test run.
 
 For a configuration that needs only world data, diagnostics, CPU surfaces and CPU meshes:
@@ -72,15 +75,15 @@ cmake --build build/data-only --parallel 2
 ctest --test-dir build/data-only --output-on-failure --no-tests=error
 ```
 
-This mode skips graphics-package discovery and game targets. It builds voxel_world, voxel_diagnostics, voxel_bounds, voxel_surface, voxel_mesh, voxel_benchmark and voxel_visibility plus all seventeen test executables, with no voxel.exe or graphics dependencies.
+This mode skips graphics-package discovery and game targets. It builds voxel_world, voxel_diagnostics, voxel_bounds, voxel_surface, voxel_mesh, voxel_benchmark, voxel_visibility and voxel_benchmark_scene plus all eighteen test executables, with no voxel.exe or graphics dependencies.
 
 ## CURRENT MILESTONE CHECKS
 
-Checkpoint 3.27 acceptance checks passed: conservative plane tests, default/disabled modes, retained cache ownership, current-frame decisions, version-2 exports and normal gameplay/meshing regressions. Eight completed Release captures reconcile with their raw CSVs and have the expected culling counters.
+Checkpoint 3.28 acceptance checks passed: deterministic scene data, workload parsing, normal-game/default-arena compatibility, cache/projection validation and additive metadata. Ten completed Release captures reconcile with their full CSVs and expected counters. Prior frustum, physics, interpolation, editing and lifecycle regression checks remain applicable.
 
 | Test | Expected result |
 | --- | --- |
-| Build/test Debug, Release, data-only and mesh-demo. | All seventeen data cases pass with assertions active. |
+| Build/test Debug, Release, data-only and mesh-demo. | All eighteen data cases pass with assertions active. |
 | Player bounds and eye conversion. | Width 0.6, height 1.8 and eye height 1.62 produce the documented global limits; failed calculations preserve outputs. |
 | Contact and small penetrations. | Contact is separated; positive-volume overlap is detected, including adjacent representable values near half-cell faces. |
 | Occupancy availability and budgets. | Only Clear proves known Air; missing/invalid/out-of-domain/over-budget results never imply free space or create regions. |
@@ -167,3 +170,19 @@ Window/minimize actions can trigger more than one lifecycle change; the first ob
 With the intact arena at default camera/projection/framebuffer settings, overview on/off and away/off submit 1,055 blocks / 13 draws / 4,540 triangles / four line vertices, with considered/submitted/culled=4/4/0. Away/on submits 0 / 1 / 0 / 4, with decisions=4/0/4. All four mesh resources remain resident. Rotate through view edges, change aspect, approach near boundaries, edit/rebuild and turn away/back: no potentially visible geometry may disappear, and camera-only changes must not destroy meshes or mutate World.
 
 The fourth runRenderBenchmark argument has a valid default in RenderBenchmark.hpp. A C/C++(165) editor warning on the three-argument call is inconsistent with that declaration when the current source compiles. main now passes BenchmarkPlan{} explicitly, preserving the same settings. Rebuild after applying this one-line clarification; successful compiler/CTest results and editor diagnostics are separate evidence. No native editor reload or warning disappearance is claimed by the CLI verification.
+
+## Workload acceptance
+
+| Check | Expected result |
+| --- | --- |
+| Ordinary game/demo and no-workload capture commands. | Existing player arena and controls preserved; default capture scene is arena. |
+| islands8 overview on/off or away off. | 208 blocks, 25 draws, 864 triangles, four line vertices; considered/submitted/culled=8/8/0. |
+| islands8 away on. | 0 blocks, one draw, 0 triangles, four line vertices; decisions=8/0/8, eight meshes resident. |
+| islands64 overview on/off or away off. | 1664 blocks, 193 draws, 6912 triangles, four line vertices; decisions=64/64/0. |
+| islands64 away on. | 0 blocks, one draw, 0 triangles, four line vertices; decisions=64/0/64, 64 meshes resident. |
+| Report identity and geometry. | Workload/case/mode/build/swap separate; spec expected World counts differ explicitly from actual cached totals. |
+| Invalid CLI scene selection. | Missing/unknown/repeated option or scene without --benchmark returns 2 before creating a window. |
+| Runtime cache/projection mismatch. | Returns failure before recording/exporting a misleading capture. |
+| Lifecycle interruption. | Existing abort semantics retained; incomplete reports remain separate from completed runs. |
+
+Completed captures require code 0 and coherent version-2 raw intervals/counters. No FPS threshold is required for acceptance. Numeric checks confirm workload/submission behavior; image equivalence is a separate visual acceptance check, not proved by the totals alone.

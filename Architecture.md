@@ -68,6 +68,8 @@ voxel-lab/
     Performance.cpp
     Benchmark.hpp
     Benchmark.cpp
+    BenchmarkScene.hpp
+    BenchmarkScene.cpp
     RenderBenchmark.hpp
     RenderBenchmark.cpp
     BuildInfo.hpp.in
@@ -88,6 +90,7 @@ voxel-lab/
     view_tests.cpp
     bounds_tests.cpp
     benchmark_tests.cpp
+    benchmark_scene_tests.cpp
     frustum_tests.cpp
   assets/textures/blocks/
   external/glad/
@@ -121,6 +124,7 @@ voxel-lab/
 | Input | Mouse orientation, capture/focus state, normalized horizontal velocity, active elapsed time, fresh jump/reset/edit intents, material selection and an edge-triggered interpolation toggle; no direct position or World writes. |
 | Frustum | Six inward OpenGL clip planes, conservative AABB separation and invalid-input retention; no GLM/OpenGL dependency. |
 | Bounds | Finite inclusive geometry bounds, empty/flat handling and checked translations; separate from positive-volume collision rules. |
+| BenchmarkScene | Versioned deterministic workload descriptions and bounded World initialization; no graphics dependency. |
 | Benchmark | Command parsing, bounded warmup/capture state, stable counters, raw samples and unique CSV/summary export; no graphics dependency. |
 | RenderBenchmark | Fixed overview/away views, swap-return cadence, focus/size interruption checks and run metadata. |
 | BuildInfo.hpp.in | Configure-time build/Git context template; generated header stays inside build/. |
@@ -175,3 +179,11 @@ main validates command-line arguments before opening a window. Benchmark mode br
 voxel_visibility builds Frustum.cpp, links voxel_bounds publicly and is consumed by the game and frustum_tests. The renderer extracts planes once per frame from its float projection * view, then tests each cached box after the same render-space translation used for drawing. No World query, mesh rebuild or resource release is caused by camera-only rejection.
 
 An enabled, valid separation skips the complete mesh before model setup, binding and material draws. Considered/submitted/culled counters describe nonempty resident mesh records, not all reserved chunks. Invalid inputs retain the mesh. The independent line pass remains active, and disabled mode keeps every resident mesh without plane extraction. This is distinct from back-face and occlusion culling.
+
+## Deterministic workload boundaries
+
+BenchmarkCase selects overview/away; BenchmarkScene selects Arena/Islands8/Islands64. The parser stores these independently and validates that --benchmark-scene is used only with --benchmark. The normal game still initializes PlayerTestScene; benchmark mode initializes the selected World before creating renderer resources, applies its projection and passes the unchanged explicit BenchmarkPlan{}.
+
+voxel_benchmark_scene compiles BenchmarkScene.cpp and publicly links voxel_world. Its header forward-declares World; implementations/tests include the complete definition where needed. The parser uses the workload enum without constructing a World. benchmark_scene_tests also links voxel_mesh to verify actual geometry independently of a graphics context.
+
+RenderBenchmark derives camera eye/target from the selected static specification, checks actual mesh count/represented-block/index totals and projection against that specification before measuring, and records actual cache sums separately from expected fixture values. A mismatch returns an error before creating a capture. Per-frame Renderer/frustum code remains workload-independent. Scene initialization and GPU setup remain outside the sampled render cadence.

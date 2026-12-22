@@ -144,7 +144,8 @@ Each CPU mesh accumulates finite inclusive local min/max coordinates from the ac
 
 F9 reports chunk keys and local/render-space boxes. In the intact arena, local Y starts at 7.5 and ends at 11.5, except chunk (0,0,-1), whose local maximum is 9.5. SceneSpace's Y translation subtracts 8: corresponding render limits are -0.5..3.5 or -0.5..1.5. Limits from different spaces must not be compared without this translation. The current chunk transform has translation only.
 
-The cached bounds now drive conservative chunk-frustum decisions. overview and away share render-space eye (32,36,40), pointing toward and away from the origin. With culling disabled both submit all four meshes; with culling enabled overview still submits four and away submits none. All four remain resident. The crosshair remains an independent one-draw/four-vertex line pass. OpenGL clipping and back-face culling remain separate; occlusion culling is unimplemented.
+The cached bounds now drive conservative chunk-frustum decisions. In the arena workload, overview and away share render-space eye (32,36,40), pointing toward and away from the origin. With culling disabled both submit all four meshes; with culling enabled overview still submits four and away submits none. All four remain resident. The crosshair remains an independent one-draw/four-vertex line pass. OpenGL clipping and back-face culling remain separate; occlusion culling is unimplemented.
+
 ## Conservative frustum classification (checkpoint 3.27)
 
 ClipMatrix stores projection * view by columns; the six normalized inward planes use row 3 plus/minus rows 0, 1 and 2. This matches the current OpenGL RH -w..w clip-depth convention. Tight local mesh boxes are translated into render space before testing. Chunk rotation/scaling and a floating origin remain outside this contract.
@@ -154,3 +155,17 @@ For each plane, the endpoint favored by each normal component gives the greatest
 Invalid matrices/planes/bounds/margins or uncertain arithmetic retain geometry. All planes are validated before rejection. Padding combines the 0.0001 render-unit base margin with a float-scale guard. This practical tolerance protects current boundaries without promising arbitrary far-world precision. The frustumCullingEnabled setting defaults true; --no-frustum disables these tests for a comparison using the same executable.
 
 Each nonempty cache record increments meshesConsidered; proven external records increment meshesCulled and skip before model setup and material draws; other records increment meshesSubmitted. Therefore considered=submitted+culled. Blocks, triangles and draw counts are incremented only for submitted geometry, while crosshair/outline lines retain their own draws. Rejected meshes remain allocated and edits still synchronize before drawing, so turning back requires no camera-triggered reconstruction.
+
+## Islands workloads and cached geometry
+
+Each synthetic island produces 54 faces, 216 vertices, 324 indices and 108 triangles in three nonempty material ranges. The 27 occupied cells yield 26 represented cells; tight local bounds are 6.5..9.5 on each axis. There are no provisional or coordinate-domain boundary faces. The existing renderer/frustum/material code is reused without a new mesh format or texture allocation policy.
+
+| Workload | Occupied World cells | Nonempty meshes | Represented cells | Vertices / indices | Triangles | Draws with all meshes and crosshair |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| arena | 1055 | 4 | 1055 | 9080 / 13620 | 4540 | 13 |
+| islands8 | 216 | 8 | 208 | 1728 / 2592 | 864 | 25 |
+| islands64 | 1728 | 64 | 1664 | 13824 / 20736 | 6912 | 193 |
+
+Both islands fixtures share the same outer extent, render-space eye (112,104,112), target (32,24,32), vertical FOV 45, near 0.1 and far 250. Overview includes all boxes; away reverses the direction and, with frustum enabled, submits zero world meshes plus the one-draw/four-vertex crosshair. Disabled away submits all world geometry despite the unchanged background/crosshair image. All 8 or 64 meshes remain resident.
+
+Arena preserves its previous eye/target and far 100; a capture without an explicit workload therefore remains compatible with prior commands. Main selects the World and benchmark projection before renderer initialization. Cache/projection mismatches are rejected before measurement instead of being exported under an incorrect scene identity.

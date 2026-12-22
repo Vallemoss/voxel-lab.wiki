@@ -6,11 +6,11 @@ This wiki contains the detailed technical documentation for Voxel Lab, a C++ vox
 
 ## Current documentation baseline
 
-The current documentation covers checkpoint 3.27: conservative whole-mesh frustum culling, retained cache ownership, submitted/culled mesh counters and --no-frustum comparisons. Seventeen independent CPU tests and interactive acceptance checks passed. Eight completed Release captures cover overview/away, culling on/off and requested swap intervals 1/0. Physics, interpolation and editing retain their contracts; occlusion culling and streaming remain separate work.
+The current documentation covers checkpoint 3.28: deterministic arena/islands8/islands64 workloads, separate camera-case selection and cache/projection checks before measurement. Eighteen independent CPU tests and interactive acceptance checks passed. Ten completed Release captures cover two legacy arena checks and all eight new workload/camera/frustum combinations at requested swap 0. Gameplay, storage limits and the frustum algorithm retain their existing contracts.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current code baseline: [checkpoint 3.27, c21bb4d](https://github.com/Vallemoss/voxel-lab/tree/c21bb4d2a2921bfe65341b6705d9acfe9c65fe6f).
+Current code baseline: [checkpoint 3.28, d85a7bd](https://github.com/Vallemoss/voxel-lab/tree/d85a7bd08a46e4615974556e4cab868edf78d126).
 
 ## Documentation
 

@@ -159,3 +159,10 @@
 - Same-executable comparison modes, per-frame decision counters and backward-preserved CSV versions.
 - Compiler default arguments versus editor diagnostics; explicit equivalent call-site configuration.
 - Configuration-time Git context, optional post-commit capture refresh and unchanged historical reports.
+
+- Versioned deterministic workload specifications and independent camera-case selection.
+- Forward declarations versus complete type definitions and explicit implementation/test includes.
+- Occupied cells, represented cells, resident meshes, submitted geometry and reserved capacity as different scopes.
+- Bounded synthetic construction, deterministic reset and preserved invalid-input behavior.
+- Expected fixture contracts versus actual cache totals, with pre-capture consistency checks.
+- Matched workload comparisons, controlled defaults and the limits of aggregate render cadence.
