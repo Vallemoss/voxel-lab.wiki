@@ -112,3 +112,9 @@ View queries counts only the display sample's current-body, envelope and rounded
 F9 also prints each resident mesh's chunk key and local/render bounds. Changes that rebuild meshes update these diagnostics with the committed geometry; ordinary movement does not rebuild or enlarge the boxes.
 
 Command-line --benchmark overview|away enters a separate static render path. It processes lifecycle events but excludes player movement, gravity, gameplay editing and selection rays, retaining only the crosshair. Development-demo keys do not alter the captured arena. During active warmup/capture, focus loss, framebuffer changes or early close abort rather than pausing/resuming a mixed run. Normal invocation without arguments retains all player/editing controls, including F9 and F10.
+
+## Frustum modes and mesh decisions
+
+F9 also prints considered, submitted and culled mesh counts for the current drawn frame, along with frustum on/off. The title/session summary includes meshes submitted/considered and culled. These count resident nonempty mesh records, not all reserved chunks or stored blocks.
+
+Use --no-frustum at launch for a disabled comparison, including --benchmark overview|away with or without --no-vsync. There is no new runtime toggle key. Duplicate --no-frustum is invalid; --no-vsync still requires a benchmark. Camera movement, F10 interpolation, physics, editing and demo notifications retain their existing controls and authority. Frustum mode is recorded separately from camera case, build configuration and requested swap interval.

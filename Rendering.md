@@ -10,7 +10,7 @@ Missing neighbors expose provisional exterior faces and increment missingNeighbo
 
 Chunk origin products and neighbor additions use long long before checking the int block-coordinate range. A whole target chunk that cannot fit returns CoordinateOutOfRange. A valid block face pointing outside the current int-addressable domain is emitted and counted in coordinateBoundaryFaces without an invalid query.
 
-The returned std::vector still owns a snapshot; the extractor does not mutate a previously returned result. The WorldChanges/renderer layer now invalidates affected cached meshes and reruns extraction after notified changes. Greedy merging, frustum/occlusion culling and background meshing remain unimplemented. The extractor scans a complete target chunk using World queries; no performance optimum is claimed.
+The returned std::vector still owns a snapshot; the extractor does not mutate a previously returned result. The WorldChanges/renderer layer now invalidates affected cached meshes and reruns extraction after notified changes. Greedy merging, occlusion culling and background meshing remain unimplemented; conservative chunk-frustum culling is now active. The extractor scans a complete target chunk using World queries; no performance optimum is claimed.
 
 ### Original CPU fixture
 
@@ -59,9 +59,9 @@ Each of the four nonempty fixture chunks contains three material groups, giving 
 Chunk meshes: 4; vertices: 312; indices: 468; faces: 78; provisional faces: 0; represented blocks: 27
 ```
 
-opaqueBlocks counts all processed opaque cells. representedBlocks counts distinct cells with at least one face in the submitted mesh; the frame's blocks counter now sums this second quantity. Fully covered cells are absent from that counter. It is not an on-screen visibility count: no frustum culling is implemented.
+opaqueBlocks counts all processed opaque cells. representedBlocks counts distinct cells with at least one face in the submitted mesh; the frame's blocks counter now sums this second quantity. Fully covered cells are absent from that counter. It remains a submission count rather than pixel visibility: frustum rejection skips whole boxes, while retained meshes can still be occluded or partially clipped.
 
-For the original CPU fixture, 20-byte MeshVertex records and four-byte indices contain 312 × 20 + 468 × 4 = 8,112 bytes. The previous 624-byte cube was reused for every block, so fewer submissions do not imply smaller geometry buffers in this scene. These figures exclude textures, driver allocations, metadata and temporary CPU storage; they are not total RAM/VRAM measurements. Texture arrays/atlases, greedy merging, lighting, frustum/occlusion culling and asynchronous meshing remain unimplemented. Back-face culling is enabled for the full opaque cube pass.
+For the original CPU fixture, 20-byte MeshVertex records and four-byte indices contain 312 × 20 + 468 × 4 = 8,112 bytes. The previous 624-byte cube was reused for every block, so fewer submissions do not imply smaller geometry buffers in this scene. These figures exclude textures, driver allocations, metadata and temporary CPU storage; they are not total RAM/VRAM measurements. Texture arrays/atlases, greedy merging, lighting, occlusion culling and asynchronous meshing remain unimplemented. Back-face culling is enabled for the full opaque cube pass.
 
 ## SELECTIVE MESH RECONSTRUCTION
 
@@ -144,4 +144,13 @@ Each CPU mesh accumulates finite inclusive local min/max coordinates from the ac
 
 F9 reports chunk keys and local/render-space boxes. In the intact arena, local Y starts at 7.5 and ends at 11.5, except chunk (0,0,-1), whose local maximum is 9.5. SceneSpace's Y translation subtracts 8: corresponding render limits are -0.5..3.5 or -0.5..1.5. Limits from different spaces must not be compared without this translation. The current chunk transform has translation only.
 
-These bounds do not yet reject any chunk draw. overview and away share render-space eye (32,36,40), pointing toward and away from the origin respectively. Both submit four cached meshes, 1,055 represented blocks, 4,540 triangles and 12 indexed calls; the crosshair adds one draw/four line vertices. Away shows only background/crosshair while retaining world submissions. OpenGL clipping and back-face culling are distinct from future CPU frustum decisions. No occlusion culling is implemented.
+The cached bounds now drive conservative chunk-frustum decisions. overview and away share render-space eye (32,36,40), pointing toward and away from the origin. With culling disabled both submit all four meshes; with culling enabled overview still submits four and away submits none. All four remain resident. The crosshair remains an independent one-draw/four-vertex line pass. OpenGL clipping and back-face culling remain separate; occlusion culling is unimplemented.
+## Conservative frustum classification (checkpoint 3.27)
+
+ClipMatrix stores projection * view by columns; the six normalized inward planes use row 3 plus/minus rows 0, 1 and 2. This matches the current OpenGL RH -w..w clip-depth convention. Tight local mesh boxes are translated into render space before testing. Chunk rotation/scaling and a floating origin remain outside this contract.
+
+For each plane, the endpoint favored by each normal component gives the greatest possible plane value over the AABB. A value outside beyond the margin proves the whole box lies on that plane's external side. Otherwise the mesh is retained. Boxes crossing a plane, large enclosing boxes, contact and flat surfaces must not be rejected by center-only or any-corner-inside tests. Passing this conservative six-plane test does not guarantee actual pixels or exact volume intersection.
+
+Invalid matrices/planes/bounds/margins or uncertain arithmetic retain geometry. All planes are validated before rejection. Padding combines the 0.0001 render-unit base margin with a float-scale guard. This practical tolerance protects current boundaries without promising arbitrary far-world precision. The frustumCullingEnabled setting defaults true; --no-frustum disables these tests for a comparison using the same executable.
+
+Each nonempty cache record increments meshesConsidered; proven external records increment meshesCulled and skip before model setup and material draws; other records increment meshesSubmitted. Therefore considered=submitted+culled. Blocks, triangles and draw counts are incremented only for submitted geometry, while crosshair/outline lines retain their own draws. Rejected meshes remain allocated and edits still synchronize before drawing, so turning back requires no camera-triggered reconstruction.

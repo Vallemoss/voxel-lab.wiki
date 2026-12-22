@@ -152,3 +152,10 @@
 - Raw interval export, summary reconciliation, unique outputs and explicit interruption rules.
 - Build configuration versus camera case; configuration-time source context versus historical executable identity.
 - Controlled rendering cadence versus gameplay workloads, GPU execution time and driver presentation policy.
+
+- Clip-space inequalities and six inward planes extracted from projection/view rows with column-major storage.
+- Conservative box-plane separation, boundary margins and invalid-data retention.
+- Visibility submission decisions versus World/storage ownership, back-face culling and occlusion.
+- Same-executable comparison modes, per-frame decision counters and backward-preserved CSV versions.
+- Compiler default arguments versus editor diagnostics; explicit equivalent call-site configuration.
+- Configuration-time Git context, optional post-commit capture refresh and unchanged historical reports.

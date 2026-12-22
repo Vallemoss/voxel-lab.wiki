@@ -52,6 +52,8 @@ voxel-lab/
     Surface.cpp
     Bounds.hpp
     Bounds.cpp
+    Frustum.hpp
+    Frustum.cpp
     Mesh.hpp
     Mesh.cpp
     Camera.hpp
@@ -86,6 +88,7 @@ voxel-lab/
     view_tests.cpp
     bounds_tests.cpp
     benchmark_tests.cpp
+    frustum_tests.cpp
   assets/textures/blocks/
   external/glad/
   external/stb/
@@ -116,11 +119,12 @@ voxel-lab/
 | WorldChanges | Deduplicated changed-chunk keys; block-face and region-face invalidation rules, independent of graphics. |
 | Camera | Render-space visual-eye pose, direction and immediate mouse rotation; presentation position derives from PlayerView. Depends on GLM. |
 | Input | Mouse orientation, capture/focus state, normalized horizontal velocity, active elapsed time, fresh jump/reset/edit intents, material selection and an edge-triggered interpolation toggle; no direct position or World writes. |
+| Frustum | Six inward OpenGL clip planes, conservative AABB separation and invalid-input retention; no GLM/OpenGL dependency. |
 | Bounds | Finite inclusive geometry bounds, empty/flat handling and checked translations; separate from positive-volume collision rules. |
 | Benchmark | Command parsing, bounded warmup/capture state, stable counters, raw samples and unique CSV/summary export; no graphics dependency. |
 | RenderBenchmark | Fixed overview/away views, swap-return cadence, focus/size interruption checks and run metadata. |
 | BuildInfo.hpp.in | Configure-time build/Git context template; generated header stays inside build/. |
-| Renderer | Cached local mesh bounds, textured chunk draws, staged mesh synchronization, a static line pass for crosshair/outline, depth-state control, outward-face culling and complete GPU resource cleanup. |
+| Renderer | Cached local mesh bounds, per-frame frustum decisions, textured chunk draws, staged mesh synchronization, a static line pass for crosshair/outline, depth-state control, outward-face culling and complete GPU resource cleanup. |
 | MeshEditDemo | Optional development-only F5-F8 key transitions for fixed-scene block/region edits; excluded from normal builds. |
 | Performance | Frame-duration aggregation, report/session statistics and counters for indexed triangles plus line draws/vertices; standard-library only. |
 | Surface | CPU unit-face descriptors for a target chunk, using global World neighbors and explicit missing/out-of-range policies. |
@@ -165,3 +169,9 @@ ChunkMeshData accumulates a tight local Bounds3 from emitted vertices. Empty geo
 voxel_bounds is independent of rendering; voxel_mesh links it publicly. voxel_benchmark links voxel_diagnostics and has no graphics dependency. The game adds RenderBenchmark.cpp and consumes generated/BuildInfo.hpp from a private binary include directory. Its template records CMake configuration-time build type, revision and clean/dirty state when Git is available. It does not identify an arbitrary later executable or automatically refresh on every source edit.
 
 main validates command-line arguments before opening a window. Benchmark mode branches after world/renderer initialization, bypasses the interactive controller and releases the renderer/context through its own shutdown path. Running without options preserves the normal player loop. benchmark-results/ is ignored and contains local measurement artifacts, not required source/runtime assets.
+
+## Visibility decisions and retained ownership
+
+voxel_visibility builds Frustum.cpp, links voxel_bounds publicly and is consumed by the game and frustum_tests. The renderer extracts planes once per frame from its float projection * view, then tests each cached box after the same render-space translation used for drawing. No World query, mesh rebuild or resource release is caused by camera-only rejection.
+
+An enabled, valid separation skips the complete mesh before model setup, binding and material draws. Considered/submitted/culled counters describe nonempty resident mesh records, not all reserved chunks. Invalid inputs retain the mesh. The independent line pass remains active, and disabled mode keeps every resident mesh without plane extraction. This is distinct from back-face and occlusion culling.

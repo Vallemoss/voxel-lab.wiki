@@ -359,3 +359,81 @@ GL identification from the reports: NVIDIA Corporation; NVIDIA GeForce RTX 2060/
 Requested swap 1 runs average near 60 FPS; requested swap 0 runs average about 4,450 FPS. These are return-to-return application cadence measurements in this small static workload, not isolated GPU durations, normal gameplay throughput or a Minecraft comparison. Driver presentation overrides were not independently measured. Similar overview/away throughput does not establish a bottleneck or optimization gain, and one capture per case/setting is insufficient for a reliable ranking.
 
 The CSV now locates the sample containing each maximum; its timing alone does not identify a scheduling, driver, presentation or hardware cause. These shorter controlled runs exclude physics, edits and routes present in older interactive summaries, so their smaller maxima are not evidence that previous spikes were fixed. No frustum culling has been applied: away still sends the world meshes even though its visible image contains only the background and crosshair. Future frustum work must preserve visible geometry and repeat the same protocol before performance conclusions.
+
+### Checkpoint 3.27: conservative frustum culling and same-executable controls
+
+Eight completed version-2 reports cover Release overview/away, frustum on/off and requested swap intervals 1/0. Every window/framebuffer is 960 × 540; the arena, fixed camera cases, two-second warmup target and ten-second sampled target are unchanged. Back-face culling remains enabled in both frustum modes. Every CSV was checked against its summary for row count, duration, mean/FPS/maximum and constant expected geometry/decision counters.
+
+Accepted source: [checkpoint 3.27, c21bb4d](https://github.com/Vallemoss/voxel-lab/tree/c21bb4d2a2921bfe65341b6705d9acfe9c65fe6f). Reports retain source_revision_at_configure=798cb9c62230224d205b794d010420c62fcdb856 and source_tree_at_configure=dirty. This is expected pre-commit implementation context. Before 3.27, four additional 3.26 reruns were separately verified with 798cb9c/clean metadata and retained locally; those are not the runs in this table. The final accepted main call explicitly passes its existing default BenchmarkPlan after these captures to address an editor diagnostic. Settings are unchanged, but the accepted commit link is not a historical executable fingerprint.
+
+| Case | Frustum | Requested swap | FPS | Mean interval | Maximum interval | Samples | Sampled duration | Peak sample (zero-based) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| overview | on | 1 | 60.0 | 16.66839 ms | 16.98240 ms | 600 | 10.001035 s | 176 |
+| overview | off | 1 | 60.0 | 16.66848 ms | 17.01110 ms | 600 | 10.001089 s | 219 |
+| overview | on | 0 | 4486.7 | 0.22288 ms | 1.35110 ms | 44,867 | 10.000006 s | 16,087 |
+| overview | off | 0 | 4498.6 | 0.22229 ms | 1.06910 ms | 44,987 | 10.000173 s | 20,259 |
+| away | on | 1 | 60.0 | 16.66850 ms | 16.90280 ms | 600 | 10.001100 s | 180 |
+| away | off | 1 | 60.0 | 16.66817 ms | 16.91430 ms | 600 | 10.000903 s | 499 |
+| away | on | 0 | 4664.6 | 0.21438 ms | 1.23080 ms | 46,646 | 10.000011 s | 18,420 |
+| away | off | 0 | 4429.4 | 0.22577 ms | 1.33880 ms | 44,294 | 10.000069 s | 39,053 |
+
+| Workload | Blocks / draws / triangles / line vertices | Meshes considered / submitted / culled |
+| --- | --- | --- |
+| overview on/off; away off | 1055 / 13 / 4540 / 4 | 4 / 4 / 0 |
+| away on | 0 / 1 / 0 / 4 | 4 / 0 / 4 |
+
+All samples, not just final frames, match the table. The four meshes remain resident; rejection changes submissions rather than World contents or GPU resource ownership. The unchanged away image is background/crosshair in both modes. Visual correctness is supported by the owner's passed acceptance tests; numeric counters alone do not prove image equivalence.
+
+With requested swap 0, overview reports 4486.7 FPS enabled versus 4498.6 disabled, and away reports 4664.6 enabled versus 4429.4 disabled. Those are observations from one run per combination, not a reliable general gain or regression estimate. Overview avoids no draws while adding classification; away removes twelve indexed draws and all submitted world triangles in this small fixture. Repeat matched trials and larger documented workloads before a throughput ranking or bottleneck conclusion. Requested swap 1 stays near 60 FPS without isolating a resource saving. Driver overrides, GPU duration, utilization and physical display timestamps were not measured.
+
+The maximum's sample index is now available, but its cause remains unknown. Prior long interactive sessions and these short static render-only captures have different scopes and durations, so smaller maxima do not establish that earlier spikes were fixed. Local raw files and checksums are preserved privately; benchmark-results remains Git-ignored.
+
+Raw formatted summaries:
+
+overview / frustum on / requested swap 1:
+
+```text
+Voxel Lab | 60.0 FPS | avg 16.67 ms | max 16.98 ms | blocks 1055 | draws 13 | tris 4540 | line verts 4 | meshes 4/4 | culled 0 | samples 600
+```
+
+overview / frustum off / requested swap 1:
+
+```text
+Voxel Lab | 60.0 FPS | avg 16.67 ms | max 17.01 ms | blocks 1055 | draws 13 | tris 4540 | line verts 4 | meshes 4/4 | culled 0 | samples 600
+```
+
+overview / frustum on / requested swap 0:
+
+```text
+Voxel Lab | 4486.7 FPS | avg 0.22 ms | max 1.35 ms | blocks 1055 | draws 13 | tris 4540 | line verts 4 | meshes 4/4 | culled 0 | samples 44867
+```
+
+overview / frustum off / requested swap 0:
+
+```text
+Voxel Lab | 4498.6 FPS | avg 0.22 ms | max 1.07 ms | blocks 1055 | draws 13 | tris 4540 | line verts 4 | meshes 4/4 | culled 0 | samples 44987
+```
+
+away / frustum on / requested swap 1:
+
+```text
+Voxel Lab | 60.0 FPS | avg 16.67 ms | max 16.90 ms | blocks 0 | draws 1 | tris 0 | line verts 4 | meshes 0/4 | culled 4 | samples 600
+```
+
+away / frustum off / requested swap 1:
+
+```text
+Voxel Lab | 60.0 FPS | avg 16.67 ms | max 16.91 ms | blocks 1055 | draws 13 | tris 4540 | line verts 4 | meshes 4/4 | culled 0 | samples 600
+```
+
+away / frustum on / requested swap 0:
+
+```text
+Voxel Lab | 4664.6 FPS | avg 0.21 ms | max 1.23 ms | blocks 0 | draws 1 | tris 0 | line verts 4 | meshes 0/4 | culled 4 | samples 46646
+```
+
+away / frustum off / requested swap 0:
+
+```text
+Voxel Lab | 4429.4 FPS | avg 0.23 ms | max 1.34 ms | blocks 1055 | draws 13 | tris 4540 | line verts 4 | meshes 4/4 | culled 0 | samples 44294
+```
