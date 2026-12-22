@@ -137,3 +137,10 @@
 - Transactional body/state updates with complete rollback after a late tick fails.
 - Independent gameplay and CPU fixtures, arena surface oracles and regional restoration.
 - Back-face orientation/culling versus hidden-neighbor extraction and submitted geometry counters.
+
+- Authoritative simulation state versus a read-only visual presentation snapshot.
+- Adjacent confirmed tick history, fractional-time weights and the effect of zero/multiple ticks per frame.
+- Conservative envelope validation for visual paths, stale-history rejection and safe fallback.
+- Shared visual-eye rays for camera/selection/edit agreement without float-origin round trips.
+- Independent physical and visual placement guards with exact-contact rules.
+- Presentation delay, immediate mouse orientation and mode-segmented benchmark requirements.

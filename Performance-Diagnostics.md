@@ -29,3 +29,11 @@ Comparable captures require a Release build, source commit, scene, camera route,
 The intact gameplay arena has 1,055 represented blocks and 4,540 submitted triangles, compared with the original fixture's 27/156. It uses the same four resident regions but more mesh geometry. Back-face culling can reduce rasterization/fragment work without changing submitted triangle or draw counters; FPS under a presentation cap does not isolate the saving.
 
 The three recorded 3.24 final frames differ from the intact arena and from each other. Even Release's 1,055 represented-block count accompanies 4,628 triangles, so the block count alone does not establish unchanged geometry. These are contextual runtime observations rather than controlled before/after physics or culling measurements. Raw summaries and missing metadata are retained in Benchmark History.
+
+## Presentation work in checkpoint 3.25
+
+Visual interpolation adds bounded current-body, historical-envelope and rounded-result queries to the measured application cadence. F9 View queries counts only the display sample; the extra view sample performed by a gameplay click is outside that counter. Physics queries, ray traversal and mesh work remain separate. A per-query budget does not impose a frame-wide total lookup limit.
+
+F10 OFF still records adjacent physics ticks and validates the current view, so it does not restore the complete 3.24 code path. ON normally adds a one-tick delayed positional blend; unsafe history uses a current-pose fallback. This changes presentation and CPU work without adding mesh draws or changing physical integration. Smoothness, application cadence, latency and GPU throughput require separate observations.
+
+The 3.25 captures were reported with maximized windows and VSync ON. Interpolation was enabled with momentary OFF checks; their placement/duration within each capture was not recorded. These session summaries are therefore not an isolated ON-versus-OFF comparison. Their final 1,024/4,352 block/triangle counts also differ from the intact 1,055/4,540 arena reference. Full details remain in Benchmark History.

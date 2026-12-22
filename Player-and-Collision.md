@@ -1,8 +1,8 @@
 # Player and Collision
 
-Checkpoint 3.24 adds fixed-tick gravity, known-solid ground contact, fresh-press jumping and horizontal walking to the existing swept collision/body-safe editing controller. Thirteen independent CPU tests and interactive acceptance checks passed. Visual interpolation, automatic stepping, slopes and grounded animation remain separate work.
+Checkpoint 3.25 adds a safe visual presentation layer over the existing fixed-tick body controller. Camera, selection and gameplay editing share the interpolated eye, with independent physical/visual placement guards. Fourteen independent CPU tests and interactive acceptance checks passed. Gravity, grounded contact and jumping retain their rules; automatic stepping, slopes and character animation remain separate work.
 
-Source baseline: [1c2ff90](https://github.com/Vallemoss/voxel-lab/tree/1c2ff9034855a2d9c2e4a3e7005823a358b3187f). CPU modules: [Collision.cpp](https://github.com/Vallemoss/voxel-lab/blob/1c2ff9034855a2d9c2e4a3e7005823a358b3187f/src/Collision.cpp), [PlayerBody.cpp](https://github.com/Vallemoss/voxel-lab/blob/1c2ff9034855a2d9c2e4a3e7005823a358b3187f/src/PlayerBody.cpp), [PlayerMovement.cpp](https://github.com/Vallemoss/voxel-lab/blob/1c2ff9034855a2d9c2e4a3e7005823a358b3187f/src/PlayerMovement.cpp), [PlayerPhysics.cpp](https://github.com/Vallemoss/voxel-lab/blob/1c2ff9034855a2d9c2e4a3e7005823a358b3187f/src/PlayerPhysics.cpp) and [BlockEditing.cpp](https://github.com/Vallemoss/voxel-lab/blob/1c2ff9034855a2d9c2e4a3e7005823a358b3187f/src/BlockEditing.cpp).
+Source baseline: [ade91ef](https://github.com/Vallemoss/voxel-lab/tree/ade91ef00685b5544af55d30a856ddb8436f7708). Main CPU modules: [PlayerMovement.cpp](https://github.com/Vallemoss/voxel-lab/blob/ade91ef00685b5544af55d30a856ddb8436f7708/src/PlayerMovement.cpp), [PlayerPhysics.cpp](https://github.com/Vallemoss/voxel-lab/blob/ade91ef00685b5544af55d30a856ddb8436f7708/src/PlayerPhysics.cpp), [PlayerView.cpp](https://github.com/Vallemoss/voxel-lab/blob/ade91ef00685b5544af55d30a856ddb8436f7708/src/PlayerView.cpp) and [BlockEditing.cpp](https://github.com/Vallemoss/voxel-lab/blob/ade91ef00685b5544af55d30a856ddb8436f7708/src/BlockEditing.cpp).
 
 ## Player body
 
@@ -10,7 +10,7 @@ PlayerBody stores a global bottom-center feet position, width 0.6, height 1.8 an
 
 playerBounds computes feet minus/plus half-width on X/Z, feet Y at the bottom and feet Y plus height at the top. playerEyePosition adds eyeHeight to feet Y. setPlayerEyePosition validates a candidate body before replacing the original. Dimensions must be finite and positive, with 0 < eyeHeight < height; computed bounds/eyes must remain representable. Failure leaves output/body unchanged.
 
-For feet (1,0.5,1), the bounds are (0.7,0.5,0.7) to (1.3,2.3,1.3), and the eyes are at (1,2.12,1). The game's camera uses render coordinates: SceneSpace converts an eye point to global coordinates before deriving feet. For this fixture, render eyes (6,5,8) become global (6,13,8), yielding feet Y=11.38. main now owns this body as the authoritative position. The camera eye is derived from it after movement; selection and editing use the global double eye directly.
+For feet (1,0.5,1), the bounds are (0.7,0.5,0.7) to (1.3,2.3,1.3), and the eyes are at (1,2.12,1). The game's camera uses render coordinates: SceneSpace converts an eye point to global coordinates before deriving feet. For this fixture, render eyes (6,5,8) become global (6,13,8), yielding feet Y=11.38. main now owns this body as the authoritative position. The authoritative body drives physics; PlayerView derives the visual eye used by the camera, selection and gameplay editing. Both physical and visual eye calculations remain global double precision before camera conversion.
 
 ## AABB contract
 
@@ -69,7 +69,7 @@ Input generates normalized horizontal velocity from yaw and separate fresh jump 
 
 tryPlacePlayerAtEye validates the proposed full body and commits only after queryWorldBox returns Clear. Startup and R use this operation for the initial eye pose. R preserves World edits and refuses an obstructed or unknown destination without changing the player/camera pose; the reset frame does not also move or edit. A successful reset clears physics velocity/time/pending jump; a refusal retains velocity and pose while dropping partial time/pending jump.
 
-Runtime applyPlayerBlockEdit requires valid body geometry, derives the ray from its global eye and rejects placement with positive-volume body overlap as PlayerOverlap. Exact contact is allowed. No-action and ordinary refusals leave World and pending mesh work unchanged. The generic point-guarded applyBlockEdit remains a separate tools/test API. Runtime movement establishes a known-free body before editing; the placement wrapper itself validates body geometry rather than resolving World occupancy.
+The physical-eye applyPlayerBlockEdit validates body geometry and protects its AABB; it remains available alongside the point-guarded tools API. Runtime applyPlayerViewEdit instead samples a validated visual eye, queries a fresh target and protects both physical and visual volumes. PlayerOverlap reports physical penetration, ViewOverlap reports displayed-body penetration, and InvalidPlayerView reports an unavailable sample. Exact contact remains allowed. No-action and ordinary refusals preserve World and pending mesh work.
 
 The optional development demo can replace/remove geometry independently of the body. If this invalidates the current volume, main attempts the safe initial pose. If recovery is unavailable, the game follows controlled cleanup and returns failure rather than enabling noclip. Movement alone does not dirty meshes or allocate regions.
 
@@ -95,7 +95,7 @@ RegionMissing is a movement barrier but gives grounded=false/support=Unknown and
 
 A jump press waits only until the next tick and is then consumed. It succeeds with known support or is discarded in the air. Holding Space does not repeat after landing; there is no double jump, coyote time or landing buffer. The controller resolves axes in the existing X/Y/Z order and retains that prototype's corner/edge bias. No slopes, auto-step, crouching or moving platforms are implemented.
 
-On inactivity, partial time and pending jump input are cleared while vertical velocity is preserved. Resume does not simulate time spent out of focus. Gravity remains active with a free cursor in a focused, non-minimized window. The camera displays the latest confirmed body eye; rendering interpolation remains planned.
+On inactivity, partial time and pending jump input are cleared while vertical velocity is preserved. Resume does not simulate time spent out of focus. Gravity remains active with a free cursor in a focused, non-minimized window. Pause also invalidates visual history, and the resumed camera uses the safe current pose until a new tick pair exists. Positional interpolation is now active; mouse orientation remains immediate.
 
 ## Physics and arena validation
 
@@ -104,3 +104,35 @@ physics_data covers falling, 1,000 stable resting ticks, jump height, fresh/air 
 player_scene_data verifies 1,055 blocks, four regions, 2,270 faces and 4,540 triangles, compares surfaces against an independent neighborhood count, checks initial spawn landing, restores a missing arena region without losing foreign edits and retains the original 27-block CPU fixture. Both tests retain assertions in Release and have 30-second CTest timeouts.
 
 F9 now reports grounded, vy, support, tick count and discarded time alongside the previous selection/framebuffer fields. Its applied displacement and blocked flags aggregate this frame's ticks; cell queries cover physics validation, support/snap and controller movement, excluding selection, editing and meshing. They do not measure CPU duration or total frame queries.
+
+## Adjacent tick history
+
+PlayerPhysicsState now includes PlayerTickHistory with previous/current PlayerBody snapshots and a valid flag. Each successful tick records its starting body and confirmed ending body inside the transactional state copy. Frames with several ticks retain only the last adjacent pair; frames with none retain the endpoints and advance fractional time. A failed later tick rolls history back together with the body and physics state.
+
+PlayerView samples alpha=accumulator/PlayerPhysicsTick and lerps feet between those endpoints; it never assigns the result back to the physical player or alters physics time. Dimensions must match, the recorded current pose must match the authoritative body, and the pose distance must fit a bounded single-tick displacement derived from the configured speed limits and ground snap. An absent/stale history selects the current pose instead of interpolating a teleport.
+
+## Safe view sampling
+
+samplePlayerView first validates the current body/eye, timing and known-free current volume. Failure returns InvalidBody, InvalidTiming or CurrentUnavailable. A valid current pose can then be used directly or as a fallback. With matching history, the axis-aligned union of previous/current boxes must be known Air; that conservative envelope contains every straight interpolated pose of the same box. A solid, missing cell or exhausted envelope budget rejects the historical path. The actual rounded interpolated body is checked again before presentation.
+
+| PlayerViewMode | Returned pose |
+| --- | --- |
+| Disabled | Current physical pose; F10 interpolation is off. |
+| HistoryReset | Current pose; no usable history. |
+| HistoryMismatch | Current pose; endpoints, dimensions or distance do not match the tick contract. |
+| BlockedHistory | Current pose; the conservative historical path/result was not confirmed free. |
+| Interpolated | Validated previous/current blend using fractional tick time. |
+
+Ready describes validity of the returned pose, not necessarily validity of the old path. A Ready fallback can carry a solid/unknown safety witness from its rejected envelope. Fallback alpha=1 denotes the displayed current pose. Current-volume failure is never hidden behind a fabricated camera. Queries are read-only and bounded individually; the accumulated view lookup count is separate from physics and ray work.
+
+## Camera, picking and edits
+
+The visual eye is a global double vector shared by camera conversion and CPU rays. Current yaw/pitch defines direction; orientation is not interpolated. Presentation has a nominal one-tick delay (about 8.33 ms at 120 Hz), separate from other system latency. F10 provides a presentation comparison, not a change to simulation or an FPS optimization claim.
+
+main freezes a visual snapshot before a click. The fresh gameplay editing sample derives the same eye because the current single-threaded loop performs no intervening World write. After mutation/mesh synchronization, selection is refreshed from the frozen eye without resampling the camera. Placement checks both body boxes so a new cube cannot enclose the delayed visual body while missing the advanced physical body. Later frames recheck history against updated World data.
+
+## View validation
+
+view_data verifies last-adjacent snapshots, zero/multiple ticks, interpolation weights, disabled mode, reset/pause/mismatched history, invalid timing/body, solid/unknown envelopes, query budgets and World purity. A corner test has free endpoint boxes but a penetrating naive midpoint; the returned current-pose fallback stays free. Another test makes visual and physical rays hit different blocks and verifies the visual target is edited, while the original physical target remains.
+
+Placement tests separately cover physical-only overlap, visual-only overlap, allowed exact contact, invalid view and no action. Sampling across 144 frame intervals leaves physics evolution unchanged, and a late-tick failure retains committed history. Assertions remain active in Release; view_data has a 30-second CTest timeout. The existing thirteen CPU cases remain independent and unchanged.

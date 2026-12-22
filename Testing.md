@@ -2,7 +2,7 @@
 
 ## DATA TESTS
 
-CTest runs thirteen independent executables from the selected build directory. Add -V to see their output on success:
+CTest runs fourteen independent executables from the selected build directory. Add -V to see their output on success:
 
 ```powershell
 ctest --test-dir build/debug -V --no-tests=error
@@ -26,6 +26,7 @@ Movement tests passed; swept paths, contact, sliding, unknown data, budgets and 
 Player editing tests passed; body-required origin, shoulder protection, allowed contact and no mutation on refusal
 Physics tests passed; fixed ticks, gravity, solid-only support, jump edges, ceiling, pause and rollback
 Player scene tests passed; 1055 blocks; 2270 faces; 4540 triangles; 12 indexed draws; four regions; independent original fixture
+View tests passed; adjacent ticks, alpha, safe fallback, visual rays, dual placement guards and unchanged physics
 ```
 
 world_data checks empty collections, known Air versus RegionMissing, read/write operations without implicit allocation, duplicate region requests without data loss, border routing on every axis, distinct region keys, neighbor availability, the region limit, removal/recreation, int extremes and repeatable fixture initialization. Writes to present cells outside the displayed fixture now participate in the world-wide occupied-cell count.
@@ -50,6 +51,8 @@ movement_data tests six-direction swept contact, nearest obstacles, unknown boun
 
 physics_data checks gravity, stable rest, jumps, ceilings, support changes, unknown barriers, fixed-tick equivalence under constant intent, pause/clamp and late-tick rollback. player_scene_data checks arena geometry against a separate face-count oracle, regional restore behavior, spawn landing and the independent original fixture. Both enforce active assertions and a 30-second CTest timeout.
 
+view_data covers adjacent/zero/multiple ticks, alpha, disabled/reset/mismatched history, blocked and unknown envelopes, rounded-result safety, view-ray targeting, both placement guards, exact contact, sampling purity and committed-history rollback. Assertions stay active in Release and CTest applies a 30-second safety timeout.
+
 These tests do not open a window or depend on GLFW, GLAD, GLM, stb_image or runtime assets. Build before testing after source changes. CTest treats nonzero process status as failure; --no-tests=error also rejects an empty test run.
 
 For a configuration that needs only world data, diagnostics, CPU surfaces and CPU meshes:
@@ -60,15 +63,15 @@ cmake --build build/data-only --parallel 2
 ctest --test-dir build/data-only --output-on-failure --no-tests=error
 ```
 
-This mode skips graphics-package discovery and game targets. It builds voxel_world, voxel_diagnostics, voxel_surface and voxel_mesh plus all thirteen test executables, with no voxel.exe or graphics dependencies.
+This mode skips graphics-package discovery and game targets. It builds voxel_world, voxel_diagnostics, voxel_surface and voxel_mesh plus all fourteen test executables, with no voxel.exe or graphics dependencies.
 
 ## CURRENT MILESTONE CHECKS
 
-Checkpoint 3.24 acceptance checks passed: fixed-tick gravity, known-ground support, fresh-press jumping, horizontal walking, arena construction and back-face culling, alongside editing, selection, mesh and lifecycle regressions. The 27-block original fixture remains in existing CPU tests; the interactive game uses the 1,055-block arena.
+Checkpoint 3.25 acceptance checks passed: visual interpolation, camera/ray agreement, physical/visual placement protection, reset/pause history handling and the F10 comparison control, alongside all prior physics, arena, editing, mesh and lifecycle checks.
 
 | Test | Expected result |
 | --- | --- |
-| Build/test Debug, Release, data-only and mesh-demo. | All thirteen data cases pass with assertions active. |
+| Build/test Debug, Release, data-only and mesh-demo. | All fourteen data cases pass with assertions active. |
 | Player bounds and eye conversion. | Width 0.6, height 1.8 and eye height 1.62 produce the documented global limits; failed calculations preserve outputs. |
 | Contact and small penetrations. | Contact is separated; positive-volume overlap is detected, including adjacent representable values near half-cell faces. |
 | Occupancy availability and budgets. | Only Clear proves known Air; missing/invalid/out-of-domain/over-budget results never imply free space or create regions. |
@@ -95,7 +98,7 @@ Checkpoint 3.24 acceptance checks passed: fixed-tick gravity, known-ground suppo
 | Move/look without edits. | No new dirty notifications or mesh uploads from selection alone. |
 | Close normally and reopen. | Exit 0; player arena restored because edits are not saved yet. |
 
-Check `$LASTEXITCODE` after each process. Counts after arbitrary construction can differ from the initial fixture: exposed faces, material ranges and fully hidden blocks affect the submitted geometry. Runtime placement protects the full body. Walking, gravity and jumps are active; visual interpolation, automatic steps and slopes remain unimplemented.
+Check `$LASTEXITCODE` after each process. Counts after arbitrary construction can differ from the initial fixture: exposed faces, material ranges and fully hidden blocks affect the submitted geometry. Runtime placement protects the full body. Walking, gravity and jumps are active; visual interpolation is active, while automatic steps and slopes remain unimplemented.
 
 ## Gravity, support and timing acceptance
 
@@ -115,3 +118,21 @@ Check `$LASTEXITCODE` after each process. Counts after arbitrary construction ca
 | Apply F7/F8 in mesh-demo. | Regional restoration preserves foreign edits; full reset restores the 1,055-block arena. |
 
 The independent CPU physics test also compares 30/60/144 partitions of one second with constant input, and verifies complete body/state rollback after a late tick exhausts its cell budget. These checks do not replace interactive focus/keyboard tests or establish a rendering benchmark.
+
+## Interpolation acceptance
+
+| Test | Expected result |
+| --- | --- |
+| F10 press, hold, release/repress. | One mode change per fresh press; no repeated toggling while held. |
+| Hold F10 during focus resume. | Held key is absorbed; no unintended toggle. |
+| Move with interpolation ON/OFF. | Physical walking, jumps and collision remain the same; only positional presentation changes. |
+| Move in render frames without a physics tick. | Physical pose remains fixed while fractional-time interpolation may advance the view. |
+| Turn the mouse while stationary. | Orientation remains immediate in both modes. |
+| Aim near a block boundary while moving. | Outline and click use the same visual-eye ray and select the displayed target. |
+| Break a selected block during movement. | Fresh visual target is removed; camera origin stays fixed within the frame and selection refreshes against new geometry. |
+| Place over physical/displayed volume. | PlayerOverlap or ViewOverlap with no ordinary World/queue mutation; exact contact is allowed. |
+| Approach a corner or change neighboring geometry. | Unsafe visual history falls back to the known-free current pose; no camera penetration. |
+| Reset, pause/resume or use demo region edits. | Old history is invalidated; no interpolation across a teleport or obsolete region state. |
+| Unchanged arena with either F10 mode. | 1,055 represented blocks, 4,540 triangles and 12 indexed world calls; crosshair/outline line counts follow selection. |
+
+F9 distinguishes physical/visual feet, alpha, mode and view-query count. A Ready fallback with alpha=1 is normal. Controlled ON/OFF captures require separate sessions with the mode and workload recorded; average FPS alone does not establish visual smoothness.

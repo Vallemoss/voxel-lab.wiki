@@ -36,6 +36,8 @@ voxel-lab/
     PlayerMovement.cpp
     PlayerPhysics.hpp
     PlayerPhysics.cpp
+    PlayerView.hpp
+    PlayerView.cpp
     PlayerTestScene.hpp
     PlayerTestScene.cpp
     Chunk.hpp
@@ -74,6 +76,7 @@ voxel-lab/
     player_editing_tests.cpp
     physics_tests.cpp
     player_scene_tests.cpp
+    view_tests.cpp
   assets/textures/blocks/
   external/glad/
   external/stb/
@@ -91,18 +94,19 @@ voxel-lab/
 | Coordinates | Integer grid positions and signed block/chunk/region address conversion. |
 | SceneSpace | Inverse position translations between global World data and the fixture rendering frame; standard-library only. |
 | Raycast | Bounded read-only centered-cell traversal, hit/availability/limit results, entry normals and English diagnostic formatting. |
-| BlockEditing | Fresh body-eye rays, full-body placement protection, checked neighbors, mutation validation and typed results; standard-library/world data only. |
+| BlockEditing | Fresh visual-eye gameplay rays, physical/visual placement guards and tracked mutations; physical-eye/point APIs retained for tools and existing tests. |
 | Collision | Finite AABBs, strict overlap, bounded occupancy queries and nearest-contact one-axis sweeps; no graphics dependency. |
 | PlayerBody | Authoritative global double-precision feet, body dimensions and validated feet/eye/bounds conversion. |
 | PlayerMovement | Bounded transactional displacement, swept paths, axis sliding and whole-body spawn/reset validation. |
-| PlayerPhysics | Fixed-tick gravity/jump integration, solid-only support, bounded ground snap, temporal limits and body/state rollback. |
+| PlayerPhysics | Fixed-tick gravity/jumping, support/snap and transactional body/state updates, including two adjacent confirmed tick snapshots. |
+| PlayerView | Read-only visual interpolation, bounded envelope validation, safe current-pose fallback and a shared global double eye. No graphics dependency. |
 | PlayerTestScene | Deterministic 32 × 32 gameplay arena, explicit restoration of absent arena regions and tracked whole-arena reset. |
 | Chunk | Fixed cell storage with checked local block access and occupied-cell counts. |
 | Region | Positioned chunk grouping; resolves global block coordinates within that region. |
 | World | Owned region collection, explicit allocation/removal, global queries, mutation notifications, tracked clear/reset and world-wide occupied-cell counts. |
 | WorldChanges | Deduplicated changed-chunk keys; block-face and region-face invalidation rules, independent of graphics. |
-| Camera | Render-space eye pose, direction and rotation; position derives from the player body. Depends on GLM. |
-| Input | Mouse orientation, capture/focus state, normalized horizontal velocity, active elapsed time, fresh jump/reset/edit intents and material selection; no direct position or World writes. |
+| Camera | Render-space visual-eye pose, direction and immediate mouse rotation; presentation position derives from PlayerView. Depends on GLM. |
+| Input | Mouse orientation, capture/focus state, normalized horizontal velocity, active elapsed time, fresh jump/reset/edit intents, material selection and an edge-triggered interpolation toggle; no direct position or World writes. |
 | Renderer | Textured chunk draws, staged mesh synchronization, a static line pass for crosshair/outline, depth-state control, outward-face culling and complete GPU resource cleanup. |
 | MeshEditDemo | Optional development-only F5-F8 key transitions for fixed-scene block/region edits; excluded from normal builds. |
 | Performance | Frame-duration aggregation, report/session statistics and counters for indexed triangles plus line draws/vertices; standard-library only. |
@@ -121,6 +125,7 @@ voxel-lab/
 | tests/player_editing_tests.cpp | Required body-eye origin, body overlap despite an exterior eye, allowed exact contact, fresh break targets and mutation-free refusals. |
 | tests/physics_tests.cpp | Gravity/rest, jump/ceiling rules, known support versus unknown barriers, time partitions, pause/clamp and late-tick rollback. |
 | tests/player_scene_tests.cpp | Arena geometry and independent face counts, spawn landing, regional restoration and preservation of the original CPU fixture. |
+| tests/view_tests.cpp | Adjacent/zero/multiple ticks, alpha, safe history fallback, visual targeting, dual placement guards, sampling purity and history rollback. |
 
 Only runtime assets are included in the public tree. Editable art masters remain locally under art/textures/blocks/, which is ignored by Git and backed up separately. They are not required to build or run the program.
 
@@ -128,8 +133,14 @@ Headers declare interfaces and shared types. Each implementation is compiled sep
 
 ## Runtime ownership and update order
 
-Input requests horizontal velocity and fresh jump/reset/edit actions without moving CameraState::position. main owns PlayerBody and PlayerPhysicsState. After optional demo edits and reset validation, advancePlayerPhysics accumulates active elapsed time, runs bounded fixed ticks and commits body/state together. The camera then receives the body eye; player editing, mesh synchronization, fresh selection and rendering follow. A reset frame does not also move or edit. Inactive windows clear partial physics time and pending jump input while retaining vertical momentum.
+Input requests horizontal velocity, fresh jump/reset/edit actions and F10 mode changes without moving CameraState::position. main owns the authoritative PlayerBody and PlayerPhysicsState. After demo edits/reset validation, physics commits body/state and the last adjacent tick pair. PlayerView samples a safe visual pose; the camera receives its eye. Gameplay editing uses the same visual origin, then dirty meshes and selection are refreshed before drawing. The visual snapshot is frozen for the frame, including after a block edit. Mouse yaw/pitch remain immediate.
 
-World storage and mesh invalidation remain unchanged. Collision queries do not write World or allocate regions. The generic point-guarded applyBlockEdit remains available for tools and its existing tests; runtime editing uses applyPlayerBlockEdit and requires a valid body.
+World storage and mesh invalidation remain unchanged. Collision queries do not write World or allocate regions. The generic point-guarded applyBlockEdit remains available for tools and its existing tests; runtime editing uses applyPlayerViewEdit and requires valid physical and visual body volumes. The physical-eye applyPlayerBlockEdit remains available as a separate API.
 
 The physics module has no graphics dependency. Each tick uses PlayerMovement for swept displacement instead of directly changing feet through unvalidated integration. The arena initializer is separate from initializeTestWorld, which retains the 27-block fixture used by existing CPU tests. Stored chunks containing Air do not produce geometry simply because storage exists.
+
+## Simulation and presentation boundaries
+
+PlayerTickHistory captures before/after each confirmed tick inside the transactional physics copy. Multiple ticks keep only the final adjacent pair; zero-tick frames retain those endpoints while fractional time advances. Presentation never writes its interpolated feet back to the physical body or changes the simulation clock.
+
+The single-threaded frame performs no World writes between its initial visual sample and the fresh editing sample, so both derive the same eye. After an edit, the existing frame snapshot remains the camera/ray origin while selection is recomputed against updated data. Later frames validate history against the current World. Pause/reset, mode changes and external demo notifications invalidate old paths. Concurrent World mutation would require an explicit snapshot/version policy before relaxing this ordering.

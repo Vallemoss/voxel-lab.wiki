@@ -90,7 +90,7 @@ The batch is synchronous and single-threaded. Old/new GPU resources temporarily 
 
 ## CAMERA-RAY BLOCK SELECTION
 
-castBlockRay queries World without changing block data, creating regions or rebuilding meshes. It traverses the centered unit-cell grid in ray order using incremental boundary distances. The runtime origin comes directly from the global double-precision player eye; the finite nonzero direction is normalized, so distance and reach use world units. Grass and Dirt are the supported full-cube targets.
+castBlockRay queries World without changing block data, creating regions or rebuilding meshes. It traverses the centered unit-cell grid in ray order using incremental boundary distances. The runtime origin comes from the sampled global double-precision visual eye shared with the camera and gameplay editor; the finite nonzero direction is normalized, so distance and reach use world units. Grass and Dirt are the supported full-cube targets.
 
 BlockSelectionReach is 6.0. The endpoint is inclusive, and distance is to the entry surface. Cells are centered at integer coordinates: ordinary ownership uses floor(coordinate+0.5), with the forward-side initial cell chosen at an exact moving-axis boundary. A zero direction component does not advance on that axis. Exactly equal computed crossing distances advance together; cells touched only at an edge/point are skipped, and a tied entry normal uses X, then Y, then Z priority. Near ties are not merged with an arbitrary epsilon.
 
@@ -100,7 +100,7 @@ A solid initial cell returns Hit at distance 0, normal (0,0,0) and startedInBloc
 
 SceneSpace shares inverse translations between World positions and the centered fixture frame. The data origin moved to (-2,8,-2) to provide known Air below the platform without adding regions or changing its rendered placement. A point below the known region boundary, around render Y=-8.5, can still produce RegionMissing; a target beyond six units can still produce NoHit. This finite fixture is not streaming or an infinite empty world.
 
-The query runs after notified edits and mesh synchronization, before drawing. The title appends the current result at its existing report cadence. F9 prints it on a press transition, alongside framebuffer dimensions, player feet and the latest movement result. Merely looking at blocks does not enqueue changes. BlockEditing separately casts a fresh ray when an edit is requested. The visual query runs after that mutation and synchronization, so it highlights the state that will actually be drawn.
+The query runs after notified edits and mesh synchronization, before drawing. The title appends the current result at its existing report cadence. F9 prints it on a press transition, alongside framebuffer dimensions, physical/visual feet, the movement result, alpha and view mode. Merely looking at blocks does not enqueue changes. BlockEditing separately casts a fresh ray when an edit is requested. The visual query runs after that mutation and synchronization, so it highlights the state that will actually be drawn.
 
 ### Crosshair, outline and depth
 
@@ -115,7 +115,7 @@ The outline uses the exact unit cube translated to the selected global block thr
 
 draws includes both indexed triangle calls and line calls. tris counts only triangle indices divided by three. line verts counts only vertices submitted as lines. Therefore 13 draws does not universally imply NoHit: the inside-block rule can retain Hit while drawing only the crosshair. Demo edits can change the world submission counts; add one crosshair draw and an outline draw only when its exterior-hit condition is satisfied.
 
-Player movement does not change cached world geometry. CameraState holds a float render-space eye derived from the authoritative double body position; picking/editing use the global body eye without a float round trip. A floating origin for very distant rendering is not implemented.
+Player movement and visual sampling do not change cached world geometry. CameraState holds a float render-space eye converted from PlayerView's global double eye. Picking and gameplay editing use the same double origin without a float round trip; yaw/pitch use current mouse input. A floating origin for very distant rendering remains unimplemented.
 
 ## Current arena and outward faces
 
@@ -129,4 +129,11 @@ With 20-byte vertices and four-byte indices, vertex/index content totals 236,080
 
 initializeRenderer enables GL_CULL_FACE, selects GL_BACK and specifies GL_CCW. Existing triangles wind counterclockwise when viewed from outside. The former inside view displayed the backs of these same surfaces, not a second interior mesh. CPU face extraction already omits opaque neighbor contacts; back-face culling separately avoids rasterizing rear-facing triangles. Vertex processing and submitted index/draw counters are not automatically reduced. Crosshair/outline GL_LINES remain unaffected. A future two-sided material needs an explicit rendering policy.
 
-The rendered camera uses the latest confirmed physics eye; visual interpolation is not implemented. Above 120 rendered frames per second, some frames can share the same physical pose. Ray selection uses that same current body eye. A new larger arena changes the workload, so before/after FPS captures cannot isolate culling or physics cost unless scene and measurement conditions match.
+The rendered camera now uses a safe interpolation of the last adjacent confirmed physics poses, with current-pose fallback when history is absent, mismatched or obstructed. The fraction is accumulator/tick and the nominal presentation timeline is delayed by one 120 Hz tick (about 8.33 ms), in addition to other system latency. Mouse orientation is not interpolated. F10 disables the positional blend while retaining current-view validation and tick-history capture.
+## One visual origin per frame
+
+main constructs one PlayerView after physics and keeps it for camera conversion, refreshed selection and drawing. Gameplay editing derives a matching fresh view/ray before writing. There are no intervening World mutations in the current single-threaded ordering. After a successful edit and mesh synchronization, the final selection queries updated blocks from the frozen visual eye; the camera is not resampled midway through that frame.
+
+Because a linear blend can cut a corner between the physical controller's XYZ segments, the body-box envelope and the rounded visual body are checked before display. An unsafe history path falls back to the known-free current pose. This conservative check may cause a small snap near some corners instead of allowing the camera into geometry. New placement also protects the visual volume, preventing a cube from enclosing the delayed camera even when it misses the current physical body.
+
+Interpolation adds no world meshes or draw calls. The intact arena remains 1,055 represented blocks and 4,540 triangles; selection can still add an outline line draw. Changes in frame cadence, visual smoothness and GPU throughput are separate observations.

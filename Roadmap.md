@@ -59,7 +59,9 @@ Checked features have been implemented and tested. Unchecked items are planned w
 - [x] Protect block placement against body overlap and validate player/camera reset destinations.
 - [x] Add fixed-tick gravity, known-solid ground contact and fresh-press jumping.
 - [x] Expand the gameplay test arena while preserving the original CPU fixture.
-- [ ] Add visual interpolation between confirmed physics ticks.
+- [x] Add safe visual interpolation between confirmed physics ticks.
+- [x] Align camera, selection and gameplay editing with shared visual-eye rays.
+- [x] Protect placement against both physical and displayed bodies; add F10 comparison and view diagnostics.
 - [x] Add normalized horizontal walking independent of view pitch.
 - [ ] Develop explicit step/slope behavior and advanced grounded locomotion.
 - [ ] Add an inventory and item previews.
@@ -103,6 +105,6 @@ Checked features have been implemented and tested. Unchecked items are planned w
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Checkpoint 3.24 completes the first gravity/ground/jump controller, a larger test arena and back-face culling. The next planned milestone evaluates visual interpolation between fixed ticks and its relationship to camera/picking consistency. Advanced locomotion, automatic stepping, slopes, coyote time and landing buffers require explicit contracts and separate tests.
+Checkpoint 3.25 completes safe visual interpolation and camera/picking consistency. The next planned work establishes repeatable performance workloads and explicit chunk-visibility bounds before adding frustum-based visibility decisions. Advanced locomotion, automatic stepping, slopes, coyote time and landing buffers remain separate contracts with their own tests.
 
 Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, frustum/occlusion culling, lighting and background/budgeted rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube. The compact statistics panel remains planned for the bottom-right corner.

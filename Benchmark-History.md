@@ -276,3 +276,41 @@ The final counters differ from the intact arena: Debug has 1,077/4,660 represent
 All final frames have 13 draws and four line vertices: the crosshair was submitted without an outline in the last sampled frame. This does not describe outline use throughout each session. Back-face culling changes rasterization work rather than these submission counters. The larger arena, differing final geometry and unrecorded movement/edit routes prevent attributing timing differences solely to gravity, collision or culling, or ranking Debug against Release.
 
 Rounded means remain near 60 FPS, while maxima reach 118.04, 103.82 and 69.62 ms. Final sample totals do not locate the maxima or explain them; the demo also has a longer interval below 3,000 samples. Physics accepts limited active time, but cadence statistics remain uncapped. A maximum cadence interval cannot reconstruct the simulation's discarded-time field because the timing scopes differ. An unchanged arena baseline and a separate documented edit/movement workload remain necessary for controlled comparisons.
+
+### Checkpoint 3.25: safe visual interpolation and matching view rays
+
+All three captures used maximized windows and VSync ON, as reported. Interpolation was enabled with momentary OFF tests; the placement and duration of those checks within each capture were not recorded. The third profile was confirmed as mesh-demo after initially being labeled mesh-data. Actual framebuffer dimensions, warm-up, camera route, edit sequence and peak sample indices were not supplied. Driver presentation behavior was not measured independently.
+
+Source baseline: [checkpoint 3.25, ade91ef](https://github.com/Vallemoss/voxel-lab/tree/ade91ef00685b5544af55d30a856ddb8436f7708). This associates the accepted source snapshot with committed files, not a fingerprint of the historical executables. The intact arena remains 1,055 represented blocks and 4,540 submitted triangles.
+
+Debug:
+
+```text
+Voxel Lab | 60.0 FPS | avg 16.68 ms | max 90.18 ms | blocks 1024 | draws 13 | tris 4352 | line verts 4 | samples 2488
+```
+
+Release:
+
+```text
+Voxel Lab | 60.1 FPS | avg 16.64 ms | max 88.19 ms | blocks 1024 | draws 13 | tris 4352 | line verts 4 | samples 2202
+```
+
+mesh-demo:
+
+```text
+Voxel Lab | 60.1 FPS | avg 16.64 ms | max 75.79 ms | blocks 1024 | draws 14 | tris 4352 | line verts 28 | samples 2055
+```
+
+| Profile | FPS | Mean interval | Maximum interval | Samples | Last draws / line vertices | Estimated sampled active time |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Debug | 60.0 | 16.68 ms | 90.18 ms | 2,488 | 13 / 4 | 41.50 s |
+| Release | 60.1 | 16.64 ms | 88.19 ms | 2,202 | 13 / 4 | 36.64 s |
+| mesh-demo | 60.1 | 16.64 ms | 75.79 ms | 2,055 | 14 / 28 | 34.20 s |
+
+Estimated active times multiply sample count by the rounded mean; they are not measured wall-session durations. The current mesh-demo cache selects Debug with development controls enabled, supplying configuration context without independently proving the historical executable configuration.
+
+Each final frame has 1,024 represented blocks and 4,352 triangles, differing from the intact arena's 1,055/4,540. The totals are compatible with a complete 32 × 32 single-layer floor, but the arrangement/materials were not explicitly confirmed. Equal totals do not establish identical geometry, camera routes, edit histories or whole-session workloads. These captures are not labeled untouched-arena measurements.
+
+Debug and Release end with 13 draws/four line vertices, indicating only the crosshair in their last sampled frame. Demo ends with 14/28, also submitting an exterior outline. These counters describe final frames rather than outline use throughout the sessions. Neither the difference nor the similar geometry totals isolate interpolation cost.
+
+The rounded averages remain near the requested synchronized cadence, while maxima reach 90.18, 88.19 and 75.79 ms. Aggregate summaries do not identify a peak's location or cause, prove uniform frame pacing, quantify visual smoothness or establish a throughput ranking. No capture exceeds 3,000 samples, and all retain longer individual intervals. Without mode segmentation, these observations do not establish an ON-only baseline or an ON/OFF comparison. Controlled captures require separate stable-mode sessions, matching geometry/routes and actual framebuffer dimensions; the presentation layer's additional queries and nominal one-tick delay have distinct measurement scopes.
