@@ -166,3 +166,9 @@
 - Bounded synthetic construction, deterministic reset and preserved invalid-input behavior.
 - Expected fixture contracts versus actual cache totals, with pre-capture consistency checks.
 - Matched workload comparisons, controlled defaults and the limits of aggregate render cadence.
+
+- Asynchronous query ownership, delayed result association and bounded reusable slots.
+- RAII destruction before context teardown and disabled copying of resource owners.
+- Missing measurements versus measured zero, coverage and ready-only aggregates.
+- GPU command-timeline elapsed scope versus application cadence and host submission time.
+- Versioned exports, counter range, matched instrumentation controls and provenance-preserving charts.

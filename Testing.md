@@ -2,7 +2,7 @@
 
 ## DATA TESTS
 
-CTest runs eighteen independent executables from the selected build directory. Add -V to see their output on success:
+CTest runs nineteen independent executables from the selected build directory. Add -V to see their output on success:
 
 ```powershell
 ctest --test-dir build/debug -V --no-tests=error
@@ -31,6 +31,7 @@ Bounds tests passed; empty/flat geometry, finite inputs, translations, signed ch
 Benchmark tests passed; CLI, warm-up, bounded capture, aborts, raw CSV and non-overwriting reports
 Frustum tests passed; six planes, contact/flat bounds, perspective, invalid fallback and 2000 corner-oracle comparisons
 Benchmark scene tests passed; arena compatibility, 8/64 islands, exhaustive cells, tight meshes, deterministic reset and invalid preservation
+GPU timing data tests passed; delayed association, missing/zero distinction, bounded storage, counter range and final CSV
 ```
 
 world_data checks empty collections, known Air versus RegionMissing, read/write operations without implicit allocation, duplicate region requests without data loss, border routing on every axis, distinct region keys, neighbor availability, the region limit, removal/recreation, int extremes and repeatable fixture initialization. Writes to present cells outside the displayed fixture now participate in the world-wide occupied-cell count.
@@ -61,7 +62,7 @@ bounds_data checks empty/point/flat bounds, finite/ordered values, inclusive con
 
 benchmark_data checks command parsing, valid plans, reserved capacity, warmup crossing, uncapped intervals, exact known statistics, terminal states, changed counters, sample limits, interruptions, raw CSV values, unique exports and invalid metadata. These use synthetic intervals and file fixtures, not machine-performance measurements.
 
-frustum_data checks all six sides, contact, flat/enclosing/translated boxes, signed positions, near/far/behind-eye behavior, aspect changes, matrix scaling and invalid-input retention. Two thousand reproducible cases compare against an independent all-corner homogeneous-clip oracle. Performance/benchmark tests also check preservation of the new decision fields, stable counters, --no-frustum parsing and version-2 CSV/export fields.
+frustum_data checks all six sides, contact, flat/enclosing/translated boxes, signed positions, near/far/behind-eye behavior, aspect changes, matrix scaling and invalid-input retention. Two thousand reproducible cases compare against an independent all-corner homogeneous-clip oracle. Performance/benchmark tests also check preservation of the new decision fields, stable counters, --no-frustum parsing and version-3 CSV/export fields retaining the nine cadence columns.
 
 benchmark_scene_data checks all 262,144 known cells per synthetic fixture against a separate Grass/Air rule, all 64 CPU mesh slots, occupied/represented counts, exact faces/indices/materials/bounds, deterministic reset, invalid scene preservation and restoration of arena compatibility. Parser tests cover the three names, argument order, default arena, missing/unknown/repeated values and the benchmark-only requirement. Assertions stay active in Release; the new scene test has a 30-second CTest timeout.
 
@@ -75,15 +76,15 @@ cmake --build build/data-only --parallel 2
 ctest --test-dir build/data-only --output-on-failure --no-tests=error
 ```
 
-This mode skips graphics-package discovery and game targets. It builds voxel_world, voxel_diagnostics, voxel_bounds, voxel_surface, voxel_mesh, voxel_benchmark, voxel_visibility and voxel_benchmark_scene plus all eighteen test executables, with no voxel.exe or graphics dependencies.
+This mode skips graphics-package discovery and game targets. It builds voxel_world, voxel_diagnostics, voxel_bounds, voxel_surface, voxel_mesh, voxel_benchmark, voxel_visibility, voxel_benchmark_scene and voxel_gpu_timing plus all nineteen test executables, with no voxel.exe or graphics dependencies.
 
 ## CURRENT MILESTONE CHECKS
 
-Checkpoint 3.28 acceptance checks passed: deterministic scene data, workload parsing, normal-game/default-arena compatibility, cache/projection validation and additive metadata. Ten completed Release captures reconcile with their full CSVs and expected counters. Prior frustum, physics, interpolation, editing and lifecycle regression checks remain applicable.
+Checkpoint 3.29 acceptance checks passed: delayed GPU association, missing/zero distinction, bounded storage, final CSV validation, flag-off behavior and timer-enabled capture regressions. All nine completed Release reports reconcile with their raw intervals, geometry and optional GPU rows. All four timer-enabled runs have full observed coverage. Earlier gameplay, frustum, editing, lifecycle and data-only regressions remain applicable.
 
 | Test | Expected result |
 | --- | --- |
-| Build/test Debug, Release, data-only and mesh-demo. | All eighteen data cases pass with assertions active. |
+| Build/test Debug, Release, data-only and mesh-demo. | All nineteen data cases pass with assertions active. |
 | Player bounds and eye conversion. | Width 0.6, height 1.8 and eye height 1.62 produce the documented global limits; failed calculations preserve outputs. |
 | Contact and small penetrations. | Contact is separated; positive-volume overlap is detected, including adjacent representable values near half-cell faces. |
 | Occupancy availability and budgets. | Only Clear proves known Air; missing/invalid/out-of-domain/over-budget results never imply free space or create regions. |
@@ -185,4 +186,19 @@ The fourth runRenderBenchmark argument has a valid default in RenderBenchmark.hp
 | Runtime cache/projection mismatch. | Returns failure before recording/exporting a misleading capture. |
 | Lifecycle interruption. | Existing abort semantics retained; incomplete reports remain separate from completed runs. |
 
-Completed captures require code 0 and coherent version-2 raw intervals/counters. No FPS threshold is required for acceptance. Numeric checks confirm workload/submission behavior; image equivalence is a separate visual acceptance check, not proved by the totals alone.
+Completed captures require code 0 and coherent raw intervals/counters; version 3 adds optional indexed GPU rows. No FPS threshold is required for acceptance. Numeric checks confirm workload/submission behavior; image equivalence is a separate visual acceptance check, not proved by the totals alone.
+
+## GPU timing acceptance
+
+| Check | Expected result |
+| --- | --- |
+| gpu_timing_data in data-only, Debug, Release and mesh-demo builds | Active assertions; delayed results attach once to their original sample; invalid state/index/range rejected; storage bounded. |
+| Flag off | No GPU query objects issued, no gpu_samples.csv, zero GPU rows and unavailable mean/maximum. |
+| Flag on | GPU row count and indices match frames.csv; ready + skipped + unavailable equals samples; no pending rows exported. |
+| Missing versus zero | skipped/unavailable have blank duration; a ready result of zero remains a valid measured zero. |
+| Result retrieval | Poll availability before reading; do not reuse pending slots or wait for every frame's result. |
+| Coverage and aggregates | ready/sample coverage and ready-only mean/maximum reconcile with integer nanoseconds; no ready samples means unavailable statistics. |
+| Geometry and visuals | Timing on/off preserves fixture geometry, frustum decisions and image; no FPS threshold or mandatory 100% coverage. |
+| Interruptions and cleanup | Existing focus/resize/close abort semantics; no rejected frame tagged; queries destroyed before context loss. |
+
+The CPU suite cannot prove driver execution or native event behavior. The owner reported the complete checkpoint checks passed; the nine inspected filesets separately verify report consistency. Reference GPU probes exercised unavailable pools, unsupported counters, delayed association and query lifetime; they are correctness probes, not additional owner performance captures.

@@ -169,3 +169,7 @@ Each synthetic island produces 54 faces, 216 vertices, 324 indices and 108 trian
 Both islands fixtures share the same outer extent, render-space eye (112,104,112), target (32,24,32), vertical FOV 45, near 0.1 and far 250. Overview includes all boxes; away reverses the direction and, with frustum enabled, submits zero world meshes plus the one-draw/four-vertex crosshair. Disabled away submits all world geometry despite the unchanged background/crosshair image. All 8 or 64 meshes remain resident.
 
 Arena preserves its previous eye/target and far 100; a capture without an explicit workload therefore remains compatible with prior commands. Main selects the World and benchmark projection before renderer initialization. Cache/projection mismatches are rejected before measurement instead of being exported under an incorrect scene identity.
+
+## Optional render timing
+
+Benchmark timing brackets drawFrame without changing its geometry, shader, culling or texture behavior. The GPU interval includes clear/world/lines but excludes the enclosing swap call. Query lifetime and asynchronous retrieval belong to GpuTimer/RenderBenchmark, with CPU storage in GpuTiming. This feature does not report GPU utilization, introduce an overlay or change gameplay rendering. See Performance Diagnostics for scope and missing-result rules.

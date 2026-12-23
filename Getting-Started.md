@@ -65,14 +65,14 @@ Configure the Ninja build with the UCRT64 compilers and installed package prefix
 cmake -S . -B build/debug -G Ninja "-DCMAKE_BUILD_TYPE=Debug" "-DCMAKE_C_COMPILER=C:/msys64/ucrt64/bin/gcc.exe" "-DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe" "-DCMAKE_MAKE_PROGRAM=C:/msys64/ucrt64/bin/ninja.exe" "-DCMAKE_PREFIX_PATH=C:/msys64/ucrt64" -DBUILD_TESTING=ON -DVOXEL_BUILD_GAME=ON -DVOXEL_ENABLE_MESH_EDIT_DEMO=OFF
 ```
 
-Build and run all eighteen registered data tests:
+Build and run all nineteen registered data tests:
 
 ```powershell
 cmake --build build/debug --parallel 2
 ctest --test-dir build/debug --output-on-failure --no-tests=error
 ```
 
-Expected: world_data, chunk_data, performance_data, surface_data, mesh_data, world_changes_data, raycast_data, editing_data, collision_data, movement_data, player_editing_data, physics_data, player_scene_data, view_data, bounds_data, benchmark_data, frustum_data and benchmark_scene_data pass; eighteen tests are executed and CTest returns 0. Launch the game from the project root:
+Expected: world_data, chunk_data, performance_data, surface_data, mesh_data, world_changes_data, raycast_data, editing_data, collision_data, movement_data, player_editing_data, physics_data, player_scene_data, view_data, bounds_data, benchmark_data, frustum_data, benchmark_scene_data and gpu_timing_data pass; nineteen tests are executed and CTest returns 0. Launch the game from the project root:
 
 ```powershell
 .\build\debug\voxel.exe
@@ -104,7 +104,7 @@ ctest --test-dir build/mesh-demo --output-on-failure --no-tests=error
 .\build\mesh-demo\voxel.exe
 ```
 
-The configuration enables MeshEditDemo.cpp and its compile definition only for the game target. All eighteen data tests remain available. Keep the default arena dimensions and coordinates for the fixed demo positions.
+The configuration enables MeshEditDemo.cpp and its compile definition only for the game target. All nineteen data tests remain available. Keep the default arena dimensions and coordinates for the fixed demo positions.
 
 | Key | Development action |
 | --- | --- |
@@ -124,7 +124,7 @@ World.cpp, WorldChanges.cpp, Coordinates.cpp, SceneSpace.cpp, Raycast.cpp, Block
 | Option | Default used here | Purpose |
 | --- | --- | --- |
 | CMAKE_BUILD_TYPE | Debug or Release in separate directories | Select configuration-specific compiler options. |
-| BUILD_TESTING | ON | Build the world, chunk, performance, surface, mesh, world-change, raycast, editing, collision, movement, player-editing, physics, player-scene, view, bounds, benchmark, frustum and benchmark-scene test executables and register their eighteen CTest cases. |
+| BUILD_TESTING | ON | Build the world, chunk, performance, surface, mesh, world-change, raycast, editing, collision, movement, player-editing, physics, player-scene, view, bounds, benchmark, frustum, benchmark-scene and GPU-timing test executables and register their nineteen CTest cases. |
 | VOXEL_BUILD_GAME | ON | Build the OpenGL application and its dependencies. Set OFF for data-only work. |
 | VOXEL_ENABLE_MESH_EDIT_DEMO | OFF | Add MeshEditDemo.cpp and its compile definition to the game. Use ON only in the separate development-demo build. |
 
@@ -150,7 +150,7 @@ cmake --build build/data-only --parallel 2
 ctest --test-dir build/data-only --output-on-failure --no-tests=error
 ```
 
-This mode skips graphics-package discovery and game targets. It builds voxel_world, voxel_diagnostics, voxel_bounds, voxel_surface, voxel_mesh, voxel_benchmark, voxel_visibility and voxel_benchmark_scene plus all eighteen test executables, with no voxel.exe or graphics dependencies.
+This mode skips graphics-package discovery and game targets. It builds voxel_world, voxel_diagnostics, voxel_bounds, voxel_surface, voxel_mesh, voxel_benchmark, voxel_visibility, voxel_benchmark_scene and voxel_gpu_timing plus all nineteen test executables, with no voxel.exe or graphics dependencies.
 
 Normal game builds start the 32 × 32 arena with gravity, while the original world/surface/mesh data tests continue to use their independent 27-block fixture. In the active window, the initial body falls onto the floor even before mouse capture. Space jumps; Shift no longer descends. See Controls and Editing for pause/reset details.
 
@@ -184,7 +184,7 @@ Frustum culling starts enabled. --no-frustum disables it in either the ordinary 
 .\build\release\voxel.exe --benchmark away --no-vsync --no-frustum
 ```
 
-Repeat the overview/away commands without --no-frustum for enabled comparisons in the same executable. New summaries identify frustum_culling=on/off and CSV format_version=2; previous version-1 captures remain unchanged. The new visibility library and test add no dependency installation. Normal gameplay and demo controls remain active only outside the static capture path.
+Repeat the overview/away commands without --no-frustum for enabled comparisons in the same executable. New summaries identify frustum_culling=on/off and CSV format_version=3 with nine cadence columns; previous version-1/2 captures remain unchanged. The new visibility library and test add no dependency installation. Normal gameplay and demo controls remain active only outside the static capture path.
 
 Git commits do not rebuild the executable or necessarily trigger CMake reconfiguration. When a new capture should report the latest committed revision/clean state, refresh the already-configured Release cache, build and capture again:
 
@@ -216,4 +216,17 @@ The default --benchmark overview|away commands still use arena, and a launch wit
 
 --benchmark-scene accepts arena, islands8 or islands64 only alongside --benchmark; missing/unknown/repeated values are errors before window creation. The option can appear before or after --benchmark. Defaults, lifecycle guards, warmup/capture duration and the bounded sample budget are unchanged. New fixtures require no dependency installation or increase in WorldRegionLimit.
 
-Read benchmark_scene and scene_id in the summary to identify the workload; folder names retain the camera case rather than the workload name. CSV format_version=2 and its nine columns remain unchanged; additive metadata records expected World counts and actual cache totals. Do not infer the scene from FPS or relabel historical reports.
+Read benchmark_scene and scene_id in the summary to identify the workload; folder names retain the camera case rather than the workload name. CSV format_version=3 keeps the nine cadence columns unchanged; additive metadata records expected World counts and actual cache totals. Do not infer the scene from FPS or relabel historical reports.
+
+## Optional GPU elapsed queries (checkpoint 3.29)
+
+No additional dependency installation is required. Add --gpu-timing to a benchmark command; the option alone, or repeated, returns 2 before window creation. It is off by default and does not enable an in-game overlay. Run each example separately from the project root:
+
+```powershell
+.\build\release\voxel.exe --benchmark overview --benchmark-scene islands64 --no-vsync
+.\build\release\voxel.exe --benchmark overview --benchmark-scene islands64 --no-vsync --gpu-timing
+.\build\release\voxel.exe --benchmark away --benchmark-scene islands64 --no-vsync --gpu-timing
+.\build\release\voxel.exe --benchmark away --benchmark-scene islands64 --no-vsync --no-frustum --gpu-timing
+```
+
+Each run writes a new version-3 report. frames.csv keeps its nine columns. Only --gpu-timing creates gpu_samples.csv, with sample,gpu_status,gpu_elapsed_ns; its zero-based indices match accepted cadence samples. Inspect coverage as well as ready-only GPU statistics. Completed cadence does not guarantee complete GPU coverage. Unsupported timer initialization or GL query failure is an error, not a CPU-time substitute. Preserve flag-off controls and all raw files. See [Performance Diagnostics](https://github.com/Vallemoss/voxel-lab/wiki/Performance-Diagnostics) for scopes and missing-result rules.

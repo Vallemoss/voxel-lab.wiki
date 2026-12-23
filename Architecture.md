@@ -68,6 +68,10 @@ voxel-lab/
     Performance.cpp
     Benchmark.hpp
     Benchmark.cpp
+    GpuTiming.hpp
+    GpuTiming.cpp
+    GpuTimer.hpp
+    GpuTimer.cpp
     BenchmarkScene.hpp
     BenchmarkScene.cpp
     RenderBenchmark.hpp
@@ -90,6 +94,7 @@ voxel-lab/
     view_tests.cpp
     bounds_tests.cpp
     benchmark_tests.cpp
+    gpu_timing_tests.cpp
     benchmark_scene_tests.cpp
     frustum_tests.cpp
   assets/textures/blocks/
@@ -187,3 +192,9 @@ BenchmarkCase selects overview/away; BenchmarkScene selects Arena/Islands8/Islan
 voxel_benchmark_scene compiles BenchmarkScene.cpp and publicly links voxel_world. Its header forward-declares World; implementations/tests include the complete definition where needed. The parser uses the workload enum without constructing a World. benchmark_scene_tests also links voxel_mesh to verify actual geometry independently of a graphics context.
 
 RenderBenchmark derives camera eye/target from the selected static specification, checks actual mesh count/represented-block/index totals and projection against that specification before measuring, and records actual cache sums separately from expected fixture values. A mismatch returns an error before creating a capture. Per-frame Renderer/frustum code remains workload-independent. Scene initialization and GPU setup remain outside the sampled render cadence.
+
+## GPU measurement boundaries (checkpoint 3.29)
+
+voxel_gpu_timing compiles GpuTiming.cpp without OpenGL and owns bounded CPU samples, state transitions, counter-range validation and CSV formatting. voxel_benchmark publicly links it. GpuTimer.cpp belongs only to the game executable and manages eight OpenGL query objects; GPU handles never enter the CPU data module. Copying the timer is disabled, and its destructor releases queries while the window context remains current.
+
+RenderBenchmark owns both objects for one capture. Available old results are collected before new work; a pending slot is never reused. Each issued interval brackets drawFrame. Only an accepted cadence sample receives the ticket/index; warmup, baseline and rejected frames remain unretained. A busy pool records skipped without pausing rendering. Post-capture polling has a 0.25-second target limit, then remaining retained results become unavailable. Query setup, drain and export remain outside the sampled cadence. The ordinary game and flag-off benchmark issue no timer queries.

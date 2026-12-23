@@ -2,67 +2,67 @@
 
 ## ROAD MAP
 
-Checked features have been implemented and tested. Unchecked items are planned work; their order may change as the project develops.
+Checked features have been implemented and tested; the green check marker highlights completion. Unchecked items are planned work; their order may change as the project develops.
 
 ### Foundation and first frame
 
-- [x] Set up the C++ toolchain and Git repository.
-- [x] Initialize GLFW and handle initialization failures.
-- [x] Create a window and an OpenGL Core context.
-- [x] Report the GLFW and OpenGL context versions.
-- [x] Load OpenGL functions with GLAD 2.
-- [x] Present a solid-color background.
-- [x] Process window events and shut down cleanly.
+- [x] ✅ Set up the C++ toolchain and Git repository.
+- [x] ✅ Initialize GLFW and handle initialization failures.
+- [x] ✅ Create a window and an OpenGL Core context.
+- [x] ✅ Report the GLFW and OpenGL context versions.
+- [x] ✅ Load OpenGL functions with GLAD 2.
+- [x] ✅ Present a solid-color background.
+- [x] ✅ Process window events and shut down cleanly.
 
 ### Next rendering milestones
 
-- [x] Write vertex and fragment shaders and draw the first triangle.
-- [x] Draw an indexed square using two triangles.
-- [x] Adjust the rendering viewport when the framebuffer is resized.
-- [x] Display the first 64 × 64 pixel-art texture.
-- [x] Author block tiles at native 64 × 64 and keep editable masters in a private local art folder.
-- [x] Draw a cube with independent materials on its faces.
-- [x] Enable depth testing and clear the depth buffer each frame.
-- [x] Add explicit model, view and perspective projection transforms.
-- [x] Add a controllable 3D camera.
-- [x] Base camera movement on elapsed time and normalize combined movement.
-- [x] Handle mouse capture, release, focus changes and camera reset.
-- [x] Separate camera, input and rendering responsibilities into source and header files.
-- [x] Automate the build with CMake and Ninja.
-- [x] Run independent world-data tests with CTest in Debug and Release.
-- [x] Support a data-only build without game or graphics dependencies.
+- [x] ✅ Write vertex and fragment shaders and draw the first triangle.
+- [x] ✅ Draw an indexed square using two triangles.
+- [x] ✅ Adjust the rendering viewport when the framebuffer is resized.
+- [x] ✅ Display the first 64 × 64 pixel-art texture.
+- [x] ✅ Author block tiles at native 64 × 64 and keep editable masters in a private local art folder.
+- [x] ✅ Draw a cube with independent materials on its faces.
+- [x] ✅ Enable depth testing and clear the depth buffer each frame.
+- [x] ✅ Add explicit model, view and perspective projection transforms.
+- [x] ✅ Add a controllable 3D camera.
+- [x] ✅ Base camera movement on elapsed time and normalize combined movement.
+- [x] ✅ Handle mouse capture, release, focus changes and camera reset.
+- [x] ✅ Separate camera, input and rendering responsibilities into source and header files.
+- [x] ✅ Automate the build with CMake and Ninja.
+- [x] ✅ Run independent world-data tests with CTest in Debug and Release.
+- [x] ✅ Support a data-only build without game or graphics dependencies.
 
 ### Voxel world and interaction
 
-- [x] Define basic block types independently of their meshes.
-- [x] Store and draw a small finite block grid with shared geometry and textures.
-- [x] Test world access, bounds, initialization and occupied-cell counts independently of graphics.
+- [x] ✅ Define basic block types independently of their meshes.
+- [x] ✅ Store and draw a small finite block grid with shared geometry and textures.
+- [x] ✅ Test world access, bounds, initialization and occupied-cell counts independently of graphics.
 - [ ] Add block-specific states independently of their meshes.
-- [x] Store the finite scene through chunk-backed storage.
-- [x] Group chunks into a finite in-memory region.
-- [x] Test signed global/local coordinate conversion and chunk/region boundaries.
-- [x] Route world queries across a collection of neighboring regions.
-- [x] Distinguish known Air from missing region data without allocating on queries.
-- [x] Bound explicit region creation and test removal, recreation and cross-region access.
-- [x] Extract exposed unit-face descriptors for full opaque cubes on the CPU.
-- [x] Test face ownership, materials, directions, provisional boundaries and signed chunk/region seams.
-- [x] Build textured GPU chunk meshes from the verified surface descriptors.
-- [x] Select full opaque blocks with a bounded camera ray and explicit missing-data rules.
-- [x] Display a centered crosshair and depth-tested block outline, including shared-edge and underside checks.
-- [x] Break and place selected blocks through tracked World mutations.
-- [x] Update affected chunk meshes after edits, including chunk and region borders.
-- [x] Validate fixed block edits, region removal/recreation and resets through an optional development demo.
+- [x] ✅ Store the finite scene through chunk-backed storage.
+- [x] ✅ Group chunks into a finite in-memory region.
+- [x] ✅ Test signed global/local coordinate conversion and chunk/region boundaries.
+- [x] ✅ Route world queries across a collection of neighboring regions.
+- [x] ✅ Distinguish known Air from missing region data without allocating on queries.
+- [x] ✅ Bound explicit region creation and test removal, recreation and cross-region access.
+- [x] ✅ Extract exposed unit-face descriptors for full opaque cubes on the CPU.
+- [x] ✅ Test face ownership, materials, directions, provisional boundaries and signed chunk/region seams.
+- [x] ✅ Build textured GPU chunk meshes from the verified surface descriptors.
+- [x] ✅ Select full opaque blocks with a bounded camera ray and explicit missing-data rules.
+- [x] ✅ Display a centered crosshair and depth-tested block outline, including shared-edge and underside checks.
+- [x] ✅ Break and place selected blocks through tracked World mutations.
+- [x] ✅ Update affected chunk meshes after edits, including chunk and region borders.
+- [x] ✅ Validate fixed block edits, region removal/recreation and resets through an optional development demo.
 - [ ] Add partial block shapes and volumetric objects.
-- [x] Define a player-body volume with global feet/eye/bounds conversion.
-- [x] Test bounded read-only CPU collision queries across known/missing regions and signed borders.
-- [x] Integrate body-authoritative flight with swept collision, sliding and blocked unknown boundaries.
-- [x] Protect block placement against body overlap and validate player/camera reset destinations.
-- [x] Add fixed-tick gravity, known-solid ground contact and fresh-press jumping.
-- [x] Expand the gameplay test arena while preserving the original CPU fixture.
-- [x] Add safe visual interpolation between confirmed physics ticks.
-- [x] Align camera, selection and gameplay editing with shared visual-eye rays.
-- [x] Protect placement against both physical and displayed bodies; add F10 comparison and view diagnostics.
-- [x] Add normalized horizontal walking independent of view pitch.
+- [x] ✅ Define a player-body volume with global feet/eye/bounds conversion.
+- [x] ✅ Test bounded read-only CPU collision queries across known/missing regions and signed borders.
+- [x] ✅ Integrate body-authoritative flight with swept collision, sliding and blocked unknown boundaries.
+- [x] ✅ Protect block placement against body overlap and validate player/camera reset destinations.
+- [x] ✅ Add fixed-tick gravity, known-solid ground contact and fresh-press jumping.
+- [x] ✅ Expand the gameplay test arena while preserving the original CPU fixture.
+- [x] ✅ Add safe visual interpolation between confirmed physics ticks.
+- [x] ✅ Align camera, selection and gameplay editing with shared visual-eye rays.
+- [x] ✅ Protect placement against both physical and displayed bodies; add F10 comparison and view diagnostics.
+- [x] ✅ Add normalized horizontal walking independent of view pitch.
 - [ ] Develop explicit step/slope behavior and advanced grounded locomotion.
 - [ ] Add an inventory and item previews.
 
@@ -84,23 +84,25 @@ Checked features have been implemented and tested. Unchecked items are planned w
 
 ### Lighting, performance and maintenance
 
-- [x] Cull back-facing triangles of full opaque cubes.
+- [x] ✅ Cull back-facing triangles of full opaque cubes.
 
 - [ ] Add basic material lighting.
 - [ ] Add directional sunlight and shadows.
 - [ ] Explore atmosphere and water effects with adjustable quality settings.
-- [x] Record FPS and average/maximum frame times in a throttled window title and console summary.
-- [x] Export raw frame-interval samples and contextual run summaries for repeatable render comparisons.
-- [x] Add deterministic overview/away render-only capture cases with warmup and interruption policies.
-- [x] Cache tight geometry bounds for chunk meshes, including flat surfaces.
-- [x] Reject chunks outside the camera frustum with conservative bounds tests.
-- [x] Compare frustum on/off in one executable and export per-frame mesh decisions.
-- [x] Add deterministic 8/64-mesh workloads, explicit scene identity and cache/projection validation.
-- [x] Count submitted blocks, draw calls and triangles per frame, and report reserved world-data capacity.
+- [x] ✅ Record FPS and average/maximum frame times in a throttled window title and console summary.
+- [x] ✅ Export raw frame-interval samples and contextual run summaries for repeatable render comparisons.
+- [x] ✅ Add deterministic overview/away render-only capture cases with warmup and interruption policies.
+- [x] ✅ Cache tight geometry bounds for chunk meshes, including flat surfaces.
+- [x] ✅ Reject chunks outside the camera frustum with conservative bounds tests.
+- [x] ✅ Compare frustum on/off in one executable and export per-frame mesh decisions.
+- [x] ✅ Add deterministic 8/64-mesh workloads, explicit scene identity and cache/projection validation.
+- [x] ✅ Count submitted blocks, draw calls and triangles per frame, and report reserved world-data capacity.
 - [ ] Measure process memory and CPU usage with explicitly labeled scopes.
 - [ ] Add a compact, toggleable in-game statistics overlay anchored in the bottom-right corner.
-- [ ] Add frame-time history graphs and percentile reports.
-- [ ] Add asynchronous GPU timing and optional hardware-monitoring integration.
+- [x] ✅ Publish comparison charts and an archived benchmark index in the wiki.
+- [ ] Add in-game frame-time history graphs and percentile reports.
+- [x] ✅ Add optional asynchronous GPU elapsed queries with indexed results and explicit coverage.
+- [ ] Add optional hardware-monitoring integration.
 - [ ] Build repeatable frame-time and memory benchmarks.
 - [ ] Measure the cost of generating and rebuilding chunks.
 - [ ] Optimize confirmed bottlenecks and record before-and-after results.
@@ -110,6 +112,6 @@ Checked features have been implemented and tested. Unchecked items are planned w
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Checkpoint 3.28 completes repeatable 8/64-mesh workloads and preserves the playable/default arena. The next profiling work adds finer timing scopes and matched repeated captures before choosing another optimization. Current application cadence cannot isolate CPU submission, GPU execution or presentation waits. Occlusion, streaming, batching, memory measurement and advanced locomotion remain separate mechanisms with their own contracts.
+Checkpoint 3.29 completes optional asynchronous GPU timing with bounded queries and version-3 reports. The next profiling step uses matched repetitions and, where needed, an explicitly scoped host draw-submission wall timer before selecting an optimization. Cadence minus GPU elapsed is not exclusive CPU time. Occlusion, streaming, batching, memory measurement and advanced locomotion remain separate mechanisms with their own contracts.
 
 Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, occlusion culling, lighting and background/budgeted rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube. The compact statistics panel remains planned for the bottom-right corner.

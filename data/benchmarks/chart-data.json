@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "presentation": {
+    "background": "transparent",
+    "variants": [
+      "light",
+      "dark"
+    ],
+    "theme_selection": "picture prefers-color-scheme; light fallback",
+    "generator": "Microsoft Charting"
+  },
+  "shared_conditions": {
+    "workload": "islands64",
+    "build": "Release",
+    "framebuffer": [
+      960,
+      540
+    ],
+    "requested_swap_interval": 0,
+    "driver": "NVIDIA 621.47",
+    "warmup_target_seconds": 2,
+    "capture_target_seconds": 10,
+    "trials_per_point": 1
+  },
+  "profiles": [
+    {
+      "label": "overview / frustum on",
+      "case": "overview",
+      "frustum": "on",
+      "previous": {
+        "record_id": "3.28-islands64-overview-frustum-on-swap0-01",
+        "value": 0.3027795749061402,
+        "unit": "ms"
+      },
+      "current_off": {
+        "record_id": "3.29-islands64-overview-frustum-on-swap0-gpu-off-01",
+        "value": 0.2908042514830755,
+        "unit": "ms"
+      },
+      "current_on": {
+        "record_id": "3.29-islands64-overview-frustum-on-swap0-gpu-on-01",
+        "value": 0.29196751627689704,
+        "unit": "ms"
+      },
+      "gpu": {
+        "record_id": "3.29-islands64-overview-frustum-on-swap0-gpu-on-01",
+        "value": 0.02514014119295787,
+        "unit": "ms",
+        "coverage": 1.0
+      },
+      "draws": {
+        "record_id": "3.29-islands64-overview-frustum-on-swap0-gpu-off-01",
+        "value": 193,
+        "unit": "draw calls / frame"
+      }
+    },
+    {
+      "label": "overview / frustum off",
+      "case": "overview",
+      "frustum": "off",
+      "previous": {
+        "record_id": "3.28-islands64-overview-frustum-off-swap0-01",
+        "value": 0.29457410451278426,
+        "unit": "ms"
+      },
+      "current_off": {
+        "record_id": "3.29-islands64-overview-frustum-off-swap0-gpu-off-01",
+        "value": 0.29560721570250376,
+        "unit": "ms"
+      },
+      "current_on": {
+        "record_id": "3.29-islands64-overview-frustum-off-swap0-gpu-on-01",
+        "value": 0.29104324214202565,
+        "unit": "ms"
+      },
+      "gpu": {
+        "record_id": "3.29-islands64-overview-frustum-off-swap0-gpu-on-01",
+        "value": 0.024764902444703144,
+        "unit": "ms",
+        "coverage": 1.0
+      },
+      "draws": {
+        "record_id": "3.29-islands64-overview-frustum-off-swap0-gpu-off-01",
+        "value": 193,
+        "unit": "draw calls / frame"
+      }
+    },
+    {
+      "label": "away / frustum on",
+      "case": "away",
+      "frustum": "on",
+      "previous": {
+        "record_id": "3.28-islands64-away-frustum-on-swap0-01",
+        "value": 0.2147041437650292,
+        "unit": "ms"
+      },
+      "current_off": {
+        "record_id": "3.29-islands64-away-frustum-on-swap0-gpu-off-01",
+        "value": 0.21282335702732613,
+        "unit": "ms"
+      },
+      "current_on": {
+        "record_id": "3.29-islands64-away-frustum-on-swap0-gpu-on-01",
+        "value": 0.2111826220091652,
+        "unit": "ms"
+      },
+      "gpu": {
+        "record_id": "3.29-islands64-away-frustum-on-swap0-gpu-on-01",
+        "value": 0.004111605009186324,
+        "unit": "ms",
+        "coverage": 1.0
+      },
+      "draws": {
+        "record_id": "3.29-islands64-away-frustum-on-swap0-gpu-off-01",
+        "value": 1,
+        "unit": "draw calls / frame"
+      }
+    },
+    {
+      "label": "away / frustum off",
+      "case": "away",
+      "frustum": "off",
+      "previous": {
+        "record_id": "3.28-islands64-away-frustum-off-swap0-01",
+        "value": 0.29651152226768673,
+        "unit": "ms"
+      },
+      "current_off": {
+        "record_id": "3.29-islands64-away-frustum-off-swap0-gpu-off-01",
+        "value": 0.300151778371402,
+        "unit": "ms"
+      },
+      "current_on": {
+        "record_id": "3.29-islands64-away-frustum-off-swap0-gpu-on-01",
+        "value": 0.2918220263802965,
+        "unit": "ms"
+      },
+      "gpu": {
+        "record_id": "3.29-islands64-away-frustum-off-swap0-gpu-on-01",
+        "value": 0.024649528656472512,
+        "unit": "ms",
+        "coverage": 1.0
+      },
+      "draws": {
+        "record_id": "3.29-islands64-away-frustum-off-swap0-gpu-off-01",
+        "value": 193,
+        "unit": "draw calls / frame"
+      }
+    }
+  ]
+}
