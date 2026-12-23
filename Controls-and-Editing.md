@@ -122,3 +122,7 @@ Use --no-frustum at launch for a disabled comparison, including --benchmark over
 ## Benchmark workload choice
 
 --benchmark-scene arena|islands8|islands64 selects the World fixture and is valid only together with --benchmark overview|away. It does not add a gameplay key or change F9/F10, movement, editing or demo controls. --no-frustum, --no-vsync, camera case, workload and build configuration remain independent recorded choices. The normal game and development demo continue using the original player arena outside capture mode.
+
+## Host timing option
+
+--host-timing is valid only with --benchmark and adds no gameplay key or overlay. It can be combined with --gpu-timing, with the combined scope recorded explicitly. Normal controls and the development editing demo are unchanged. The repeated 3.30 series keeps GPU timing off and uses the same executable for host-on/off controls.

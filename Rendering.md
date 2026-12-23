@@ -173,3 +173,7 @@ Arena preserves its previous eye/target and far 100; a capture without an explic
 ## Optional render timing
 
 Benchmark timing brackets drawFrame without changing its geometry, shader, culling or texture behavior. The GPU interval includes clear/world/lines but excludes the enclosing swap call. Query lifetime and asynchronous retrieval belong to GpuTimer/RenderBenchmark, with CPU storage in GpuTiming. This feature does not report GPU utilization, introduce an overlay or change gameplay rendering. See Performance Diagnostics for scope and missing-result rules.
+
+## Host draw-call measurement
+
+Optional host timing surrounds the existing drawFrame call and changes no submitted geometry, material, texture or culling rule. Its elapsed scope includes possible driver waits, and GPU/host intervals overlap when both are requested. The three-round synthetic comparison is documented separately from terrain-generation cost. Representative generated scenes, rather than the current small fixtures alone, will guide future batching or occlusion work.

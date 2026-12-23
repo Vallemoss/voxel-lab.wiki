@@ -103,7 +103,9 @@ Checked features have been implemented and tested; the green check marker highli
 - [ ] Add in-game frame-time history graphs and percentile reports.
 - [x] ✅ Add optional asynchronous GPU elapsed queries with indexed results and explicit coverage.
 - [ ] Add optional hardware-monitoring integration.
-- [ ] Build repeatable frame-time and memory benchmarks.
+- [x] ✅ Measure optional host wall time around drawFrame with explicit per-frame scope and validation.
+- [x] ✅ Collect repeated static-render captures and summarize per-run variation.
+- [ ] Build repeatable memory and generated-world benchmarks.
 - [ ] Measure the cost of generating and rebuilding chunks.
 - [ ] Optimize confirmed bottlenecks and record before-and-after results.
 - [ ] Compare against a documented Minecraft Java setup with optimization mods.
@@ -112,6 +114,6 @@ Checked features have been implemented and tested; the green check marker highli
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Checkpoint 3.29 completes optional asynchronous GPU timing with bounded queries and version-3 reports. The next profiling step uses matched repetitions and, where needed, an explicitly scoped host draw-submission wall timer before selecting an optimization. Cadence minus GPU elapsed is not exclusive CPU time. Occlusion, streaming, batching, memory measurement and advanced locomotion remain separate mechanisms with their own contracts.
+Checkpoint 3.30 completes the initial measurement toolkit: cadence, asynchronous GPU timing, host wall timing around drawFrame and repeated captures. Checkpoint 3.31 begins deterministic height sampling from a world seed on the CPU. The following milestone will fill a bounded World from that sampler, render its meshes and choose a safe player spawn. Further renderer optimization is deferred until generated scenes provide representative evidence; it is not a prerequisite for terrain generation.
 
 Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, occlusion culling, lighting and background/budgeted rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube. The compact statistics panel remains planned for the bottom-right corner.

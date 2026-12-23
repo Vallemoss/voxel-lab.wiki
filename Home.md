@@ -1,16 +1,16 @@
 # Voxel Lab Wiki
 
-Official documentation for Voxel Lab project.
+Official documentation for the Voxel Lab project.
 
 This wiki contains the detailed technical documentation for Voxel Lab, a C++ voxel-game study project. The repository README provides a short introduction and quick start.
 
 ## Current documentation baseline
 
-The current documentation covers checkpoint 3.29: optional asynchronous GPU elapsed queries, indexed per-frame GPU results and explicit coverage in version-3 reports. Nineteen independent CPU tests and interactive acceptance checks passed. Nine completed Release captures retain matched timing-on/off controls. The benchmark dashboard separates comparable charts from archived observations; gameplay and renderer geometry are unchanged.
+The current documentation covers checkpoint 3.30: optional host wall timing around drawFrame, version-4 exports and repeated render captures. Twenty CPU tests and interactive acceptance checks passed. Eighteen repeated Release captures and one combined host/GPU compatibility capture reconcile with their raw files. The next milestone begins deterministic procedural terrain; further renderer optimization will be driven by representative workloads.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current code baseline: [checkpoint 3.29, bee59b7](https://github.com/Vallemoss/voxel-lab/tree/bee59b7c0971bab2f712005dc8b8daab8e77ed64).
+Current code baseline: [checkpoint 3.30, 9c22051](https://github.com/Vallemoss/voxel-lab/tree/9c22051f0077d487c3a7f9e7fb0371dfec4f13db).
 
 ## Documentation
 

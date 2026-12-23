@@ -95,6 +95,7 @@ voxel-lab/
     bounds_tests.cpp
     benchmark_tests.cpp
     gpu_timing_tests.cpp
+    host_timing_tests.cpp
     benchmark_scene_tests.cpp
     frustum_tests.cpp
   assets/textures/blocks/
@@ -198,3 +199,11 @@ RenderBenchmark derives camera eye/target from the selected static specification
 voxel_gpu_timing compiles GpuTiming.cpp without OpenGL and owns bounded CPU samples, state transitions, counter-range validation and CSV formatting. voxel_benchmark publicly links it. GpuTimer.cpp belongs only to the game executable and manages eight OpenGL query objects; GPU handles never enter the CPU data module. Copying the timer is disabled, and its destructor releases queries while the window context remains current.
 
 RenderBenchmark owns both objects for one capture. Available old results are collected before new work; a pending slot is never reused. Each issued interval brackets drawFrame. Only an accepted cadence sample receives the ticket/index; warmup, baseline and rejected frames remain unretained. A busy pool records skipped without pausing rendering. Post-capture polling has a 0.25-second target limit, then remaining retained results become unavailable. Query setup, drain and export remain outside the sampled cadence. The ordinary game and flag-off benchmark issue no timer queries.
+
+## Host wall timing and repeated captures (checkpoint 3.30)
+
+BenchmarkSample stores an optional hostDrawSeconds beside the accepted cadence interval and draw counters. BenchmarkSession records the requested mode. Existing callers retain their default flag-off behavior. Missing, negative, nonfinite or unsafe values invalidate a host-enabled sample before it enters the accepted vector. Zero remains valid. The optional value is stored inline; it increases the sample layout even with timing off, so same-executable controls remain necessary.
+
+RenderBenchmark reads steady_clock immediately before and after drawFrame only when --host-timing is enabled. GPU query boundaries surround those reads, and the combined GPU scope explicitly includes them. Events, swap, query boundaries and accepted-sample storage are outside the host scope; synchronous driver work and waiting inside drawFrame are included. Clock-period metadata describes the nominal tick unit rather than actual measurement accuracy.
+
+Host data is attached only to accepted cadence samples. Export validates every retained value, writes host_samples.csv when enabled, and publishes all CSVs before the final version-4 summary. The new host_timing_data test links the existing graphics-independent voxel_benchmark library. No game dependency, renderer geometry or physics contract changes.

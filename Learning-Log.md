@@ -172,3 +172,9 @@
 - Missing measurements versus measured zero, coverage and ready-only aggregates.
 - GPU command-timeline elapsed scope versus application cadence and host submission time.
 - Versioned exports, counter range, matched instrumentation controls and provenance-preserving charts.
+
+- Monotonic clock instants, durations and nominal period versus measured precision.
+- Optional inline values, missing measurements, real zero and mode validation.
+- Host wall time, driver waits and overlapping host/GPU/cadence scopes.
+- Repeated process runs, reversed order, per-run medians and observed ranges without false confidence intervals.
+- Distinguishing instrumentation from optimization and moving to representative generated workloads.

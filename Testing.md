@@ -2,7 +2,7 @@
 
 ## DATA TESTS
 
-CTest runs nineteen independent executables from the selected build directory. Add -V to see their output on success:
+CTest runs twenty independent executables from the selected build directory. Add -V to see their output on success:
 
 ```powershell
 ctest --test-dir build/debug -V --no-tests=error
@@ -32,6 +32,7 @@ Benchmark tests passed; CLI, warm-up, bounded capture, aborts, raw CSV and non-o
 Frustum tests passed; six planes, contact/flat bounds, perspective, invalid fallback and 2000 corner-oracle comparisons
 Benchmark scene tests passed; arena compatibility, 8/64 islands, exhaustive cells, tight meshes, deterministic reset and invalid preservation
 GPU timing data tests passed; delayed association, missing/zero distinction, bounded storage, counter range and final CSV
+Host timing tests passed; optional zero/missing data, accepted-frame association, bounded capture and version-4 export
 ```
 
 world_data checks empty collections, known Air versus RegionMissing, read/write operations without implicit allocation, duplicate region requests without data loss, border routing on every axis, distinct region keys, neighbor availability, the region limit, removal/recreation, int extremes and repeatable fixture initialization. Writes to present cells outside the displayed fixture now participate in the world-wide occupied-cell count.
@@ -76,15 +77,15 @@ cmake --build build/data-only --parallel 2
 ctest --test-dir build/data-only --output-on-failure --no-tests=error
 ```
 
-This mode skips graphics-package discovery and game targets. It builds voxel_world, voxel_diagnostics, voxel_bounds, voxel_surface, voxel_mesh, voxel_benchmark, voxel_visibility, voxel_benchmark_scene and voxel_gpu_timing plus all nineteen test executables, with no voxel.exe or graphics dependencies.
+This mode skips graphics-package discovery and game targets. It builds voxel_world, voxel_diagnostics, voxel_bounds, voxel_surface, voxel_mesh, voxel_benchmark, voxel_visibility, voxel_benchmark_scene and voxel_gpu_timing plus all twenty test executables, with no voxel.exe or graphics dependencies.
 
 ## CURRENT MILESTONE CHECKS
 
-Checkpoint 3.29 acceptance checks passed: delayed GPU association, missing/zero distinction, bounded storage, final CSV validation, flag-off behavior and timer-enabled capture regressions. All nine completed Release reports reconcile with their raw intervals, geometry and optional GPU rows. All four timer-enabled runs have full observed coverage. Earlier gameplay, frustum, editing, lifecycle and data-only regressions remain applicable.
+Checkpoint 3.30 acceptance checks passed: optional host timing, accepted-frame association, explicit zero/missing values, version-4 export and host/GPU compatibility. Eighteen repeated Release captures and one combined compatibility capture reconcile with their raw cadence, counters and optional timing files. Prior gameplay, data-only and lifecycle checks remain applicable.
 
 | Test | Expected result |
 | --- | --- |
-| Build/test Debug, Release, data-only and mesh-demo. | All nineteen data cases pass with assertions active. |
+| Build/test Debug, Release, data-only and mesh-demo. | All twenty data cases pass with assertions active. |
 | Player bounds and eye conversion. | Width 0.6, height 1.8 and eye height 1.62 produce the documented global limits; failed calculations preserve outputs. |
 | Contact and small penetrations. | Contact is separated; positive-volume overlap is detected, including adjacent representable values near half-cell faces. |
 | Occupancy availability and budgets. | Only Clear proves known Air; missing/invalid/out-of-domain/over-budget results never imply free space or create regions. |
@@ -201,4 +202,12 @@ Completed captures require code 0 and coherent raw intervals/counters; version 3
 | Geometry and visuals | Timing on/off preserves fixture geometry, frustum decisions and image; no FPS threshold or mandatory 100% coverage. |
 | Interruptions and cleanup | Existing focus/resize/close abort semantics; no rejected frame tagged; queries destroyed before context loss. |
 
-The CPU suite cannot prove driver execution or native event behavior. The owner reported the complete checkpoint checks passed; the nine inspected filesets separately verify report consistency. Reference GPU probes exercised unavailable pools, unsupported counters, delayed association and query lifetime; they are correctness probes, not additional owner performance captures.
+The CPU suite cannot prove driver execution or native event behavior. All checkpoint acceptance checks passed; the nine checkpoint-3.29 capture directories separately verify historical report consistency. Reference GPU probes exercised unavailable pools, unsupported counters, delayed association and query lifetime; they are correctness probes, not additional owner performance captures.
+
+## Host timing and repeated-run acceptance
+
+host_timing_data verifies benchmark-only parsing, duplicate rejection, zero versus absence, warmup discard, unchanged reserved capacity, invalid-input preservation, accepted-frame association, final-state validation, protected metadata keys, unique output directories and joint host/GPU exports. Tests use known synthetic durations; they do not establish machine performance. Assertions remain active in Release.
+
+Timing off creates no host CSV and reports unavailable host mean/maximum. Timing on requires one finite nonnegative host duration per accepted cadence row; invalid_host_timing aborts instead of inserting a fake zero. An empty aborted capture can have a header-only host file with unavailable statistics. Normal gameplay, scene geometry, culling decisions and GPU availability rules retain their earlier contracts.
+
+The completed series has 18 distinct Release/islands64/960×540 captures: three rounds of six profiles, with round two reversed. GPU timing is off throughout; requested swap is zero. Validate each full raw stream, then report the minimum, median and maximum of per-run means. Frame rows are not substitutes for repeated process runs. The separate combined capture verifies both optional CSVs and their declared scopes; it is excluded from series aggregates.
