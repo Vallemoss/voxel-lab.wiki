@@ -48,6 +48,8 @@ voxel-lab/
     World.cpp
     WorldChanges.hpp
     WorldChanges.cpp
+    Terrain.hpp
+    Terrain.cpp
     Surface.hpp
     Surface.cpp
     Bounds.hpp
@@ -96,6 +98,7 @@ voxel-lab/
     benchmark_tests.cpp
     gpu_timing_tests.cpp
     host_timing_tests.cpp
+    terrain_tests.cpp
     benchmark_scene_tests.cpp
     frustum_tests.cpp
   assets/textures/blocks/
@@ -125,6 +128,7 @@ voxel-lab/
 | Chunk | Fixed cell storage with checked local block access and occupied-cell counts. |
 | Region | Positioned chunk grouping; resolves global block coordinates within that region. |
 | World | Owned region collection, explicit allocation/removal, global queries, mutation notifications, tracked clear/reset and world-wide occupied-cell counts. |
+| Terrain | Versioned pure height/block sampling from a seed and signed global coordinates; no World allocation, mutable random state or graphics dependency. |
 | WorldChanges | Deduplicated changed-chunk keys; block-face and region-face invalidation rules, independent of graphics. |
 | Camera | Render-space visual-eye pose, direction and immediate mouse rotation; presentation position derives from PlayerView. Depends on GLM. |
 | Input | Mouse orientation, capture/focus state, normalized horizontal velocity, active elapsed time, fresh jump/reset/edit intents, material selection and an edge-triggered interpolation toggle; no direct position or World writes. |
@@ -152,6 +156,7 @@ voxel-lab/
 | tests/player_editing_tests.cpp | Required body-eye origin, body overlap despite an exterior eye, allowed exact contact, fresh break targets and mutation-free refusals. |
 | tests/physics_tests.cpp | Gravity/rest, jump/ceiling rules, known support versus unknown barriers, time partitions, pause/clamp and late-tick rollback. |
 | tests/player_scene_tests.cpp | Arena geometry and independent face counts, spawn landing, regional restoration and preservation of the original CPU fixture. |
+| tests/terrain_tests.cpp | Fixed generation vectors, valid/invalid settings, signed borders/extremes, request-order independence, seed variation and Grass/Dirt/Air layers. |
 | tests/view_tests.cpp | Adjacent/zero/multiple ticks, alpha, safe history fallback, visual targeting, dual placement guards, sampling purity and history rollback. |
 
 Only runtime assets are included in the public tree. Editable art masters remain locally under art/textures/blocks/, which is ignored by Git and backed up separately. They are not required to build or run the program.
@@ -207,3 +212,9 @@ BenchmarkSample stores an optional hostDrawSeconds beside the accepted cadence i
 RenderBenchmark reads steady_clock immediately before and after drawFrame only when --host-timing is enabled. GPU query boundaries surround those reads, and the combined GPU scope explicitly includes them. Events, swap, query boundaries and accepted-sample storage are outside the host scope; synchronous driver work and waiting inside drawFrame are included. Clock-period metadata describes the nominal tick unit rather than actual measurement accuracy.
 
 Host data is attached only to accepted cadence samples. Export validates every retained value, writes host_samples.csv when enabled, and publishes all CSVs before the final version-4 summary. The new host_timing_data test links the existing graphics-independent voxel_benchmark library. No game dependency, renderer geometry or physics contract changes.
+
+## Procedural sampling boundary (checkpoint 3.31)
+
+voxel_terrain compiles Terrain.cpp and exposes its header directory to consumers. terrain_tests links this library; its assertions remain active in Release. The module uses BlockType and GridPosition declarations but does not allocate World data or link graphics packages. The game does not call the sampler yet, so PlayerTestScene and the benchmark fixtures remain unchanged.
+
+sampleTerrainHeight depends only on algorithm version, settings and global X/Z. sampleTerrainBlock predicts initial content from that height. Neither function replaces queryBlock: edits, region availability and collision remain properties of the stored World. Construction, rendering and safe spawn form the next integration milestone. See [Procedural Terrain](https://github.com/Vallemoss/voxel-lab/wiki/Procedural-Terrain) for the exact sampling contract.

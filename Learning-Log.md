@@ -178,3 +178,14 @@
 - Host wall time, driver waits and overlapping host/GPU/cadence scopes.
 - Repeated process runs, reversed order, per-run medians and observed ranges without false confidence intervals.
 - Distinguishing instrumentation from optimization and moving to representative generated workloads.
+
+## Seeded terrain sampling (checkpoint 3.31)
+
+- Pure coordinate-based generation versus a mutable sequence of random values.
+- A seed and algorithm version as separate parts of a reproducible generation contract.
+- Value-noise corner interpolation, cubic weights and one defined integer rounding step.
+- Fixed-width integer types, unsigned modular arithmetic, XOR and bit shifts.
+- Floor-style division for negative coordinates and wider intermediate arithmetic at signed limits.
+- Initial block prediction versus loaded/edited World content and known/missing data.
+- Fixed regression vectors and generation-order tests across chunk boundaries.
+- Separating CPU data validation from rendering, construction and performance measurements.

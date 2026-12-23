@@ -3,6 +3,7 @@
 - [Getting Started](https://github.com/Vallemoss/voxel-lab/wiki/Getting-Started)
 - [Architecture](https://github.com/Vallemoss/voxel-lab/wiki/Architecture)
 - [World and Regions](https://github.com/Vallemoss/voxel-lab/wiki/World-and-Regions)
+- [Procedural Terrain](https://github.com/Vallemoss/voxel-lab/wiki/Procedural-Terrain)
 - [Player and Collision](https://github.com/Vallemoss/voxel-lab/wiki/Player-and-Collision)
 - [Rendering](https://github.com/Vallemoss/voxel-lab/wiki/Rendering)
 - [Controls and Editing](https://github.com/Vallemoss/voxel-lab/wiki/Controls-and-Editing)

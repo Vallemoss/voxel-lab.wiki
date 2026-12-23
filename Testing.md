@@ -2,7 +2,7 @@
 
 ## DATA TESTS
 
-CTest runs twenty independent executables from the selected build directory. Add -V to see their output on success:
+CTest runs twenty-one independent executables from the selected build directory. Add -V to see their output on success:
 
 ```powershell
 ctest --test-dir build/debug -V --no-tests=error
@@ -33,6 +33,8 @@ Frustum tests passed; six planes, contact/flat bounds, perspective, invalid fall
 Benchmark scene tests passed; arena compatibility, 8/64 islands, exhaustive cells, tight meshes, deterministic reset and invalid preservation
 GPU timing data tests passed; delayed association, missing/zero distinction, bounded storage, counter range and final CSV
 Host timing tests passed; optional zero/missing data, accepted-frame association, bounded capture and version-4 export
+Terrain sample: seed 1337; H(0,0)=16; H(-17,15)=18
+Terrain tests passed; seeded heights, signed borders, fixed vectors, sampling order and block layers
 ```
 
 world_data checks empty collections, known Air versus RegionMissing, read/write operations without implicit allocation, duplicate region requests without data loss, border routing on every axis, distinct region keys, neighbor availability, the region limit, removal/recreation, int extremes and repeatable fixture initialization. Writes to present cells outside the displayed fixture now participate in the world-wide occupied-cell count.
@@ -66,6 +68,8 @@ benchmark_data checks command parsing, valid plans, reserved capacity, warmup cr
 frustum_data checks all six sides, contact, flat/enclosing/translated boxes, signed positions, near/far/behind-eye behavior, aspect changes, matrix scaling and invalid-input retention. Two thousand reproducible cases compare against an independent all-corner homogeneous-clip oracle. Performance/benchmark tests also check preservation of the new decision fields, stable counters, --no-frustum parsing and version-3 CSV/export fields retaining the nine cadence columns.
 
 benchmark_scene_data checks all 262,144 known cells per synthetic fixture against a separate Grass/Air rule, all 64 CPU mesh slots, occupied/represented counts, exact faces/indices/materials/bounds, deterministic reset, invalid scene preservation and restoration of arena compatibility. Parser tests cover the three names, argument order, default arena, missing/unknown/repeated values and the benchmark-only requirement. Assertions stay active in Release; the new scene test has a 30-second CTest timeout.
+
+terrain_data checks valid/invalid settings with output preservation, flat height intervals, twelve fixed version-1 vectors, negative borders and integer extremes, bounded local variation, seed variation, generation in different chunk/request orders, and Grass/Dirt/Air layers. It links voxel_terrain without graphics dependencies, keeps assertions active in Release and has a 30-second CTest safety timeout. These checks validate data, not terrain-generation throughput or rendered performance.
 
 These tests do not open a window or depend on GLFW, GLAD, GLM, stb_image or runtime assets. Build before testing after source changes. CTest treats nonzero process status as failure; --no-tests=error also rejects an empty test run.
 
@@ -211,3 +215,16 @@ host_timing_data verifies benchmark-only parsing, duplicate rejection, zero vers
 Timing off creates no host CSV and reports unavailable host mean/maximum. Timing on requires one finite nonnegative host duration per accepted cadence row; invalid_host_timing aborts instead of inserting a fake zero. An empty aborted capture can have a header-only host file with unavailable statistics. Normal gameplay, scene geometry, culling decisions and GPU availability rules retain their earlier contracts.
 
 The completed series has 18 distinct Release/islands64/960×540 captures: three rounds of six profiles, with round two reversed. GPU timing is off throughout; requested swap is zero. Validate each full raw stream, then report the minimum, median and maximum of per-run means. Frame rows are not substitutes for repeated process runs. The separate combined capture verifies both optional CSVs and their declared scopes; it is excluded from series aggregates.
+
+## Terrain sampler acceptance (checkpoint 3.31)
+
+| Check | Expected result |
+| --- | --- |
+| Registered suite | Twenty-one tests, including terrain_data; build before running CTest. |
+| Default seed/settings | Seed 1337, height limits 8..20, H(0,0)=16 and H(-17,15)=18. |
+| Invalid settings | Return false without replacing the output value. |
+| Request order | Global traversal and reversed chunk traversal produce identical samples. |
+| Prediction scope | No World allocation/mutation; stored edits and RegionMissing remain separate. |
+| Application regression | The existing arena, controls and benchmark fixtures remain unchanged. |
+
+No new render-capture series is required for this CPU-only milestone. CTest elapsed time is not an isolated measurement of generation cost, and prior benchmark captures retain their original provenance.

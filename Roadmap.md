@@ -68,7 +68,10 @@ Checked features have been implemented and tested; the green check marker highli
 
 ### Procedural generation and persistence
 
-- [ ] Generate repeatable terrain from a world seed.
+- [x] ✅ Sample deterministic heights and initial block types from a seed on the CPU.
+- [x] ✅ Test generation order, signed coordinates, fixed vectors and versioned sampling rules.
+- [ ] Construct and render a bounded generated World with a validated safe player spawn.
+- [ ] Stream generated chunks with explicit loading and unloading limits.
 - [ ] Add ore distribution.
 - [ ] Add biome variation.
 - [ ] Save and load worlds.
@@ -114,6 +117,6 @@ Checked features have been implemented and tested; the green check marker highli
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Checkpoint 3.30 completes the initial measurement toolkit: cadence, asynchronous GPU timing, host wall timing around drawFrame and repeated captures. Checkpoint 3.31 begins deterministic height sampling from a world seed on the CPU. The following milestone will fill a bounded World from that sampler, render its meshes and choose a safe player spawn. Further renderer optimization is deferred until generated scenes provide representative evidence; it is not a prerequisite for terrain generation.
+Checkpoint 3.31 establishes deterministic CPU height and initial-block sampling. Checkpoint 3.32 will fill a bounded World from that sampler, render its existing textured meshes and choose a safe player spawn. Streaming and persistence remain separate milestones. The measurement toolkit from checkpoint 3.30 remains available; further renderer optimization requires evidence from representative generated workloads.
 
 Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, occlusion culling, lighting and background/budgeted rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube. The compact statistics panel remains planned for the bottom-right corner.
