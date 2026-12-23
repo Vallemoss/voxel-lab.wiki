@@ -1,8 +1,8 @@
 # Player and Collision
 
-Checkpoint 3.25 adds a safe visual presentation layer over the existing fixed-tick body controller. Camera, selection and gameplay editing share the interpolated eye, with independent physical/visual placement guards. The current twenty-case CPU suite and interactive acceptance checks passed. Rendering bounds, controlled captures and checkpoint 3.27 frustum decisions do not change these physics rules. Gravity, grounded contact and jumping retain their rules; automatic stepping, slopes and character animation remain separate work.
+Checkpoint 3.32 integrates the existing fixed-tick body controller with finite generated terrain and a stored-world spawn search. Camera, selection and editing retain the interpolated eye and independent placement guards. The current CPU suite contains twenty-two cases. Gravity, jumping, swept collision and visual interpolation retain their simulation rules; automatic stepping, slopes and character animation remain separate work.
 
-Source baseline: [d85a7bd](https://github.com/Vallemoss/voxel-lab/tree/d85a7bd08a46e4615974556e4cab868edf78d126). Main CPU modules: [PlayerMovement.cpp](https://github.com/Vallemoss/voxel-lab/blob/d85a7bd08a46e4615974556e4cab868edf78d126/src/PlayerMovement.cpp), [PlayerPhysics.cpp](https://github.com/Vallemoss/voxel-lab/blob/d85a7bd08a46e4615974556e4cab868edf78d126/src/PlayerPhysics.cpp), [PlayerView.cpp](https://github.com/Vallemoss/voxel-lab/blob/d85a7bd08a46e4615974556e4cab868edf78d126/src/PlayerView.cpp) and [BlockEditing.cpp](https://github.com/Vallemoss/voxel-lab/blob/d85a7bd08a46e4615974556e4cab868edf78d126/src/BlockEditing.cpp).
+Source baseline: [checkpoint 3.32, 636b936](https://github.com/Vallemoss/voxel-lab/tree/636b936c060406411590ae74af3fb41f8de4c071). Main CPU modules: [PlayerMovement.cpp](https://github.com/Vallemoss/voxel-lab/blob/636b936c060406411590ae74af3fb41f8de4c071/src/PlayerMovement.cpp), [PlayerPhysics.cpp](https://github.com/Vallemoss/voxel-lab/blob/636b936c060406411590ae74af3fb41f8de4c071/src/PlayerPhysics.cpp), [PlayerView.cpp](https://github.com/Vallemoss/voxel-lab/blob/636b936c060406411590ae74af3fb41f8de4c071/src/PlayerView.cpp) and [BlockEditing.cpp](https://github.com/Vallemoss/voxel-lab/blob/636b936c060406411590ae74af3fb41f8de4c071/src/BlockEditing.cpp).
 
 ## Player body
 
@@ -67,7 +67,7 @@ Input generates normalized horizontal velocity from yaw and separate fresh jump 
 
 ## Safe reset and block placement
 
-tryPlacePlayerAtEye validates the proposed full body and commits only after queryWorldBox returns Clear. Startup and R use this operation for the initial eye pose. R preserves World edits and refuses an obstructed or unknown destination without changing the player/camera pose; the reset frame does not also move or edit. A successful reset clears physics velocity/time/pending jump; a refusal retains velocity and pose while dropping partial time/pending jump.
+tryPlacePlayerAtEye remains the full-volume validator for explicit eye poses and the legacy demo reset. Normal terrain startup/R instead uses trySpawnTerrainPlayer: read stored columns, find a candidate surface, require clear body bounds and known-solid support, then confirm proposed body/camera together. Failure preserves pose. R never restores edited blocks or regenerates terrain. Success clears physics velocity/time/pending jump/history; refusal retains velocity and pose while dropping partial time/pending jump for that reset frame.
 
 The physical-eye applyPlayerBlockEdit validates body geometry and protects its AABB; it remains available alongside the point-guarded tools API. Runtime applyPlayerViewEdit instead samples a validated visual eye, queries a fresh target and protects both physical and visual volumes. PlayerOverlap reports physical penetration, ViewOverlap reports displayed-body penetration, and InvalidPlayerView reports an unavailable sample. Exact contact remains allowed. No-action and ordinary refusals preserve World and pending mesh work.
 
@@ -137,4 +137,12 @@ view_data verifies last-adjacent snapshots, zero/multiple ticks, interpolation w
 
 Placement tests separately cover physical-only overlap, visual-only overlap, allowed exact contact, invalid view and no action. Sampling across 144 frame intervals leaves physics evolution unchanged, and a late-tick failure retains committed history. Assertions remain active in Release; view_data has a 30-second CTest timeout. The existing thirteen CPU cases remain independent and unchanged.
 
-The synthetic islands workloads are available only in the static benchmark path. They do not start the player controller, change body dimensions or replace the ordinary gameplay arena. Renderer fixture selection remains separate from physical collision and visual-eye editing rules.
+The synthetic islands workloads are available only in the static benchmark path. They do not start the player controller, change body dimensions or replace the procedural gameplay scene. Renderer fixture selection remains separate from physical collision and visual-eye editing rules.
+
+## Terrain spawn and physical support
+
+The default column (0,0) has surface-center Y=16, so feet start at Y=16.5. Assigning feet directly to the half-integer block top avoids eye-to-feet subtraction at the contact boundary. Eight known regions provide lateral Air and headroom through Y=63, including for the allowed generated surface Y=31.
+
+Spawn scans at most 1,024 footprint columns in deterministic center-out square-ring order, reading Y=63 down to zero. Unknown data rejects a column. The first stored solid proposes a body position; queryWorldBox must return Clear and a downward PlayerGroundProbe sweep must return Solid with zero distance. The body is committed only then. A failed search preserves the old body; invalid dimensions produce InvalidBody. Valid dimensions can recover an invalid old position.
+
+This is a bounded startup/reset operation, not a per-frame search, cave-finding routine or Euclidean-nearest guarantee. Edits may change support or require a different column. An unknown lower boundary blocks movement but never grants grounded jumping. terrain_scene_data validates these cases and the existing physics support/jump path.

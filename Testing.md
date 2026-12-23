@@ -2,7 +2,7 @@
 
 ## DATA TESTS
 
-CTest runs twenty-one independent executables from the selected build directory. Add -V to see their output on success:
+CTest runs twenty-two independent executables from the selected build directory. Add -V to see their output on success:
 
 ```powershell
 ctest --test-dir build/debug -V --no-tests=error
@@ -35,6 +35,8 @@ GPU timing data tests passed; delayed association, missing/zero distinction, bou
 Host timing tests passed; optional zero/missing data, accepted-frame association, bounded capture and version-4 export
 Terrain sample: seed 1337; H(0,0)=16; H(-17,15)=18
 Terrain tests passed; seeded heights, signed borders, fixed vectors, sampling order and block layers
+Terrain oracle: blocks 15826; represented 3743; faces 4480; triangles 8960; nonempty chunks 8
+Terrain construction, mesh and safe-spawn checks passed
 ```
 
 world_data checks empty collections, known Air versus RegionMissing, read/write operations without implicit allocation, duplicate region requests without data loss, border routing on every axis, distinct region keys, neighbor availability, the region limit, removal/recreation, int extremes and repeatable fixture initialization. Writes to present cells outside the displayed fixture now participate in the world-wide occupied-cell count.
@@ -70,6 +72,8 @@ frustum_data checks all six sides, contact, flat/enclosing/translated boxes, sig
 benchmark_scene_data checks all 262,144 known cells per synthetic fixture against a separate Grass/Air rule, all 64 CPU mesh slots, occupied/represented counts, exact faces/indices/materials/bounds, deterministic reset, invalid scene preservation and restoration of arena compatibility. Parser tests cover the three names, argument order, default arena, missing/unknown/repeated values and the benchmark-only requirement. Assertions stay active in Release; the new scene test has a 30-second CTest timeout.
 
 terrain_data checks valid/invalid settings with output preservation, flat height intervals, twelve fixed version-1 vectors, negative borders and integer extremes, bounded local variation, seed variation, generation in different chunk/request orders, and Grass/Dirt/Air layers. It links voxel_terrain without graphics dependencies, keeps assertions active in Release and has a 30-second CTest safety timeout. These checks validate data, not terrain-generation throughput or rendered performance.
+
+terrain_scene_data checks all 262,144 known cells and outside-region availability, region keys, default/alternate/flat height settings, independent owned Worlds, pending changes and all 64 CPU mesh slots. A separate column oracle derives occupied/represented cells, faces and index counts. Spawn cases cover edited towers/holes, upper headroom, missing regions, no-safe-position preservation, invalid dimensions, invalid old-position recovery and bounded work. Physics checks establish solid support and a valid jump. Assertions remain active in Release; CTest applies a 30-second timeout.
 
 These tests do not open a window or depend on GLFW, GLAD, GLM, stb_image or runtime assets. Build before testing after source changes. CTest treats nonzero process status as failure; --no-tests=error also rejects an empty test run.
 
@@ -220,11 +224,26 @@ The completed series has 18 distinct Release/islands64/960×540 captures: three 
 
 | Check | Expected result |
 | --- | --- |
-| Registered suite | Twenty-one tests, including terrain_data; build before running CTest. |
+| Registered suite | Twenty-two tests, including terrain_data and terrain_scene_data; build before running CTest. |
 | Default seed/settings | Seed 1337, height limits 8..20, H(0,0)=16 and H(-17,15)=18. |
 | Invalid settings | Return false without replacing the output value. |
 | Request order | Global traversal and reversed chunk traversal produce identical samples. |
 | Prediction scope | No World allocation/mutation; stored edits and RegionMissing remain separate. |
-| Application regression | The existing arena, controls and benchmark fixtures remain unchanged. |
+| Application modes | Normal gameplay uses generated terrain; mesh-demo and static benchmark fixtures retain their original scenes. |
 
 No new render-capture series is required for this CPU-only milestone. CTest elapsed time is not an isolated measurement of generation cost, and prior benchmark captures retain their original provenance.
+
+## Terrain construction and spawn (checkpoint 3.32)
+
+| Check | Expected result |
+| --- | --- |
+| Initial data | Seed 1337, 32 × 32 columns, 15,826 occupied blocks, eight known regions and eight nonempty meshes. |
+| Mesh oracle | 3,743 represented blocks; 4,480 faces; 8,960 triangles; 1,024 provisional bottom faces. |
+| Default spawn | Global feet (0,16.5,0), known-free body bounds and known-solid support; existing physics can ground and jump. |
+| Edited spawn | Search stored blocks; a tower or dug center changes the candidate without restoring terrain. |
+| Failure | Missing/blocked candidates do not become Air; exhausted search preserves the old body/camera pose. |
+| Interactive checks | Walking/jumping, selection/edits, R, F9/F10, pause, resize and clean exit retain their contracts on the terrain. |
+| Development demo | F5–F8 retain the original arena; F8 rebuilds that fixture, while R preserves block edits. |
+| Static benchmark | The islands64 regression retains 1,664 submitted blocks, 193 draws, 6,912 triangles and four line vertices with frustum off. |
+
+The twenty-two-case suite is available in data-only, Debug, Release and mesh-demo builds. CPU data checks and raw benchmark reconciliation cover different contracts from native input and visual acceptance; retain the interactive checks alongside the automated suite.

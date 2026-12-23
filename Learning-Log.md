@@ -189,3 +189,14 @@
 - Initial block prediction versus loaded/edited World content and known/missing data.
 - Fixed regression vectors and generation-order tests across chunk boundaries.
 - Separating CPU data validation from rendering, construction and performance measurements.
+
+## Finite generated terrain and spawn (checkpoint 3.32)
+
+- Pure sampling rules versus construction of mutable stored World data.
+- Exclusive ownership with unique_ptr, references without copying, and lifetime across renderer shutdown.
+- Failure cleanup of partially constructed worlds without erasing an existing instance.
+- Known Air padding, region budgets and body clearance above a block-centered surface.
+- Bounded deterministic spawn search, volume clearance and known-solid support as separate conditions.
+- Proposed body/camera state committed together only after complete validation.
+- Independent column-based mesh oracles and the difference between stored, represented and submitted blocks.
+- Separate gameplay/development/benchmark modes and compatibility captures without throughput claims.

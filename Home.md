@@ -6,11 +6,11 @@ This wiki contains the detailed technical documentation for Voxel Lab, a C++ vox
 
 ## Current documentation baseline
 
-The current documentation covers checkpoint 3.31: deterministic CPU height and block sampling from a seed. The suite contains twenty-one CPU tests, including signed-coordinate, fixed-vector and generation-order checks. The game still displays the existing arena. Checkpoint 3.32 will construct and render a bounded generated World and validate a safe player spawn. The checkpoint-3.30 captures remain historical renderer controls; no new performance claim follows from the sampler tests.
+The current documentation covers checkpoint 3.32: a finite seeded terrain World, textured chunk meshes and safe player spawn/reset against stored blocks. The suite contains twenty-two CPU tests. Normal gameplay uses the generated terrain; the development demo and static benchmark fixtures retain their original scenes. A reconciled islands64 capture checks benchmark compatibility, not generated-terrain performance. Streaming and persistence remain planned.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current code baseline: [checkpoint 3.31, 2938852](https://github.com/Vallemoss/voxel-lab/tree/2938852bca6fb8bc26622101f7631918072d19e0).
+Current code baseline: [checkpoint 3.32, 636b936](https://github.com/Vallemoss/voxel-lab/tree/636b936c060406411590ae74af3fb41f8de4c071).
 
 ## Documentation
 
@@ -19,7 +19,7 @@ Current code baseline: [checkpoint 3.31, 2938852](https://github.com/Vallemoss/v
 | [Getting Started](https://github.com/Vallemoss/voxel-lab/wiki/Getting-Started) | Install dependencies, configure CMake, build, run and set up IntelliSense. |
 | [Architecture](https://github.com/Vallemoss/voxel-lab/wiki/Architecture) | Source tree, module boundaries and technical direction. |
 | [World and Regions](https://github.com/Vallemoss/voxel-lab/wiki/World-and-Regions) | Known/missing data, signed coordinates, storage and mutation contracts. |
-| [Procedural Terrain](https://github.com/Vallemoss/voxel-lab/wiki/Procedural-Terrain) | Seed/settings contracts, versioned height sampling and separation from stored World data. |
+| [Procedural Terrain](https://github.com/Vallemoss/voxel-lab/wiki/Procedural-Terrain) | Seeded sampling, finite World construction, mesh totals and safe spawn against stored blocks. |
 | [Player and Collision](https://github.com/Vallemoss/voxel-lab/wiki/Player-and-Collision) | Body authority, fixed-tick physics, safe interpolation, matching visual rays and placement/reset contracts. |
 | [Rendering](https://github.com/Vallemoss/voxel-lab/wiki/Rendering) | CPU surfaces, textured meshes, tight geometry bounds, synchronization and selection visuals. |
 | [Controls and Editing](https://github.com/Vallemoss/voxel-lab/wiki/Controls-and-Editing) | Camera controls, break/place rules and useful settings. |

@@ -50,6 +50,8 @@ voxel-lab/
     WorldChanges.cpp
     Terrain.hpp
     Terrain.cpp
+    TerrainScene.hpp
+    TerrainScene.cpp
     Surface.hpp
     Surface.cpp
     Bounds.hpp
@@ -99,6 +101,7 @@ voxel-lab/
     gpu_timing_tests.cpp
     host_timing_tests.cpp
     terrain_tests.cpp
+    terrain_scene_tests.cpp
     benchmark_scene_tests.cpp
     frustum_tests.cpp
   assets/textures/blocks/
@@ -124,10 +127,11 @@ voxel-lab/
 | PlayerMovement | Bounded transactional displacement, swept paths, axis sliding and whole-body spawn/reset validation. |
 | PlayerPhysics | Fixed-tick gravity/jumping, support/snap and transactional body/state updates, including two adjacent confirmed tick snapshots. |
 | PlayerView | Read-only visual interpolation, bounded envelope validation, safe current-pose fallback and a shared global double eye. No graphics dependency. |
-| PlayerTestScene | Deterministic 32 × 32 gameplay arena, explicit restoration of absent arena regions and tracked whole-arena reset. |
+| PlayerTestScene | Deterministic 32 × 32 development arena, explicit restoration of absent arena regions and tracked whole-arena reset. |
 | Chunk | Fixed cell storage with checked local block access and occupied-cell counts. |
 | Region | Positioned chunk grouping; resolves global block coordinates within that region. |
 | World | Owned region collection, explicit allocation/removal, global queries, mutation notifications, tracked clear/reset and world-wide occupied-cell counts. |
+| TerrainScene | Bounded owned World construction and center-out spawn queries against actual stored content; no graphics dependency. |
 | Terrain | Versioned pure height/block sampling from a seed and signed global coordinates; no World allocation, mutable random state or graphics dependency. |
 | WorldChanges | Deduplicated changed-chunk keys; block-face and region-face invalidation rules, independent of graphics. |
 | Camera | Render-space visual-eye pose, direction and immediate mouse rotation; presentation position derives from PlayerView. Depends on GLM. |
@@ -156,6 +160,7 @@ voxel-lab/
 | tests/player_editing_tests.cpp | Required body-eye origin, body overlap despite an exterior eye, allowed exact contact, fresh break targets and mutation-free refusals. |
 | tests/physics_tests.cpp | Gravity/rest, jump/ceiling rules, known support versus unknown barriers, time partitions, pause/clamp and late-tick rollback. |
 | tests/player_scene_tests.cpp | Arena geometry and independent face counts, spawn landing, regional restoration and preservation of the original CPU fixture. |
+| tests/terrain_scene_tests.cpp | Exhaustive known-cell and independent surface/mesh oracles, ownership, edited-world spawn, clearance/support, failure preservation and bounded search. |
 | tests/terrain_tests.cpp | Fixed generation vectors, valid/invalid settings, signed borders/extremes, request-order independence, seed variation and Grass/Dirt/Air layers. |
 | tests/view_tests.cpp | Adjacent/zero/multiple ticks, alpha, safe history fallback, visual targeting, dual placement guards, sampling purity and history rollback. |
 
@@ -193,7 +198,7 @@ An enabled, valid separation skips the complete mesh before model setup, binding
 
 ## Deterministic workload boundaries
 
-BenchmarkCase selects overview/away; BenchmarkScene selects Arena/Islands8/Islands64. The parser stores these independently and validates that --benchmark-scene is used only with --benchmark. The normal game still initializes PlayerTestScene; benchmark mode initializes the selected World before creating renderer resources, applies its projection and passes the unchanged explicit BenchmarkPlan{}.
+BenchmarkCase selects overview/away; BenchmarkScene selects Arena/Islands8/Islands64. The parser stores these independently and requires --benchmark for --benchmark-scene. Normal non-demo gameplay constructs TerrainScene. The development demo without benchmark arguments initializes PlayerTestScene. Benchmark mode always initializes the selected static fixture before renderer setup, applies its projection and passes the unchanged explicit BenchmarkPlan{}. No terrain/seed command-line option is added.
 
 voxel_benchmark_scene compiles BenchmarkScene.cpp and publicly links voxel_world. Its header forward-declares World; implementations/tests include the complete definition where needed. The parser uses the workload enum without constructing a World. benchmark_scene_tests also links voxel_mesh to verify actual geometry independently of a graphics context.
 
@@ -215,6 +220,11 @@ Host data is attached only to accepted cadence samples. Export validates every r
 
 ## Procedural sampling boundary (checkpoint 3.31)
 
-voxel_terrain compiles Terrain.cpp and exposes its header directory to consumers. terrain_tests links this library; its assertions remain active in Release. The module uses BlockType and GridPosition declarations but does not allocate World data or link graphics packages. The game does not call the sampler yet, so PlayerTestScene and the benchmark fixtures remain unchanged.
+voxel_terrain compiles Terrain.cpp and exposes its header directory to consumers. terrain_tests links this graphics-independent library with assertions active in Release. The sampler uses BlockType and GridPosition declarations without allocating World data. voxel_terrain_scene publicly links voxel_terrain and voxel_world; the game consumes the scene module for normal startup.
 
-sampleTerrainHeight depends only on algorithm version, settings and global X/Z. sampleTerrainBlock predicts initial content from that height. Neither function replaces queryBlock: edits, region availability and collision remain properties of the stored World. Construction, rendering and safe spawn form the next integration milestone. See [Procedural Terrain](https://github.com/Vallemoss/voxel-lab/wiki/Procedural-Terrain) for the exact sampling contract.
+sampleTerrainHeight depends only on algorithm version, settings and global X/Z. sampleTerrainBlock predicts initial content. Neither replaces queryBlock: edited content, availability and collision belong to stored World data. TerrainScene constructs that data through tracked operations and validates spawn against it. See [Procedural Terrain](https://github.com/Vallemoss/voxel-lab/wiki/Procedural-Terrain) for the contracts.
+## Terrain ownership and startup (checkpoint 3.32)
+
+createTerrainWorld returns unique_ptr<World> for a newly built instance. Invalid settings/layout or allocation failure return null; local ownership releases partial construction without clearing an existing World. main keeps terrainOwner alive while World& aliases either that object or the separate fixture World. World copying remains disabled. Renderer resources are released before context teardown and before the selected World owner leaves scope.
+
+resetPlayerPose proposes copies of body and camera, chooses terrain spawn or the legacy fixture pose, then confirms both only after camera synchronization succeeds. The three startup/reset/recovery paths select the same scene policy. Successful reset clears physics/history through the existing caller; failure preserves pose. Terrain generation occurs once at startup, not in drawFrame or on R.

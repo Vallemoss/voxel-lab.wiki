@@ -2,9 +2,9 @@
 
 ## Implementation status
 
-Checkpoint 3.31 provides a deterministic CPU sampler. It calculates column heights and initial Grass/Dirt/Air types without allocating regions, building meshes or modifying the stored World. The application still displays the test arena. Runtime terrain construction, rendering and safe player spawn are planned for checkpoint 3.32.
+Checkpoint 3.32 constructs and renders finite seeded terrain through the existing World and textured chunk-mesh systems. The pure sampler from checkpoint 3.31 remains independent. Normal gameplay uses the generated scene; startup and R choose safe positions against actual stored blocks. The development demo and static benchmarks preserve their original fixtures. Streaming and persistence are not implemented.
 
-Source baseline: [checkpoint 3.31, 2938852](https://github.com/Vallemoss/voxel-lab/tree/2938852bca6fb8bc26622101f7631918072d19e0).
+Source baseline: [checkpoint 3.32, 636b936](https://github.com/Vallemoss/voxel-lab/tree/636b936c060406411590ae74af3fb41f8de4c071).
 
 ## Configuration and API
 
@@ -30,7 +30,7 @@ The fixed corner-value mixer uses uint32_t modular arithmetic. Its constants and
 
 ## Stored World boundary
 
-The sampler describes initial content. It does not read edits, imply that a region exists, or override RegionMissing. queryBlock remains authoritative for loaded data, collision and editing. Future construction must explicitly allocate bounded regions and write through tracked World operations; safe spawn must validate the actual stored body volume and known-solid support.
+The sampler describes initial content. It does not read edits, imply that a region exists, or override RegionMissing. queryBlock remains authoritative for loaded data, collision and editing. TerrainScene explicitly allocates bounded regions and writes through tracked World operations. Safe spawn validates actual body clearance and known-solid support; prediction never overrides stored edits.
 
 The heightfield currently has one Grass surface per column and Dirt below it. Caves, ores, biomes, streaming and world persistence remain planned. No texture, player-control or benchmark-fixture behavior changes in checkpoint 3.31.
 
@@ -39,3 +39,55 @@ The heightfield currently has one Grass surface per column and Dirt below it. Ca
 terrain_data is the twenty-first CTest case. It checks twelve fixed version-1 vectors, negative coordinates and integer extremes, output preservation, flat intervals, local bounds, seed variation, reversed chunk traversal and block layers. Assertions remain active in Release, and CTest applies a 30-second safety timeout.
 
 Default reference values: H(0,0)=16 and H(-17,15)=18 for seed 1337 and height limits 8..20. These are correctness fixtures, not throughput measurements. Existing renderer captures remain historical controls; no new performance claim or capture series is required for this module.
+
+## Finite World construction
+
+| Property | Default contract |
+| --- | --- |
+| Generated footprint | X/Z=-16..15, 32 × 32 columns. |
+| Initial layers | Dirt at Y=0..H−1, Grass at H; height sampled once per column. |
+| Known regions | X/Z=-1/0 and Y=0/1: eight entries, within WorldRegionLimit. |
+| Known cell coordinates | X/Z=-32..31, Y=0..63; padding is known Air. |
+| Reserved capacity | 64 chunks, 262,144 cells; not measured process memory. |
+| Initial geometry | 15,826 occupied cells; 3,743 represented blocks; eight nonempty meshes. |
+| Mesh totals | 4,480 faces; 8,960 triangles; 17,920 vertices; 26,880 indices. |
+| Missing lower neighbor | 1,024 provisional bottom faces at Y=-1, under the existing extraction policy. |
+
+createTerrainWorld(settings) returns unique_ptr<World> for a newly constructed scene. Invalid settings/layout or allocation failure return null; partial local data is released without clearing an existing World. Main retains this owner while the renderer uses a World reference. The factory is called once at startup, not on each frame or R.
+
+Known Air above the surface provides full-body clearance even at H=31. Outside the allocated regions, queries retain RegionMissing. The scene is finite: walking beyond its solid columns does not trigger loading, and all eight current region entries are already allocated. Closing/reopening reconstructs the configured terrain and loses unsaved edits.
+
+## Safe spawn and reset
+
+trySpawnTerrainPlayer(world,player) searches the stored footprint in deterministic center-out square rings, up to 1,024 columns. It scans each column from Y=63 downward; unknown data rejects the column. The first stored solid supplies a candidate top, not a regenerated height.
+
+The candidate feet use Y=blockY+0.5. The full body must be known free, and a downward PlayerGroundProbe sweep must find Solid at zero travel. Only then is the proposed body committed. Invalid dimensions return InvalidBody; exhausted search returns NoSafePosition and preserves the body. The order is bounded and repeatable, without a Euclidean-nearest or cave-search guarantee.
+
+The default spawn has global feet (0,16.5,0). R uses this same search on edited blocks, confirms body/camera together and clears physics/history on success. It never regenerates terrain or restores removed blocks. Towers, dug columns or missing headroom can change the selected candidate. The fixed demo separately retains its legacy reset pose and F8 fixture reconstruction.
+
+## Application modes and tests
+
+| Invocation | Scene |
+| --- | --- |
+| Debug/Release without arguments | Finite procedural terrain. |
+| mesh-demo without arguments | Original 1,055-block development arena with F5–F8 fixtures. |
+| Any build with --benchmark | Selected static arena/islands8/islands64 fixture. |
+
+Initial settings remain const TerrainSettings terrainSettings{} in main.cpp; edit/rebuild to change seed or limits. No --terrain/--seed flag is introduced. SceneSpace keeps its existing world/render translation.
+
+terrain_scene_data is the twenty-second CTest case. It validates all known cells, outside availability, independent World ownership, analytic column surface counts, all CPU mesh slots, edited-world spawn, high headroom, missing regions, no-safe-position preservation, invalid input recovery and bounded work. Existing physics must ground and jump after a valid spawn. Assertions remain active in Release with a 30-second timeout.
+
+## Benchmark compatibility control
+
+| Capture | Result |
+| --- | --- |
+| Local directory | overview-1798055381461-0 |
+| Scene / camera | islands_grid64_v1 / overview; static fixture, not generated terrain. |
+| Build / window / framebuffer | Release / 960 × 540 / 960 × 540. |
+| Settings | Requested swap 0; frustum off; host/GPU timing off. |
+| Samples / sampled duration | 33,353 / 10.0001992 s. |
+| Cadence | 3,335.23 FPS; mean 0.299829 ms; maximum 1.1991 ms. |
+| Stable counters | 1,664 blocks; 193 draws; 6,912 triangles; four line vertices; 64 considered/submitted meshes, zero culled. |
+| Report context | Format 4; completed; configure-time revision 2938852, dirty tree. |
+
+Every raw interval, index and counter reconciles with the summary. Raw files remain local under benchmark-results and in a private archival copy. The original report keeps its configure-time context; the documentation baseline above identifies the accepted implementation separately and is not a binary fingerprint. This is one compatibility control, not a repeated speed comparison, measurement of terrain generation or comparison with Minecraft.

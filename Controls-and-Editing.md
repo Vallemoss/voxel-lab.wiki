@@ -16,7 +16,7 @@ The camera starts with a free cursor. A left click captures it without editing. 
 | Space | Request one jump on a fresh press while supported by known solid ground; holding does not repeat. |
 | Shift | No movement action; flight descent and crouching are not implemented. |
 | Escape | Release the cursor and stop player control; gravity continues while the window remains active. |
-| R | Request the initial player/camera pose, including with a free cursor. Refuse if the full destination body is not known free; preserve edited blocks. |
+| R | Request a safe player/camera reset, including with a free cursor. On terrain, search stored columns for body clearance and solid support; refuse if no candidate is valid and preserve edited blocks. |
 | F9 | Print selection and framebuffer details, global player feet, applied displacement, blocked X/Y/Z flags, last obstacle, controller lookup count, grounded, vertical velocity, support, ticks and discarded physics time; also visual feet, alpha, view mode and view-validation lookups. |
 | F10 | Toggle positional visual interpolation once per fresh press; available with a free cursor. |
 | Window close button | Exit normally. |
@@ -35,7 +35,7 @@ No target, unknown data, occupancy, physical/visual overlap, invalid body/view/i
 
 If allocation fails while World marks chunks before writing, the block is not written but conservative pending keys may remain. AllocationFailed causes controlled shutdown through the existing cleanup path. GPU synchronization failure also ends the application; it does not roll World back. Edit messages are diagnostics, not an undo log.
 
-The console reports applied edits and rejection reasons; the title appends place Grass/Dirt at its normal refresh cadence. There is no inventory, mining duration, hold-repeat editing, save/load or undo yet. Gravity and grounded jumping are active. Closing and reopening reinitializes the fixture.
+The console reports applied edits and rejection reasons; the title appends place Grass/Dirt at its normal refresh cadence. There is no inventory, mining duration, hold-repeat editing, save/load or undo yet. Gravity and grounded jumping are active. Closing and reopening reconstructs the selected scene; procedural edits are not persisted.
 
 ## USEFUL SETTINGS
 
@@ -47,7 +47,7 @@ These settings are edited in source and take effect after rebuilding the corresp
 | mouseSensitivity | src/Input.hpp, InputState | 0.10f degrees/cursor unit | 0.05f halves mouse-look sensitivity. |
 | verticalFovDegrees | src/Renderer.hpp, RendererState | 45.0f degrees | 60.0f gives a wider vertical field of view. Keep it strictly between 0 and 180 degrees. |
 | nearPlane / farPlane | src/Renderer.hpp, RendererState | 0.1f / 100.0f world units | Increase farPlane to see farther. Keep 0 < nearPlane < farPlane; very small near values reduce depth precision. |
-| Startup/reset position | src/Camera.cpp, resetCameraPose | (6.0f, 5.0f, 8.0f) | Defines the proposed render-space eye and orientation. main validates the complete body before accepting startup/reset. Keep the CameraState default aligned and choose a nonzero position; reset aims at the origin. |
+| Reset orientation / fixture eye | src/Camera.cpp, resetCameraPose | (6.0f, 5.0f, 8.0f) | Supplies orientation and the legacy fixture eye. Normal terrain replaces position with its validated spawn eye; this camera default does not select the terrain spawn. |
 | Window dimensions | main.cpp, glfwCreateWindow arguments | 960 × 540 | Try 1280 × 720. These are initial window dimensions; framebuffer size is queried every frame. |
 | VSync request | main.cpp, glfwSwapInterval argument | 1 | 0 disables requested synchronization for a timing experiment; the driver may override it. Record this setting with measurements. Movement remains time-based. |
 | Diagnostic report interval | src/Performance.hpp, PerformanceReportIntervalSeconds | 0.5 seconds | Try 1.0 for a less frequent title update. Use a positive finite value. Every active frame interval is still sampled; this is not a frame-rate limiter. |
@@ -93,7 +93,7 @@ Movement resolves X, then Y, then Z within each subdivision. Blocked axes stop a
 | PlayerGroundProbe | src/PlayerPhysics.hpp | 0.001 unit | Maximum validated downward ground snap; does not ignore penetration. |
 | PlayerPhysicsTick | src/PlayerPhysics.hpp | 1/120 second | Fixed simulation tick; independent of rendering frequency. |
 | PlayerPhysicsMaxTicks / PlayerPhysicsMaxFrame | src/PlayerPhysics.hpp | 12 / 0.1 second | Bounded work/accepted elapsed time per frame; excess time is discarded. |
-| PlayerSceneHalfSize / PlayerSceneFloorY | src/PlayerTestScene.hpp | 16 / 8 | Current 32 × 32 arena extent and floor center height; geometry/count tests must accompany scene edits. |
+| PlayerSceneHalfSize / PlayerSceneFloorY | src/PlayerTestScene.hpp | 16 / 8 | Development-arena extent and floor center height; geometry/count tests must accompany scene edits. |
 
 A Space press can wait for the next physics tick when the current render frame executes none. At that first tick it is consumed: known solid support permits the jump; air/unknown support rejects it. There is no landing buffer, coyote time or repeated jump while held. Capture/reset/resume guards absorb input transitions.
 
@@ -121,8 +121,14 @@ Use --no-frustum at launch for a disabled comparison, including --benchmark over
 
 ## Benchmark workload choice
 
---benchmark-scene arena|islands8|islands64 selects the World fixture and is valid only together with --benchmark overview|away. It does not add a gameplay key or change F9/F10, movement, editing or demo controls. --no-frustum, --no-vsync, camera case, workload and build configuration remain independent recorded choices. The normal game and development demo continue using the original player arena outside capture mode.
+--benchmark-scene arena|islands8|islands64 selects the World fixture and is valid only together with --benchmark overview|away. It does not add a gameplay key or change F9/F10, movement, editing or demo controls. --no-frustum, --no-vsync, camera case, workload and build configuration remain independent recorded choices. Outside capture mode, normal builds use generated terrain and the development demo retains the original player arena.
 
 ## Host timing option
 
 --host-timing is valid only with --benchmark and adds no gameplay key or overlay. It can be combined with --gpu-timing, with the combined scope recorded explicitly. Normal controls and the development editing demo are unchanged. The repeated 3.30 series keeps GPU timing off and uses the same executable for host-on/off controls.
+
+## Terrain settings and reset (checkpoint 3.32)
+
+Initial terrain settings are const TerrainSettings terrainSettings{} in main.cpp: seed 1337 and height limits 8..20. Edit/rebuild to change them; no runtime seed option exists. Generation-grid spacing, region dimensions and scene extent are coordinated contracts, not casual settings to enlarge independently.
+
+Normal startup and R use trySpawnTerrainPlayer on the actual stored World. The search begins at (0,0), expands through bounded square rings and requires a clear full body plus known-solid support. It can choose another column if the center is unsuitable. R resets orientation and confirms body/camera together, clears physics/history on success and never regenerates blocks. The demo retains its legacy collision-checked pose; F8 separately reconstructs the demo arena.

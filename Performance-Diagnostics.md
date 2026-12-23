@@ -26,7 +26,7 @@ Comparable captures require a Release build, source commit, scene, camera route,
 
 ## Workload changes in checkpoint 3.24
 
-The intact gameplay arena has 1,055 represented blocks and 4,540 submitted triangles, compared with the original fixture's 27/156. It uses the same four resident regions but more mesh geometry. Back-face culling can reduce rasterization/fragment work without changing submitted triangle or draw counters; FPS under a presentation cap does not isolate the saving.
+The intact arena fixture used by the demo and arena benchmark has 1,055 represented blocks and 4,540 submitted triangles, compared with the original fixture's 27/156. It uses the same four resident regions but more mesh geometry. Back-face culling can reduce rasterization/fragment work without changing submitted triangle or draw counters; FPS under a presentation cap does not isolate the saving.
 
 The three recorded 3.24 final frames differ from the intact arena and from each other. Even Release's 1,055 represented-block count accompanies 4,628 triangles, so the block count alone does not establish unchanged geometry. These are contextual runtime observations rather than controlled before/after physics or culling measurements. Raw summaries and missing metadata are retained in Benchmark History.
 
@@ -104,8 +104,14 @@ The summary owns host_timing, host_timing_scope, host_samples, host_mean_ms and 
 
 The 3.30 series uses three separate processes per profile, each with its own two-second measured warmup and ten-second sampled target. Round two reverses the fixed order. This is a small descriptive protocol, not a randomized experiment or proof of thermal stabilization. Summaries use per-run means and their observed minimum/median/maximum; no confidence interval is inferred from treating frame rows as independent trials. Complete raw reports and the collection order are retained.
 
-Current captures validate the measurement path and avoided submissions in the synthetic fixture. They do not measure terrain generation, streaming, gameplay simulation or a large generated world. Checkpoint 3.31 adds deterministic CPU terrain sampling; runtime construction and rendering remain the next integration step. Additional renderer optimizations are deferred until representative generated workloads expose a concrete need. Existing captures remain useful regression controls; no further optimization milestone is a prerequisite for starting terrain generation.
+Current captures validate the measurement path and avoided submissions in the synthetic fixture. They do not measure terrain generation, streaming, gameplay simulation or a large generated world. Checkpoint 3.32 integrates finite generated terrain into normal gameplay, while static captures retain their separate fixtures. Additional renderer optimizations are deferred until representative generated workloads expose a concrete need. Existing captures remain useful regression controls; no further optimization milestone is a prerequisite for starting terrain generation.
 
 ## Terrain-sampler scope (checkpoint 3.31)
 
 No new owner performance capture is added for the CPU-only sampler. Existing static arena/island reports remain renderer regression controls with their original source/build context. They do not measure generation cost. New generation or generated-world performance claims require a reproducible workload and an explicit timed scope after integration.
+
+## Generated terrain and compatibility control (checkpoint 3.32)
+
+The default terrain stores 15,826 blocks and represents 3,743 blocks in cached meshes; these differ from per-frame submitted counters. Terrain construction, initial mesh upload, physics, edits and safe-spawn queries are outside the existing static render benchmark. No generated-terrain performance claim is inferred from a static islands capture.
+
+One Release/islands64/overview regression at 960 × 540, requested swap 0 and frustum off, reconciles all 33,353 raw intervals and preserves the fixture counters. Host/GPU timing are off. Its report retains the configure-time 2938852/dirty context. See [Procedural Terrain](https://github.com/Vallemoss/voxel-lab/wiki/Procedural-Terrain#benchmark-compatibility-control) for the result and provenance. This single control is separate from the repeated checkpoint-3.30 comparisons.

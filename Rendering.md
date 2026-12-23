@@ -69,7 +69,7 @@ WorldChanges stores a std::set<ChunkKey>, where each key is a global chunk addre
 
 ensureRegion/removeRegion mark the region volume and its six exterior face slabs. The default 2-cubed region produces 32 unique keys before overlap with other notifications. Some keys address absent regions or empty chunks and therefore produce no GPU upload. Missing-to-known-Air transitions can preserve the visible shape while changing provisional-face metadata.
 
-Marking happens before storage mutation. Set allocation failure may leave conservative extra pending work, but a completed mutation must not silently bypass notification. clearWorld marks current regions before clearing; both scene initializers use it on reset and failure. Callers must mutate a World through its functions: direct edits of public maps/cells or regions.clear() bypass this teaching interface.
+Marking happens before storage mutation. Set allocation failure may leave conservative extra pending work, but a completed mutation must not silently bypass notification. clearWorld marks current regions before clearing; the arena and benchmark fixture initializers use it on reset and failure. The terrain factory instead constructs a new owned World through tracked allocation/writes. Callers must mutate a World through its functions: direct edits of public maps/cells or regions.clear() bypass this teaching interface.
 
 markChunk uses wider arithmetic and queues only complete chunks within the existing Surface block-coordinate domain. The change set is graphics-independent and has one consumer at this stage. Multiple edits before synchronization share one key and rebuild from final data; editing and undoing before the flush may still cause a rebuild.
 
@@ -117,9 +117,9 @@ draws includes both indexed triangle calls and line calls. tris counts only tria
 
 Player movement and visual sampling do not change cached world geometry. CameraState holds a float render-space eye converted from PlayerView's global double eye. Picking and gameplay editing use the same double origin without a float round trip; yaw/pitch use current mouse input. A floating origin for very distant rendering remains unimplemented.
 
-## Current arena and outward faces
+## Arena fixture and outward faces
 
-The gameplay arena uses the same chunk-mesh path and textures as the smaller fixture. Before edits it contains 1,055 represented blocks, 2,270 quads, 9,080 vertices and 13,620 indices: 4,540 triangles in 12 indexed material draws. All four meshes have zero provisional faces. The corresponding startup line is:
+The arena fixture, used by the development demo and arena benchmark, uses the same chunk-mesh path and textures as the smaller CPU fixture. Before edits it contains 1,055 represented blocks, 2,270 quads, 9,080 vertices and 13,620 indices: 4,540 triangles in 12 indexed material draws. All four meshes have zero provisional faces. The corresponding startup line is:
 
 ```text
 Chunk meshes: 4; vertices: 9080; indices: 13620; faces: 2270; provisional faces: 0; represented blocks: 1055
@@ -177,3 +177,20 @@ Benchmark timing brackets drawFrame without changing its geometry, shader, culli
 ## Host draw-call measurement
 
 Optional host timing surrounds the existing drawFrame call and changes no submitted geometry, material, texture or culling rule. Its elapsed scope includes possible driver waits, and GPU/host intervals overlap when both are requested. The three-round synthetic comparison is documented separately from terrain-generation cost. Representative generated scenes, rather than the current small fixtures alone, will guide future batching or occlusion work.
+
+## Generated terrain meshes (checkpoint 3.32)
+
+Normal gameplay now builds the finite TerrainScene World before initializing the existing renderer. No new shader, texture format, draw path or culling algorithm is introduced. World edits retain their owner/face-neighbor notifications and staged GPU synchronization.
+
+| Initial default terrain | Total |
+| --- | --- |
+| Stored occupied cells | 15,826 |
+| Blocks represented by at least one face | 3,743 |
+| Nonempty meshes / allocated chunks | 8 / 64 |
+| Cached quads / triangles | 4,480 / 8,960 |
+| Vertices / indices | 17,920 / 26,880 |
+| Provisional bottom faces | 1,024 |
+
+The lower neighbor at Y=-1 is missing, so bottom faces follow the existing provisional policy. Lateral padding is known Air. With 20-byte vertices and four-byte indices, cached vertex/index content totals 465,920 bytes, excluding textures, metadata, driver allocations and temporary CPU storage. This is a content-size calculation, not measured process RAM or VRAM.
+
+These are whole-cache initial totals. Per-frame blocks, draws and triangles depend on frustum decisions, camera and edits; they are not the occupied-cell count. The existing arena/island fixtures keep their previous geometry and benchmark contract. Generated-terrain performance still requires its own explicit workload/scope.

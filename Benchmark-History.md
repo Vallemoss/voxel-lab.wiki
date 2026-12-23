@@ -4,6 +4,10 @@ Controlled captures, repeated-run charts and preserved historical observations. 
 
 **Reference PC:** i5-9400F · RTX 2060 6 GB · 16 GB DDR4-3200 single channel · 1 TB Kingston FURY Renegade NVMe M.2 · NVIDIA 621.47.
 
+## Latest compatibility control — checkpoint 3.32
+
+The [terrain integration control](https://github.com/Vallemoss/voxel-lab/wiki/Procedural-Terrain#benchmark-compatibility-control) validates one static islands64 capture against all 33,353 raw intervals. Fixture geometry and report scopes are preserved. It does not measure generated terrain and is excluded from the repeated-run charts below.
+
 ## Cadence across repeated runs — checkpoint 3.30
 
 <picture>

@@ -65,14 +65,14 @@ Configure the Ninja build with the UCRT64 compilers and installed package prefix
 cmake -S . -B build/debug -G Ninja "-DCMAKE_BUILD_TYPE=Debug" "-DCMAKE_C_COMPILER=C:/msys64/ucrt64/bin/gcc.exe" "-DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe" "-DCMAKE_MAKE_PROGRAM=C:/msys64/ucrt64/bin/ninja.exe" "-DCMAKE_PREFIX_PATH=C:/msys64/ucrt64" -DBUILD_TESTING=ON -DVOXEL_BUILD_GAME=ON -DVOXEL_ENABLE_MESH_EDIT_DEMO=OFF
 ```
 
-Build and run all twenty-one registered data tests:
+Build and run all twenty-two registered data tests:
 
 ```powershell
 cmake --build build/debug --parallel 2
 ctest --test-dir build/debug --output-on-failure --no-tests=error
 ```
 
-Expected: world_data, chunk_data, performance_data, surface_data, mesh_data, world_changes_data, raycast_data, editing_data, collision_data, movement_data, player_editing_data, physics_data, player_scene_data, view_data, bounds_data, benchmark_data, frustum_data, benchmark_scene_data, gpu_timing_data, host_timing_data and terrain_data pass; twenty-one tests are executed and CTest returns 0. Launch the game from the project root:
+Expected: world_data, chunk_data, performance_data, surface_data, mesh_data, world_changes_data, raycast_data, editing_data, collision_data, movement_data, player_editing_data, physics_data, player_scene_data, view_data, bounds_data, benchmark_data, frustum_data, benchmark_scene_data, gpu_timing_data, host_timing_data, terrain_data and terrain_scene_data pass; twenty-two tests are executed and CTest returns 0. Launch the game from the project root:
 
 ```powershell
 .\build\debug\voxel.exe
@@ -91,7 +91,7 @@ ctest --test-dir build/release --output-on-failure --no-tests=error
 .\build\release\voxel.exe
 ```
 
-Release uses the toolchain's optimized configuration. All twenty-one data-test targets add -UNDEBUG after the configuration flags to keep assert active, including in Release. The scene and control rules remain the same; build configuration alone is not a performance benchmark.
+Release uses the toolchain's optimized configuration. All twenty-two data-test targets add -UNDEBUG after the configuration flags to keep assert active, including in Release. The scene and control rules remain the same; build configuration alone is not a performance benchmark.
 
 ### Optional mesh-edit development demo
 
@@ -104,7 +104,7 @@ ctest --test-dir build/mesh-demo --output-on-failure --no-tests=error
 .\build\mesh-demo\voxel.exe
 ```
 
-The configuration enables MeshEditDemo.cpp and its compile definition only for the game target. All twenty-one data tests remain available. Keep the default arena dimensions and coordinates for the fixed demo positions.
+The configuration enables MeshEditDemo.cpp and its compile definition only for the game target. All twenty-two data tests remain available. Keep the default arena dimensions and coordinates for the fixed demo positions.
 
 | Key | Development action |
 | --- | --- |
@@ -124,7 +124,7 @@ World.cpp, WorldChanges.cpp, Coordinates.cpp, SceneSpace.cpp, Raycast.cpp, Block
 | Option | Default used here | Purpose |
 | --- | --- | --- |
 | CMAKE_BUILD_TYPE | Debug or Release in separate directories | Select configuration-specific compiler options. |
-| BUILD_TESTING | ON | Build and register twenty-one CPU test executables, with assertions active in Debug and Release. |
+| BUILD_TESTING | ON | Build and register twenty-two CPU test executables, with assertions active in Debug and Release. |
 | VOXEL_BUILD_GAME | ON | Build the OpenGL application and its dependencies. Set OFF for data-only work. |
 | VOXEL_ENABLE_MESH_EDIT_DEMO | OFF | Add MeshEditDemo.cpp and its compile definition to the game. Use ON only in the separate development-demo build. |
 
@@ -150,11 +150,11 @@ cmake --build build/data-only --parallel 2
 ctest --test-dir build/data-only --output-on-failure --no-tests=error
 ```
 
-This mode skips graphics-package discovery and game targets. It builds voxel_world, voxel_diagnostics, voxel_bounds, voxel_surface, voxel_mesh, voxel_benchmark, voxel_visibility, voxel_benchmark_scene, voxel_gpu_timing and voxel_terrain plus all twenty-one test executables, with no voxel.exe or graphics dependencies.
+This mode skips graphics-package discovery and game targets. It builds voxel_world, voxel_diagnostics, voxel_bounds, voxel_surface, voxel_mesh, voxel_benchmark, voxel_visibility, voxel_benchmark_scene, voxel_gpu_timing, voxel_terrain and voxel_terrain_scene plus all twenty-two test executables, with no voxel.exe or graphics dependencies.
 
-Normal game builds start the 32 × 32 arena with gravity, while the original world/surface/mesh data tests continue to use their independent 27-block fixture. In the active window, the initial body falls onto the floor even before mouse capture. Space jumps; Shift no longer descends. See Controls and Editing for pause/reset details.
+Normal Debug/Release builds start finite 32 × 32 procedural terrain. The separate mesh-demo build without benchmark arguments retains the development arena for F5–F8. Original world/surface/mesh tests retain their 27-block fixture. Startup validates a free body volume with known-solid support; Space jumps, and Shift has no movement action. R searches a safe position in the stored terrain while preserving edits.
 
-Visual interpolation starts enabled. F10 toggles it on a fresh press without requiring mouse capture; F9 reports physical/visual feet, alpha, view mode and validation lookups. The title includes interp on/off. Current arena geometry and the dependency setup are unchanged; PlayerView adds only standard-library/world-data code. Separate benchmark sessions are required for isolated ON/OFF measurements.
+Visual interpolation starts enabled. F10 toggles it on a fresh press without requiring mouse capture; F9 reports physical/visual feet, alpha, view mode and validation lookups. The title includes interp on/off. PlayerView remains independent of graphics; terrain integration does not change its physical/visual contracts or require new packages. Separate benchmark sessions are required for isolated ON/OFF measurements.
 
 ## Controlled render captures
 
@@ -246,6 +246,11 @@ New reports declare format_version=4. frames.csv retains its nine columns; host_
 
 ## CPU terrain sampling (checkpoint 3.31)
 
-Terrain.cpp builds once per configuration in voxel_terrain. The terrain_data test consumes that graphics-independent library; no new dependency installation is required. Use the existing configure/build/CTest commands for data-only, Debug, Release and mesh-demo. The complete suite now contains twenty-one tests.
+Terrain.cpp builds once per configuration in voxel_terrain. The terrain_data test consumes that graphics-independent library; no new dependency installation is required. Use the existing configure/build/CTest commands for data-only, Debug, Release and mesh-demo. The complete suite now contains twenty-two tests.
 
-Running voxel.exe still opens the existing arena. The sampler is not yet connected to runtime World construction or rendering, and no terrain/seed command-line option is added. See [Procedural Terrain](https://github.com/Vallemoss/voxel-lab/wiki/Procedural-Terrain) for the API and configuration limits.
+The sampler now feeds TerrainScene during normal startup. No terrain/seed command-line option is added: initial settings are the const TerrainSettings terrainSettings{} object in main.cpp and require rebuilding after edits. R preserves the stored World instead of regenerating it. See [Procedural Terrain](https://github.com/Vallemoss/voxel-lab/wiki/Procedural-Terrain) for settings, limits and scene-mode distinctions.
+## Finite terrain integration (checkpoint 3.32)
+
+TerrainScene.cpp builds in voxel_terrain_scene, publicly links voxel_terrain and voxel_world, and is linked into the game. terrain_scene_data links the scene and CPU mesh libraries; all twenty-two tests remain available in data-only, Debug, Release and mesh-demo builds. The existing configure/build commands remain valid; no dependency installation is needed.
+
+Start Debug/Release without arguments for generated terrain. Start mesh-demo without arguments for the original arena. Any --benchmark invocation uses the requested static arena/islands fixture, including from a demo build. Run from the project root so existing texture paths resolve. Terrain creation and initial uploads happen before the interactive frame loop.
