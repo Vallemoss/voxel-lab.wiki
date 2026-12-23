@@ -115,3 +115,9 @@ No new owner performance capture is added for the CPU-only sampler. Existing sta
 The default terrain stores 15,826 blocks and represents 3,743 blocks in cached meshes; these differ from per-frame submitted counters. Terrain construction, initial mesh upload, physics, edits and safe-spawn queries are outside the existing static render benchmark. No generated-terrain performance claim is inferred from a static islands capture.
 
 One Release/islands64/overview regression at 960 × 540, requested swap 0 and frustum off, reconciles all 33,353 raw intervals and preserves the fixture counters. Host/GPU timing are off. Its report retains the configure-time 2938852/dirty context. See [Procedural Terrain](https://github.com/Vallemoss/voxel-lab/wiki/Procedural-Terrain#benchmark-compatibility-control) for the result and provenance. This single control is separate from the repeated checkpoint-3.30 comparisons.
+
+## Chunk-generation scope (checkpoint 3.33)
+
+No new owner capture is required for this structural generation milestone. The same terrain data and fixture geometry are preserved; repeated column evaluation across vertical chunks is allowed and no faster-generation claim is made. Static benchmark scopes and historical charts remain unchanged.
+
+Future octave/3D-density prototypes need separate measurements of generation requests and mesh rebuilding, with seed, settings, version and generated extent recorded. More sample positions or octaves imply more evaluations in a straightforward implementation, not a fixed frame-rate penalty. Runtime loading must bound work and preserve edits before any comparison is meaningful.

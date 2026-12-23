@@ -2,7 +2,7 @@
 
 ## DATA TESTS
 
-CTest runs twenty-two independent executables from the selected build directory. Add -V to see their output on success:
+CTest runs twenty-three independent executables from the selected build directory. Add -V to see their output on success:
 
 ```powershell
 ctest --test-dir build/debug -V --no-tests=error
@@ -37,6 +37,7 @@ Terrain sample: seed 1337; H(0,0)=16; H(-17,15)=18
 Terrain tests passed; seeded heights, signed borders, fixed vectors, sampling order and block layers
 Terrain oracle: blocks 15826; represented 3743; faces 4480; triangles 8960; nonempty chunks 8
 Terrain construction, mesh and safe-spawn checks passed
+Terrain chunk tests passed; global/local coordinates, signed seams, vertical layers, fixed cells, order and failure preservation
 ```
 
 world_data checks empty collections, known Air versus RegionMissing, read/write operations without implicit allocation, duplicate region requests without data loss, border routing on every axis, distinct region keys, neighbor availability, the region limit, removal/recreation, int extremes and repeatable fixture initialization. Writes to present cells outside the displayed fixture now participate in the world-wide occupied-cell count.
@@ -74,6 +75,8 @@ benchmark_scene_data checks all 262,144 known cells per synthetic fixture agains
 terrain_data checks valid/invalid settings with output preservation, flat height intervals, twelve fixed version-1 vectors, negative borders and integer extremes, bounded local variation, seed variation, generation in different chunk/request orders, and Grass/Dirt/Air layers. It links voxel_terrain without graphics dependencies, keeps assertions active in Release and has a 30-second CTest safety timeout. These checks validate data, not terrain-generation throughput or rendered performance.
 
 terrain_scene_data checks all 262,144 known cells and outside-region availability, region keys, default/alternate/flat height settings, independent owned Worlds, pending changes and all 64 CPU mesh slots. A separate column oracle derives occupied/represented cells, faces and index counts. Spawn cases cover edited towers/holes, upper headroom, missing regions, no-safe-position preservation, invalid dimensions, invalid old-position recovery and bounded work. Physics checks establish solid support and a valid jump. Assertions remain active in Release; CTest applies a 30-second timeout.
+
+terrain_chunk_data checks each generated cell against the established global sampler, frozen vertical/negative cells, flat intervals, known-empty chunks, request-order independence with interleaved seeds, invalid settings, complete-coordinate limits and output preservation. The suite includes global (-17,18,15) Grass and the Dirt/Grass/Air transition at Y=15/16/17 in column (0,0). Assertions remain active in Release and CTest applies a 30-second timeout.
 
 These tests do not open a window or depend on GLFW, GLAD, GLM, stb_image or runtime assets. Build before testing after source changes. CTest treats nonzero process status as failure; --no-tests=error also rejects an empty test run.
 
@@ -224,7 +227,7 @@ The completed series has 18 distinct Release/islands64/960×540 captures: three 
 
 | Check | Expected result |
 | --- | --- |
-| Registered suite | Twenty-two tests, including terrain_data and terrain_scene_data; build before running CTest. |
+| Registered suite | Twenty-three tests, including terrain_data, terrain_scene_data and terrain_chunk_data; build before running CTest. |
 | Default seed/settings | Seed 1337, height limits 8..20, H(0,0)=16 and H(-17,15)=18. |
 | Invalid settings | Return false without replacing the output value. |
 | Request order | Global traversal and reversed chunk traversal produce identical samples. |
@@ -246,4 +249,19 @@ No new render-capture series is required for this CPU-only milestone. CTest elap
 | Development demo | F5–F8 retain the original arena; F8 rebuilds that fixture, while R preserves block edits. |
 | Static benchmark | The islands64 regression retains 1,664 submitted blocks, 193 draws, 6,912 triangles and four line vertices with frustum off. |
 
-The twenty-two-case suite is available in data-only, Debug, Release and mesh-demo builds. CPU data checks and raw benchmark reconciliation cover different contracts from native input and visual acceptance; retain the interactive checks alongside the automated suite.
+The twenty-three-case suite is available in data-only, Debug, Release and mesh-demo builds. CPU data checks and raw benchmark reconciliation cover different contracts from native input and visual acceptance; retain the interactive checks alongside the automated suite.
+
+## Chunk-generation acceptance (checkpoint 3.33)
+
+| Check | Expected result |
+| --- | --- |
+| Registered suite | Twenty-three cases; data-only mode remains independent of graphics. |
+| Local/global conversion | Chunk (-2,1,0), local (15,2,15), maps to global (-17,18,15). |
+| Vertical seam | Column (0,0): Dirt at Y=15, Grass at Y=16 and Air at Y=17. |
+| Empty generated data | Ready with Air is valid content, distinct from failure or missing World data. |
+| Order and settings | The same version/seed/settings reproduce arrays in reversed order, even after another seed is sampled. |
+| Rejected inputs | InvalidSettings or CoordinateOutOfRange, with prior output intact. |
+| Scene integration | Same 15,826 occupied blocks, 3,743 represented blocks, 4,480 faces and 8,960 triangles before edits. |
+| Runtime regression | Terrain/spawn, edits/R, interpolation and separate demo/benchmark modes retain their contracts. |
+
+No new render-capture series is required. This milestone changes the generation boundary and does not claim a generation-time or FPS improvement. Future octave/3D-density work needs independent versioned fixtures, cave connectivity/spawn checks and explicit cost measurements before comparison.

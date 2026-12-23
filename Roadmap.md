@@ -70,9 +70,13 @@ Checked features have been implemented and tested; the green check marker highli
 
 - [x] ✅ Sample deterministic heights and initial block types from a seed on the CPU.
 - [x] ✅ Test generation order, signed coordinates, fixed vectors and versioned sampling rules.
+- [x] ✅ Generate complete deterministic chunks and integrate them without changing version-1 terrain content.
 - [x] ✅ Construct and render a bounded generated World with a validated safe player spawn.
 - [x] ✅ Reset safely against stored terrain edits without regenerating the World.
 - [ ] Stream generated chunks with explicit loading and unloading limits.
+- [ ] Evaluate bounded octave-based terrain shaping with explicit scale/amplitude controls.
+- [ ] Prototype seeded 3D density/noise for caves, arches and overhangs, including hybrid 2D/3D generation.
+- [ ] Version richer generation rules and validate seams, materials, cave connectivity and safe spawn.
 - [ ] Add ore distribution.
 - [ ] Add biome variation.
 - [ ] Save and load worlds.
@@ -118,6 +122,6 @@ Checked features have been implemented and tested; the green check marker highli
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Checkpoint 3.32 connects deterministic sampling to bounded World construction, textured chunk meshes and safe spawn/reset. Normal gameplay now uses the generated terrain while development and benchmark fixtures remain separate. Next work will expand chunk loading/unloading with explicit bounds and representative generated workloads. Streaming and persistence remain unimplemented; further optimization requires measured evidence.
+Checkpoint 3.33 establishes a deterministic whole-chunk generation boundary while preserving version-1 terrain. Next work addresses bounded activation/loading and preservation of edited content before player-driven updates. Octave layering and volumetric/hybrid terrain are recorded experiments for richer landforms; they are not implemented or scheduled as a required replacement. Streaming and persistence remain planned. Optimization requires evidence from representative workloads.
 
 Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, occlusion culling, lighting and background/budgeted rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube. The compact statistics panel remains planned for the bottom-right corner.

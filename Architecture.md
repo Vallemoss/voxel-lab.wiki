@@ -50,6 +50,8 @@ voxel-lab/
     WorldChanges.cpp
     Terrain.hpp
     Terrain.cpp
+    TerrainChunk.hpp
+    TerrainChunk.cpp
     TerrainScene.hpp
     TerrainScene.cpp
     Surface.hpp
@@ -102,6 +104,7 @@ voxel-lab/
     host_timing_tests.cpp
     terrain_tests.cpp
     terrain_scene_tests.cpp
+    terrain_chunk_tests.cpp
     benchmark_scene_tests.cpp
     frustum_tests.cpp
   assets/textures/blocks/
@@ -131,6 +134,7 @@ voxel-lab/
 | Chunk | Fixed cell storage with checked local block access and occupied-cell counts. |
 | Region | Positioned chunk grouping; resolves global block coordinates within that region. |
 | World | Owned region collection, explicit allocation/removal, global queries, mutation notifications, tracked clear/reset and world-wide occupied-cell counts. |
+| TerrainChunk | Initial Chunk data from global chunk coordinates, whole-coordinate validation and output confirmation; no World writes or allocation. |
 | TerrainScene | Bounded owned World construction and center-out spawn queries against actual stored content; no graphics dependency. |
 | Terrain | Versioned pure height/block sampling from a seed and signed global coordinates; no World allocation, mutable random state or graphics dependency. |
 | WorldChanges | Deduplicated changed-chunk keys; block-face and region-face invalidation rules, independent of graphics. |
@@ -160,6 +164,7 @@ voxel-lab/
 | tests/player_editing_tests.cpp | Required body-eye origin, body overlap despite an exterior eye, allowed exact contact, fresh break targets and mutation-free refusals. |
 | tests/physics_tests.cpp | Gravity/rest, jump/ceiling rules, known support versus unknown barriers, time partitions, pause/clamp and late-tick rollback. |
 | tests/player_scene_tests.cpp | Arena geometry and independent face counts, spawn landing, regional restoration and preservation of the original CPU fixture. |
+| tests/terrain_chunk_tests.cpp | Global/local mapping, signed seams, vertical layers, fixed cells, order independence and unchanged output on failure. |
 | tests/terrain_scene_tests.cpp | Exhaustive known-cell and independent surface/mesh oracles, ownership, edited-world spawn, clearance/support, failure preservation and bounded search. |
 | tests/terrain_tests.cpp | Fixed generation vectors, valid/invalid settings, signed borders/extremes, request-order independence, seed variation and Grass/Dirt/Air layers. |
 | tests/view_tests.cpp | Adjacent/zero/multiple ticks, alpha, safe history fallback, visual targeting, dual placement guards, sampling purity and history rollback. |
@@ -220,11 +225,20 @@ Host data is attached only to accepted cadence samples. Export validates every r
 
 ## Procedural sampling boundary (checkpoint 3.31)
 
-voxel_terrain compiles Terrain.cpp and exposes its header directory to consumers. terrain_tests links this graphics-independent library with assertions active in Release. The sampler uses BlockType and GridPosition declarations without allocating World data. voxel_terrain_scene publicly links voxel_terrain and voxel_world; the game consumes the scene module for normal startup.
+voxel_terrain compiles Terrain.cpp and TerrainChunk.cpp and exposes the shared header directory. The sampler and chunk builder have no graphics dependency or World allocation. terrain_tests links this library; terrain_chunk_tests also links voxel_world to read generated data through getChunkBlock. voxel_terrain_scene publicly links voxel_terrain and voxel_world and applies generated solids to a fresh World through tracked writes.
 
 sampleTerrainHeight depends only on algorithm version, settings and global X/Z. sampleTerrainBlock predicts initial content. Neither replaces queryBlock: edited content, availability and collision belong to stored World data. TerrainScene constructs that data through tracked operations and validates spawn against it. See [Procedural Terrain](https://github.com/Vallemoss/voxel-lab/wiki/Procedural-Terrain) for the contracts.
+
 ## Terrain ownership and startup (checkpoint 3.32)
 
 createTerrainWorld returns unique_ptr<World> for a newly built instance. Invalid settings/layout or allocation failure return null; local ownership releases partial construction without clearing an existing World. main keeps terrainOwner alive while World& aliases either that object or the separate fixture World. World copying remains disabled. Renderer resources are released before context teardown and before the selected World owner leaves scope.
 
 resetPlayerPose proposes copies of body and camera, chooses terrain spawn or the legacy fixture pose, then confirms both only after camera synchronization succeeds. The three startup/reset/recovery paths select the same scene policy. Successful reset clears physics/history through the existing caller; failure preserves pose. Terrain generation occurs once at startup, not in drawFrame or on R.
+
+## Whole-chunk generation boundary (checkpoint 3.33)
+
+sampleTerrainChunk accepts global chunk coordinates and reconstructs block origins in int64_t. It validates the complete chunk on all axes before narrowing to int. A local candidate contains all ChunkSize-cubed cell types; output is replaced only on Ready. InvalidSettings and CoordinateOutOfRange preserve prior output. Ready can contain only Air and does not imply that a World region is loaded.
+
+The factory requests chunk-aligned X/Z positions and the required vertical range, then writes solids through setBlock into newly allocated known-Air storage. Direct writes are limited to the generator's local candidate array; stored World updates retain notifications. The factory is not a periodic regeneration policy for edited data. Repeated X/Z evaluation in different vertical chunks is permitted; this boundary does not claim lower generation cost.
+
+TerrainAlgorithmVersion remains 1 because per-block results are unchanged. Future octave/volumetric rules require explicit settings/versioning and separate generation tests. Storage availability, bounded activation and preservation of edited regions remain separate contracts before player-driven streaming.

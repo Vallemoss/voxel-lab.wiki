@@ -200,3 +200,14 @@
 - Proposed body/camera state committed together only after complete validation.
 - Independent column-based mesh oracles and the difference between stored, represented and submitted blocks.
 - Separate gameplay/development/benchmark modes and compatibility captures without throughput claims.
+
+## Whole-chunk generation (checkpoint 3.33)
+
+- Global chunk addresses versus global block coordinates and bounded local indices.
+- Whole-range validation in a wider integer type before multiplication results are narrowed.
+- Typed generation results, valid empty chunks and unchanged output on failure.
+- Candidate initial data versus tracked mutation of a stored, edited World.
+- Reversed request order and interleaved seeds as checks against accidental shared state.
+- Preserving generation version when a structural refactor leaves all block values unchanged.
+
+Planning topics: octave layering combines spatial scales; 3D density classifies volume. They can be combined and require separate versioning, playability and cost tests before implementation. See Procedural Terrain for the recorded design exploration.

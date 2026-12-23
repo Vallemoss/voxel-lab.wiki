@@ -1,6 +1,6 @@
 # Player and Collision
 
-Checkpoint 3.32 integrates the existing fixed-tick body controller with finite generated terrain and a stored-world spawn search. Camera, selection and editing retain the interpolated eye and independent placement guards. The current CPU suite contains twenty-two cases. Gravity, jumping, swept collision and visual interpolation retain their simulation rules; automatic stepping, slopes and character animation remain separate work.
+Checkpoint 3.32 integrates the existing fixed-tick body controller with finite generated terrain and a stored-world spawn search. Camera, selection and editing retain the interpolated eye and independent placement guards. The current CPU suite contains twenty-three cases. Gravity, jumping, swept collision and visual interpolation retain their simulation rules; automatic stepping, slopes and character animation remain separate work.
 
 Source baseline: [checkpoint 3.32, 636b936](https://github.com/Vallemoss/voxel-lab/tree/636b936c060406411590ae74af3fb41f8de4c071). Main CPU modules: [PlayerMovement.cpp](https://github.com/Vallemoss/voxel-lab/blob/636b936c060406411590ae74af3fb41f8de4c071/src/PlayerMovement.cpp), [PlayerPhysics.cpp](https://github.com/Vallemoss/voxel-lab/blob/636b936c060406411590ae74af3fb41f8de4c071/src/PlayerPhysics.cpp), [PlayerView.cpp](https://github.com/Vallemoss/voxel-lab/blob/636b936c060406411590ae74af3fb41f8de4c071/src/PlayerView.cpp) and [BlockEditing.cpp](https://github.com/Vallemoss/voxel-lab/blob/636b936c060406411590ae74af3fb41f8de4c071/src/BlockEditing.cpp).
 
@@ -43,6 +43,7 @@ Candidate ranges use comparisons against floor(coordinate) + 0.5, preserving tin
 collision_data covers 26 contact directions, penetrations, invalid inputs, feet/eye conversions, output preservation, half-cell neighbors, availability priority and purity. Budgets include exact 8/4096-cell cases and a full-domain overflow guard. Signed chunk/region boundaries and int extremes are tested. Five hundred queries are compared with independent brute-force interval intersections over 100 solid blocks. Assertions are active in Release, and CTest imposes a 30-second safety timeout.
 
 Static occupancy alone does not validate a movement path: two empty endpoint boxes can have a wall between them. The runtime controller therefore uses the one-axis sweep below. The queries remain geometric primitives; PlayerPhysics now adds gravity, grounded state and jumping. A character mesh remains separate.
+
 ## One-axis swept paths
 
 sweepWorldAxis receives const World&, a valid AABB, axis 0/1/2, finite signed distance and a cell budget. The union of start/end bounds is the exact swept volume for one-axis translation. Candidate range/domain/budget validation occurs before traversal; InvalidMotion distinguishes invalid axis/distance input. Zero distance uses the static occupancy query. The returned signed distance is the permitted travel.

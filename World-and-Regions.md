@@ -10,7 +10,7 @@ Each chunk contains 16 × 16 × 16 cells, and each region groups 2 × 2 × 2 chu
 
 queryBlock distinguishes Available content from RegionMissing. Known Air is therefore separate from absent region data. getBlock remains a convenience for callers intentionally treating missing regions as empty. setBlock requires the destination region to exist. countBlocks counts occupied cells across all present regions, including those outside the display fixture.
 
-Ray-based editing breaks and places full opaque blocks up to six world units from the sampled visual eye. Selection, camera and gameplay edits share that eye, while placement protects both physical and displayed body volumes. Capture/press guards and tracked updates remain active. Twenty-two independent CPU tests and checkpoint acceptance checks passed. Horizontal walking, 120 Hz physics, gravity and grounded jumps retain their simulation rules; unknown regions never count as ground.
+Ray-based editing breaks and places full opaque blocks up to six world units from the sampled visual eye. Selection, camera and gameplay edits share that eye, while placement protects both physical and displayed body volumes. Capture/press guards and tracked updates remain active. Twenty-three independent CPU tests and checkpoint acceptance checks passed. Horizontal walking, 120 Hz physics, gravity and grounded jumps retain their simulation rules; unknown regions never count as ground.
 
 The default terrain produces eight nonempty chunk meshes from 4,480 exposed faces; 1,024 lower faces remain provisional beside missing Y=-1 data. The arena fixture retains four meshes, 2,270 faces and no provisional faces; the original CPU fixture retains 78 faces. Tracked World mutations invalidate affected face-neighbor chunks, including across region borders. synchronizeMeshes stages replacements and acknowledges work only after success. drawFrame consumes cached geometry. Terrain construction, rendering and safe spawn are implemented; streaming and persistence remain planned.
 
@@ -63,8 +63,15 @@ The worlds contain 216 or 1,728 occupied cells. Each island's central cell has n
 Checkpoint 3.31 introduces sampleTerrainHeight and sampleTerrainBlock without allocating or changing regions. The sampler predicts Dirt from Y=0 through H−1, Grass at H and Air outside that vertical interval. These predictions describe generation rules, not present data or saved edits.
 
 queryBlock remains authoritative for loaded content and availability. An absent region stays RegionMissing even when generation can predict its initial blocks. TerrainScene explicitly allocates eight bounded regions, then writes generated blocks through setBlock. Reads, collision and ordinary edits still never allocate regions implicitly. Spawn/reset reads this stored World, including edits. See [Procedural Terrain](https://github.com/Vallemoss/voxel-lab/wiki/Procedural-Terrain).
+
 ## Finite generated-world limits
 
 The generator fills one column at a time from Y=0 through its sampled height, with Grass only on top. Extra known Air above Y=31 provides body clearance for the maximum allowed generated surface. All eight available region entries are reserved at startup; this is a finite scene, not streaming or an automatic increase in WorldRegionLimit.
 
 Walking beyond the solid area can enter known Air and fall until blocked by unavailable data. An unknown boundary remains a data barrier, not jump-supporting ground. R searches the current generated footprint for a safe position without regenerating blocks. Closing/reopening reconstructs the default terrain because edits are not persisted.
+
+## Initial generation per chunk
+
+Checkpoint 3.33 supplies the factory with sampleTerrainChunk results addressed in global chunk coordinates. A ready result contains initial cell types without allocating a region or altering World availability. Only the factory applies its solids through setBlock to fresh known-Air storage; a local generated array is not a shortcut around mutation tracking.
+
+The current footprint uses X/Z chunks -1/0 and Y=0 through maximumSurfaceY/ChunkSize. Region padding and all stored values remain identical to the version-1 scene. A present region still makes all of its cells available; chunk generation alone does not implement loading or unloading. Future activation must preserve edited content or explicitly refuse its eviction, with bounded memory/work policies.

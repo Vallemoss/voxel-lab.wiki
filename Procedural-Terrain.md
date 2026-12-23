@@ -2,9 +2,9 @@
 
 ## Implementation status
 
-Checkpoint 3.32 constructs and renders finite seeded terrain through the existing World and textured chunk-mesh systems. The pure sampler from checkpoint 3.31 remains independent. Normal gameplay uses the generated scene; startup and R choose safe positions against actual stored blocks. The development demo and static benchmarks preserve their original fixtures. Streaming and persistence are not implemented.
+Checkpoint 3.33 produces deterministic initial data per chunk and applies it during construction of the existing finite terrain. The sampler and storage remain separate. Version-1 blocks, geometry, safe spawn/reset and development/benchmark modes retain their behavior. Octaves, 3D density/noise, streaming and persistence are planned; none are enabled by this checkpoint.
 
-Source baseline: [checkpoint 3.32, 636b936](https://github.com/Vallemoss/voxel-lab/tree/636b936c060406411590ae74af3fb41f8de4c071).
+Source baseline: [checkpoint 3.33, 9070dfc](https://github.com/Vallemoss/voxel-lab/tree/9070dfc8d957c01a18634b2e60e564d7c7c3ee5a).
 
 ## Configuration and API
 
@@ -16,6 +16,7 @@ Source baseline: [checkpoint 3.32, 636b936](https://github.com/Vallemoss/voxel-l
 | TerrainLatticeSpacing | 16; generation-grid spacing, independent of chunk addressing. |
 | sampleTerrainHeight(settings,x,z,height) | Global integer X/Z; returns a bounded integer height on success. |
 | sampleTerrainBlock(settings,position,type) | Predicts Grass at H, Dirt from Y=0 through H−1, and Air below zero or above H. |
+| sampleTerrainChunk(settings,chunkPosition,output) | Produces initial Chunk data from global chunk coordinates; Ready, InvalidSettings or CoordinateOutOfRange. Failure preserves output. |
 | Invalid settings | Return false and preserve the output argument. |
 | Equal height limits | Produce a flat surface. |
 | State and dependencies | No World allocation, mutable random state, clock input or graphics dependency. |
@@ -45,7 +46,7 @@ Default reference values: H(0,0)=16 and H(-17,15)=18 for seed 1337 and height li
 | Property | Default contract |
 | --- | --- |
 | Generated footprint | X/Z=-16..15, 32 × 32 columns. |
-| Initial layers | Dirt at Y=0..H−1, Grass at H; height sampled once per column. |
+| Initial layers | Dirt at Y=0..H−1, Grass at H; height sampled once per local column for each requested chunk. |
 | Known regions | X/Z=-1/0 and Y=0/1: eight entries, within WorldRegionLimit. |
 | Known cell coordinates | X/Z=-32..31, Y=0..63; padding is known Air. |
 | Reserved capacity | 64 chunks, 262,144 cells; not measured process memory. |
@@ -90,4 +91,28 @@ terrain_scene_data is the twenty-second CTest case. It validates all known cells
 | Stable counters | 1,664 blocks; 193 draws; 6,912 triangles; four line vertices; 64 considered/submitted meshes, zero culled. |
 | Report context | Format 4; completed; configure-time revision 2938852, dirty tree. |
 
-Every raw interval, index and counter reconciles with the summary. Raw files remain local under benchmark-results and in a private archival copy. The original report keeps its configure-time context; the documentation baseline above identifies the accepted implementation separately and is not a binary fingerprint. This is one compatibility control, not a repeated speed comparison, measurement of terrain generation or comparison with Minecraft.
+Every raw interval, index and counter reconciles with the summary. Raw files remain local and in a private archival copy. This checkpoint-3.32 control is associated with accepted source [636b936](https://github.com/Vallemoss/voxel-lab/tree/636b936c060406411590ae74af3fb41f8de4c071), separately from the report's 2938852/dirty configure-time context. The report is not a binary fingerprint. It predates the chunk-generation refactor and is retained as historical compatibility evidence, not a measurement of generated terrain or a repeated speed comparison.
+
+## Generation per chunk (checkpoint 3.33)
+
+For each axis, globalBlock = globalChunk × ChunkSize + localBlock. Chunk (-1,1,0) therefore starts at global (-16,16,0). The generator validates the entire reconstructed chunk using int64_t before narrowing; valid local cells then fit the int coordinate domain. Candidate storage uses X + ChunkSize × (Z + ChunkSize × Y), matching the existing Chunk layout.
+
+All 4,096 initial types are generated into a local candidate, then copied to output only on success. Air-only output is valid Ready data. The function has no World allocation or graphics dependency, and must not be used to bypass tracked writes on an edited World. TerrainScene requests the same footprint and applies generated solids to a fresh World; its Air cells already start empty. Vertical chunks may repeat height sampling at shared X/Z. No faster-generation claim is made.
+
+terrain_chunk_data is the twenty-third case, covering signed/global mapping, vertical layers, fixed cells, reversed requests, interleaved seeds, domain limits and failure preservation. The previous sampler/scene tests retain their version-1 values and analytic geometry totals. TerrainAlgorithmVersion stays 1 because the generated content is unchanged.
+
+## Future exploration: octave layering and volumetric terrain
+
+Status: requested planning direction, not implemented or a fixed algorithm/library selection. The existing single-scale height rule remains the version-1 baseline. Bounded activation and edit preservation come before player-driven streaming; richer generation experiments can follow with isolated tests.
+
+| Concept | Candidate role |
+| --- | --- |
+| Octaves | Combine noise at several spatial scales for broad terrain shape and finer variation. Applicable to either 2D or 3D noise. |
+| 3D density/noise | Evaluate X/Y/Z to classify occupied and empty cells, supporting caves, arches and overhangs. |
+| Hybrid generation | Keep a 2D surface for broad landforms and add bounded 3D carving or density modifiers. |
+
+A heightfield H(x,z) gives one top per column. A density field D(x,y,z) can classify solid/empty at several heights; its bias, thresholds and masks must be designed to produce useful structures. Noise alone does not guarantee connected caves or a playable spawn. The scalar-field approach is described in [GPU Gems 3, chapter 1](https://developer.nvidia.com/gpugems/gpugems3/part-i-geometry/chapter-1-generating-complex-procedural-terrains-using-gpu). Voxel Lab can apply the classification to its existing full-cube block data and exposed-face pipeline on the CPU.
+
+Octaves sum scaled noise contributions. Frequency controls spatial variation; amplitude controls strength. Lacunarity scales frequency between layers; gain/persistence scales amplitude. A teaching example uses relative frequencies 1/2/4 and amplitudes 1/0.5/0.25, not fixed production settings. Normalizing by total weight helps control the combined range before mapping to integer heights. See [The Book of Shaders: fBM](https://thebookofshaders.com/13/).
+
+Implementation criteria: bounded octave count and useful scales relative to block resolution; combine noise before final integer-height quantization; deterministic seed/global coordinates; seam/order tests; explicit version/settings; retained version-1 fixtures; material/surface rules for cave roofs; safe spawn and connectivity tests. A naive 16-cubed volumetric evaluation visits 4,096 points per octave versus 256 column positions for 2D shaping. This point-count difference is not a measured time or FPS ratio. Generation occurs on initial load/rebuild requests, not automatically every rendered frame.
