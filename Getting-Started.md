@@ -320,6 +320,6 @@ Each successful run gets its own directory. The final `exploration-series-*.json
 
 ## Detailed loading captures (checkpoint 3.39)
 
-Use the existing capture commands after rebuilding. New reports declare `exploration_v3` and add host timing components to frames.csv. The Python verifier reads older report layouts and adds detailed checks when v3 is present. A repeated series requires matching report format as well as route, build and presentation settings.
+Use the existing capture commands after rebuilding. New reports declare `exploration_v4` and include host timing, air-only probes and visited keys in frames.csv. The Python verifier also reads versions 1 through 3. A repeated series requires matching report format as well as route, build and presentation settings.
 
 The series JSON includes each component's total host duration and the complete raw row where that component was largest. Retain the matching summary and frames.csv when investigating a spike.

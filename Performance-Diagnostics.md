@@ -271,3 +271,7 @@ Full series with peak rows and transition samples: [hills](https://raw.githubuse
 ## CPU mesh experiments
 
 [Methods, results and per-revision samples](https://github.com/Vallemoss/voxel-lab/wiki/Mesh-Performance) cover the mesh fixtures and the independent surface reference test.
+
+## Streaming budgets in exploration_v4
+
+From checkpoint 3.47, `visited_keys` counts every attempted key. A missing chunk or an air-only chunk uses one of 16 key slots. An occupied chunk also uses one of two mesh slots, even if every face is hidden. `air_chunks` records early returns and `rebuilt_chunks` now excludes them. Add both counters for the closest equivalent to v3 present-chunk counts. The inclusive update count for a shift is commit sample minus request sample plus one. The verifier reports all eight spans and total work per route. [Benchmark results](Mesh-Performance).

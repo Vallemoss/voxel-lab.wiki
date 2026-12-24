@@ -128,6 +128,6 @@ Checked features have been implemented and tested; the green check marker highli
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Checkpoint 3.46 packs cube corners and texture coordinates into four bytes per GPU vertex. Measure which parts of the streaming budget still delay publication and test parallel CPU construction in isolation.
+Checkpoint 3.47 charges empty chunks to the key budget while reserving mesh slots for occupied chunks. Benchmark bounded CPU parallelism at both the live budget and larger batch sizes.
 
 Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, occlusion culling, lighting and worker-thread rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube. The compact statistics panel remains planned for the bottom-right corner.

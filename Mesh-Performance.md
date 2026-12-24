@@ -15,6 +15,7 @@ Each revision passes the CPU suite in Debug, Release, data-only and mesh-demo pl
 | [3.44](https://github.com/Vallemoss/voxel-lab/tree/5d31fe9f451aa40a688fc0f6d8acb39289bd7d86) | 2.13810 | 0.05620 | 3.34690 | 15.99380 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-44.json) |
 | [3.45](https://github.com/Vallemoss/voxel-lab/tree/17eb0999c2a6082156fc12bda3ee3c23fde5d35d) | 1.93090 | 0.05650 | 3.04420 | 15.69630 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-45.json) |
 | [3.46](https://github.com/Vallemoss/voxel-lab/tree/714b9d7e91ddb7758bd07c42efdc4b341d58f9b6) | 2.03140 | 0.05640 | 3.13640 | 14.96490 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-46.json) |
+| [3.47](https://github.com/Vallemoss/voxel-lab/tree/4048bb1ee70d6324f65e1afe7947ffa37caeb088) | 1.93350 | 0.04410 | 3.16310 | 15.47300 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-47.json) |
 
 ## Implementation notes
 
@@ -45,3 +46,7 @@ A checker chunk references 49,152 vertices with 73,728 indices. The number of in
 ### 3.46 - Pack full-cube GPU vertices into four bytes
 
 Positions become unsigned byte coordinates after adding half a cell. Two low bits encode binary UVs. The float CPU mesh remains the reference. The staging pass rejects non-representable corners or UVs and adds CPU work to the upload scope. Each quad now sends 28 bytes. Buffer readback verifies every decoded component. Smaller transfers alone do not establish a frame-rate gain. Both 320x180 RGBA readbacks (before and after the edit) match the 3.44 capture byte for byte on the reference GPU. The first walk submitted 3,143,616 bytes of mesh payload across 251 uploads. This excludes driver allocation overhead. Across 3 hills runs, total host mesh time ranged from 14.77 to 14.89 ms and frame P99 from 0.761 to 1.498 ms.
+
+### 3.47 - Reserve streaming mesh slots for occupied chunks
+
+In 3.43, 128 updates each rebuilt two chunks with zero uploads. The new path scans occupancy first and returns before resolving neighbors for air. The key cap of 16 bounds these probes. The two-slot cap still covers solid chunks even if fully hidden. The GPU test removes the final block of a chunk and checks that its old buffer survives staging and disappears at commit. Both 320x180 RGBA readbacks (before and after the edit) match the 3.44 capture byte for byte on the reference GPU. The first walk submitted 3,143,616 bytes of mesh payload across 251 uploads. This excludes driver allocation overhead. Air-only probes: 261. Total transition updates (inclusive) fell from 374 in 3.46 to 262 across the same eight shifts. Across 3 hills runs, total host mesh time ranged from 14.65 to 15.35 ms and frame P99 from 0.843 to 1.395 ms.

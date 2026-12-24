@@ -198,7 +198,7 @@ A failed shift leaves the previous area and its pending updates intact. A reject
 | Snapshot | Copy the bounded region maps and pending keys, then separate outgoing nodes. |
 | Activation | Restore or generate at most one region. Retained entries are skipped. |
 | Cache pressure | Check at most one candidate against the generator. Retain edits and refuse unsafe eviction. |
-| Mesh preparation | Visit at most 16 pending keys and rebuild at most two present chunks, including empty chunks. |
+| Mesh preparation | Visit at most 16 pending keys and rebuild at most two occupied chunks. Missing and air-only probes still consume keys. |
 | Publication | Recheck body clearance, commit the meshes and swap region ownership before the next draw or physics step. |
 
 A changed target, an applied edit or a reset invalidates pending work. Cancellation releases staged GL objects while the context is current. Startup, explicit resets and direct edit updates still run synchronously. The CPU reference path drives the same preparation stages to completion in one call.

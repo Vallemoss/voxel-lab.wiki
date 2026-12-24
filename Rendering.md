@@ -80,7 +80,7 @@ On preparation failure, temporary objects are released, active meshes remain, an
 | MeshUpdateStats field | Scope |
 | --- | --- |
 | queuedChunks | Pending keys considered, including absent chunks. |
-| rebuiltChunks | Present chunks rebuilt on the CPU, including empty results. |
+| rebuiltChunks | Occupied chunks processed on the CPU, including fully hidden results. Air-only chunks cost one key and no mesh slot. |
 | uploadedMeshes | Nonempty replacement meshes confirmed by this synchronization. |
 | removedMeshes | Retired old GPU records, including replaced versions; not the net decrease in mesh count. |
 
