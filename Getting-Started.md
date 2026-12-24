@@ -72,7 +72,7 @@ cmake --build build/debug --parallel 2
 ctest --test-dir build/debug --output-on-failure --no-tests=error
 ```
 
-CTest should report 30 passing C++ tests, plus exploration_comparison when Python 3 is detected. Use `ctest --test-dir build/debug -N` to list the tests registered by the current configuration.
+CTest should report 30 passing C++ tests, plus exploration_comparison when Python 3 is detected. Use `ctest --test-dir build/debug -N` to list the tests registered by the current configuration. Run the game from the project root.
 
 ```powershell
 .\build\debug\voxel.exe
@@ -119,7 +119,7 @@ One press triggers one action; holding a key does not repeat the edit every fram
 
 After editing source, build again and run the tests. Ninja rebuilds the affected translation units and dependent targets; an unchanged build reports no work to do. Include dependencies track header changes. Register a new .cpp in the appropriate CMake target when adding source files.
 
-World.cpp, WorldChanges.cpp, Coordinates.cpp, SceneSpace.cpp, Raycast.cpp, BlockEditing.cpp, Collision.cpp, PlayerBody.cpp, PlayerMovement.cpp, PlayerPhysics.cpp, PlayerView.cpp, PlayerTestScene.cpp, Chunk.cpp and Region.cpp belong to voxel_world. Each is compiled once per configuration for reuse by the game, world_tests and chunk_tests. Performance.cpp is compiled in voxel_diagnostics, shared by the game and performance_tests. Surface.cpp is compiled in voxel_surface, which publicly depends on voxel_world. Mesh.cpp is compiled in voxel_mesh, which publicly depends on voxel_surface and voxel_bounds and is consumed by the game and mesh_tests. Bounds.cpp builds in voxel_bounds; Benchmark.cpp builds in voxel_benchmark, which links voxel_diagnostics. Their independent tests need no graphics context. surface_tests continues to test the extractor directly. The game links voxel_mesh and receives its surface/world dependency chain. GLAD is compiled as C11; stb_image is implemented in one C++ translation unit. Imported glfw/glm targets provide their usage requirements, including GLFW_DLL from the installed glfw target. The game defines GLFW_INCLUDE_NONE.
+World.cpp, WorldChanges.cpp, Coordinates.cpp, SceneSpace.cpp, Raycast.cpp, BlockEditing.cpp, Collision.cpp, PlayerBody.cpp, PlayerMovement.cpp, PlayerPhysics.cpp, PlayerView.cpp, PlayerTestScene.cpp, Chunk.cpp and Region.cpp belong to voxel_world. Each is compiled once per configuration for reuse by the game, world_tests and chunk_tests. Performance.cpp and StatsPanel.cpp are compiled in voxel_diagnostics, shared by the game and the diagnostics tests. The interactive application and GPU probe also compile StatsOverlay.cpp. Surface.cpp is compiled in voxel_surface, which publicly depends on voxel_world. Mesh.cpp is compiled in voxel_mesh, which publicly depends on voxel_surface and voxel_bounds and is consumed by the game and mesh_tests. Bounds.cpp builds in voxel_bounds; Benchmark.cpp builds in voxel_benchmark, which links voxel_diagnostics. Their independent tests need no graphics context. surface_tests continues to test the extractor directly. The game links voxel_mesh and receives its surface/world dependency chain. GLAD is compiled as C11; stb_image is implemented in one C++ translation unit. Imported glfw/glm targets provide their usage requirements, including GLFW_DLL from the installed glfw target. The game defines GLFW_INCLUDE_NONE.
 
 | Option | Default used here | Purpose |
 | --- | --- | --- |

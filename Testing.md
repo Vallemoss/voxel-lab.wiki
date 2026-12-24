@@ -359,3 +359,5 @@ The worker tool compares the calling thread alone against one caller and one hel
 ## Checkpoint 3.52
 
 The Python suite checks settings mismatches, malformed samples, nonfinite values, outliers, cross-format comparisons, chart structure and the breakdown of the longest frame of each run. The normal CTest run includes the suite when Python 3 is available. Run `python -B tests/compare_exploration_tests.py` to check it independently. The GPU probe uses a current OpenGL context and a separate target.
+
+A fresh Release build at 2d81c83 used a new Ninja build directory and the MSYS2 UCRT64 toolchain. All 31 CTest cases and the separate OpenGL integration probe passed. The four regular configurations also passed at the same revision.
