@@ -121,13 +121,13 @@ Checked features have been implemented and tested; the green check marker highli
 - [x] ✅ Export a repeatable flat generated-world walk with cadence, loading and memory data.
 - [x] ✅ Measure the cost of generating and rebuilding chunks.
 - [ ] Evaluate multithreaded CPU generation and meshing with bounded queues, reusable workers and stale-result checks.
-- [ ] Optimize confirmed bottlenecks and record before-and-after results.
+- [x] ✅ Optimize confirmed bottlenecks and record before-and-after results.
 - [ ] Compare against a documented Minecraft Java setup with optimization mods.
 - [ ] Validate releases from a clean checkout.
 - [ ] Maintain dependency records, release notes and compatibility tests.
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Checkpoint 3.40 establishes a CPU mesh benchmark and independent checks for face order and chunk seams. Next, resolve the owner chunk once and measure direct local reads before introducing worker threads.
+Checkpoint 3.41 uses a read-only chunk view for local surface queries. Measure the remaining chunk seam probes against a six-neighbor lookup.
 
 Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, occlusion culling, lighting and worker-thread rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube. The compact statistics panel remains planned for the bottom-right corner.

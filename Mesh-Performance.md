@@ -9,9 +9,14 @@ Each revision passes the CPU suite in Debug, Release, data-only and mesh-demo pl
 | Revision | Hills | Air | Solid | Checker | Samples |
 |---|---:|---:|---:|---:|---|
 | [3.40](https://github.com/Vallemoss/voxel-lab/tree/2ef3e6306c582f0db5c69c6e42bf2a0149056b12) | 17.47890 | 1.80920 | 17.12060 | 32.16530 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-40.json) |
+| [3.41](https://github.com/Vallemoss/voxel-lab/tree/dbd94522a2cb2c5cca368e5150c6ab890c715b01) | 4.65560 | 0.14460 | 6.16200 | 27.48270 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-41.json) |
 
 ## Implementation notes
 
 ### 3.40 - Add a deterministic CPU mesh benchmark and a global-query surface oracle
 
 This baseline uses global block queries for every owner and neighbor. The checker fixture stresses geometry output, while air exposes the cost of scanning cells with no geometry. The reference uses independent global reads even when production paths change.
+
+### 3.41 - Read owner cells and interior neighbors from the resolved chunk
+
+The extractor resolves the region and chunk once. Only probes crossing the boundary still use global coordinates. The view is confined to a synchronous call and never retained across a world change. The unchanged reference checks both sides of the boundary.
