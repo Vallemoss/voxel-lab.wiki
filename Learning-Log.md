@@ -218,3 +218,10 @@ Planning topics: octave layering combines spatial scales; 3D density classifies 
 - Transferring a map node preserves the region's storage without copying 32,768 cells.
 - Preparing mesh updates before changing ownership makes allocation failures recoverable.
 - A bounded cache can refuse deactivation. Disk persistence requires a separate storage policy.
+
+## Moving the terrain window (checkpoint 3.35)
+
+- Hysteresis separates the thresholds for moving forward and reversing direction.
+- Staging a transition allows the current area to survive a failed spawn or a full edit cache.
+- Physical feet drive region selection. The interpolated eye remains responsible for aiming.
+- Eight active regions bound resident world data. Temporary copies and synchronous mesh generation still have a cost.

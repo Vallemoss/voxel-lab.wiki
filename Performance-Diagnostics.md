@@ -112,7 +112,7 @@ No new owner performance capture is added for the CPU-only sampler. Existing sta
 
 ## Generated terrain and compatibility control (checkpoint 3.32)
 
-The default terrain stores 15,826 blocks and represents 3,743 blocks in cached meshes; these differ from per-frame submitted counters. Terrain construction, initial mesh upload, physics, edits and safe-spawn queries are outside the existing static render benchmark. No generated-terrain performance claim is inferred from a static islands capture.
+The checkpoint 3.32 fixture stores 15,826 blocks and represents 3,743 blocks in cached meshes; these differ from per-frame submitted counters. Terrain construction, initial mesh upload, physics, edits and safe-spawn queries are outside the existing static render benchmark. No generated-terrain performance claim is inferred from a static islands capture.
 
 One Release/islands64/overview regression at 960 × 540, requested swap 0 and frustum off, reconciles all 33,353 raw intervals and preserves the fixture counters. Host/GPU timing are off. Its report retains the configure-time 2938852/dirty context. See [Procedural Terrain](https://github.com/Vallemoss/voxel-lab/wiki/Procedural-Terrain#benchmark-compatibility-control) for the result and provenance. This single control is separate from the repeated checkpoint-3.30 comparisons.
 
@@ -125,3 +125,7 @@ Future octave/3D-density prototypes need separate measurements of generation req
 ## Region lifecycle scope (checkpoint 3.34)
 
 Static render captures exclude region activation, caching and regeneration. The 512-key limit bounds pending mesh notifications for region transitions. It does not guarantee a frame-time budget. Future tests should time fresh generation, restoration, discard checks and mesh rebuilding separately before evaluating worker threads.
+
+## Streaming scope (checkpoint 3.35)
+
+The interactive frame interval includes synchronous shifts and mesh updates. Static benchmarks still use fixed fixtures. A transition temporarily copies the current region maps, prepares incoming chunks and may regenerate candidates to check for edits. The active and cached counts do not represent peak memory. Future measurements should separate stable movement, single-axis and diagonal shifts, cache hits, clean eviction and returns to the origin.

@@ -75,8 +75,9 @@ Checked features have been implemented and tested; the green check marker highli
 - [x] ✅ Reset safely against stored terrain edits without regenerating the World.
 - [x] ✅ Activate complete terrain regions on the CPU and retain edits in a bounded session cache.
 - [x] ✅ Refuse unsafe eviction and test mesh updates across region borders.
-- [ ] Select active regions around the player while protecting collision and spawn data.
-- [ ] Stream generated chunks with explicit loading and unloading limits.
+- [x] ✅ Select active regions around the player while protecting collision and spawn data.
+- [x] ✅ Stream generated chunks with explicit loading and unloading limits.
+- [ ] Spread terrain generation and mesh updates across frames while keeping collision and rendering consistent.
 - [ ] Evaluate bounded octave-based terrain shaping with explicit scale/amplitude controls.
 - [ ] Prototype seeded 3D density/noise for caves, arches and overhangs, including hybrid 2D/3D generation.
 - [ ] Version richer generation rules and validate seams, materials, cave connectivity and safe spawn.
@@ -126,6 +127,6 @@ Checked features have been implemented and tested; the green check marker highli
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Checkpoint 3.34 establishes a bounded, single-threaded region controller. The next step is to choose regions around the player and handle capacity limits safely. Future parallel work depends on measurements of generation time, mesh construction, queue latency and frame time. World updates and OpenGL uploads must retain explicit ownership.
+Checkpoint 3.35 integrates horizontal streaming and preserves session edits. The next milestone addresses synchronous transition costs with per-frame work limits. Future parallel work depends on measurements of generation time, mesh construction, queue latency and frame time. World updates and OpenGL uploads must retain explicit ownership.
 
 Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, occlusion culling, lighting and background/budgeted rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube. The compact statistics panel remains planned for the bottom-right corner.

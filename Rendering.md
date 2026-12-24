@@ -180,7 +180,7 @@ Optional host timing surrounds the existing drawFrame call and changes no submit
 
 ## Generated terrain meshes (checkpoint 3.32)
 
-Normal gameplay now builds the finite TerrainScene World before initializing the existing renderer. No new shader, texture format, draw path or culling algorithm is introduced. World edits retain their owner/face-neighbor notifications and staged GPU synchronization.
+The checkpoint 3.32 reference used the finite TerrainScene World. It remains a CPU regression fixture. No new shader, texture format, draw path or culling algorithm is introduced. World edits retain their owner/face-neighbor notifications and staged GPU synchronization.
 
 | Initial default terrain | Total |
 | --- | --- |
@@ -194,3 +194,9 @@ Normal gameplay now builds the finite TerrainScene World before initializing the
 The lower neighbor at Y=-1 is missing, so bottom faces follow the existing provisional policy. Lateral padding is known Air. With 20-byte vertices and four-byte indices, cached vertex/index content totals 465,920 bytes, excluding textures, metadata, driver allocations and temporary CPU storage. This is a content-size calculation, not measured process RAM or VRAM.
 
 These are whole-cache initial totals. Per-frame blocks, draws and triangles depend on frustum decisions, camera and edits; they are not the occupied-cell count. The existing arena/island fixtures keep their previous geometry and benchmark contract. Generated-terrain performance still requires its own explicit workload/scope.
+
+## Streaming mesh synchronization (checkpoint 3.35)
+
+The default starting area has 32 nonempty meshes, 11,686 represented blocks, 13,708 faces, 54,832 vertices and 82,248 indices. Of these faces, 8,164 border missing data. These totals describe cached geometry before frustum rejection.
+
+On a shift, synchronization removes obsolete meshes, builds incoming geometry and refreshes shared borders in the same batch. Returning to edited terrain restores the stored blocks before mesh construction. The current implementation runs synchronously.

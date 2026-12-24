@@ -17,7 +17,7 @@ The camera starts with a free cursor. A left click captures it without editing. 
 | Shift | No movement action; flight descent and crouching are not implemented. |
 | Escape | Release the cursor and stop player control; gravity continues while the window remains active. |
 | R | Request a safe player/camera reset, including with a free cursor. On terrain, search stored columns for body clearance and solid support; refuse if no candidate is valid and preserve edited blocks. |
-| F9 | Print selection and framebuffer details, global player feet, applied displacement, blocked X/Y/Z flags, last obstacle, controller lookup count, grounded, vertical velocity, support, ticks and discarded physics time; also visual feet, alpha, view mode and view-validation lookups. |
+| F9 | Print selection and framebuffer details, global player feet, applied displacement, blocked X/Y/Z flags, last obstacle, controller lookup count, grounded, vertical velocity, support, ticks and discarded physics time; also visual feet, alpha, view mode, view-validation lookups and terrain region ranges, occupancy and shift status. |
 | F10 | Toggle positional visual interpolation once per fresh press; available with a free cursor. |
 | Window close button | Exit normally. |
 
@@ -131,4 +131,8 @@ Use --no-frustum at launch for a disabled comparison, including --benchmark over
 
 Initial terrain settings are const TerrainSettings terrainSettings{} in main.cpp: seed 1337 and height limits 8..20. Edit/rebuild to change them; no runtime seed option exists. Generation-grid spacing, region dimensions and scene extent are coordinated contracts, not casual settings to enlarge independently.
 
-Normal startup and R use trySpawnTerrainPlayer on the actual stored World. The search begins at (0,0), expands through bounded square rings and requires a clear full body plus known-solid support. It can choose another column if the center is unsuitable. R resets orientation and confirms body/camera together, clears physics/history on success and never regenerates blocks. The demo retains its legacy collision-checked pose; F8 separately reconstructs the demo arena.
+Normal startup and R use trySpawnTerrainPlayer on the actual stored World. The search begins at (0,0), expands through bounded square rings and requires a clear full body plus known-solid support. It can choose another column if the center is unsuitable. R resets orientation and confirms body/camera together, clears physics/history on success and retains block edits. A remote reset can load the origin area again. The demo retains its legacy collision-checked pose; F8 separately reconstructs the demo arena.
+
+## Terrain exploration (checkpoint 3.35)
+
+Walk normally to load terrain. F9 prints the current region ranges, active count, cache occupancy and status. The title shows `edited region cache full` when continuing in that direction would lose an edit. R can also be refused if the origin window cannot be loaded safely. Moving back toward previously visited regions can restore cached entries. Edits last only for this session.

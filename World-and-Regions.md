@@ -4,7 +4,7 @@
 
 World now owns a bounded collection of regions, indexed by global region coordinates in std::map<RegionKey, Region>. Queries cross chunk and region boundaries, including negative coordinates. Region creation and removal are explicit; reads and ordinary writes never create missing regions.
 
-Normal gameplay constructs 32 × 32 procedural columns at X/Z=-16..15 using seed 1337 and height limits 8..20. The default World stores 15,826 blocks. Eight regions at X/Z=-1/0 and Y=0/1 provide known cells X/Z=-32..31 and Y=0..63: 64 chunks and capacity for 262,144 cells. Padding is known Air; positions outside those regions remain RegionMissing. The development arena remains a separate 1,055-block fixture, and initializeTestWorld retains the 27-block CPU fixture.
+Normal gameplay starts with 64 × 64 generated columns at X/Z=-32..31. The default seed 1337 and surface limits 8..20 produce 64,659 occupied cells. The active area holds eight regions, 64 chunks and 262,144 cells. The development arena remains a separate 1,055-block fixture. The original CPU fixture contains 27 blocks.
 
 Each chunk contains 16 × 16 × 16 cells, and each region groups 2 × 2 × 2 chunks. WorldRegionLimit currently allows eight present regions. The map owns its dynamically allocated entries; World copying is disabled to avoid accidental duplication of the collection. Block and coordinate modules remain independent of graphics.
 
@@ -12,7 +12,22 @@ queryBlock distinguishes Available content from RegionMissing. Known Air is ther
 
 Ray-based editing breaks and places full opaque blocks up to six world units from the sampled visual eye. Selection, camera and gameplay edits share that eye, while placement protects both physical and displayed body volumes. Capture/press guards and tracked updates remain active. Horizontal walking, 120 Hz physics, gravity and grounded jumps retain their simulation rules; unknown regions never count as ground.
 
-The default terrain produces eight nonempty chunk meshes from 4,480 exposed faces; 1,024 lower faces remain provisional beside missing Y=-1 data. The arena fixture retains four meshes, 2,270 faces and no provisional faces; the original CPU fixture retains 78 faces. Tracked World mutations invalidate affected face-neighbor chunks, including across region borders. synchronizeMeshes stages replacements and acknowledges work only after success. drawFrame consumes cached geometry. Terrain construction, rendering and safe spawn are implemented; streaming and persistence remain planned.
+The initial area has 32 nonempty chunk meshes and 13,708 exposed faces. Region transitions mark departing and arriving chunks and their face neighbors for mesh synchronization. Rendering uses the resulting cache.
+
+## Moving area (checkpoint 3.35)
+
+The window spans two regions on each axis. Y stays at regions 0 and 1, covering block centers 0 through 63. The horizontal window follows the player's physical feet. A shift changes four regions along one axis or six on a diagonal.
+
+| Movement along X with Z near zero | Active X regions | Known X block centers |
+| --- | --- | --- |
+| Start | −1 and 0 | −32 through 31 |
+| Reach X=17.5 | 0 and 1 | 0 through 63 |
+| Walk back to X=16 | 0 and 1 | 0 through 63 |
+| Return to X=13.5 | −1 and 0 | −32 through 31 |
+
+The central boundary starts at −0.5 because block centers use integers. The shift threshold is 18 units on either side. Each shift advances 32 blocks, leaving a four-unit gap between the forward and reverse triggers. This hysteresis avoids repeated loading near a single boundary. Z follows the same rule.
+
+When space runs out, cached destinations can trade places with departing regions. The controller checks older cached entries for unchanged data before checking the outgoing group. If more than eight edited regions would have to remain inactive, the shift is refused. Collision still stops the player at unknown cells. Return to a loaded area or undo edits to free capacity. Closing the game loses all changes.
 
 ## Bounded terrain regions (checkpoint 3.34)
 
@@ -26,7 +41,7 @@ The CPU controller accepts global **region** coordinates. Its active World holds
 
 For example, removing the block at (32, 0, 4) exposes the positive X face of (31, 0, 4). Deactivating the eastern region makes its data unavailable. Restoring it brings back the hole and leaves the neighboring face exposed.
 
-Activation and deactivation invalidate the region and its six face-adjacent slabs. The controller refuses a transition if the resulting set would exceed 512 distinct pending chunk keys. A full destination returns `ActiveLimit` or `InactiveLimit`. No region is automatically evicted. If the cache is full of edited regions, further deactivation stops to avoid data loss. Session data is lost when the set is destroyed.
+Activation and deactivation invalidate the region and its six face-adjacent slabs. The controller refuses a transition if the resulting set would exceed 512 distinct pending chunk keys. A full destination returns `ActiveLimit` or `InactiveLimit`. The low-level controller never evicts automatically. The streaming layer explicitly discards unchanged entries when necessary. A direct deactivation requires a free cache slot. A staged shift can exchange cached destinations or discard clean outgoing regions. Session data is lost when the set is destroyed.
 
 ## CPU occupancy queries
 
@@ -44,7 +59,7 @@ For ChunkSize = 16, block X = -1 maps to chunk -1/local block 15. With two chunk
 
 RegionKey contains three region-coordinate integers. ensureRegion reuses an existing entry without clearing it, or constructs an empty Region in its map node if below WorldRegionLimit. Its key and Region::position must agree. Access the collection through the World functions; the public struct remains a convention-based teaching interface at this stage.
 
-findRegion returns a non-owning const Region pointer or nullptr. Existing pointers survive insertion, but removing that entry or clearing/destroying the collection invalidates them. removeRegion discards the region data; recreating it produces Air rather than restoring a saved copy. World copy/assignment are disabled.
+findRegion returns a non-owning const Region pointer or nullptr. Reacquire pointers after a window shift. Existing pointers survive ordinary insertion, but removing that entry or clearing/destroying the collection invalidates them. removeRegion discards the region data; recreating it produces Air rather than restoring a saved copy. World copy/assignment are disabled.
 
 Available/Air means known empty content. RegionMissing means data is absent; its default type field does not establish that the terrain is Air. getBlock intentionally offers the simpler missing-as-Air behavior, while callers that need availability use queryBlock. The CPU face extractor exposes provisional exterior faces beside missing neighbors and records their count. World mutations now notify synchronizeMeshes so affected cached geometry and availability metadata are rebuilt before drawing.
 
@@ -76,16 +91,16 @@ The worlds contain 216 or 1,728 occupied cells. Each island's central cell has n
 
 Checkpoint 3.31 introduces sampleTerrainHeight and sampleTerrainBlock without allocating or changing regions. The sampler predicts Dirt from Y=0 through H−1, Grass at H and Air outside that vertical interval. These predictions describe generation rules, not present data or saved edits.
 
-queryBlock remains authoritative for loaded content and availability. An absent region stays RegionMissing even when generation can predict its initial blocks. TerrainScene explicitly allocates eight bounded regions, then writes generated blocks through setBlock. Reads, collision and ordinary edits still never allocate regions implicitly. Spawn/reset reads this stored World, including edits. See [Procedural Terrain](https://github.com/Vallemoss/voxel-lab/wiki/Procedural-Terrain).
+queryBlock remains authoritative for loaded content and availability. An absent region stays RegionMissing even when generation can predict its initial blocks. The streaming controller publishes complete regions through tracked transitions. Reads, collision and ordinary edits still never allocate regions implicitly. Spawn/reset reads this stored World, including edits. See [Procedural Terrain](https://github.com/Vallemoss/voxel-lab/wiki/Procedural-Terrain).
 
-## Finite generated-world limits
+## Finite regression fixture (checkpoints 3.32–3.33)
 
-The generator fills one column at a time from Y=0 through its sampled height, with Grass only on top. Extra known Air above Y=31 provides body clearance for the maximum allowed generated surface. All eight available region entries are reserved at startup; this is a finite scene, not streaming or an automatic increase in WorldRegionLimit.
+The finite test factory fills one column at a time from Y=0 through its sampled height, with Grass only on top. Extra known Air above Y=31 provides body clearance for the maximum allowed generated surface. All eight available region entries are reserved at startup; this is a finite scene, not streaming or an automatic increase in WorldRegionLimit.
 
-Walking beyond the solid area can enter known Air and fall until blocked by unavailable data. An unknown boundary remains a data barrier, not jump-supporting ground. R searches the current generated footprint for a safe position without regenerating blocks. Closing/reopening reconstructs the default terrain because edits are not persisted.
+This fixture retains a 32 × 32 solid footprint with surrounding Air for regression tests. Gameplay fills the entire active footprint and shifts it horizontally.
 
 ## Initial generation per chunk
 
 Checkpoint 3.33 supplies the factory with sampleTerrainChunk results addressed in global chunk coordinates. A ready result contains initial cell types without allocating a region or altering World availability. Only the factory applies its solids through setBlock to fresh known-Air storage; a local generated array is not a shortcut around mutation tracking.
 
-The current footprint uses X/Z chunks -1/0 and Y=0 through maximumSurfaceY/ChunkSize. Region padding and all stored values remain identical to the version-1 scene. A present region still makes all of its cells available; chunk generation alone does not implement loading or unloading. Future activation must preserve edited content or explicitly refuse its eviction, with bounded memory/work policies.
+The finite regression footprint uses X/Z chunks -1/0 and Y=0 through maximumSurfaceY/ChunkSize. Region padding and all stored values remain identical to the version-1 scene. A present region still makes all of its cells available; chunk generation alone does not implement loading or unloading. Future activation must preserve edited content or explicitly refuse its eviction, with bounded memory/work policies.

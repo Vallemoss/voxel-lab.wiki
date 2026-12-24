@@ -2,7 +2,7 @@
 
 ## DATA TESTS
 
-CTest runs twenty-four independent executables from the selected build directory. Add -V to see their output on success:
+CTest runs twenty-five independent executables from the selected build directory. Add -V to see their output on success:
 
 ```powershell
 ctest --test-dir build/debug -V --no-tests=error
@@ -39,6 +39,8 @@ Terrain oracle: blocks 15826; represented 3743; faces 4480; triangles 8960; none
 Terrain construction, mesh and safe-spawn checks passed
 Terrain chunk tests passed; global/local coordinates, signed seams, vertical layers, fixed cells, order and failure preservation
 Terrain region tests passed; bounded activation/cache, edit restoration, safe discard, seam updates and allocation rollback
+Streaming terrain: 64659 initial blocks
+Terrain stream tests passed: traversal, seams, cache pressure and safe reset
 ```
 
 world_data checks empty collections, known Air versus RegionMissing, read/write operations without implicit allocation, duplicate region requests without data loss, border routing on every axis, distinct region keys, neighbor availability, the region limit, removal/recreation, int extremes and repeatable fixture initialization. Writes to present cells outside the displayed fixture now participate in the world-wide occupied-cell count.
@@ -228,7 +230,7 @@ The completed series has 18 distinct Release/islands64/960×540 captures: three 
 
 | Check | Expected result |
 | --- | --- |
-| Registered suite | Twenty-four tests, including terrain_data, terrain_scene_data, terrain_chunk_data and terrain_regions_data; build before running CTest. |
+| Registered suite | Twenty-five tests, including terrain_data, terrain_scene_data, terrain_chunk_data, terrain_regions_data and terrain_stream_data; build before running CTest. |
 | Default seed/settings | Seed 1337, height limits 8..20, H(0,0)=16 and H(-17,15)=18. |
 | Invalid settings | Return false without replacing the output value. |
 | Request order | Global traversal and reversed chunk traversal produce identical samples. |
@@ -241,7 +243,7 @@ No new render-capture series is required for this CPU-only milestone. CTest elap
 
 | Check | Expected result |
 | --- | --- |
-| Initial data | Seed 1337, 32 × 32 columns, 15,826 occupied blocks, eight known regions and eight nonempty meshes. |
+| Finite fixture | Seed 1337, 32 × 32 columns, 15,826 occupied blocks, eight known regions and eight nonempty meshes. |
 | Mesh oracle | 3,743 represented blocks; 4,480 faces; 8,960 triangles; 1,024 provisional bottom faces. |
 | Default spawn | Global feet (0,16.5,0), known-free body bounds and known-solid support; existing physics can ground and jump. |
 | Edited spawn | Search stored blocks; a tower or dug center changes the candidate without restoring terrain. |
@@ -250,7 +252,7 @@ No new render-capture series is required for this CPU-only milestone. CTest elap
 | Development demo | F5–F8 retain the original arena; F8 rebuilds that fixture, while R preserves block edits. |
 | Static benchmark | The islands64 regression retains 1,664 submitted blocks, 193 draws, 6,912 triangles and four line vertices with frustum off. |
 
-The twenty-four-case suite is available in data-only, Debug, Release and mesh-demo builds. CPU data checks and raw benchmark reconciliation cover different contracts from native input and visual acceptance; retain the interactive checks alongside the automated suite.
+The twenty-five-case suite is available in data-only, Debug, Release and mesh-demo builds. CPU data checks and raw benchmark reconciliation cover different contracts from native input and visual acceptance; retain the interactive checks alongside the automated suite.
 
 ## Chunk-generation acceptance (checkpoint 3.33)
 
@@ -262,7 +264,7 @@ The twenty-four-case suite is available in data-only, Debug, Release and mesh-de
 | Empty generated data | Ready with Air is valid content, distinct from failure or missing World data. |
 | Order and settings | The same version/seed/settings reproduce arrays in reversed order, even after another seed is sampled. |
 | Rejected inputs | InvalidSettings or CoordinateOutOfRange, with prior output intact. |
-| Scene integration | Same 15,826 occupied blocks, 3,743 represented blocks, 4,480 faces and 8,960 triangles before edits. |
+| Finite fixture | Same 15,826 occupied blocks, 3,743 represented blocks, 4,480 faces and 8,960 triangles before edits. |
 | Runtime regression | Terrain/spawn, edits/R, interpolation and separate demo/benchmark modes retain their contracts. |
 
 No new render-capture series is required. This milestone changes the generation boundary and does not claim a generation-time or FPS improvement. Future octave/3D-density work needs independent versioned fixtures, cave connectivity/spawn checks and explicit cost measurements before comparison.
@@ -282,3 +284,18 @@ Run `terrain_regions_data` with assertions enabled. The full suite passed in dat
 | Allocation failure | Injected failures preserve active data, cached data and pending updates. The allocator override is local to the test executable. |
 
 A separate local OpenGL check ran with Debug and Release libraries on an RTX 2060. Two adjacent flat regions produced matching CPU and GPU mesh buffers. A border edit changed the 320 × 180 image. Collision at the hole changed from clear to missing and back to clear. The restored frame matched the edited image byte for byte. After undoing the edit, discard and regeneration reproduced the original image. This diagnostic is outside CTest and measures correctness only.
+
+## Player-driven streaming (checkpoint 3.35)
+
+`terrain_stream_data` is the 25th CPU test. It runs in all four configurations.
+
+| Scenario | Expected result |
+| --- | --- |
+| Startup | 4,096 sampled columns match their heights. The player starts at (0, 16.5, 0). |
+| Signed and diagonal shifts | Eight active regions, at most eight cached regions and valid mesh updates on both sides of each seam. |
+| Flat terrain traversal | Walk 144 units out and back with eight shifts. Ground support, visual view and downward selection remain valid. Both edits survive. |
+| Reset after traveling | Restore the edited spawn height. Blocking all 1,024 candidate columns rejects the reset without moving the player or replacing the area. |
+| Cache pressure | A shift that would lose edits is refused. Missing cells stop movement. A return to already cached destinations can still succeed. |
+| Pending mesh work | An over-budget transition preserves prior keys and can proceed after synchronization. |
+
+A separate OpenGL check with Debug and Release libraries compared the RTX 2060 vertex and index buffers with fresh CPU meshes through five shifts and a reset. Placing a block at (0, 17, 0) changed the frame. Reset restored the edited image byte for byte and placed the feet at Y=17.5. Removing the block reproduced the initial image. Debug and Release started the streaming scene. Mesh-demo started the fixed arena. All three executables exited normally.

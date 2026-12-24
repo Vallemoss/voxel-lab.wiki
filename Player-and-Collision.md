@@ -1,6 +1,6 @@
 # Player and Collision
 
-Checkpoint 3.32 integrates the existing fixed-tick body controller with finite generated terrain and a stored-world spawn search. Camera, selection and editing retain the interpolated eye and independent placement guards. Gravity, jumping, swept collision and visual interpolation retain their simulation rules; automatic stepping, slopes and character animation remain separate work.
+Checkpoint 3.35 drives horizontal terrain loading from the confirmed player body. Physics, interpolation and placement guards retain their existing rules. A shift validates body clearance before publishing the new area. Missing data blocks movement without granting ground support.
 
 Source baseline: [checkpoint 3.32, 636b936](https://github.com/Vallemoss/voxel-lab/tree/636b936c060406411590ae74af3fb41f8de4c071). Main CPU modules: [PlayerMovement.cpp](https://github.com/Vallemoss/voxel-lab/blob/636b936c060406411590ae74af3fb41f8de4c071/src/PlayerMovement.cpp), [PlayerPhysics.cpp](https://github.com/Vallemoss/voxel-lab/blob/636b936c060406411590ae74af3fb41f8de4c071/src/PlayerPhysics.cpp), [PlayerView.cpp](https://github.com/Vallemoss/voxel-lab/blob/636b936c060406411590ae74af3fb41f8de4c071/src/PlayerView.cpp) and [BlockEditing.cpp](https://github.com/Vallemoss/voxel-lab/blob/636b936c060406411590ae74af3fb41f8de4c071/src/BlockEditing.cpp).
 
@@ -68,7 +68,7 @@ Input generates normalized horizontal velocity from yaw and separate fresh jump 
 
 ## Safe reset and block placement
 
-tryPlacePlayerAtEye remains the full-volume validator for explicit eye poses and the legacy demo reset. Normal terrain startup/R instead uses trySpawnTerrainPlayer: read stored columns, find a candidate surface, require clear body bounds and known-solid support, then confirm proposed body/camera together. Failure preserves pose. R never restores edited blocks or regenerates terrain. Success clears physics velocity/time/pending jump/history; refusal retains velocity and pose while dropping partial time/pending jump for that reset frame.
+tryPlacePlayerAtEye remains the full-volume validator for explicit eye poses and the legacy demo reset. Normal terrain startup/R instead uses trySpawnTerrainPlayer: read stored columns, find a candidate surface, require clear body bounds and known-solid support, then confirm proposed body/camera together. Failure preserves pose. R stages the origin window if needed, including its saved session edits. Success clears physics velocity/time/pending jump/history; refusal retains velocity and pose while dropping partial time/pending jump for that reset frame.
 
 The physical-eye applyPlayerBlockEdit validates body geometry and protects its AABB; it remains available alongside the point-guarded tools API. Runtime applyPlayerViewEdit instead samples a validated visual eye, queries a fresh target and protects both physical and visual volumes. PlayerOverlap reports physical penetration, ViewOverlap reports displayed-body penetration, and InvalidPlayerView reports an unavailable sample. Exact contact remains allowed. No-action and ordinary refusals preserve World and pending mesh work.
 
@@ -142,7 +142,7 @@ The synthetic islands workloads are available only in the static benchmark path.
 
 ## Terrain spawn and physical support
 
-The default column (0,0) has surface-center Y=16, so feet start at Y=16.5. Assigning feet directly to the half-integer block top avoids eye-to-feet subtraction at the contact boundary. Eight known regions provide lateral Air and headroom through Y=63, including for the allowed generated surface Y=31.
+The default column (0,0) has surface-center Y=16, so feet start at Y=16.5. Assigning feet directly to the half-integer block top avoids eye-to-feet subtraction at the contact boundary. Eight known regions provide terrain and headroom through Y=63, including for the allowed generated surface Y=31.
 
 Spawn scans at most 1,024 footprint columns in deterministic center-out square-ring order, reading Y=63 down to zero. Unknown data rejects a column. The first stored solid proposes a body position; queryWorldBox must return Clear and a downward PlayerGroundProbe sweep must return Solid with zero distance. The body is committed only then. A failed search preserves the old body; invalid dimensions produce InvalidBody. Valid dimensions can recover an invalid old position.
 

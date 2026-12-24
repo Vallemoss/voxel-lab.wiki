@@ -6,11 +6,11 @@ This wiki contains the detailed technical documentation for Voxel Lab, a C++ vox
 
 ## Current documentation baseline
 
-Checkpoint 3.34 introduces [bounded region activation](https://github.com/Vallemoss/voxel-lab/wiki/World-and-Regions) on the CPU. The controller retains edits in memory while regions are inactive. The playable terrain remains a finite 32 × 32 area. Player-driven streaming and disk saves are planned. The [test suite](https://github.com/Vallemoss/voxel-lab/wiki/Testing) contains 24 CPU tests.
+Checkpoint 3.35 brings [player-driven terrain streaming](https://github.com/Vallemoss/voxel-lab/wiki/World-and-Regions) to normal gameplay. The 64 × 64 active area follows the player horizontally. Edits survive unloading and returning during the session. The [test suite](https://github.com/Vallemoss/voxel-lab/wiki/Testing) includes 25 CPU tests.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current code baseline: [checkpoint 3.34, a9b4dc5](https://github.com/Vallemoss/voxel-lab/tree/a9b4dc5fea8ef503be3410250dda72fd0f0d22f8).
+Current code baseline: [checkpoint 3.35, 6adf03a](https://github.com/Vallemoss/voxel-lab/tree/6adf03a98f58520340e76968a9c6c84aaa7d0afb).
 
 ## Documentation
 
@@ -19,7 +19,7 @@ Current code baseline: [checkpoint 3.34, a9b4dc5](https://github.com/Vallemoss/v
 | [Getting Started](https://github.com/Vallemoss/voxel-lab/wiki/Getting-Started) | Install dependencies, configure CMake, build, run and set up IntelliSense. |
 | [Architecture](https://github.com/Vallemoss/voxel-lab/wiki/Architecture) | Source tree, module boundaries and technical direction. |
 | [World and Regions](https://github.com/Vallemoss/voxel-lab/wiki/World-and-Regions) | Known/missing data, signed coordinates, storage and mutation contracts. |
-| [Procedural Terrain](https://github.com/Vallemoss/voxel-lab/wiki/Procedural-Terrain) | Whole-chunk sampling, finite World construction, safe spawn and planned octave/3D-density experiments. |
+| [Procedural Terrain](https://github.com/Vallemoss/voxel-lab/wiki/Procedural-Terrain) | Whole-chunk sampling, region streaming, safe spawn and planned octave/3D-density experiments. |
 | [Player and Collision](https://github.com/Vallemoss/voxel-lab/wiki/Player-and-Collision) | Body authority, fixed-tick physics, safe interpolation, matching visual rays and placement/reset contracts. |
 | [Rendering](https://github.com/Vallemoss/voxel-lab/wiki/Rendering) | CPU surfaces, textured meshes, tight geometry bounds, synchronization and selection visuals. |
 | [Controls and Editing](https://github.com/Vallemoss/voxel-lab/wiki/Controls-and-Editing) | Camera controls, break/place rules and useful settings. |

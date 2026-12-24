@@ -54,6 +54,8 @@ voxel-lab/
     TerrainChunk.cpp
     TerrainRegions.hpp
     TerrainRegions.cpp
+    TerrainStream.hpp
+    TerrainStream.cpp
     TerrainScene.hpp
     TerrainScene.cpp
     Surface.hpp
@@ -106,6 +108,7 @@ voxel-lab/
     host_timing_tests.cpp
     terrain_tests.cpp
     terrain_scene_tests.cpp
+    terrain_stream_tests.cpp
     terrain_chunk_tests.cpp
     terrain_regions_tests.cpp
     benchmark_scene_tests.cpp
@@ -139,6 +142,7 @@ voxel-lab/
 | World | Owned region collection, explicit allocation/removal, global queries, mutation notifications, tracked clear/reset and world-wide occupied-cell counts. |
 | TerrainChunk | Initial Chunk data from global chunk coordinates, whole-coordinate validation and output confirmation; no World writes or allocation. |
 | TerrainRegions | Explicit region activation, session caching and safe discard of unmodified terrain. |
+| TerrainStream | Window selection, atomic shifts, cache pressure and safe returns to the origin. |
 | TerrainScene | Bounded owned World construction and center-out spawn queries against actual stored content; no graphics dependency. |
 | Terrain | Versioned pure height/block sampling from a seed and signed global coordinates; no World allocation, mutable random state or graphics dependency. |
 | WorldChanges | Deduplicated changed-chunk keys; block-face and region-face invalidation rules, independent of graphics. |
@@ -169,6 +173,7 @@ voxel-lab/
 | tests/physics_tests.cpp | Gravity/rest, jump/ceiling rules, known support versus unknown barriers, time partitions, pause/clamp and late-tick rollback. |
 | tests/player_scene_tests.cpp | Arena geometry and independent face counts, spawn landing, regional restoration and preservation of the original CPU fixture. |
 | tests/terrain_regions_tests.cpp | Region contents, edit restoration, capacity limits, seam updates and allocation failures. |
+| tests/terrain_stream_tests.cpp | Physical traversal, cached edits, signed window shifts and rollback. |
 | tests/terrain_chunk_tests.cpp | Global/local mapping, signed seams, vertical layers, fixed cells, order independence and unchanged output on failure. |
 | tests/terrain_scene_tests.cpp | Exhaustive known-cell and independent surface/mesh oracles, ownership, edited-world spawn, clearance/support, failure preservation and bounded search. |
 | tests/terrain_tests.cpp | Fixed generation vectors, valid/invalid settings, signed borders/extremes, request-order independence, seed variation and Grass/Dirt/Air layers. |
@@ -236,9 +241,9 @@ sampleTerrainHeight depends only on algorithm version, settings and global X/Z. 
 
 ## Terrain ownership and startup (checkpoint 3.32)
 
-createTerrainWorld returns unique_ptr<World> for a newly built instance. Invalid settings/layout or allocation failure return null; local ownership releases partial construction without clearing an existing World. main keeps terrainOwner alive while World& aliases either that object or the separate fixture World. World copying remains disabled. Renderer resources are released before context teardown and before the selected World owner leaves scope.
+createTerrainWorld returns unique_ptr<World> for a newly built instance. Invalid settings/layout or allocation failure return null; local ownership releases partial construction without clearing an existing World. This factory remains available as a finite test fixture. Gameplay now references the active World owned by TerrainStream. World copying remains disabled. Renderer resources are released before context teardown and before the selected World owner leaves scope.
 
-resetPlayerPose proposes copies of body and camera, chooses terrain spawn or the legacy fixture pose, then confirms both only after camera synchronization succeeds. The three startup/reset/recovery paths select the same scene policy. Successful reset clears physics/history through the existing caller; failure preserves pose. Terrain generation occurs once at startup, not in drawFrame or on R.
+resetPlayerPose proposes copies of body and camera, chooses terrain spawn or the legacy fixture pose, then confirms both only after camera synchronization succeeds. The three startup/reset/recovery paths select the same scene policy. Successful reset clears physics/history through the existing caller; failure preserves pose. Terrain generation stays outside drawFrame.
 
 ## Whole-chunk generation boundary (checkpoint 3.33)
 
@@ -253,3 +258,15 @@ TerrainAlgorithmVersion remains 1 because per-block results are unchanged. Futur
 `voxel_terrain_regions` links `voxel_terrain` and `voxel_world`. A single thread owns each `TerrainRegionSet`, including its immutable generation settings, active World and inactive cache. Use the lifecycle API for region transfers and `setBlock` for tracked edits in the active World. Direct map changes bypass these guarantees.
 
 Each activation or deactivation prepares a copy of the pending mesh updates before changing ownership. A new region is generated in a private map node. Restoration and deactivation transfer the existing node between maps without copying its block arrays. After a successful transfer, the controller swaps in the prepared updates. Allocation failure leaves both collections and the original updates intact.
+
+## Player-driven region streaming (checkpoint 3.35)
+
+`voxel_terrain_stream` links the region controller and terrain scene libraries. Normal gameplay uses `TerrainStream`. Development and benchmark modes continue to own a separate fixture World.
+
+1. Physics confirms the player position against known data.
+2. `followTerrainPlayer` checks the physical feet against the current window. Stable frames skip staging.
+3. A shift copies the region maps and pending mesh keys into temporary storage. Outgoing nodes are kept separately while cached destinations are restored. Only unchanged entries can be discarded to make room.
+4. A successful transition swaps the maps and pending keys into the existing World. The World reference stays valid. References to individual regions must be reacquired.
+5. The game invalidates visual history on a shift, samples the eye, applies edits, synchronizes meshes and refreshes selection.
+
+A failed shift leaves the previous area and its pending updates intact. A rejected cache target is remembered to avoid repeating generation every frame. Moving back inside the threshold or applying a block edit allows another attempt.

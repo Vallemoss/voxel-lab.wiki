@@ -2,9 +2,9 @@
 
 ## Implementation status
 
-Checkpoint 3.34 adds explicit activation and restoration of complete regions on the CPU. The version-1 sampler, finite game scene, spawn rules and static benchmark fixtures remain unchanged.
+Checkpoint 3.35 streams complete regions around the player. Terrain version 1 still uses the same global coordinates, seed and sampling rule. The initial 64 × 64 area contains 64,659 occupied blocks. [World and Regions](https://github.com/Vallemoss/voxel-lab/wiki/World-and-Regions) explains movement thresholds and cache limits.
 
-Source baseline: [checkpoint 3.34, a9b4dc5](https://github.com/Vallemoss/voxel-lab/tree/a9b4dc5fea8ef503be3410250dda72fd0f0d22f8).
+Source baseline: [checkpoint 3.35, 6adf03a](https://github.com/Vallemoss/voxel-lab/tree/6adf03a98f58520340e76968a9c6c84aaa7d0afb).
 
 ## Configuration and API
 
@@ -33,7 +33,7 @@ The fixed corner-value mixer uses uint32_t modular arithmetic. Its constants and
 
 The sampler describes initial content. It does not read edits, imply that a region exists, or override RegionMissing. queryBlock remains authoritative for loaded data, collision and editing. TerrainScene explicitly allocates bounded regions and writes through tracked World operations. Safe spawn validates actual body clearance and known-solid support; prediction never overrides stored edits.
 
-The heightfield currently has one Grass surface per column and Dirt below it. Caves, ores, biomes, streaming and world persistence remain planned. No texture, player-control or benchmark-fixture behavior changes in checkpoint 3.31.
+The heightfield currently has one Grass surface per column and Dirt below it. Caves, ores, biomes and world persistence remain planned. No texture, player-control or benchmark-fixture behavior changes in checkpoint 3.31.
 
 ## Verification
 
@@ -41,7 +41,7 @@ terrain_data is the twenty-first CTest case. It checks twelve fixed version-1 ve
 
 Default reference values: H(0,0)=16 and H(-17,15)=18 for seed 1337 and height limits 8..20. These are correctness fixtures, not throughput measurements. Existing renderer captures remain historical controls; no new performance claim or capture series is required for this module.
 
-## Finite World construction
+## Finite regression fixture (checkpoint 3.32)
 
 | Property | Default contract |
 | --- | --- |
@@ -54,9 +54,9 @@ Default reference values: H(0,0)=16 and H(-17,15)=18 for seed 1337 and height li
 | Mesh totals | 4,480 faces; 8,960 triangles; 17,920 vertices; 26,880 indices. |
 | Missing lower neighbor | 1,024 provisional bottom faces at Y=-1, under the existing extraction policy. |
 
-createTerrainWorld(settings) returns unique_ptr<World> for a newly constructed scene. Invalid settings/layout or allocation failure return null; partial local data is released without clearing an existing World. Main retains this owner while the renderer uses a World reference. The factory is called once at startup, not on each frame or R.
+createTerrainWorld(settings) returns unique_ptr<World> for a newly constructed scene. Invalid settings/layout or allocation failure return null; partial local data is released without clearing an existing World. The factory remains available for CPU regression tests. Normal gameplay now creates a TerrainStream.
 
-Known Air above the surface provides full-body clearance even at H=31. Outside the allocated regions, queries retain RegionMissing. The scene is finite: walking beyond its solid columns does not trigger loading, and all eight current region entries are already allocated. Closing/reopening reconstructs the configured terrain and loses unsaved edits.
+Known Air above the surface provides full-body clearance even at H=31. Outside the allocated regions, queries retain RegionMissing. The finite fixture does not trigger loading. Closing/reopening reconstructs the configured terrain and loses unsaved edits.
 
 ## Safe spawn and reset
 
@@ -64,13 +64,13 @@ trySpawnTerrainPlayer(world,player) searches the stored footprint in determinist
 
 The candidate feet use Y=blockY+0.5. The full body must be known free, and a downward PlayerGroundProbe sweep must find Solid at zero travel. Only then is the proposed body committed. Invalid dimensions return InvalidBody; exhausted search returns NoSafePosition and preserves the body. The order is bounded and repeatable, without a Euclidean-nearest or cave-search guarantee.
 
-The default spawn has global feet (0,16.5,0). R uses this same search on edited blocks, confirms body/camera together and clears physics/history on success. It never regenerates terrain or restores removed blocks. Towers, dug columns or missing headroom can change the selected candidate. The fixed demo separately retains its legacy reset pose and F8 fixture reconstruction.
+The default spawn has global feet (0,16.5,0). R uses this same search on edited blocks, confirms body/camera together and clears physics/history on success. If necessary, R stages the original eight regions first, restoring cached edits and generating missing unedited regions. Failure preserves the current area and player pose. Towers, dug columns or missing headroom can change the selected candidate. The fixed demo separately retains its legacy reset pose and F8 fixture reconstruction.
 
 ## Application modes and tests
 
 | Invocation | Scene |
 | --- | --- |
-| Debug/Release without arguments | Finite procedural terrain. |
+| Debug/Release without arguments | Streaming procedural terrain. |
 | mesh-demo without arguments | Original 1,055-block development arena with F5–F8 fixtures. |
 | Any build with --benchmark | Selected static arena/islands8/islands64 fixture. |
 
@@ -105,7 +105,7 @@ terrain_chunk_data is the twenty-third case, covering signed/global mapping, ver
 
 The region controller generates eight chunks per region, covering 32 × 32 × 32 cells. All chunks must succeed before the region becomes available. A cached region takes priority over fresh generation so that edits survive reactivation.
 
-The finite scene still fills 32 × 32 columns across the origin and leaves its surrounding padding as known Air. A full region at (0, 0, 0) includes generated columns through X=31 and Z=31. This difference in coverage is intentional. The two paths share the same sampling rule and terrain version. See [World and Regions](https://github.com/Vallemoss/voxel-lab/wiki/World-and-Regions) for cache limits and discard rules.
+The finite regression fixture fills 32 × 32 columns across the origin and leaves its surrounding padding as known Air. A full region at (0, 0, 0) includes generated columns through X=31 and Z=31. This difference in coverage is intentional. The two paths share the same sampling rule and terrain version. See [World and Regions](https://github.com/Vallemoss/voxel-lab/wiki/World-and-Regions) for cache limits and discard rules.
 
 ## Future exploration: octave layering and volumetric terrain
 
