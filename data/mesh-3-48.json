@@ -1,0 +1,1652 @@
+{
+  "revision": "b24d8c8b9e45f109afbd0fbe31a6fb1020c93ce4",
+  "configuration": "Release",
+  "scene_runs": [
+    {
+      "scene": "air",
+      "round": "1",
+      "chunks": "16",
+      "faces": "0",
+      "ms": "0.0454"
+    },
+    {
+      "scene": "solid",
+      "round": "1",
+      "chunks": "16",
+      "faces": "24576",
+      "ms": "3.2024"
+    },
+    {
+      "scene": "checker",
+      "round": "1",
+      "chunks": "16",
+      "faces": "196608",
+      "ms": "16.7736"
+    },
+    {
+      "scene": "hills",
+      "round": "1",
+      "chunks": "32",
+      "faces": "13708",
+      "ms": "1.9623"
+    },
+    {
+      "scene": "solid",
+      "round": "2",
+      "chunks": "16",
+      "faces": "24576",
+      "ms": "3.086"
+    },
+    {
+      "scene": "checker",
+      "round": "2",
+      "chunks": "16",
+      "faces": "196608",
+      "ms": "16.6189"
+    },
+    {
+      "scene": "hills",
+      "round": "2",
+      "chunks": "32",
+      "faces": "13708",
+      "ms": "2.1958"
+    },
+    {
+      "scene": "air",
+      "round": "2",
+      "chunks": "16",
+      "faces": "0",
+      "ms": "0.0453"
+    },
+    {
+      "scene": "checker",
+      "round": "3",
+      "chunks": "16",
+      "faces": "196608",
+      "ms": "15.4008"
+    },
+    {
+      "scene": "hills",
+      "round": "3",
+      "chunks": "32",
+      "faces": "13708",
+      "ms": "2.0739"
+    },
+    {
+      "scene": "air",
+      "round": "3",
+      "chunks": "16",
+      "faces": "0",
+      "ms": "0.0462"
+    },
+    {
+      "scene": "solid",
+      "round": "3",
+      "chunks": "16",
+      "faces": "24576",
+      "ms": "3.153"
+    },
+    {
+      "scene": "hills",
+      "round": "4",
+      "chunks": "32",
+      "faces": "13708",
+      "ms": "1.9189"
+    },
+    {
+      "scene": "air",
+      "round": "4",
+      "chunks": "16",
+      "faces": "0",
+      "ms": "0.0447"
+    },
+    {
+      "scene": "solid",
+      "round": "4",
+      "chunks": "16",
+      "faces": "24576",
+      "ms": "3.1349"
+    },
+    {
+      "scene": "checker",
+      "round": "4",
+      "chunks": "16",
+      "faces": "196608",
+      "ms": "16.8247"
+    },
+    {
+      "scene": "air",
+      "round": "5",
+      "chunks": "16",
+      "faces": "0",
+      "ms": "0.0451"
+    },
+    {
+      "scene": "solid",
+      "round": "5",
+      "chunks": "16",
+      "faces": "24576",
+      "ms": "3.196"
+    },
+    {
+      "scene": "checker",
+      "round": "5",
+      "chunks": "16",
+      "faces": "196608",
+      "ms": "15.8244"
+    },
+    {
+      "scene": "hills",
+      "round": "5",
+      "chunks": "32",
+      "faces": "13708",
+      "ms": "2.0709"
+    },
+    {
+      "scene": "solid",
+      "round": "6",
+      "chunks": "16",
+      "faces": "24576",
+      "ms": "3.119"
+    },
+    {
+      "scene": "checker",
+      "round": "6",
+      "chunks": "16",
+      "faces": "196608",
+      "ms": "15.6731"
+    },
+    {
+      "scene": "hills",
+      "round": "6",
+      "chunks": "32",
+      "faces": "13708",
+      "ms": "2.0776"
+    },
+    {
+      "scene": "air",
+      "round": "6",
+      "chunks": "16",
+      "faces": "0",
+      "ms": "0.0454"
+    },
+    {
+      "scene": "checker",
+      "round": "7",
+      "chunks": "16",
+      "faces": "196608",
+      "ms": "15.4677"
+    },
+    {
+      "scene": "hills",
+      "round": "7",
+      "chunks": "32",
+      "faces": "13708",
+      "ms": "1.8684"
+    },
+    {
+      "scene": "air",
+      "round": "7",
+      "chunks": "16",
+      "faces": "0",
+      "ms": "0.045"
+    },
+    {
+      "scene": "solid",
+      "round": "7",
+      "chunks": "16",
+      "faces": "24576",
+      "ms": "2.835"
+    },
+    {
+      "scene": "hills",
+      "round": "8",
+      "chunks": "32",
+      "faces": "13708",
+      "ms": "1.8189"
+    },
+    {
+      "scene": "air",
+      "round": "8",
+      "chunks": "16",
+      "faces": "0",
+      "ms": "0.0447"
+    },
+    {
+      "scene": "solid",
+      "round": "8",
+      "chunks": "16",
+      "faces": "24576",
+      "ms": "2.8073"
+    },
+    {
+      "scene": "checker",
+      "round": "8",
+      "chunks": "16",
+      "faces": "196608",
+      "ms": "15.4107"
+    },
+    {
+      "scene": "air",
+      "round": "9",
+      "chunks": "16",
+      "faces": "0",
+      "ms": "0.0447"
+    },
+    {
+      "scene": "solid",
+      "round": "9",
+      "chunks": "16",
+      "faces": "24576",
+      "ms": "2.9161"
+    },
+    {
+      "scene": "checker",
+      "round": "9",
+      "chunks": "16",
+      "faces": "196608",
+      "ms": "15.9369"
+    },
+    {
+      "scene": "hills",
+      "round": "9",
+      "chunks": "32",
+      "faces": "13708",
+      "ms": "1.9001"
+    }
+  ],
+  "worker_trials": [
+    [
+      {
+        "round": "1",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.3883"
+      },
+      {
+        "round": "1",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.6715"
+      },
+      {
+        "round": "1",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.2179"
+      },
+      {
+        "round": "1",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.9621"
+      },
+      {
+        "round": "1",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0365"
+      },
+      {
+        "round": "1",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8279"
+      },
+      {
+        "round": "2",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.5324"
+      },
+      {
+        "round": "2",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.1554"
+      },
+      {
+        "round": "2",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.7469"
+      },
+      {
+        "round": "2",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0275"
+      },
+      {
+        "round": "2",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.7933"
+      },
+      {
+        "round": "2",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.2839"
+      },
+      {
+        "round": "3",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.5265"
+      },
+      {
+        "round": "3",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.7034"
+      },
+      {
+        "round": "3",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0327"
+      },
+      {
+        "round": "3",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.7734"
+      },
+      {
+        "round": "3",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9549"
+      },
+      {
+        "round": "3",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.7729"
+      },
+      {
+        "round": "4",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.5224"
+      },
+      {
+        "round": "4",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.1887"
+      },
+      {
+        "round": "4",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.9162"
+      },
+      {
+        "round": "4",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.049"
+      },
+      {
+        "round": "4",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8047"
+      },
+      {
+        "round": "4",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0242"
+      },
+      {
+        "round": "5",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.246"
+      },
+      {
+        "round": "5",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.455"
+      },
+      {
+        "round": "5",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0656"
+      },
+      {
+        "round": "5",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "2.0223"
+      },
+      {
+        "round": "5",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0523"
+      },
+      {
+        "round": "5",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.828"
+      },
+      {
+        "round": "6",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.6956"
+      },
+      {
+        "round": "6",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.2726"
+      },
+      {
+        "round": "6",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.763"
+      },
+      {
+        "round": "6",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0634"
+      },
+      {
+        "round": "6",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8325"
+      },
+      {
+        "round": "6",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9624"
+      },
+      {
+        "round": "7",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.2632"
+      },
+      {
+        "round": "7",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.4494"
+      },
+      {
+        "round": "7",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0183"
+      },
+      {
+        "round": "7",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8478"
+      },
+      {
+        "round": "7",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9999"
+      },
+      {
+        "round": "7",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8835"
+      },
+      {
+        "round": "8",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.5808"
+      },
+      {
+        "round": "8",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.299"
+      },
+      {
+        "round": "8",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.7599"
+      },
+      {
+        "round": "8",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0684"
+      },
+      {
+        "round": "8",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8116"
+      },
+      {
+        "round": "8",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9579"
+      },
+      {
+        "round": "9",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.5374"
+      },
+      {
+        "round": "9",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.4783"
+      },
+      {
+        "round": "9",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0358"
+      },
+      {
+        "round": "9",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8286"
+      },
+      {
+        "round": "9",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9932"
+      },
+      {
+        "round": "9",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8933"
+      },
+      {
+        "round": "10",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.6927"
+      },
+      {
+        "round": "10",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.1834"
+      },
+      {
+        "round": "10",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8915"
+      },
+      {
+        "round": "10",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.1144"
+      },
+      {
+        "round": "10",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8437"
+      },
+      {
+        "round": "10",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9769"
+      },
+      {
+        "round": "11",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.2932"
+      },
+      {
+        "round": "11",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.4557"
+      },
+      {
+        "round": "11",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9673"
+      },
+      {
+        "round": "11",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.7802"
+      },
+      {
+        "round": "11",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9611"
+      },
+      {
+        "round": "11",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8051"
+      }
+    ],
+    [
+      {
+        "round": "1",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.4835"
+      },
+      {
+        "round": "1",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.5481"
+      },
+      {
+        "round": "1",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0017"
+      },
+      {
+        "round": "1",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8907"
+      },
+      {
+        "round": "1",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0432"
+      },
+      {
+        "round": "1",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8774"
+      },
+      {
+        "round": "2",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.5427"
+      },
+      {
+        "round": "2",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.1466"
+      },
+      {
+        "round": "2",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.829"
+      },
+      {
+        "round": "2",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0102"
+      },
+      {
+        "round": "2",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8111"
+      },
+      {
+        "round": "2",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9805"
+      },
+      {
+        "round": "3",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.1151"
+      },
+      {
+        "round": "3",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.4737"
+      },
+      {
+        "round": "3",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.1403"
+      },
+      {
+        "round": "3",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8506"
+      },
+      {
+        "round": "3",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9711"
+      },
+      {
+        "round": "3",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.7874"
+      },
+      {
+        "round": "4",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.5166"
+      },
+      {
+        "round": "4",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9623"
+      },
+      {
+        "round": "4",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8587"
+      },
+      {
+        "round": "4",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0414"
+      },
+      {
+        "round": "4",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.972"
+      },
+      {
+        "round": "4",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.3654"
+      },
+      {
+        "round": "5",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0916"
+      },
+      {
+        "round": "5",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.4655"
+      },
+      {
+        "round": "5",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0054"
+      },
+      {
+        "round": "5",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8269"
+      },
+      {
+        "round": "5",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9607"
+      },
+      {
+        "round": "5",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8368"
+      },
+      {
+        "round": "6",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.5619"
+      },
+      {
+        "round": "6",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9678"
+      },
+      {
+        "round": "6",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.7828"
+      },
+      {
+        "round": "6",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0805"
+      },
+      {
+        "round": "6",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8297"
+      },
+      {
+        "round": "6",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9959"
+      },
+      {
+        "round": "7",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0591"
+      },
+      {
+        "round": "7",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.7367"
+      },
+      {
+        "round": "7",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.989"
+      },
+      {
+        "round": "7",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.7771"
+      },
+      {
+        "round": "7",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9631"
+      },
+      {
+        "round": "7",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8205"
+      },
+      {
+        "round": "8",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.637"
+      },
+      {
+        "round": "8",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0384"
+      },
+      {
+        "round": "8",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8544"
+      },
+      {
+        "round": "8",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.022"
+      },
+      {
+        "round": "8",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8508"
+      },
+      {
+        "round": "8",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0672"
+      },
+      {
+        "round": "9",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0468"
+      },
+      {
+        "round": "9",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.7358"
+      },
+      {
+        "round": "9",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0813"
+      },
+      {
+        "round": "9",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8189"
+      },
+      {
+        "round": "9",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0009"
+      },
+      {
+        "round": "9",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8546"
+      },
+      {
+        "round": "10",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.5527"
+      },
+      {
+        "round": "10",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.968"
+      },
+      {
+        "round": "10",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.7644"
+      },
+      {
+        "round": "10",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0085"
+      },
+      {
+        "round": "10",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8024"
+      },
+      {
+        "round": "10",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9156"
+      },
+      {
+        "round": "11",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0379"
+      },
+      {
+        "round": "11",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.5585"
+      },
+      {
+        "round": "11",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0074"
+      },
+      {
+        "round": "11",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.7008"
+      },
+      {
+        "round": "11",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9667"
+      },
+      {
+        "round": "11",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.7956"
+      }
+    ],
+    [
+      {
+        "round": "1",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.2117"
+      },
+      {
+        "round": "1",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.6508"
+      },
+      {
+        "round": "1",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.5528"
+      },
+      {
+        "round": "1",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8645"
+      },
+      {
+        "round": "1",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.5111"
+      },
+      {
+        "round": "1",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.9121"
+      },
+      {
+        "round": "2",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.9356"
+      },
+      {
+        "round": "2",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "6.6294"
+      },
+      {
+        "round": "2",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8386"
+      },
+      {
+        "round": "2",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.8391"
+      },
+      {
+        "round": "2",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8475"
+      },
+      {
+        "round": "2",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.3453"
+      },
+      {
+        "round": "3",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.177"
+      },
+      {
+        "round": "3",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.5066"
+      },
+      {
+        "round": "3",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0537"
+      },
+      {
+        "round": "3",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.9433"
+      },
+      {
+        "round": "3",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9978"
+      },
+      {
+        "round": "3",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.9022"
+      },
+      {
+        "round": "4",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.5448"
+      },
+      {
+        "round": "4",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9453"
+      },
+      {
+        "round": "4",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8322"
+      },
+      {
+        "round": "4",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0147"
+      },
+      {
+        "round": "4",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8568"
+      },
+      {
+        "round": "4",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9666"
+      },
+      {
+        "round": "5",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.03"
+      },
+      {
+        "round": "5",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.5974"
+      },
+      {
+        "round": "5",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9711"
+      },
+      {
+        "round": "5",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8221"
+      },
+      {
+        "round": "5",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9537"
+      },
+      {
+        "round": "5",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.7469"
+      },
+      {
+        "round": "6",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.5433"
+      },
+      {
+        "round": "6",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9499"
+      },
+      {
+        "round": "6",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8516"
+      },
+      {
+        "round": "6",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.007"
+      },
+      {
+        "round": "6",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8073"
+      },
+      {
+        "round": "6",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9303"
+      },
+      {
+        "round": "7",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0023"
+      },
+      {
+        "round": "7",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.7242"
+      },
+      {
+        "round": "7",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9955"
+      },
+      {
+        "round": "7",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8239"
+      },
+      {
+        "round": "7",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9383"
+      },
+      {
+        "round": "7",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.7711"
+      },
+      {
+        "round": "8",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.5383"
+      },
+      {
+        "round": "8",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9601"
+      },
+      {
+        "round": "8",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.7382"
+      },
+      {
+        "round": "8",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.017"
+      },
+      {
+        "round": "8",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8308"
+      },
+      {
+        "round": "8",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9363"
+      },
+      {
+        "round": "9",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0113"
+      },
+      {
+        "round": "9",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.4876"
+      },
+      {
+        "round": "9",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.1507"
+      },
+      {
+        "round": "9",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.8182"
+      },
+      {
+        "round": "9",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9964"
+      },
+      {
+        "round": "9",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.7567"
+      },
+      {
+        "round": "10",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.5415"
+      },
+      {
+        "round": "10",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.1689"
+      },
+      {
+        "round": "10",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.6099"
+      },
+      {
+        "round": "10",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9944"
+      },
+      {
+        "round": "10",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.7882"
+      },
+      {
+        "round": "10",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "0.9238"
+      },
+      {
+        "round": "11",
+        "batch": "2",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.2185"
+      },
+      {
+        "round": "11",
+        "batch": "2",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.4693"
+      },
+      {
+        "round": "11",
+        "batch": "8",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0036"
+      },
+      {
+        "round": "11",
+        "batch": "8",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.6949"
+      },
+      {
+        "round": "11",
+        "batch": "32",
+        "threads": "2",
+        "chunks": "32",
+        "ms": "1.0665"
+      },
+      {
+        "round": "11",
+        "batch": "32",
+        "threads": "1",
+        "chunks": "32",
+        "ms": "1.7691"
+      }
+    ]
+  ]
+}
