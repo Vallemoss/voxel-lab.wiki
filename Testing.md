@@ -339,3 +339,7 @@ For every accepted v3 row, the capture verifier checks finite nonnegative compon
 After the final commit, all 27 CPU tests passed in data-only Release, Debug, Release and mesh-demo Debug. Timed OpenGL transition tests passed in both Debug and Release, including canceled uploads and restored frame equality.
 
 All six clean Release captures at fe81d5d passed the verifier, including eight transitions per run and retention of both edits on hills.
+
+## CPU mesh experiments
+
+[Methods, results and per-revision samples](https://github.com/Vallemoss/voxel-lab/wiki/Mesh-Performance) cover the mesh fixtures and the independent surface reference test.

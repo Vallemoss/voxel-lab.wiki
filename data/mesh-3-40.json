@@ -1,0 +1,258 @@
+{
+  "revision": "2ef3e6306c582f0db5c69c6e42bf2a0149056b12",
+  "configuration": "Release",
+  "scene_runs": [
+    {
+      "scene": "air",
+      "round": "1",
+      "chunks": "16",
+      "faces": "0",
+      "ms": "1.9628"
+    },
+    {
+      "scene": "solid",
+      "round": "1",
+      "chunks": "16",
+      "faces": "24576",
+      "ms": "17.3684"
+    },
+    {
+      "scene": "checker",
+      "round": "1",
+      "chunks": "16",
+      "faces": "196608",
+      "ms": "32.4978"
+    },
+    {
+      "scene": "hills",
+      "round": "1",
+      "chunks": "32",
+      "faces": "13708",
+      "ms": "17.8477"
+    },
+    {
+      "scene": "solid",
+      "round": "2",
+      "chunks": "16",
+      "faces": "24576",
+      "ms": "17.5737"
+    },
+    {
+      "scene": "checker",
+      "round": "2",
+      "chunks": "16",
+      "faces": "196608",
+      "ms": "33.2647"
+    },
+    {
+      "scene": "hills",
+      "round": "2",
+      "chunks": "32",
+      "faces": "13708",
+      "ms": "17.8353"
+    },
+    {
+      "scene": "air",
+      "round": "2",
+      "chunks": "16",
+      "faces": "0",
+      "ms": "1.8103"
+    },
+    {
+      "scene": "checker",
+      "round": "3",
+      "chunks": "16",
+      "faces": "196608",
+      "ms": "31.7193"
+    },
+    {
+      "scene": "hills",
+      "round": "3",
+      "chunks": "32",
+      "faces": "13708",
+      "ms": "17.2441"
+    },
+    {
+      "scene": "air",
+      "round": "3",
+      "chunks": "16",
+      "faces": "0",
+      "ms": "1.8395"
+    },
+    {
+      "scene": "solid",
+      "round": "3",
+      "chunks": "16",
+      "faces": "24576",
+      "ms": "16.9938"
+    },
+    {
+      "scene": "hills",
+      "round": "4",
+      "chunks": "32",
+      "faces": "13708",
+      "ms": "17.5834"
+    },
+    {
+      "scene": "air",
+      "round": "4",
+      "chunks": "16",
+      "faces": "0",
+      "ms": "1.8064"
+    },
+    {
+      "scene": "solid",
+      "round": "4",
+      "chunks": "16",
+      "faces": "24576",
+      "ms": "17.4244"
+    },
+    {
+      "scene": "checker",
+      "round": "4",
+      "chunks": "16",
+      "faces": "196608",
+      "ms": "31.6509"
+    },
+    {
+      "scene": "air",
+      "round": "5",
+      "chunks": "16",
+      "faces": "0",
+      "ms": "1.8092"
+    },
+    {
+      "scene": "solid",
+      "round": "5",
+      "chunks": "16",
+      "faces": "24576",
+      "ms": "17.3854"
+    },
+    {
+      "scene": "checker",
+      "round": "5",
+      "chunks": "16",
+      "faces": "196608",
+      "ms": "31.5779"
+    },
+    {
+      "scene": "hills",
+      "round": "5",
+      "chunks": "32",
+      "faces": "13708",
+      "ms": "17.4924"
+    },
+    {
+      "scene": "solid",
+      "round": "6",
+      "chunks": "16",
+      "faces": "24576",
+      "ms": "17.0317"
+    },
+    {
+      "scene": "checker",
+      "round": "6",
+      "chunks": "16",
+      "faces": "196608",
+      "ms": "31.2929"
+    },
+    {
+      "scene": "hills",
+      "round": "6",
+      "chunks": "32",
+      "faces": "13708",
+      "ms": "17.2831"
+    },
+    {
+      "scene": "air",
+      "round": "6",
+      "chunks": "16",
+      "faces": "0",
+      "ms": "1.8072"
+    },
+    {
+      "scene": "checker",
+      "round": "7",
+      "chunks": "16",
+      "faces": "196608",
+      "ms": "32.5422"
+    },
+    {
+      "scene": "hills",
+      "round": "7",
+      "chunks": "32",
+      "faces": "13708",
+      "ms": "17.2804"
+    },
+    {
+      "scene": "air",
+      "round": "7",
+      "chunks": "16",
+      "faces": "0",
+      "ms": "1.8057"
+    },
+    {
+      "scene": "solid",
+      "round": "7",
+      "chunks": "16",
+      "faces": "24576",
+      "ms": "16.6116"
+    },
+    {
+      "scene": "hills",
+      "round": "8",
+      "chunks": "32",
+      "faces": "13708",
+      "ms": "16.9454"
+    },
+    {
+      "scene": "air",
+      "round": "8",
+      "chunks": "16",
+      "faces": "0",
+      "ms": "1.8074"
+    },
+    {
+      "scene": "solid",
+      "round": "8",
+      "chunks": "16",
+      "faces": "24576",
+      "ms": "17.0558"
+    },
+    {
+      "scene": "checker",
+      "round": "8",
+      "chunks": "16",
+      "faces": "196608",
+      "ms": "33.0899"
+    },
+    {
+      "scene": "air",
+      "round": "9",
+      "chunks": "16",
+      "faces": "0",
+      "ms": "1.8531"
+    },
+    {
+      "scene": "solid",
+      "round": "9",
+      "chunks": "16",
+      "faces": "24576",
+      "ms": "17.1206"
+    },
+    {
+      "scene": "checker",
+      "round": "9",
+      "chunks": "16",
+      "faces": "196608",
+      "ms": "32.1653"
+    },
+    {
+      "scene": "hills",
+      "round": "9",
+      "chunks": "32",
+      "faces": "13708",
+      "ms": "17.4789"
+    }
+  ]
+}

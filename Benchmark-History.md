@@ -56,3 +56,7 @@ Host wall time surrounds drawFrame and includes possible driver waits or preempt
 | [3.30 data JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/benchmarks/checkpoint-3-30.json) | Exact plotted values, run order, summary metadata and raw-file checksums. |
 
 Only matched settings are compared; historical interactive/capped/different-scene profiles are not pooled into one FPS trend. New source links do not rewrite original configure-time metadata or prove a historical binary fingerprint. Full raw streams stay local under ignored benchmark-results/. No controlled Minecraft comparison has been performed. The next development step is deterministic terrain; additional optimization will use representative generated workloads.
+
+## CPU mesh experiments
+
+[Methods, results and per-revision samples](https://github.com/Vallemoss/voxel-lab/wiki/Mesh-Performance) cover the mesh fixtures and the independent surface reference test.

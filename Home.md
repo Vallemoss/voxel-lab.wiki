@@ -6,11 +6,11 @@ This wiki contains the detailed technical documentation for Voxel Lab, a C++ vox
 
 ## Current documentation baseline
 
-Checkpoint 3.39 measures host time inside terrain loading and presentation. Captures separate generation, CPU mesh construction, OpenGL upload calls, publication and swap duration. [Timing scopes](https://github.com/Vallemoss/voxel-lab/wiki/Performance-Diagnostics#loading-attribution-checkpoint-339) explain how the intervals relate. The suite contains 27 CPU tests and a separate OpenGL integration test.
+Checkpoint 3.40 establishes a CPU mesh benchmark and independent checks for face order and chunk seams. [Mesh measurements](https://github.com/Vallemoss/voxel-lab/wiki/Mesh-Performance) include the test protocol and individual runs. The suite contains 28 CPU tests and a separate OpenGL integration test.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current code baseline: [checkpoint 3.39, fe81d5d](https://github.com/Vallemoss/voxel-lab/tree/fe81d5dfd49e8dbfab54d0e0af698ae213ac22cb).
+Current code baseline: [checkpoint 3.40, 2ef3e63](https://github.com/Vallemoss/voxel-lab/tree/2ef3e6306c582f0db5c69c6e42bf2a0149056b12).
 
 ## Documentation
 

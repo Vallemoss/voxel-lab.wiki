@@ -267,3 +267,7 @@ Release, clean tree at configure time, hidden 960x540 framebuffer on the RTX 206
 Mesh construction is the largest measured part of loading on hills (174 to 232 ms per route, versus about 2.2 ms for generation). In hills run 2 the 34.95 ms frame includes 17.67 ms of meshing, 7.81 ms of upload and 8.31 ms in swap. In flat run 1, frame 577 leaves more than 62 ms outside the four frame scopes. The 19.48 ms loading peak in that run is a different sample (355) and mostly outside the detailed loading scopes. These timings identify work worth investigating without assigning a cause to every stall. The host was not isolated.
 
 Full series with peak rows and transition samples: [hills](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/exploration-3-39-hills.json) and [flat, interval 1](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/exploration-3-39-flat-paced.json).
+
+## CPU mesh experiments
+
+[Methods, results and per-revision samples](https://github.com/Vallemoss/voxel-lab/wiki/Mesh-Performance) cover the mesh fixtures and the independent surface reference test.

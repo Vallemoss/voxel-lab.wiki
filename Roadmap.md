@@ -119,7 +119,7 @@ Checked features have been implemented and tested; the green check marker highli
 - [x] ✅ Measure optional host wall time around drawFrame with explicit per-frame scope and validation.
 - [x] ✅ Collect repeated static-render captures and summarize per-run variation.
 - [x] ✅ Export a repeatable flat generated-world walk with cadence, loading and memory data.
-- [ ] Measure the cost of generating and rebuilding chunks.
+- [x] ✅ Measure the cost of generating and rebuilding chunks.
 - [ ] Evaluate multithreaded CPU generation and meshing with bounded queues, reusable workers and stale-result checks.
 - [ ] Optimize confirmed bottlenecks and record before-and-after results.
 - [ ] Compare against a documented Minecraft Java setup with optimization mods.
@@ -128,6 +128,6 @@ Checked features have been implemented and tested; the green check marker highli
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Checkpoint 3.39 separates host costs within exploration loading. The next candidate is a bounded worker for CPU mesh construction, using stable snapshots and rejecting stale results after edits or cancellation. Keep GL uploads and World publication on the context-owning thread. Measure the prototype with the same capture protocol before retaining it.
+Checkpoint 3.40 establishes a CPU mesh benchmark and independent checks for face order and chunk seams. Next, resolve the owner chunk once and measure direct local reads before introducing worker threads.
 
 Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, occlusion culling, lighting and worker-thread rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube. The compact statistics panel remains planned for the bottom-right corner.

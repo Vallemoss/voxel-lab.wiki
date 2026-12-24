@@ -1,0 +1,17 @@
+# CPU mesh measurements
+
+Release on the [reference PC](Benchmark-Environment). Build the optional target with `cmake --build build/release --target mesh_benchmark` and run `.\build\release\mesh_benchmark.exe` from the project root. One untimed warm-up round precedes nine timed rounds with rotating scene order. Each value below is the median **ms per batch**, including the creation and destruction of CPU meshes, excluding fixture setup and GPU work. Compare down a column. Raw samples include face counts. Short tests on a shared host can vary.
+
+Hills builds 32 distinct chunks in four default generated regions around the origin. Each synthetic batch rebuilds one chunk 16 times, with empty neighbors. Checker alternates air and dirt for many isolated faces. The surface reference test compares ordered owner positions, materials, directions and missing/boundary counts against global queries across signed regions and coordinate extremes.
+
+Each revision passes the CPU suite in Debug, Release, data-only and mesh-demo plus the OpenGL integration test in Debug and Release. Where listed, walks are separate clean Release launches, hidden at 960x540, hills, swap interval 0. Frame P99 and total CPU mesh spans describe different quantities. The driver and system load can affect both.
+
+| Revision | Hills | Air | Solid | Checker | Samples |
+|---|---:|---:|---:|---:|---|
+| [3.40](https://github.com/Vallemoss/voxel-lab/tree/2ef3e6306c582f0db5c69c6e42bf2a0149056b12) | 17.47890 | 1.80920 | 17.12060 | 32.16530 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-40.json) |
+
+## Implementation notes
+
+### 3.40 - Add a deterministic CPU mesh benchmark and a global-query surface oracle
+
+This baseline uses global block queries for every owner and neighbor. The checker fixture stresses geometry output, while air exposes the cost of scanning cells with no geometry. The reference uses independent global reads even when production paths change.
