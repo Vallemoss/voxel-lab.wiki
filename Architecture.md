@@ -52,6 +52,8 @@ voxel-lab/
     Terrain.cpp
     TerrainChunk.hpp
     TerrainChunk.cpp
+    TerrainRegions.hpp
+    TerrainRegions.cpp
     TerrainScene.hpp
     TerrainScene.cpp
     Surface.hpp
@@ -105,6 +107,7 @@ voxel-lab/
     terrain_tests.cpp
     terrain_scene_tests.cpp
     terrain_chunk_tests.cpp
+    terrain_regions_tests.cpp
     benchmark_scene_tests.cpp
     frustum_tests.cpp
   assets/textures/blocks/
@@ -135,6 +138,7 @@ voxel-lab/
 | Region | Positioned chunk grouping; resolves global block coordinates within that region. |
 | World | Owned region collection, explicit allocation/removal, global queries, mutation notifications, tracked clear/reset and world-wide occupied-cell counts. |
 | TerrainChunk | Initial Chunk data from global chunk coordinates, whole-coordinate validation and output confirmation; no World writes or allocation. |
+| TerrainRegions | Explicit region activation, session caching and safe discard of unmodified terrain. |
 | TerrainScene | Bounded owned World construction and center-out spawn queries against actual stored content; no graphics dependency. |
 | Terrain | Versioned pure height/block sampling from a seed and signed global coordinates; no World allocation, mutable random state or graphics dependency. |
 | WorldChanges | Deduplicated changed-chunk keys; block-face and region-face invalidation rules, independent of graphics. |
@@ -164,6 +168,7 @@ voxel-lab/
 | tests/player_editing_tests.cpp | Required body-eye origin, body overlap despite an exterior eye, allowed exact contact, fresh break targets and mutation-free refusals. |
 | tests/physics_tests.cpp | Gravity/rest, jump/ceiling rules, known support versus unknown barriers, time partitions, pause/clamp and late-tick rollback. |
 | tests/player_scene_tests.cpp | Arena geometry and independent face counts, spawn landing, regional restoration and preservation of the original CPU fixture. |
+| tests/terrain_regions_tests.cpp | Region contents, edit restoration, capacity limits, seam updates and allocation failures. |
 | tests/terrain_chunk_tests.cpp | Global/local mapping, signed seams, vertical layers, fixed cells, order independence and unchanged output on failure. |
 | tests/terrain_scene_tests.cpp | Exhaustive known-cell and independent surface/mesh oracles, ownership, edited-world spawn, clearance/support, failure preservation and bounded search. |
 | tests/terrain_tests.cpp | Fixed generation vectors, valid/invalid settings, signed borders/extremes, request-order independence, seed variation and Grass/Dirt/Air layers. |
@@ -241,4 +246,10 @@ sampleTerrainChunk accepts global chunk coordinates and reconstructs block origi
 
 The factory requests chunk-aligned X/Z positions and the required vertical range, then writes solids through setBlock into newly allocated known-Air storage. Direct writes are limited to the generator's local candidate array; stored World updates retain notifications. The factory is not a periodic regeneration policy for edited data. Repeated X/Z evaluation in different vertical chunks is permitted; this boundary does not claim lower generation cost.
 
-TerrainAlgorithmVersion remains 1 because per-block results are unchanged. Future octave/volumetric rules require explicit settings/versioning and separate generation tests. Storage availability, bounded activation and preservation of edited regions remain separate contracts before player-driven streaming.
+TerrainAlgorithmVersion remains 1 because per-block results are unchanged. Future octave/volumetric rules require explicit settings/versioning and separate generation tests.
+
+## Region ownership (checkpoint 3.34)
+
+`voxel_terrain_regions` links `voxel_terrain` and `voxel_world`. A single thread owns each `TerrainRegionSet`, including its immutable generation settings, active World and inactive cache. Use the lifecycle API for region transfers and `setBlock` for tracked edits in the active World. Direct map changes bypass these guarantees.
+
+Each activation or deactivation prepares a copy of the pending mesh updates before changing ownership. A new region is generated in a private map node. Restoration and deactivation transfer the existing node between maps without copying its block arrays. After a successful transfer, the controller swaps in the prepared updates. Allocation failure leaves both collections and the original updates intact.

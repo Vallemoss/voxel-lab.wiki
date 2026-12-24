@@ -2,9 +2,9 @@
 
 ## Implementation status
 
-Checkpoint 3.33 produces deterministic initial data per chunk and applies it during construction of the existing finite terrain. The sampler and storage remain separate. Version-1 blocks, geometry, safe spawn/reset and development/benchmark modes retain their behavior. Octaves, 3D density/noise, streaming and persistence are planned; none are enabled by this checkpoint.
+Checkpoint 3.34 adds explicit activation and restoration of complete regions on the CPU. The version-1 sampler, finite game scene, spawn rules and static benchmark fixtures remain unchanged.
 
-Source baseline: [checkpoint 3.33, 9070dfc](https://github.com/Vallemoss/voxel-lab/tree/9070dfc8d957c01a18634b2e60e564d7c7c3ee5a).
+Source baseline: [checkpoint 3.34, a9b4dc5](https://github.com/Vallemoss/voxel-lab/tree/a9b4dc5fea8ef503be3410250dda72fd0f0d22f8).
 
 ## Configuration and API
 
@@ -100,6 +100,12 @@ For each axis, globalBlock = globalChunk × ChunkSize + localBlock. Chunk (-1,1,
 All 4,096 initial types are generated into a local candidate, then copied to output only on success. Air-only output is valid Ready data. The function has no World allocation or graphics dependency, and must not be used to bypass tracked writes on an edited World. TerrainScene requests the same footprint and applies generated solids to a fresh World; its Air cells already start empty. Vertical chunks may repeat height sampling at shared X/Z. No faster-generation claim is made.
 
 terrain_chunk_data is the twenty-third case, covering signed/global mapping, vertical layers, fixed cells, reversed requests, interleaved seeds, domain limits and failure preservation. The previous sampler/scene tests retain their version-1 values and analytic geometry totals. TerrainAlgorithmVersion stays 1 because the generated content is unchanged.
+
+## Full regions and the finite scene (checkpoint 3.34)
+
+The region controller generates eight chunks per region, covering 32 × 32 × 32 cells. All chunks must succeed before the region becomes available. A cached region takes priority over fresh generation so that edits survive reactivation.
+
+The finite scene still fills 32 × 32 columns across the origin and leaves its surrounding padding as known Air. A full region at (0, 0, 0) includes generated columns through X=31 and Z=31. This difference in coverage is intentional. The two paths share the same sampling rule and terrain version. See [World and Regions](https://github.com/Vallemoss/voxel-lab/wiki/World-and-Regions) for cache limits and discard rules.
 
 ## Future exploration: octave layering and volumetric terrain
 

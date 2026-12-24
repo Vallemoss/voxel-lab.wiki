@@ -1,6 +1,6 @@
 # Player and Collision
 
-Checkpoint 3.32 integrates the existing fixed-tick body controller with finite generated terrain and a stored-world spawn search. Camera, selection and editing retain the interpolated eye and independent placement guards. The current CPU suite contains twenty-three cases. Gravity, jumping, swept collision and visual interpolation retain their simulation rules; automatic stepping, slopes and character animation remain separate work.
+Checkpoint 3.32 integrates the existing fixed-tick body controller with finite generated terrain and a stored-world spawn search. Camera, selection and editing retain the interpolated eye and independent placement guards. Gravity, jumping, swept collision and visual interpolation retain their simulation rules; automatic stepping, slopes and character animation remain separate work.
 
 Source baseline: [checkpoint 3.32, 636b936](https://github.com/Vallemoss/voxel-lab/tree/636b936c060406411590ae74af3fb41f8de4c071). Main CPU modules: [PlayerMovement.cpp](https://github.com/Vallemoss/voxel-lab/blob/636b936c060406411590ae74af3fb41f8de4c071/src/PlayerMovement.cpp), [PlayerPhysics.cpp](https://github.com/Vallemoss/voxel-lab/blob/636b936c060406411590ae74af3fb41f8de4c071/src/PlayerPhysics.cpp), [PlayerView.cpp](https://github.com/Vallemoss/voxel-lab/blob/636b936c060406411590ae74af3fb41f8de4c071/src/PlayerView.cpp) and [BlockEditing.cpp](https://github.com/Vallemoss/voxel-lab/blob/636b936c060406411590ae74af3fb41f8de4c071/src/BlockEditing.cpp).
 

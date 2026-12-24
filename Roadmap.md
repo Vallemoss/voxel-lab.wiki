@@ -73,6 +73,9 @@ Checked features have been implemented and tested; the green check marker highli
 - [x] ✅ Generate complete deterministic chunks and integrate them without changing version-1 terrain content.
 - [x] ✅ Construct and render a bounded generated World with a validated safe player spawn.
 - [x] ✅ Reset safely against stored terrain edits without regenerating the World.
+- [x] ✅ Activate complete terrain regions on the CPU and retain edits in a bounded session cache.
+- [x] ✅ Refuse unsafe eviction and test mesh updates across region borders.
+- [ ] Select active regions around the player while protecting collision and spawn data.
 - [ ] Stream generated chunks with explicit loading and unloading limits.
 - [ ] Evaluate bounded octave-based terrain shaping with explicit scale/amplitude controls.
 - [ ] Prototype seeded 3D density/noise for caves, arches and overhangs, including hybrid 2D/3D generation.
@@ -115,6 +118,7 @@ Checked features have been implemented and tested; the green check marker highli
 - [x] ✅ Collect repeated static-render captures and summarize per-run variation.
 - [ ] Build repeatable memory and generated-world benchmarks.
 - [ ] Measure the cost of generating and rebuilding chunks.
+- [ ] Evaluate multithreaded CPU generation and meshing with bounded queues, reusable workers and stale-result checks.
 - [ ] Optimize confirmed bottlenecks and record before-and-after results.
 - [ ] Compare against a documented Minecraft Java setup with optimization mods.
 - [ ] Validate releases from a clean checkout.
@@ -122,6 +126,6 @@ Checked features have been implemented and tested; the green check marker highli
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Checkpoint 3.33 establishes a deterministic whole-chunk generation boundary while preserving version-1 terrain. Next work addresses bounded activation/loading and preservation of edited content before player-driven updates. Octave layering and volumetric/hybrid terrain are recorded experiments for richer landforms; they are not implemented or scheduled as a required replacement. Streaming and persistence remain planned. Optimization requires evidence from representative workloads.
+Checkpoint 3.34 establishes a bounded, single-threaded region controller. The next step is to choose regions around the player and handle capacity limits safely. Future parallel work depends on measurements of generation time, mesh construction, queue latency and frame time. World updates and OpenGL uploads must retain explicit ownership.
 
 Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, occlusion culling, lighting and background/budgeted rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube. The compact statistics panel remains planned for the bottom-right corner.

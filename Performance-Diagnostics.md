@@ -121,3 +121,7 @@ One Release/islands64/overview regression at 960 × 540, requested swap 0 and fr
 No new owner capture is required for this structural generation milestone. The same terrain data and fixture geometry are preserved; repeated column evaluation across vertical chunks is allowed and no faster-generation claim is made. Static benchmark scopes and historical charts remain unchanged.
 
 Future octave/3D-density prototypes need separate measurements of generation requests and mesh rebuilding, with seed, settings, version and generated extent recorded. More sample positions or octaves imply more evaluations in a straightforward implementation, not a fixed frame-rate penalty. Runtime loading must bound work and preserve edits before any comparison is meaningful.
+
+## Region lifecycle scope (checkpoint 3.34)
+
+Static render captures exclude region activation, caching and regeneration. The 512-key limit bounds pending mesh notifications for region transitions. It does not guarantee a frame-time budget. Future tests should time fresh generation, restoration, discard checks and mesh rebuilding separately before evaluating worker threads.

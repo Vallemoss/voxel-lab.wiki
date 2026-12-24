@@ -10,9 +10,23 @@ Each chunk contains 16 × 16 × 16 cells, and each region groups 2 × 2 × 2 chu
 
 queryBlock distinguishes Available content from RegionMissing. Known Air is therefore separate from absent region data. getBlock remains a convenience for callers intentionally treating missing regions as empty. setBlock requires the destination region to exist. countBlocks counts occupied cells across all present regions, including those outside the display fixture.
 
-Ray-based editing breaks and places full opaque blocks up to six world units from the sampled visual eye. Selection, camera and gameplay edits share that eye, while placement protects both physical and displayed body volumes. Capture/press guards and tracked updates remain active. Twenty-three independent CPU tests and checkpoint acceptance checks passed. Horizontal walking, 120 Hz physics, gravity and grounded jumps retain their simulation rules; unknown regions never count as ground.
+Ray-based editing breaks and places full opaque blocks up to six world units from the sampled visual eye. Selection, camera and gameplay edits share that eye, while placement protects both physical and displayed body volumes. Capture/press guards and tracked updates remain active. Horizontal walking, 120 Hz physics, gravity and grounded jumps retain their simulation rules; unknown regions never count as ground.
 
 The default terrain produces eight nonempty chunk meshes from 4,480 exposed faces; 1,024 lower faces remain provisional beside missing Y=-1 data. The arena fixture retains four meshes, 2,270 faces and no provisional faces; the original CPU fixture retains 78 faces. Tracked World mutations invalidate affected face-neighbor chunks, including across region borders. synchronizeMeshes stages replacements and acknowledges work only after success. drawFrame consumes cached geometry. Terrain construction, rendering and safe spawn are implemented; streaming and persistence remain planned.
+
+## Bounded terrain regions (checkpoint 3.34)
+
+The CPU controller accepts global **region** coordinates. Its active World holds up to eight regions. A separate cache holds up to eight more for the lifetime of the set. Only active regions participate in queries, collision and mesh construction.
+
+| Operation | Result |
+| --- | --- |
+| `activateTerrainRegion` | Restore the cached region with all edits, generate a complete new region or report `AlreadyActive`. |
+| `deactivateTerrainRegion` | Move the region to the cache. Queries now return `RegionMissing`, even for previously empty cells. |
+| `discardUnchangedTerrainRegion` | Compare every block with freshly generated data using the same settings. Any difference returns `EditedRegion` and keeps the cached data. Reverting all edits makes the region eligible for discard. |
+
+For example, removing the block at (32, 0, 4) exposes the positive X face of (31, 0, 4). Deactivating the eastern region makes its data unavailable. Restoring it brings back the hole and leaves the neighboring face exposed.
+
+Activation and deactivation invalidate the region and its six face-adjacent slabs. The controller refuses a transition if the resulting set would exceed 512 distinct pending chunk keys. A full destination returns `ActiveLimit` or `InactiveLimit`. No region is automatically evicted. If the cache is full of edited regions, further deactivation stops to avoid data loss. Session data is lost when the set is destroyed.
 
 ## CPU occupancy queries
 

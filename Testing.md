@@ -2,7 +2,7 @@
 
 ## DATA TESTS
 
-CTest runs twenty-three independent executables from the selected build directory. Add -V to see their output on success:
+CTest runs twenty-four independent executables from the selected build directory. Add -V to see their output on success:
 
 ```powershell
 ctest --test-dir build/debug -V --no-tests=error
@@ -38,6 +38,7 @@ Terrain tests passed; seeded heights, signed borders, fixed vectors, sampling or
 Terrain oracle: blocks 15826; represented 3743; faces 4480; triangles 8960; nonempty chunks 8
 Terrain construction, mesh and safe-spawn checks passed
 Terrain chunk tests passed; global/local coordinates, signed seams, vertical layers, fixed cells, order and failure preservation
+Terrain region tests passed; bounded activation/cache, edit restoration, safe discard, seam updates and allocation rollback
 ```
 
 world_data checks empty collections, known Air versus RegionMissing, read/write operations without implicit allocation, duplicate region requests without data loss, border routing on every axis, distinct region keys, neighbor availability, the region limit, removal/recreation, int extremes and repeatable fixture initialization. Writes to present cells outside the displayed fixture now participate in the world-wide occupied-cell count.
@@ -227,7 +228,7 @@ The completed series has 18 distinct Release/islands64/960×540 captures: three 
 
 | Check | Expected result |
 | --- | --- |
-| Registered suite | Twenty-three tests, including terrain_data, terrain_scene_data and terrain_chunk_data; build before running CTest. |
+| Registered suite | Twenty-four tests, including terrain_data, terrain_scene_data, terrain_chunk_data and terrain_regions_data; build before running CTest. |
 | Default seed/settings | Seed 1337, height limits 8..20, H(0,0)=16 and H(-17,15)=18. |
 | Invalid settings | Return false without replacing the output value. |
 | Request order | Global traversal and reversed chunk traversal produce identical samples. |
@@ -249,13 +250,13 @@ No new render-capture series is required for this CPU-only milestone. CTest elap
 | Development demo | F5–F8 retain the original arena; F8 rebuilds that fixture, while R preserves block edits. |
 | Static benchmark | The islands64 regression retains 1,664 submitted blocks, 193 draws, 6,912 triangles and four line vertices with frustum off. |
 
-The twenty-three-case suite is available in data-only, Debug, Release and mesh-demo builds. CPU data checks and raw benchmark reconciliation cover different contracts from native input and visual acceptance; retain the interactive checks alongside the automated suite.
+The twenty-four-case suite is available in data-only, Debug, Release and mesh-demo builds. CPU data checks and raw benchmark reconciliation cover different contracts from native input and visual acceptance; retain the interactive checks alongside the automated suite.
 
 ## Chunk-generation acceptance (checkpoint 3.33)
 
 | Check | Expected result |
 | --- | --- |
-| Registered suite | Twenty-three cases; data-only mode remains independent of graphics. |
+| Registered suite | Data-only mode remains independent of graphics. |
 | Local/global conversion | Chunk (-2,1,0), local (15,2,15), maps to global (-17,18,15). |
 | Vertical seam | Column (0,0): Dirt at Y=15, Grass at Y=16 and Air at Y=17. |
 | Empty generated data | Ready with Air is valid content, distinct from failure or missing World data. |
@@ -265,3 +266,19 @@ The twenty-three-case suite is available in data-only, Debug, Release and mesh-d
 | Runtime regression | Terrain/spawn, edits/R, interpolation and separate demo/benchmark modes retain their contracts. |
 
 No new render-capture series is required. This milestone changes the generation boundary and does not claim a generation-time or FPS improvement. Future octave/3D-density work needs independent versioned fixtures, cave connectivity/spawn checks and explicit cost measurements before comparison.
+
+## Region lifecycle acceptance (checkpoint 3.34)
+
+Run `terrain_regions_data` with assertions enabled. The full suite passed in data-only Release, Debug, Release and mesh-demo Debug.
+
+| Check | Expected result |
+| --- | --- |
+| Signed coordinates | Generated cells match the scalar sampler. Out-of-range regions leave storage unchanged. |
+| Edit and restore | Removed and placed blocks survive multiple transfers. A cached region cannot be edited through the active World. |
+| Border at X=31/32 | Mesh updates include both sides of the seam and exclude diagonal neighbors. |
+| Full collections | Eight active and eight edited inactive regions remain intact when a transfer is refused. |
+| Pending work | Exactly 512 distinct keys are allowed. Duplicate notifications fit. Additional keys postpone the transition. |
+| Safe discard | A single edit in the last cell prevents discard. Reverted content can be discarded and regenerated. |
+| Allocation failure | Injected failures preserve active data, cached data and pending updates. The allocator override is local to the test executable. |
+
+A separate local OpenGL check ran with Debug and Release libraries on an RTX 2060. Two adjacent flat regions produced matching CPU and GPU mesh buffers. A border edit changed the 320 × 180 image. Collision at the hole changed from clear to missing and back to clear. The restored frame matched the edited image byte for byte. After undoing the edit, discard and regeneration reproduced the original image. This diagnostic is outside CTest and measures correctness only.

@@ -6,11 +6,11 @@ This wiki contains the detailed technical documentation for Voxel Lab, a C++ vox
 
 ## Current documentation baseline
 
-The current documentation covers checkpoint 3.33: deterministic whole-chunk sampling integrated into finite terrain construction. The suite contains twenty-three CPU tests. Generated blocks, geometry and safe spawn/reset retain their version-1 behavior; development and benchmark fixtures remain separate. Octave-based shaping and 3D density for caves/overhangs are planned experiments, not implemented features. Streaming and persistence remain planned.
+Checkpoint 3.34 introduces [bounded region activation](https://github.com/Vallemoss/voxel-lab/wiki/World-and-Regions) on the CPU. The controller retains edits in memory while regions are inactive. The playable terrain remains a finite 32 × 32 area. Player-driven streaming and disk saves are planned. The [test suite](https://github.com/Vallemoss/voxel-lab/wiki/Testing) contains 24 CPU tests.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current code baseline: [checkpoint 3.33, 9070dfc](https://github.com/Vallemoss/voxel-lab/tree/9070dfc8d957c01a18634b2e60e564d7c7c3ee5a).
+Current code baseline: [checkpoint 3.34, a9b4dc5](https://github.com/Vallemoss/voxel-lab/tree/a9b4dc5fea8ef503be3410250dda72fd0f0d22f8).
 
 ## Documentation
 

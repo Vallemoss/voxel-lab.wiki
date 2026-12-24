@@ -211,3 +211,10 @@
 - Preserving generation version when a structural refactor leaves all block values unchanged.
 
 Planning topics: octave layering combines spatial scales; 3D density classifies volume. They can be combined and require separate versioning, playability and cost tests before implementation. See Procedural Terrain for the recorded design exploration.
+
+## Region lifecycle (checkpoint 3.34)
+
+- Deterministic generation recovers the original terrain. Restoring a cached region also recovers the player's edits.
+- Transferring a map node preserves the region's storage without copying 32,768 cells.
+- Preparing mesh updates before changing ownership makes allocation failures recoverable.
+- A bounded cache can refuse deactivation. Disk persistence requires a separate storage policy.
