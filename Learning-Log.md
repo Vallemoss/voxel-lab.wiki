@@ -225,3 +225,10 @@ Planning topics: octave layering combines spatial scales; 3D density classifies 
 - Staging a transition allows the current area to survive a failed spawn or a full edit cache.
 - Physical feet drive region selection. The interpolated eye remains responsible for aiming.
 - Eight active regions bound resident world data. Temporary copies and synchronous mesh generation still have a cost.
+
+## Work per frame (checkpoint 3.36)
+
+- Explicit stages let preparation pause and resume without exposing a partial world.
+- A work limit controls the number of operations. Actual duration still depends on geometry, CPU speed and driver behavior.
+- Cancellation must release GPU resources as well as CPU snapshots.
+- Reducing the longest update can increase total work and the delay before new terrain appears.

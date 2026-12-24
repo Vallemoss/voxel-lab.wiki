@@ -2,7 +2,7 @@
 
 Checkpoint 3.35 drives horizontal terrain loading from the confirmed player body. Physics, interpolation and placement guards retain their existing rules. A shift validates body clearance before publishing the new area. Missing data blocks movement without granting ground support.
 
-Source baseline: [checkpoint 3.32, 636b936](https://github.com/Vallemoss/voxel-lab/tree/636b936c060406411590ae74af3fb41f8de4c071). Main CPU modules: [PlayerMovement.cpp](https://github.com/Vallemoss/voxel-lab/blob/636b936c060406411590ae74af3fb41f8de4c071/src/PlayerMovement.cpp), [PlayerPhysics.cpp](https://github.com/Vallemoss/voxel-lab/blob/636b936c060406411590ae74af3fb41f8de4c071/src/PlayerPhysics.cpp), [PlayerView.cpp](https://github.com/Vallemoss/voxel-lab/blob/636b936c060406411590ae74af3fb41f8de4c071/src/PlayerView.cpp) and [BlockEditing.cpp](https://github.com/Vallemoss/voxel-lab/blob/636b936c060406411590ae74af3fb41f8de4c071/src/BlockEditing.cpp).
+Source baseline: [checkpoint 3.32, 636b936](https://github.com/Vallemoss/voxel-lab/tree/636b936c060406411590ae74af3fb41f8de4c071). Main CPU modules: [PlayerMovement.cpp](https://github.com/Vallemoss/voxel-lab/blob/636b936c060406411590ae74af3fb41f8de4c071/src/player/PlayerMovement.cpp), [PlayerPhysics.cpp](https://github.com/Vallemoss/voxel-lab/blob/636b936c060406411590ae74af3fb41f8de4c071/src/player/PlayerPhysics.cpp), [PlayerView.cpp](https://github.com/Vallemoss/voxel-lab/blob/636b936c060406411590ae74af3fb41f8de4c071/src/player/PlayerView.cpp) and [BlockEditing.cpp](https://github.com/Vallemoss/voxel-lab/blob/636b936c060406411590ae74af3fb41f8de4c071/src/player/BlockEditing.cpp).
 
 ## Player body
 
@@ -147,3 +147,7 @@ The default column (0,0) has surface-center Y=16, so feet start at Y=16.5. Assig
 Spawn scans at most 1,024 footprint columns in deterministic center-out square-ring order, reading Y=63 down to zero. Unknown data rejects a column. The first stored solid proposes a body position; queryWorldBox must return Clear and a downward PlayerGroundProbe sweep must return Solid with zero distance. The body is committed only then. A failed search preserves the old body; invalid dimensions produce InvalidBody. Valid dimensions can recover an invalid old position.
 
 This is a bounded startup/reset operation, not a per-frame search, cave-finding routine or Euclidean-nearest guarantee. Edits may change support or require a different column. An unknown lower boundary blocks movement but never grants grounded jumping. terrain_scene_data validates these cases and the existing physics support/jump path.
+
+## Movement during loading
+
+Physics and selection continue to use the current area while the next area is prepared. Unknown cells still stop movement. The final clearance check uses the player's latest physical body. The game invalidates visual history only when the replacement becomes active or another event requires it.

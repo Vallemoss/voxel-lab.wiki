@@ -29,6 +29,12 @@ The central boundary starts at −0.5 because block centers use integers. The sh
 
 When space runs out, cached destinations can trade places with departing regions. The controller checks older cached entries for unchanged data before checking the outgoing group. If more than eight edited regions would have to remain inactive, the shift is refused. Collision still stops the player at unknown cells. Return to a loaded area or undo edits to free capacity. Closing the game loses all changes.
 
+## Incremental transitions (checkpoint 3.36)
+
+A threshold crossing starts preparation. The current area remains authoritative for movement, selection and drawing until the candidate and its meshes are complete. A reversal or changed diagonal target cancels stale work. An edit updates the live area immediately and invalidates the candidate. Repeated edits can delay a shift. Missing cells remain barriers during a delay. R cancels pending work and performs a synchronous safe reset.
+
+See [Architecture](https://github.com/Vallemoss/voxel-lab/wiki/Architecture#staging-and-publication) for the limits of each stage.
+
 ## Bounded terrain regions (checkpoint 3.34)
 
 The CPU controller accepts global **region** coordinates. Its active World holds up to eight regions. A separate cache holds up to eight more for the lifetime of the set. Only active regions participate in queries, collision and mesh construction.

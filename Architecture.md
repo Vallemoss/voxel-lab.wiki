@@ -19,100 +19,13 @@ voxel-lab/
   CMakeLists.txt
   main.cpp
   src/
-    Block.hpp
-    Coordinates.hpp
-    Coordinates.cpp
-    SceneSpace.hpp
-    SceneSpace.cpp
-    Raycast.hpp
-    Raycast.cpp
-    BlockEditing.hpp
-    BlockEditing.cpp
-    Collision.hpp
-    Collision.cpp
-    PlayerBody.hpp
-    PlayerBody.cpp
-    PlayerMovement.hpp
-    PlayerMovement.cpp
-    PlayerPhysics.hpp
-    PlayerPhysics.cpp
-    PlayerView.hpp
-    PlayerView.cpp
-    PlayerTestScene.hpp
-    PlayerTestScene.cpp
-    Chunk.hpp
-    Chunk.cpp
-    Region.hpp
-    Region.cpp
-    World.hpp
-    World.cpp
-    WorldChanges.hpp
-    WorldChanges.cpp
-    Terrain.hpp
-    Terrain.cpp
-    TerrainChunk.hpp
-    TerrainChunk.cpp
-    TerrainRegions.hpp
-    TerrainRegions.cpp
-    TerrainStream.hpp
-    TerrainStream.cpp
-    TerrainScene.hpp
-    TerrainScene.cpp
-    Surface.hpp
-    Surface.cpp
-    Bounds.hpp
-    Bounds.cpp
-    Frustum.hpp
-    Frustum.cpp
-    Mesh.hpp
-    Mesh.cpp
-    Camera.hpp
-    Camera.cpp
-    Input.hpp
-    Input.cpp
-    Renderer.hpp
-    Renderer.cpp
-    MeshEditDemo.hpp
-    MeshEditDemo.cpp
-    Performance.hpp
-    Performance.cpp
-    Benchmark.hpp
-    Benchmark.cpp
-    GpuTiming.hpp
-    GpuTiming.cpp
-    GpuTimer.hpp
-    GpuTimer.cpp
-    BenchmarkScene.hpp
-    BenchmarkScene.cpp
-    RenderBenchmark.hpp
-    RenderBenchmark.cpp
-    BuildInfo.hpp.in
-  tests/
-    world_tests.cpp
-    chunk_tests.cpp
-    performance_tests.cpp
-    surface_tests.cpp
-    mesh_tests.cpp
-    world_changes_tests.cpp
-    raycast_tests.cpp
-    editing_tests.cpp
-    collision_tests.cpp
-    movement_tests.cpp
-    player_editing_tests.cpp
-    physics_tests.cpp
-    player_scene_tests.cpp
-    view_tests.cpp
-    bounds_tests.cpp
-    benchmark_tests.cpp
-    gpu_timing_tests.cpp
-    host_timing_tests.cpp
-    terrain_tests.cpp
-    terrain_scene_tests.cpp
-    terrain_stream_tests.cpp
-    terrain_chunk_tests.cpp
-    terrain_regions_tests.cpp
-    benchmark_scene_tests.cpp
-    frustum_tests.cpp
+    app/          Camera, input, terrain loading and the development demo
+    diagnostics/  Benchmark fixtures, reports, timing and build metadata
+    player/       Body, physics, collision, view, selection and editing
+    render/       Surfaces, meshes, visibility and OpenGL rendering
+    terrain/      Sampling, generation, region ownership and streaming
+    world/        Coordinates, blocks, chunks, regions and change tracking
+  tests/          CPU suites and the optional OpenGL integration test
   assets/textures/blocks/
   external/glad/
   external/stb/
@@ -142,6 +55,7 @@ voxel-lab/
 | World | Owned region collection, explicit allocation/removal, global queries, mutation notifications, tracked clear/reset and world-wide occupied-cell counts. |
 | TerrainChunk | Initial Chunk data from global chunk coordinates, whole-coordinate validation and output confirmation; no World writes or allocation. |
 | TerrainRegions | Explicit region activation, session caching and safe discard of unmodified terrain. |
+| TerrainLoading | Owns a pending terrain transition and its OpenGL replacements, handles cancellation and coordinates publication. |
 | TerrainStream | Window selection, atomic shifts, cache pressure and safe returns to the origin. |
 | TerrainScene | Bounded owned World construction and center-out spawn queries against actual stored content; no graphics dependency. |
 | Terrain | Versioned pure height/block sampling from a seed and signed global coordinates; no World allocation, mutable random state or graphics dependency. |
@@ -173,6 +87,8 @@ voxel-lab/
 | tests/physics_tests.cpp | Gravity/rest, jump/ceiling rules, known support versus unknown barriers, time partitions, pause/clamp and late-tick rollback. |
 | tests/player_scene_tests.cpp | Arena geometry and independent face counts, spawn landing, regional restoration and preservation of the original CPU fixture. |
 | tests/terrain_regions_tests.cpp | Region contents, edit restoration, capacity limits, seam updates and allocation failures. |
+| tests/terrain_transition_tests.cpp | Incremental preparation, cancellation, ownership and continued movement. |
+| tests/terrain_gpu_tests.cpp | Optional OpenGL test of buffer lifetime, frame stability and restored geometry. |
 | tests/terrain_stream_tests.cpp | Physical traversal, cached edits, signed window shifts and rollback. |
 | tests/terrain_chunk_tests.cpp | Global/local mapping, signed seams, vertical layers, fixed cells, order independence and unchanged output on failure. |
 | tests/terrain_scene_tests.cpp | Exhaustive known-cell and independent surface/mesh oracles, ownership, edited-world spawn, clearance/support, failure preservation and bounded search. |
@@ -259,14 +175,28 @@ TerrainAlgorithmVersion remains 1 because per-block results are unchanged. Futur
 
 Each activation or deactivation prepares a copy of the pending mesh updates before changing ownership. A new region is generated in a private map node. Restoration and deactivation transfer the existing node between maps without copying its block arrays. After a successful transfer, the controller swaps in the prepared updates. Allocation failure leaves both collections and the original updates intact.
 
-## Player-driven region streaming (checkpoint 3.35)
+## Player-driven region streaming (checkpoints 3.35–3.36)
 
 `voxel_terrain_stream` links the region controller and terrain scene libraries. Normal gameplay uses `TerrainStream`. Development and benchmark modes continue to own a separate fixture World.
 
 1. Physics confirms the player position against known data.
-2. `followTerrainPlayer` checks the physical feet against the current window. Stable frames skip staging.
+2. `terrainDestination` checks the physical feet against the current window. Stable frames skip staging.
 3. A shift copies the region maps and pending mesh keys into temporary storage. Outgoing nodes are kept separately while cached destinations are restored. Only unchanged entries can be discarded to make room.
 4. A successful transition swaps the maps and pending keys into the existing World. The World reference stays valid. References to individual regions must be reacquired.
 5. The game invalidates visual history on a shift, samples the eye, applies edits, synchronizes meshes and refreshes selection.
 
 A failed shift leaves the previous area and its pending updates intact. A rejected cache target is remembered to avoid repeating generation every frame. Moving back inside the threshold or applying a block edit allows another attempt.
+
+## Staging and publication
+
+`main.cpp` calls `advanceTerrainLoading` once per active gameplay frame after physics. A `TerrainTransition` holds private world data. A `MeshBatch` holds candidate GPU objects. Preparing a new window never makes its partial meshes visible.
+
+| Stage | Work per call |
+| --- | --- |
+| Snapshot | Copy the bounded region maps and pending keys, then separate outgoing nodes. |
+| Activation | Restore or generate at most one region. Retained entries are skipped. |
+| Cache pressure | Check at most one candidate against the generator. Retain edits and refuse unsafe eviction. |
+| Mesh preparation | Visit at most 16 pending keys and rebuild at most two present chunks, including empty chunks. |
+| Publication | Recheck body clearance, commit the meshes and swap region ownership before the next draw or physics step. |
+
+A changed target, an applied edit or a reset invalidates pending work. Cancellation releases staged GL objects while the context is current. Startup, explicit resets and direct edit updates still run synchronously. The CPU reference path drives the same preparation stages to completion in one call.

@@ -6,11 +6,11 @@ This wiki contains the detailed technical documentation for Voxel Lab, a C++ vox
 
 ## Current documentation baseline
 
-Checkpoint 3.35 brings [player-driven terrain streaming](https://github.com/Vallemoss/voxel-lab/wiki/World-and-Regions) to normal gameplay. The 64 × 64 active area follows the player horizontally. Edits survive unloading and returning during the session. The [test suite](https://github.com/Vallemoss/voxel-lab/wiki/Testing) includes 25 CPU tests.
+Checkpoint 3.36 prepares terrain and GPU meshes over several frames. The previous window remains playable until both replacements are ready. [Architecture](https://github.com/Vallemoss/voxel-lab/wiki/Architecture) maps the six source directories. [Testing](https://github.com/Vallemoss/voxel-lab/wiki/Testing) covers 26 CPU tests and a separate OpenGL integration test.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current code baseline: [checkpoint 3.35, 6adf03a](https://github.com/Vallemoss/voxel-lab/tree/6adf03a98f58520340e76968a9c6c84aaa7d0afb).
+Current code baseline: [checkpoint 3.36, f45b1d6](https://github.com/Vallemoss/voxel-lab/tree/f45b1d67da9b9756592b46f5a92073a250e08cd0).
 
 ## Documentation
 

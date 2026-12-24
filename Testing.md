@@ -2,7 +2,7 @@
 
 ## DATA TESTS
 
-CTest runs twenty-five independent executables from the selected build directory. Add -V to see their output on success:
+CTest runs twenty-six independent executables from the selected build directory. Add -V to see their output on success:
 
 ```powershell
 ctest --test-dir build/debug -V --no-tests=error
@@ -41,6 +41,7 @@ Terrain chunk tests passed; global/local coordinates, signed seams, vertical lay
 Terrain region tests passed; bounded activation/cache, edit restoration, safe discard, seam updates and allocation rollback
 Streaming terrain: 64659 initial blocks
 Terrain stream tests passed: traversal, seams, cache pressure and safe reset
+Terrain transition tests passed: staged ownership, cancellation and moving body
 ```
 
 world_data checks empty collections, known Air versus RegionMissing, read/write operations without implicit allocation, duplicate region requests without data loss, border routing on every axis, distinct region keys, neighbor availability, the region limit, removal/recreation, int extremes and repeatable fixture initialization. Writes to present cells outside the displayed fixture now participate in the world-wide occupied-cell count.
@@ -230,7 +231,7 @@ The completed series has 18 distinct Release/islands64/960×540 captures: three 
 
 | Check | Expected result |
 | --- | --- |
-| Registered suite | Twenty-five tests, including terrain_data, terrain_scene_data, terrain_chunk_data, terrain_regions_data and terrain_stream_data; build before running CTest. |
+| Registered suite | Twenty-six tests, including terrain_data, terrain_scene_data, terrain_chunk_data, terrain_regions_data, terrain_stream_data and terrain_transition_data; build before running CTest. |
 | Default seed/settings | Seed 1337, height limits 8..20, H(0,0)=16 and H(-17,15)=18. |
 | Invalid settings | Return false without replacing the output value. |
 | Request order | Global traversal and reversed chunk traversal produce identical samples. |
@@ -252,7 +253,7 @@ No new render-capture series is required for this CPU-only milestone. CTest elap
 | Development demo | F5–F8 retain the original arena; F8 rebuilds that fixture, while R preserves block edits. |
 | Static benchmark | The islands64 regression retains 1,664 submitted blocks, 193 draws, 6,912 triangles and four line vertices with frustum off. |
 
-The twenty-five-case suite is available in data-only, Debug, Release and mesh-demo builds. CPU data checks and raw benchmark reconciliation cover different contracts from native input and visual acceptance; retain the interactive checks alongside the automated suite.
+The twenty-six-case suite is available in data-only, Debug, Release and mesh-demo builds. CPU data checks and raw benchmark reconciliation cover different contracts from native input and visual acceptance; retain the interactive checks alongside the automated suite.
 
 ## Chunk-generation acceptance (checkpoint 3.33)
 
@@ -299,3 +300,16 @@ A separate local OpenGL check ran with Debug and Release libraries on an RTX 206
 | Pending mesh work | An over-budget transition preserves prior keys and can proceed after synchronization. |
 
 A separate OpenGL check with Debug and Release libraries compared the RTX 2060 vertex and index buffers with fresh CPU meshes through five shifts and a reset. Placing a block at (0, 17, 0) changed the frame. Reset restored the edited image byte for byte and placed the feet at Y=17.5. Removing the block reproduced the initial image. Debug and Release started the streaming scene. Mesh-demo started the fixed arena. All three executables exited normally.
+
+## Incremental transitions (checkpoint 3.36)
+
+All 26 CPU tests passed in data-only Release, Debug, Release and mesh-demo Debug. `terrain_transition_data` covers private snapshots, activation limits, changed destinations and continuous physics with a simulated delay before publication. Previous tests still cover cache exhaustion, rejected resets and signed boundaries.
+
+The [optional GPU test](https://github.com/Vallemoss/voxel-lab/wiki/Getting-Started#incremental-streaming-and-source-layout-checkpoint-336) passed on an RTX 2060 in Debug and Release. It verifies the following behavior with a fixed camera.
+
+- Old frames stay pixel-identical while replacements are incomplete.
+- Reversing direction, changing the target, resetting or applying an edit releases pending buffers.
+- Committed vertex and index buffers match fresh CPU extraction across five transitions.
+- Returning to the edited spawn restores the same image. Undoing that edit restores the original image.
+
+The edited test route took 45, 49, 54, 54 and 54 loading calls. These counts include an extra cache check where an edited region must be preserved. They are separate from the unedited timing route.

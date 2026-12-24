@@ -43,25 +43,25 @@ These settings are edited in source and take effect after rebuilding the corresp
 
 | Setting | Location | Default | Useful change and effect |
 | --- | --- | --- | --- |
-| PlayerWalkSpeed | src/PlayerPhysics.hpp | 3.0 world units/second | Controls normalized horizontal walking speed; use a positive value and repeat the movement tests after changes. |
-| mouseSensitivity | src/Input.hpp, InputState | 0.10f degrees/cursor unit | 0.05f halves mouse-look sensitivity. |
-| verticalFovDegrees | src/Renderer.hpp, RendererState | 45.0f degrees | 60.0f gives a wider vertical field of view. Keep it strictly between 0 and 180 degrees. |
-| nearPlane / farPlane | src/Renderer.hpp, RendererState | 0.1f / 100.0f world units | Increase farPlane to see farther. Keep 0 < nearPlane < farPlane; very small near values reduce depth precision. |
-| Reset orientation / fixture eye | src/Camera.cpp, resetCameraPose | (6.0f, 5.0f, 8.0f) | Supplies orientation and the legacy fixture eye. Normal terrain replaces position with its validated spawn eye; this camera default does not select the terrain spawn. |
+| PlayerWalkSpeed | src/player/PlayerPhysics.hpp | 3.0 world units/second | Controls normalized horizontal walking speed; use a positive value and repeat the movement tests after changes. |
+| mouseSensitivity | src/app/Input.hpp, InputState | 0.10f degrees/cursor unit | 0.05f halves mouse-look sensitivity. |
+| verticalFovDegrees | src/render/Renderer.hpp, RendererState | 45.0f degrees | 60.0f gives a wider vertical field of view. Keep it strictly between 0 and 180 degrees. |
+| nearPlane / farPlane | src/render/Renderer.hpp, RendererState | 0.1f / 100.0f world units | Increase farPlane to see farther. Keep 0 < nearPlane < farPlane; very small near values reduce depth precision. |
+| Reset orientation / fixture eye | src/app/Camera.cpp, resetCameraPose | (6.0f, 5.0f, 8.0f) | Supplies orientation and the legacy fixture eye. Normal terrain replaces position with its validated spawn eye; this camera default does not select the terrain spawn. |
 | Window dimensions | main.cpp, glfwCreateWindow arguments | 960 × 540 | Try 1280 × 720. These are initial window dimensions; framebuffer size is queried every frame. |
 | VSync request | main.cpp, glfwSwapInterval argument | 1 | 0 disables requested synchronization for a timing experiment; the driver may override it. Record this setting with measurements. Movement remains time-based. |
-| Diagnostic report interval | src/Performance.hpp, PerformanceReportIntervalSeconds | 0.5 seconds | Try 1.0 for a less frequent title update. Use a positive finite value. Every active frame interval is still sampled; this is not a frame-rate limiter. |
-| Background color | src/Renderer.cpp, glClearColor arguments | (0.10f, 0.20f, 0.35f, 1.0f) | Edit RGB components between 0 and 1 to change the background. Keep alpha 1 for an opaque clear color. |
-| BlockSelectionReach | src/Raycast.hpp | 6.0 world units | Change selection and edit reach; keep it finite and nonnegative. Distance is measured to the entry surface, not the block center. |
-| placementType | src/Input.hpp, InputState | BlockType::Grass | Choose the initial placement material; runtime keys 1/2 select Grass/Dirt. It does not create inventory or add new material support. |
-| crosshairHalfSizePixels | src/Renderer.hpp, RendererState | 6.0f framebuffer pixels | Change each half-segment of the centered crosshair. |
-| outlineDepthFactor / outlineDepthUnits | src/Renderer.hpp, RendererState | 1.0f / 1.0f | Polygon-offset parameters used on filled depth before unit-cube lines. Retest shared edges and real occlusion after changes. |
-| Face texture paths | src/Renderer.cpp, texturePaths | grass_side.png, grass_top.png, dirt.png | Assign other 64 × 64 PNGs to sides, top and bottom in that order. |
-| Test-scene dimensions | src/World.hpp, TestSceneWidth / TestSceneHeight / TestSceneDepth | 5 / 3 / 5 cells | Dimensions of the original CPU fixture, not the gameplay arena or global World bounds. The renderer builds meshes across present regions. Each dimension is at least 3. Rebuild and review fixture/capacity expectations after changes. |
-| Original test-scene origin | src/World.hpp, TestSceneOrigin | (-2, 8, -2) global block coordinates | Controls the original CPU fixture and SceneSpace translation; the gameplay arena has separate geometry. Changes require coordinated rendering, ray and fixture tests. |
-| Present-region limit | src/World.hpp, WorldRegionLimit | 8 regions | Bounds explicit creation. The default fixture needs four regions; the full-chunk surface halo test uses seven. Keep the default eight for this suite. Reaching the limit rejects a new key while existing keys remain available. |
-| Chunk dimensions | src/Chunk.hpp, ChunkSize | 16 blocks per edge | Capacity is ChunkSize cubed. Changing it changes region coverage and the fixture's required entry count; repeat border/capacity tests. The current local-container/test protections cap this at 16. |
-| Region dimensions | src/Region.hpp, RegionWidth / RegionHeight / RegionDepth | 2 / 2 / 2 chunks | Positive dimensions, currently at most 8 chunks in total. Changing them changes global-to-local grouping; rebuild and repeat boundary tests. |
+| Diagnostic report interval | src/diagnostics/Performance.hpp, PerformanceReportIntervalSeconds | 0.5 seconds | Try 1.0 for a less frequent title update. Use a positive finite value. Every active frame interval is still sampled; this is not a frame-rate limiter. |
+| Background color | src/render/Renderer.cpp, glClearColor arguments | (0.10f, 0.20f, 0.35f, 1.0f) | Edit RGB components between 0 and 1 to change the background. Keep alpha 1 for an opaque clear color. |
+| BlockSelectionReach | src/player/Raycast.hpp | 6.0 world units | Change selection and edit reach; keep it finite and nonnegative. Distance is measured to the entry surface, not the block center. |
+| placementType | src/app/Input.hpp, InputState | BlockType::Grass | Choose the initial placement material; runtime keys 1/2 select Grass/Dirt. It does not create inventory or add new material support. |
+| crosshairHalfSizePixels | src/render/Renderer.hpp, RendererState | 6.0f framebuffer pixels | Change each half-segment of the centered crosshair. |
+| outlineDepthFactor / outlineDepthUnits | src/render/Renderer.hpp, RendererState | 1.0f / 1.0f | Polygon-offset parameters used on filled depth before unit-cube lines. Retest shared edges and real occlusion after changes. |
+| Face texture paths | src/render/Renderer.cpp, texturePaths | grass_side.png, grass_top.png, dirt.png | Assign other 64 × 64 PNGs to sides, top and bottom in that order. |
+| Test-scene dimensions | src/world/World.hpp, TestSceneWidth / TestSceneHeight / TestSceneDepth | 5 / 3 / 5 cells | Dimensions of the original CPU fixture, not the gameplay arena or global World bounds. The renderer builds meshes across present regions. Each dimension is at least 3. Rebuild and review fixture/capacity expectations after changes. |
+| Original test-scene origin | src/world/World.hpp, TestSceneOrigin | (-2, 8, -2) global block coordinates | Controls the original CPU fixture and SceneSpace translation; the gameplay arena has separate geometry. Changes require coordinated rendering, ray and fixture tests. |
+| Present-region limit | src/world/World.hpp, WorldRegionLimit | 8 regions | Bounds explicit creation. The default fixture needs four regions; the full-chunk surface halo test uses seven. Keep the default eight for this suite. Reaching the limit rejects a new key while existing keys remain available. |
+| Chunk dimensions | src/world/Chunk.hpp, ChunkSize | 16 blocks per edge | Capacity is ChunkSize cubed. Changing it changes region coverage and the fixture's required entry count; repeat border/capacity tests. The current local-container/test protections cap this at 16. |
+| Region dimensions | src/world/Region.hpp, RegionWidth / RegionHeight / RegionDepth | 2 / 2 / 2 chunks | Positive dimensions, currently at most 8 chunks in total. Changing them changes global-to-local grouping; rebuild and repeat boundary tests. |
 
 VOXEL_ENABLE_MESH_EDIT_DEMO is a CMake build option, OFF for normal builds and ON for build/mesh-demo. It controls development test keys, not a runtime gameplay setting. Restore temporary experiments before committing. Input flags, GPU handles, pending change keys and mesh-layout constants are implementation state rather than appearance or control settings.
 
@@ -71,15 +71,15 @@ These parameters belong to the tested [Player and Collision](https://github.com/
 
 | Parameter | Location | Default | Contract |
 | --- | --- | --- | --- |
-| width | src/PlayerBody.hpp | 0.6 | Equal X/Z extent; positive and representable at the position. |
-| height | src/PlayerBody.hpp | 1.8 | Positive extent above feet. |
-| eyeHeight | src/PlayerBody.hpp | 1.62 | Strictly greater than zero and less than height. |
+| width | src/player/PlayerBody.hpp | 0.6 | Equal X/Z extent; positive and representable at the position. |
+| height | src/player/PlayerBody.hpp | 1.8 | Positive extent above feet. |
+| eyeHeight | src/player/PlayerBody.hpp | 1.62 | Strictly greater than zero and less than height. |
 | feet | PlayerBody instance | (0,0,0) | Global bottom-center, not render-space eye position; default is not a runtime spawn. |
-| CollisionDefaultCellLimit | src/Collision.hpp | 256 | Default maximum candidate count for a query. |
-| CollisionHardCellLimit | src/Collision.hpp | 4096 | Maximum accepted budget parameter, not World capacity. |
-| PlayerAxisStep | src/PlayerMovement.hpp | 0.25 world units | Maximum component displacement per subdivision; exact one-axis sweeps still validate the entire segment. |
-| PlayerMaxMoveSteps | src/PlayerMovement.hpp | 64 | Bounds subdivisions; with the current step, requests longer than 16 units in Euclidean length are rejected. |
-| PlayerContactAdjustments | src/PlayerMovement.hpp | 8 | Bounds representable-coordinate contact checks/retractions; numerical safeguard, not a general penetration tolerance. |
+| CollisionDefaultCellLimit | src/player/Collision.hpp | 256 | Default maximum candidate count for a query. |
+| CollisionHardCellLimit | src/player/Collision.hpp | 4096 | Maximum accepted budget parameter, not World capacity. |
+| PlayerAxisStep | src/player/PlayerMovement.hpp | 0.25 world units | Maximum component displacement per subdivision; exact one-axis sweeps still validate the entire segment. |
+| PlayerMaxMoveSteps | src/player/PlayerMovement.hpp | 64 | Bounds subdivisions; with the current step, requests longer than 16 units in Euclidean length are rejected. |
+| PlayerContactAdjustments | src/player/PlayerMovement.hpp | 8 | Bounds representable-coordinate contact checks/retractions; numerical safeguard, not a general penetration tolerance. |
 
 Movement resolves X, then Y, then Z within each subdivision. Blocked axes stop at contact while other components may slide. Unknown space blocks movement. Invalid input, query failures or precision failures preserve the original body. F9 blocked flags accumulate constrained axes across this frame's physics ticks; they are not the grounded state. The last obstacle remains a query witness. Cell queries include initial validation, support/snap and movement for this frame, excluding editing, selection and meshing.
 
@@ -87,13 +87,13 @@ Movement resolves X, then Y, then Z within each subdivision. Blocked axes stop a
 
 | Setting | Location | Default | Meaning |
 | --- | --- | --- | --- |
-| PlayerGravity | src/PlayerPhysics.hpp | 20 units/s² | Downward acceleration. |
-| PlayerJumpSpeed | src/PlayerPhysics.hpp | 7 units/s | Initial upward velocity of an accepted jump. |
-| PlayerFallSpeedLimit | src/PlayerPhysics.hpp | 30 units/s | Maximum downward speed. |
-| PlayerGroundProbe | src/PlayerPhysics.hpp | 0.001 unit | Maximum validated downward ground snap; does not ignore penetration. |
-| PlayerPhysicsTick | src/PlayerPhysics.hpp | 1/120 second | Fixed simulation tick; independent of rendering frequency. |
-| PlayerPhysicsMaxTicks / PlayerPhysicsMaxFrame | src/PlayerPhysics.hpp | 12 / 0.1 second | Bounded work/accepted elapsed time per frame; excess time is discarded. |
-| PlayerSceneHalfSize / PlayerSceneFloorY | src/PlayerTestScene.hpp | 16 / 8 | Development-arena extent and floor center height; geometry/count tests must accompany scene edits. |
+| PlayerGravity | src/player/PlayerPhysics.hpp | 20 units/s² | Downward acceleration. |
+| PlayerJumpSpeed | src/player/PlayerPhysics.hpp | 7 units/s | Initial upward velocity of an accepted jump. |
+| PlayerFallSpeedLimit | src/player/PlayerPhysics.hpp | 30 units/s | Maximum downward speed. |
+| PlayerGroundProbe | src/player/PlayerPhysics.hpp | 0.001 unit | Maximum validated downward ground snap; does not ignore penetration. |
+| PlayerPhysicsTick | src/player/PlayerPhysics.hpp | 1/120 second | Fixed simulation tick; independent of rendering frequency. |
+| PlayerPhysicsMaxTicks / PlayerPhysicsMaxFrame | src/player/PlayerPhysics.hpp | 12 / 0.1 second | Bounded work/accepted elapsed time per frame; excess time is discarded. |
+| PlayerSceneHalfSize / PlayerSceneFloorY | src/player/PlayerTestScene.hpp | 16 / 8 | Development-arena extent and floor center height; geometry/count tests must accompany scene edits. |
 
 A Space press can wait for the next physics tick when the current render frame executes none. At that first tick it is consumed: known solid support permits the jump; air/unknown support rejects it. There is no landing buffer, coyote time or repeated jump while held. Capture/reset/resume guards absorb input transitions.
 
@@ -136,3 +136,9 @@ Normal startup and R use trySpawnTerrainPlayer on the actual stored World. The s
 ## Terrain exploration (checkpoint 3.35)
 
 Walk normally to load terrain. F9 prints the current region ranges, active count, cache occupancy and status. The title shows `edited region cache full` when continuing in that direction would lose an edit. R can also be refused if the origin window cannot be loaded safely. Moving back toward previously visited regions can restore cached entries. Edits last only for this session.
+
+## Streaming diagnostics (checkpoint 3.36)
+
+Press F9 during a crossing. `preparing terrain` indicates region work. `preparing meshes` indicates that the candidate is ready for mesh work. The staged key count includes missing chunks, while the staged chunk count includes only rebuilt chunks. Both counters reset when the batch is committed or canceled.
+
+`TerrainMeshBudget` and `TerrainKeyBudget` in `src/app/TerrainLoading.hpp` default to 2 and 16. Both must be positive. Raising them can finish a transition sooner at the cost of longer individual updates.

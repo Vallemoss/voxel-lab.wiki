@@ -128,4 +128,19 @@ Static render captures exclude region activation, caching and regeneration. The 
 
 ## Streaming scope (checkpoint 3.35)
 
-The interactive frame interval includes synchronous shifts and mesh updates. Static benchmarks still use fixed fixtures. A transition temporarily copies the current region maps, prepares incoming chunks and may regenerate candidates to check for edits. The active and cached counts do not represent peak memory. Future measurements should separate stable movement, single-axis and diagonal shifts, cache hits, clean eviction and returns to the origin.
+In checkpoint 3.35 the interactive frame interval included the entire synchronous shift and mesh update. Static benchmarks still use fixed fixtures. A transition temporarily copies the current region maps, prepares incoming chunks and may regenerate candidates to check for edits. The active and cached counts do not represent peak memory. Future measurements should separate stable movement, single-axis and diagonal shifts, cache hits, clean eviction and returns to the origin.
+
+## Terrain shift timing (checkpoint 3.36)
+
+A local Release diagnostic compared the synchronous 3.35 path with the incremental 3.36 path on the reference PC. The test used a hidden 320 × 180 OpenGL context, the default seed, no edits and five successive target centers in X/Z order (1,0), (2,1), (3,2), (4,3), (5,4). Each version ran six rounds with a fresh world each round. The first round was discarded, leaving 25 shifts per version.
+
+| Host measurement | 3.35 | 3.36 |
+| --- | ---: | ---: |
+| Median of the longest call in each shift | 24.055 ms | 2.255 ms |
+| Longest observed call | 25.564 ms | 3.796 ms |
+| Median summed work per shift | 24.055 ms | 24.863 ms |
+| Loading calls per shift | 1 | 45–53 |
+
+The timer used `steady_clock`. A 3.35 call included the synchronous window change and mesh synchronization. A 3.36 call advanced one loading step. The diagnostic drained prior GPU work before each shift and issued successive calls without presentation waits or gameplay simulation. It measured host wall time including driver calls, excluding actual drawing, presentation, and any outstanding GPU work after return.
+
+The largest single update became smaller while total median work increased slightly. At 60 active updates per second, 45–53 calls would take approximately 0.75–0.88 seconds to publish. This estimate assumes uninterrupted progress. The results do not measure FPS, GPU execution time or end-to-end walking performance.

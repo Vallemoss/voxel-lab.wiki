@@ -86,7 +86,7 @@ On preparation failure, temporary objects are released, active meshes remain, an
 
 The non-queued fields report committed work and remain zero after a failed preparation. These values are separate from frame draw counters and cadence statistics. In the demo, they are logged only when queuedChunks is nonzero.
 
-The batch is synchronous and single-threaded. Old/new GPU resources temporarily coexist, increasing peak geometry storage. There is no per-frame rebuild budget, background job system, versioned multi-consumer change log or in-place buffer-capacity reuse yet. The active mesh vector is scanned/erased for affected keys; a larger world may need indexed lookup and measured scheduling changes. WorldRegionLimit does not independently bound pending history accumulated before synchronization.
+Immediate edits use a single synchronous batch. Player-driven shifts spread preparation over multiple frames. Both paths briefly retain old and new GPU objects. The active mesh vector is scanned for affected keys when committing a batch.
 
 ## CAMERA-RAY BLOCK SELECTION
 
@@ -199,4 +199,8 @@ These are whole-cache initial totals. Per-frame blocks, draws and triangles depe
 
 The default starting area has 32 nonempty meshes, 11,686 represented blocks, 13,708 faces, 54,832 vertices and 82,248 indices. Of these faces, 8,164 border missing data. These totals describe cached geometry before frustum rejection.
 
-On a shift, synchronization removes obsolete meshes, builds incoming geometry and refreshes shared borders in the same batch. Returning to edited terrain restores the stored blocks before mesh construction. The current implementation runs synchronously.
+On a shift, synchronization removes obsolete meshes, builds incoming geometry and refreshes shared borders in the same batch. Returning to edited terrain restores the stored blocks before mesh construction. Checkpoint 3.36 separates preparation from publication.
+
+## Incremental GPU updates (checkpoint 3.36)
+
+`prepareMeshes` reserves capacity before creating replacements and advances a cursor through the candidate's mesh keys. Only committed handles participate in drawing. When preparation completes, `commitMeshes` releases obsolete objects and transfers the replacement handles without allocating. `MeshBatch::clear` deletes uncommitted buffers on cancellation. The live renderer retains its previous meshes if preparation fails.

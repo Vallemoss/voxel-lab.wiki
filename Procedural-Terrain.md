@@ -2,9 +2,9 @@
 
 ## Implementation status
 
-Checkpoint 3.35 streams complete regions around the player. Terrain version 1 still uses the same global coordinates, seed and sampling rule. The initial 64 × 64 area contains 64,659 occupied blocks. [World and Regions](https://github.com/Vallemoss/voxel-lab/wiki/World-and-Regions) explains movement thresholds and cache limits.
+Checkpoint 3.36 stages region changes around the player over multiple frames. Terrain version 1 still uses the same global coordinates, seed and sampling rule. The initial 64 × 64 area contains 64,659 occupied blocks. [World and Regions](https://github.com/Vallemoss/voxel-lab/wiki/World-and-Regions) explains movement thresholds and cache limits.
 
-Source baseline: [checkpoint 3.35, 6adf03a](https://github.com/Vallemoss/voxel-lab/tree/6adf03a98f58520340e76968a9c6c84aaa7d0afb).
+Source baseline: [checkpoint 3.36, f45b1d6](https://github.com/Vallemoss/voxel-lab/tree/f45b1d67da9b9756592b46f5a92073a250e08cd0).
 
 ## Configuration and API
 
