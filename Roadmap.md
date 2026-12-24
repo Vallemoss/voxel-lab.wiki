@@ -128,6 +128,6 @@ Checked features have been implemented and tested; the green check marker highli
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Checkpoint 3.48 adds a headless worker experiment with full mesh equivalence checks. Automate comparable route summaries and check tail latency alongside throughput and payload.
+Checkpoint 3.49 compares repeated exploration series with matching routes, builds, hardware identifiers and presentation settings. Add optional on-screen diagnostics in the lower-right corner and keep automated captures free of the overlay.
 
 Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, occlusion culling, lighting and worker-thread rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube. The compact statistics panel remains planned for the bottom-right corner.

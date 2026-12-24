@@ -17,6 +17,7 @@ Each revision passes the CPU suite in Debug, Release, data-only and mesh-demo pl
 | [3.46](https://github.com/Vallemoss/voxel-lab/tree/714b9d7e91ddb7758bd07c42efdc4b341d58f9b6) | 2.03140 | 0.05640 | 3.13640 | 14.96490 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-46.json) |
 | [3.47](https://github.com/Vallemoss/voxel-lab/tree/4048bb1ee70d6324f65e1afe7947ffa37caeb088) | 1.93350 | 0.04410 | 3.16310 | 15.47300 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-47.json) |
 | [3.48](https://github.com/Vallemoss/voxel-lab/tree/b24d8c8b9e45f109afbd0fbe31a6fb1020c93ce4) | 1.96230 | 0.04510 | 3.11900 | 15.82440 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-48.json) |
+| [3.49](https://github.com/Vallemoss/voxel-lab/tree/b58330a42490a601c10fa0533b9639a22ca297fc) | 2.11330 | 0.04540 | 3.16300 | 15.53870 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-49.json) |
 
 ## Implementation notes
 
@@ -65,3 +66,24 @@ Run `build/release/mesh_worker_benchmark.exe` with BUILD_TESTING enabled. Three 
 | 32 | 1.8279 | 0.9805 | 1.86x |
 
 This measures synchronized CPU batches only. Live streaming also needs safe cancellation, snapshot lifetime management and render-thread uploads. A larger batch can improve throughput while delaying interactive updates.
+
+### 3.49 - Compare repeated exploration captures with matching settings
+
+The comparison rejects dirty builds, mixed revisions, mismatched capture conditions, incomplete routes and nonpositive or nonfinite metrics. Each side requires at least three runs. Median and range keep outliers visible. Driver version, background load and thermal state require separate control. Both 320x180 RGBA readbacks (before and after the edit) match the 3.44 capture byte for byte on the reference GPU. The first walk submitted 3,143,616 bytes of mesh payload across 251 uploads. This excludes driver allocation overhead.
+
+Use `python tools/compare_exploration.py BEFORE.json AFTER.json` for two verified series or the linked measurement files. Run `python -B tests/compare_exploration_tests.py` for comparison checks. CTest includes them if a Python interpreter is available. The two versions use different air accounting. The table compares shared scopes. Changes include all intervening revisions and normal host variation, with no isolation of the driver or scheduler.
+
+fe81d5df (3 runs) vs b58330a4 (3 runs)
+hills_jump_edits_x144_return_v1, Release, 960x540, interval 0, hidden=1
+NVIDIA GeForce RTX 2060/PCIe/SSE2. Median [min, max] across runs. Positive change means a larger value.
+Versions differ. Rebuild counts are excluded because air accounting changed.
+
+| Metric | Before | After | Change |
+|---|---:|---:|---:|
+| CPU mesh ms per route | 178.775 [173.930, 231.535] | 14.833 [14.830, 15.119] | -91.7% |
+| Upload host ms per route | 9.700 [8.205, 21.044] | 7.282 [6.789, 8.302] | -24.9% |
+| Transition updates | 374.000 [374.000, 374.000] | 262.000 [262.000, 262.000] | -29.9% |
+| Median transition ms | 50.455 [46.338, 52.677] | 18.221 [18.196, 18.578] | -63.9% |
+| Frame P99 ms | 2.308 [2.204, 2.867] | 0.971 [0.918, 1.061] | -57.9% |
+| Longest frame ms | 5.389 [3.521, 34.955] | 35.077 [3.182, 75.296] | +550.9% |
+| FPS | 2042.711 [1806.827, 2054.277] | 2190.739 [2143.924, 2337.032] | +7.2% | Across 3 hills runs, total host mesh time ranged from 14.83 to 15.12 ms and frame P99 from 0.918 to 1.061 ms.
