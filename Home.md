@@ -6,11 +6,11 @@ This wiki contains the detailed technical documentation for Voxel Lab, a C++ vox
 
 ## Current documentation baseline
 
-Checkpoint 3.36 prepares terrain and GPU meshes over several frames. The previous window remains playable until both replacements are ready. [Architecture](https://github.com/Vallemoss/voxel-lab/wiki/Architecture) maps the six source directories. [Testing](https://github.com/Vallemoss/voxel-lab/wiki/Testing) covers 26 CPU tests and a separate OpenGL integration test.
+Checkpoint 3.37 adds an automated exploration capture with frame intervals, percentiles, transition latency and sampled process memory. The [capture protocol](https://github.com/Vallemoss/voxel-lab/wiki/Performance-Diagnostics#exploration-capture-checkpoint-337) documents the route and measurement scopes. The suite contains 27 CPU tests and a separate OpenGL integration test.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current code baseline: [checkpoint 3.36, f45b1d6](https://github.com/Vallemoss/voxel-lab/tree/f45b1d67da9b9756592b46f5a92073a250e08cd0).
+Current code baseline: [checkpoint 3.37, e8cb4f9](https://github.com/Vallemoss/voxel-lab/tree/e8cb4f959e846eaf8c5fa85931403b63dc266831).
 
 ## Documentation
 

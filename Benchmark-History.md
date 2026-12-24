@@ -4,6 +4,10 @@ Controlled captures, repeated-run charts and preserved historical observations. 
 
 **Reference PC:** i5-9400F · RTX 2060 6 GB · 16 GB DDR4-3200 single channel · 1 TB Kingston FURY Renegade NVMe M.2 · NVIDIA 621.47.
 
+## Automated exploration — checkpoint 3.37
+
+The [exploration protocol](https://github.com/Vallemoss/voxel-lab/wiki/Performance-Diagnostics#exploration-capture-checkpoint-337) defines a moving flat terrain workload. It exports raw frame and transition data and sampled memory. It is tracked separately from the static rendering history below.
+
 ## Terrain loading diagnostic — checkpoint 3.36
 
 [Terrain shift timing](https://github.com/Vallemoss/voxel-lab/wiki/Performance-Diagnostics#terrain-shift-timing-checkpoint-336) compares per-call peaks and total preparation time across 25 shifts per revision. This local diagnostic is separate from the static rendering series below.

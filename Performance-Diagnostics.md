@@ -144,3 +144,47 @@ A local Release diagnostic compared the synchronous 3.35 path with the increment
 The timer used `steady_clock`. A 3.35 call included the synchronous window change and mesh synchronization. A 3.36 call advanced one loading step. The diagnostic drained prior GPU work before each shift and issued successive calls without presentation waits or gameplay simulation. It measured host wall time including driver calls, excluding actual drawing, presentation, and any outstanding GPU work after return.
 
 The largest single update became smaller while total median work increased slightly. At 60 active updates per second, 45–53 calls would take approximately 0.75–0.88 seconds to publish. This estimate assumes uninterrupted progress. The results do not measure FPS, GPU execution time or end-to-end walking performance.
+
+## Exploration capture (checkpoint 3.37)
+
+The dedicated `exploration_benchmark` runs `flat_x144_return_v1`. It uses seed 1337, minimum and maximum surface height zero, full opaque Grass at Y=0, eight active regions and up to eight cached regions. No edits occur. Physics runs two 120 Hz ticks per update. The player walks at three units per simulated second, 144 units east and back. The camera follows the interpolated eye, faces along the walk and looks down 15 degrees. The same renderer, loading budgets and collision rules as gameplay are used. Aim selection and gameplay input are excluded.
+
+The initial 120 stationary updates warm the renderer. The next 5,760 updates form the capture. These are fixed update counts, not measured wall-time warmup or duration targets. A paced run normally takes about 98 seconds on a 60 Hz display. Driver behavior determines whether a requested swap interval actually paces presentation. The report records the request and measured cadence.
+
+| Field or file | Scope |
+| --- | --- |
+| `frames.csv / interval_s` | Time between consecutive swap returns, including events, physics, loading, memory sampling, view work, rendering and swap waits. |
+| `physics_s` | Host duration of the fixed-step physics call. |
+| `loading_s` | Host duration of one terrain-loading call. `mesh_work=1` identifies calls that entered the mesh phase. |
+| `draw_s` | Host duration of `drawFrame`; driver submission can return before GPU execution finishes. |
+| `transitions.csv` | Request and commit sample indices and wall latency from the first loading call to publication. |
+| `working_set_bytes` | Process resident working set, including shared and private pages. |
+| `private_commit_bytes` | Process private committed memory. It does not measure dedicated GPU VRAM. |
+| `summary.txt` | Format, completion status, configure-time source context, requested options, framebuffer, renderer and derived metrics. |
+
+Memory is sampled every 60 updates using [GetProcessMemoryInfo](https://learn.microsoft.com/en-us/windows/win32/api/psapi/nf-psapi-getprocessmemoryinfo) and [PROCESS_MEMORY_COUNTERS_EX](https://learn.microsoft.com/en-us/windows/win32/api/psapi/ns-psapi-process_memory_counters_ex). Empty CSV memory fields mean no reading for that update. The summary reports the largest sampled value and the count of valid readings. Those sampled maxima can miss transient peaks and include recorder storage and driver allocations. On systems without this API the count is zero.
+
+FPS is sample count divided by summed intervals. Percentiles use nearest rank, with index ceil(q × N) in ascending order. `low_1_percent_fps` is the reciprocal of the mean duration of the slowest ceil(N/100) intervals. Max frame time is retained separately. Every statistic uses the same accepted interval set.
+
+Visible captures abort on focus loss, closure or changed framebuffer size. Hidden captures skip the focus requirement and are labeled in the report. The fixed simulation clock means uncapped captures measure route throughput. Their wall-time transition latencies differ from paced gameplay. Compare captures with the same build, visibility, pacing, route and machine settings.
+
+
+### Initial local observations
+
+Both accepted runs used Release revision e8cb4f9 with a clean configure-time tree, a hidden 960 × 540 window, the reference RTX 2060 PC and the same flat route. Each contains 5,760 intervals, eight shifts and 96 valid memory readings. [Summary and transition records](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/exploration-3-37.json) preserve the full precision values. Raw frame files remain locally in benchmark-results.
+
+| Metric | Swap 0 requested | Swap 1 requested |
+| --- | ---: | ---: |
+| FPS | 2,288.04 | 59.96 |
+| Mean interval | 0.437 ms | 16.677 ms |
+| P99 interval | 1.017 ms | 16.985 ms |
+| Maximum interval | 3.542 ms | 70.476 ms |
+| 1% low | 729.36 FPS | 47.62 FPS |
+| Median request-to-publication latency | 30.32 ms | 791.76 ms |
+| Maximum request-to-publication latency | 32.60 ms | 816.96 ms |
+| Largest sampled working set | 76.41 MiB | 69.12 MiB |
+| Largest sampled private commit | 82.52 MiB | 73.45 MiB |
+
+The paced run's longest interval coincided with a 70.290 ms host loading call. Its cause is unresolved. Scheduling, driver behavior and the loading operation need repeated observations before attribution. The uncapped run's longest loading call was 1.279 ms.
+
+These are one run per setting, collected as initial functional and reporting checks. Hidden presentation, different real durations and periodic memory sampling limit comparison. The flat route exercises streaming and collision without terrain-height obstacles. A representative gameplay benchmark still needs varied terrain, jumps, edits and multiple repeated runs. No conclusion about multithreading or a speed comparison with Minecraft follows from these captures.

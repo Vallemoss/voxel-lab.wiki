@@ -1,0 +1,152 @@
+[
+  {
+    "directory": "exploration-1798131189117686800-0",
+    "summary": {
+      "format": "exploration_v1",
+      "route": "flat_x144_return_v1",
+      "status": "completed",
+      "build": "Release",
+      "source_revision_at_configure": "e8cb4f959e846eaf8c5fa85931403b63dc266831",
+      "source_tree_at_configure": "clean",
+      "hidden": "1",
+      "requested_swap_interval": "0",
+      "framebuffer": "960x540",
+      "renderer": "NVIDIA GeForce RTX 2060/PCIe/SSE2",
+      "simulation_step_s": "0.016666666666666666",
+      "warmup_updates": "120",
+      "samples": "5760",
+      "transitions": "8",
+      "sampled_peak_working_set_bytes": "80125952",
+      "sampled_peak_private_commit_bytes": "86523904",
+      "memory_samples": "96",
+      "memory_period_updates": "60",
+      "mesh_budget": "2",
+      "key_budget": "16",
+      "fps": "2288.044004806316",
+      "mean_ms": "0.43705453125000127",
+      "p50_ms": "0.38079999999999997",
+      "p95_ms": "0.70819999999999994",
+      "p99_ms": "1.0174999999999998",
+      "max_ms": "3.5417000000000001",
+      "low_1_percent_fps": "729.36066507632506"
+    },
+    "transitions": [
+      {
+        "request_sample": "349",
+        "commit_sample": "393",
+        "wall_seconds": "0.032598000000000002"
+      },
+      {
+        "request_sample": "990",
+        "commit_sample": "1034",
+        "wall_seconds": "0.030202699999999999"
+      },
+      {
+        "request_sample": "1629",
+        "commit_sample": "1677",
+        "wall_seconds": "0.030686999999999999"
+      },
+      {
+        "request_sample": "2269",
+        "commit_sample": "2317",
+        "wall_seconds": "0.031100599999999999"
+      },
+      {
+        "request_sample": "3570",
+        "commit_sample": "3613",
+        "wall_seconds": "0.028516099999999999"
+      },
+      {
+        "request_sample": "4210",
+        "commit_sample": "4253",
+        "wall_seconds": "0.029207799999999999"
+      },
+      {
+        "request_sample": "4849",
+        "commit_sample": "4896",
+        "wall_seconds": "0.030432399999999998"
+      },
+      {
+        "request_sample": "5490",
+        "commit_sample": "5537",
+        "wall_seconds": "0.030133699999999999"
+      }
+    ],
+    "max_host_loading_ms": 1.2792999999999999
+  },
+  {
+    "directory": "exploration-1798131287502882600-0",
+    "summary": {
+      "format": "exploration_v1",
+      "route": "flat_x144_return_v1",
+      "status": "completed",
+      "build": "Release",
+      "source_revision_at_configure": "e8cb4f959e846eaf8c5fa85931403b63dc266831",
+      "source_tree_at_configure": "clean",
+      "hidden": "1",
+      "requested_swap_interval": "1",
+      "framebuffer": "960x540",
+      "renderer": "NVIDIA GeForce RTX 2060/PCIe/SSE2",
+      "simulation_step_s": "0.016666666666666666",
+      "warmup_updates": "120",
+      "samples": "5760",
+      "transitions": "8",
+      "sampled_peak_working_set_bytes": "72482816",
+      "sampled_peak_private_commit_bytes": "77017088",
+      "memory_samples": "96",
+      "memory_period_updates": "60",
+      "mesh_budget": "2",
+      "key_budget": "16",
+      "fps": "59.963151019696618",
+      "mean_ms": "16.676908784722158",
+      "p50_ms": "16.6676",
+      "p95_ms": "16.819700000000001",
+      "p99_ms": "16.984500000000001",
+      "max_ms": "70.475899999999996",
+      "low_1_percent_fps": "47.624881471523445"
+    },
+    "transitions": [
+      {
+        "request_sample": "349",
+        "commit_sample": "393",
+        "wall_seconds": "0.78335500000000002"
+      },
+      {
+        "request_sample": "990",
+        "commit_sample": "1034",
+        "wall_seconds": "0.75020929999999997"
+      },
+      {
+        "request_sample": "1629",
+        "commit_sample": "1677",
+        "wall_seconds": "0.81696139999999995"
+      },
+      {
+        "request_sample": "2269",
+        "commit_sample": "2317",
+        "wall_seconds": "0.81679009999999996"
+      },
+      {
+        "request_sample": "3570",
+        "commit_sample": "3613",
+        "wall_seconds": "0.73358299999999999"
+      },
+      {
+        "request_sample": "4210",
+        "commit_sample": "4253",
+        "wall_seconds": "0.73366319999999996"
+      },
+      {
+        "request_sample": "4849",
+        "commit_sample": "4896",
+        "wall_seconds": "0.80022700000000002"
+      },
+      {
+        "request_sample": "5490",
+        "commit_sample": "5537",
+        "wall_seconds": "0.80016180000000003"
+      }
+    ],
+    "max_host_loading_ms": 70.2902
+  }
+]

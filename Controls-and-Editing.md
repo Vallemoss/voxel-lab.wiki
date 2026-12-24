@@ -142,3 +142,7 @@ Walk normally to load terrain. F9 prints the current region ranges, active count
 Press F9 during a crossing. `preparing terrain` indicates region work. `preparing meshes` indicates that the candidate is ready for mesh work. The staged key count includes missing chunks, while the staged chunk count includes only rebuilt chunks. Both counters reset when the batch is committed or canceled.
 
 `TerrainMeshBudget` and `TerrainKeyBudget` in `src/app/TerrainLoading.hpp` default to 2 and 16. Both must be positive. Raising them can finish a transition sooner at the cost of longer individual updates.
+
+## Automated exploration executable
+
+`exploration_benchmark.exe` controls its own walk and camera. Close its window to interrupt the run. Gameplay keyboard and mouse controls apply to `voxel.exe`.

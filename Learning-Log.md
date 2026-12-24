@@ -232,3 +232,10 @@ Planning topics: octave layering combines spatial scales; 3D density classifies 
 - A work limit controls the number of operations. Actual duration still depends on geometry, CPU speed and driver behavior.
 - Cancellation must release GPU resources as well as CPU snapshots.
 - Reducing the longest update can increase total work and the delay before new terrain appears.
+
+## Measuring a walk (checkpoint 3.37)
+
+- A fixed simulation step makes the route reproducible across presentation rates.
+- Frame intervals, host call durations and transition latency describe different costs.
+- A percentile requires a documented selection rule. A 1% low calculation also needs a documented averaging rule.
+- Working set and private committed memory measure different aspects of process storage. Periodic samples can miss brief peaks.

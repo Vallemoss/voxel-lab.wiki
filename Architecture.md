@@ -55,6 +55,8 @@ voxel-lab/
 | World | Owned region collection, explicit allocation/removal, global queries, mutation notifications, tracked clear/reset and world-wide occupied-cell counts. |
 | TerrainChunk | Initial Chunk data from global chunk coordinates, whole-coordinate validation and output confirmation; no World writes or allocation. |
 | TerrainRegions | Explicit region activation, session caching and safe discard of unmodified terrain. |
+| Exploration | Fixed traversal and interval statistics without graphics dependencies. |
+| ExplorationRun | Dedicated rendering executable, host timing, process memory and raw report export. |
 | TerrainLoading | Owns a pending terrain transition and its OpenGL replacements, handles cancellation and coordinates publication. |
 | TerrainStream | Window selection, atomic shifts, cache pressure and safe returns to the origin. |
 | TerrainScene | Bounded owned World construction and center-out spawn queries against actual stored content; no graphics dependency. |
@@ -200,3 +202,7 @@ A failed shift leaves the previous area and its pending updates intact. A reject
 | Publication | Recheck body clearance, commit the meshes and swap region ownership before the next draw or physics step. |
 
 A changed target, an applied edit or a reset invalidates pending work. Cancellation releases staged GL objects while the context is current. Startup, explicit resets and direct edit updates still run synchronously. The CPU reference path drives the same preparation stages to completion in one call.
+
+## Exploration capture (checkpoint 3.37)
+
+`voxel_exploration` supplies the route and summary statistics. It builds in data-only mode. `exploration_benchmark` links the game renderer, terrain loading and physics systems and uses the same generated build metadata as the game. It has no input-control callbacks. The capture reserves frame and transition storage before warmup and writes files after sampling.

@@ -65,14 +65,14 @@ Configure the Ninja build with the UCRT64 compilers and installed package prefix
 cmake -S . -B build/debug -G Ninja "-DCMAKE_BUILD_TYPE=Debug" "-DCMAKE_C_COMPILER=C:/msys64/ucrt64/bin/gcc.exe" "-DCMAKE_CXX_COMPILER=C:/msys64/ucrt64/bin/g++.exe" "-DCMAKE_MAKE_PROGRAM=C:/msys64/ucrt64/bin/ninja.exe" "-DCMAKE_PREFIX_PATH=C:/msys64/ucrt64" -DBUILD_TESTING=ON -DVOXEL_BUILD_GAME=ON -DVOXEL_ENABLE_MESH_EDIT_DEMO=OFF
 ```
 
-Build and run all twenty-six registered data tests:
+Build and run all twenty-seven registered data tests:
 
 ```powershell
 cmake --build build/debug --parallel 2
 ctest --test-dir build/debug --output-on-failure --no-tests=error
 ```
 
-Expected: world_data, chunk_data, performance_data, surface_data, mesh_data, world_changes_data, raycast_data, editing_data, collision_data, movement_data, player_editing_data, physics_data, player_scene_data, view_data, bounds_data, benchmark_data, frustum_data, benchmark_scene_data, gpu_timing_data, host_timing_data, terrain_data, terrain_scene_data, terrain_chunk_data, terrain_regions_data, terrain_stream_data and terrain_transition_data pass; twenty-six tests are executed and CTest returns 0. Launch the game from the project root:
+Expected: world_data, chunk_data, performance_data, surface_data, mesh_data, world_changes_data, raycast_data, editing_data, collision_data, movement_data, player_editing_data, physics_data, player_scene_data, view_data, bounds_data, benchmark_data, frustum_data, benchmark_scene_data, gpu_timing_data, host_timing_data, terrain_data, terrain_scene_data, terrain_chunk_data, terrain_regions_data, terrain_stream_data, terrain_transition_data and exploration_data pass; twenty-seven tests are executed and CTest returns 0. Launch the game from the project root:
 
 ```powershell
 .\build\debug\voxel.exe
@@ -91,7 +91,7 @@ ctest --test-dir build/release --output-on-failure --no-tests=error
 .\build\release\voxel.exe
 ```
 
-Release uses the toolchain's optimized configuration. All twenty-six data-test targets add -UNDEBUG after the configuration flags to keep assert active, including in Release. The scene and control rules remain the same; build configuration alone is not a performance benchmark.
+Release uses the toolchain's optimized configuration. All twenty-seven data-test targets add -UNDEBUG after the configuration flags to keep assert active, including in Release. The scene and control rules remain the same; build configuration alone is not a performance benchmark.
 
 ### Optional mesh-edit development demo
 
@@ -104,7 +104,7 @@ ctest --test-dir build/mesh-demo --output-on-failure --no-tests=error
 .\build\mesh-demo\voxel.exe
 ```
 
-The configuration enables MeshEditDemo.cpp and its compile definition only for the game target. All twenty-six data tests remain available. Keep the default arena dimensions and coordinates for the fixed demo positions.
+The configuration enables MeshEditDemo.cpp and its compile definition only for the game target. All twenty-seven data tests remain available. Keep the default arena dimensions and coordinates for the fixed demo positions.
 
 | Key | Development action |
 | --- | --- |
@@ -124,7 +124,7 @@ World.cpp, WorldChanges.cpp, Coordinates.cpp, SceneSpace.cpp, Raycast.cpp, Block
 | Option | Default used here | Purpose |
 | --- | --- | --- |
 | CMAKE_BUILD_TYPE | Debug or Release in separate directories | Select configuration-specific compiler options. |
-| BUILD_TESTING | ON | Build and register twenty-six CPU test executables, with assertions active in Debug and Release. |
+| BUILD_TESTING | ON | Build and register twenty-seven CPU test executables, with assertions active in Debug and Release. |
 | VOXEL_BUILD_GAME | ON | Build the OpenGL application and its dependencies. Set OFF for data-only work. |
 | VOXEL_ENABLE_MESH_EDIT_DEMO | OFF | Add MeshEditDemo.cpp and its compile definition to the game. Use ON only in the separate development-demo build. |
 
@@ -150,7 +150,7 @@ cmake --build build/data-only --parallel 2
 ctest --test-dir build/data-only --output-on-failure --no-tests=error
 ```
 
-This mode skips graphics-package discovery and game targets. It builds voxel_world, voxel_diagnostics, voxel_bounds, voxel_surface, voxel_mesh, voxel_benchmark, voxel_visibility, voxel_benchmark_scene, voxel_gpu_timing, voxel_terrain, voxel_terrain_regions, voxel_terrain_scene and voxel_terrain_stream plus all twenty-six test executables, with no voxel.exe or graphics dependencies.
+This mode skips graphics-package discovery and game targets. It builds voxel_world, voxel_diagnostics, voxel_bounds, voxel_surface, voxel_mesh, voxel_benchmark, voxel_visibility, voxel_benchmark_scene, voxel_gpu_timing, voxel_terrain, voxel_terrain_regions, voxel_terrain_scene and voxel_terrain_stream plus all twenty-seven test executables, with no voxel.exe or graphics dependencies.
 
 Normal Debug/Release builds start a moving 64 × 64 area of procedural terrain. The separate mesh-demo build without benchmark arguments retains the development arena for F5–F8. Original world/surface/mesh tests retain their 27-block fixture. Startup validates a free body volume with known-solid support; Space jumps, and Shift has no movement action. R searches a safe position in the stored terrain while preserving edits.
 
@@ -252,7 +252,7 @@ Normal startup samples complete regions through TerrainStream. No terrain/seed c
 
 ## Finite terrain integration (checkpoint 3.32)
 
-TerrainScene.cpp builds in voxel_terrain_scene, publicly links voxel_terrain and voxel_world, and is linked into the game. terrain_scene_data links the scene and CPU mesh libraries; all twenty-six tests remain available in data-only, Debug, Release and mesh-demo builds. The existing configure/build commands remain valid; no dependency installation is needed.
+TerrainScene.cpp builds in voxel_terrain_scene, publicly links voxel_terrain and voxel_world, and is linked into the game. terrain_scene_data links the scene and CPU mesh libraries; all twenty-seven tests remain available in data-only, Debug, Release and mesh-demo builds. The existing configure/build commands remain valid; no dependency installation is needed.
 
 Start Debug/Release without arguments for generated terrain. Start mesh-demo without arguments for the original arena. Any --benchmark invocation uses the requested static arena/islands fixture, including from a demo build. Run from the project root so existing texture paths resolve. Terrain creation and initial uploads happen before the interactive frame loop.
 
@@ -271,7 +271,7 @@ cmake --build build/debug --target terrain_regions_tests
 ctest --test-dir build/debug -R '^terrain_regions_data$' --output-on-failure --no-tests=error
 ```
 
-Expect one passing test. The full suite contains 26 tests in each configuration. No new dependencies or gameplay flags are required.
+Expect one passing test. The full suite contains 27 tests in each configuration. No new dependencies or gameplay flags are required.
 
 ## Streaming terrain (checkpoint 3.35)
 
@@ -291,3 +291,17 @@ cmake --build build/release --target terrain_gpu_tests --parallel 4
 ```
 
 The test needs a desktop OpenGL 3.3 context and the game assets. It creates a hidden window and exits with code zero on success. It is excluded from the default build and from CTest.
+
+## Capture an automated walk (checkpoint 3.37)
+
+Build normally with `VOXEL_BUILD_GAME=ON`. From the project root, start the dedicated executable.
+
+```powershell
+.\build\release\exploration_benchmark.exe
+```
+
+Keep the 960 × 540 window focused until it closes. A completed run has 5,760 frames and eight transitions. Files appear in a unique `benchmark-results/exploration-*` directory. No prior capture is overwritten.
+
+Use `--no-vsync` to request uncapped presentation. For automated unattended checks, `--hidden --no-vsync` creates a hidden context. Reports record both options. Each update advances 1/60 second of simulation, so an uncapped run traverses the route faster in real time. The route represents 96 simulated seconds plus 120 warmup updates.
+
+Window closure, focus loss in visible mode, or a framebuffer size change interrupts the capture. Completed reports have status `completed`. Interrupted reports are partial and the executable returns 1. Invalid command-line options return 2. Closing the terminal forcibly can prevent report export.

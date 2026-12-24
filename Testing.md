@@ -2,7 +2,7 @@
 
 ## DATA TESTS
 
-CTest runs twenty-six independent executables from the selected build directory. Add -V to see their output on success:
+CTest runs twenty-seven independent executables from the selected build directory. Add -V to see their output on success:
 
 ```powershell
 ctest --test-dir build/debug -V --no-tests=error
@@ -231,7 +231,7 @@ The completed series has 18 distinct Release/islands64/960×540 captures: three 
 
 | Check | Expected result |
 | --- | --- |
-| Registered suite | Twenty-six tests, including terrain_data, terrain_scene_data, terrain_chunk_data, terrain_regions_data, terrain_stream_data and terrain_transition_data; build before running CTest. |
+| Registered suite | Twenty-seven tests, including terrain_data, terrain_scene_data, terrain_chunk_data, terrain_regions_data, terrain_stream_data, terrain_transition_data and exploration_data; build before running CTest. |
 | Default seed/settings | Seed 1337, height limits 8..20, H(0,0)=16 and H(-17,15)=18. |
 | Invalid settings | Return false without replacing the output value. |
 | Request order | Global traversal and reversed chunk traversal produce identical samples. |
@@ -253,7 +253,7 @@ No new render-capture series is required for this CPU-only milestone. CTest elap
 | Development demo | F5–F8 retain the original arena; F8 rebuilds that fixture, while R preserves block edits. |
 | Static benchmark | The islands64 regression retains 1,664 submitted blocks, 193 draws, 6,912 triangles and four line vertices with frustum off. |
 
-The twenty-six-case suite is available in data-only, Debug, Release and mesh-demo builds. CPU data checks and raw benchmark reconciliation cover different contracts from native input and visual acceptance; retain the interactive checks alongside the automated suite.
+The twenty-seven-case suite is available in data-only, Debug, Release and mesh-demo builds. CPU data checks and raw benchmark reconciliation cover different contracts from native input and visual acceptance; retain the interactive checks alongside the automated suite.
 
 ## Chunk-generation acceptance (checkpoint 3.33)
 
@@ -303,7 +303,7 @@ A separate OpenGL check with Debug and Release libraries compared the RTX 2060 v
 
 ## Incremental transitions (checkpoint 3.36)
 
-All 26 CPU tests passed in data-only Release, Debug, Release and mesh-demo Debug. `terrain_transition_data` covers private snapshots, activation limits, changed destinations and continuous physics with a simulated delay before publication. Previous tests still cover cache exhaustion, rejected resets and signed boundaries.
+All 27 CPU tests passed in data-only Release, Debug, Release and mesh-demo Debug. `terrain_transition_data` covers private snapshots, activation limits, changed destinations and continuous physics with a simulated delay before publication. Previous tests still cover cache exhaustion, rejected resets and signed boundaries.
 
 The [optional GPU test](https://github.com/Vallemoss/voxel-lab/wiki/Getting-Started#incremental-streaming-and-source-layout-checkpoint-336) passed on an RTX 2060 in Debug and Release. It verifies the following behavior with a fixed camera.
 
@@ -313,3 +313,9 @@ The [optional GPU test](https://github.com/Vallemoss/voxel-lab/wiki/Getting-Star
 - Returning to the edited spawn restores the same image. Undoing that edit restores the original image.
 
 The edited test route took 45, 49, 54, 54 and 54 loading calls. These counts include an extra cache check where an edited region must be preserved. They are separate from the unedited timing route.
+
+## Exploration acceptance (checkpoint 3.37)
+
+`exploration_data` covers empty and invalid intervals, nearest-rank percentiles, 1% tail rounding, a one-frame summary and the fixed route's reversal and total distance. The complete CPU suite contains 27 tests in all four configurations.
+
+The integration route requires every physics frame to succeed, retain ground support and avoid horizontal blocking. Completion requires eight committed shifts, no pending candidate, the original region center and the original X position. Raw CSVs can independently reproduce each metric. In the local accepted captures, all 5,760 indices, eight transition records, route positions and 96 memory samples were reconciled with the summary.

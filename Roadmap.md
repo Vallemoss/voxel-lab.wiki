@@ -109,7 +109,8 @@ Checked features have been implemented and tested; the green check marker highli
 - [x] ✅ Compare frustum on/off in one executable and export per-frame mesh decisions.
 - [x] ✅ Add deterministic 8/64-mesh workloads, explicit scene identity and cache/projection validation.
 - [x] ✅ Count submitted blocks, draw calls and triangles per frame, and report reserved world-data capacity.
-- [ ] Measure process memory and CPU usage with explicitly labeled scopes.
+- [x] ✅ Sample process working set and private committed memory during exploration.
+- [ ] Measure process CPU usage with an explicitly labeled scope.
 - [ ] Add a compact, toggleable in-game statistics overlay anchored in the bottom-right corner.
 - [x] ✅ Publish comparison charts and an archived benchmark index in the wiki.
 - [ ] Add in-game frame-time history graphs and percentile reports.
@@ -117,7 +118,7 @@ Checked features have been implemented and tested; the green check marker highli
 - [ ] Add optional hardware-monitoring integration.
 - [x] ✅ Measure optional host wall time around drawFrame with explicit per-frame scope and validation.
 - [x] ✅ Collect repeated static-render captures and summarize per-run variation.
-- [ ] Build repeatable memory and generated-world benchmarks.
+- [x] ✅ Export a repeatable flat generated-world walk with cadence, loading and memory data.
 - [ ] Measure the cost of generating and rebuilding chunks.
 - [ ] Evaluate multithreaded CPU generation and meshing with bounded queues, reusable workers and stale-result checks.
 - [ ] Optimize confirmed bottlenecks and record before-and-after results.
@@ -127,6 +128,6 @@ Checked features have been implemented and tested; the green check marker highli
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Checkpoint 3.36 distributes terrain and mesh preparation over several frames and groups the source by subsystem. The next step is to measure interactive frame times, peak memory and transition latency during repeatable walks. Worker threads remain a future option for measured bottlenecks.
+Checkpoint 3.37 establishes an exploration capture protocol. Next measurements should add representative height variations, diagonal routes, edits and cache pressure, then compare repeated captures before selecting worker threads or changing loading budgets.
 
-Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, occlusion culling, lighting and background/budgeted rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube. The compact statistics panel remains planned for the bottom-right corner.
+Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, occlusion culling, lighting and worker-thread rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube. The compact statistics panel remains planned for the bottom-right corner.
