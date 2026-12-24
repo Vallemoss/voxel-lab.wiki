@@ -11,6 +11,7 @@ Each revision passes the CPU suite in Debug, Release, data-only and mesh-demo pl
 | [3.40](https://github.com/Vallemoss/voxel-lab/tree/2ef3e6306c582f0db5c69c6e42bf2a0149056b12) | 17.47890 | 1.80920 | 17.12060 | 32.16530 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-40.json) |
 | [3.41](https://github.com/Vallemoss/voxel-lab/tree/dbd94522a2cb2c5cca368e5150c6ab890c715b01) | 4.65560 | 0.14460 | 6.16200 | 27.48270 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-41.json) |
 | [3.42](https://github.com/Vallemoss/voxel-lab/tree/e5703ed11696d3cb660435dd4c536ec1022ff488) | 3.89530 | 0.17730 | 5.51280 | 27.08270 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-42.json) |
+| [3.43](https://github.com/Vallemoss/voxel-lab/tree/4287bf48c8b37fc747478f44893e35ddd93f33f6) | 2.86010 | 0.05630 | 4.78330 | 26.60130 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-43.json) |
 
 ## Implementation notes
 
@@ -25,3 +26,7 @@ The extractor resolves the region and chunk once. Only probes crossing the bound
 ### 3.42 - Resolve six adjacent chunks once per surface extraction
 
 The extractor replaces repeated edge queries with at most six adjacent chunk lookups. A missing region still exposes a provisional face. At the integer limits a face closes the addressable domain instead. None of the views outlive the extraction call.
+
+### 3.43 - Skip empty and enclosed cells with row occupancy masks
+
+One bit represents one full opaque block. An intersection of six shifted or adjacent rows identifies cells with no exposed sides. Padded borders keep boundary cells eligible for exact neighbor checks. Set bits are consumed in increasing X order, preserving the original face sequence. An alternating checker has no enclosed cells and still exercises the output path. The first walk submitted 11,676,288 bytes of mesh payload across 251 uploads. This excludes driver allocation overhead. Across 3 hills runs, total host mesh time ranged from 21.07 to 22.43 ms and frame P99 from 0.820 to 1.119 ms.

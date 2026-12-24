@@ -128,6 +128,6 @@ Checked features have been implemented and tested; the green check marker highli
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Checkpoint 3.42 caches six neighbor views for each surface extraction. Use row occupancy to reject occluded cells in bulk and compare the dense and sparse cases.
+Checkpoint 3.43 uses row masks to skip air and fully enclosed blocks during meshing. Measure the cost of tight bounds and vertex construction on exposed faces.
 
 Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, occlusion culling, lighting and worker-thread rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube. The compact statistics panel remains planned for the bottom-right corner.
