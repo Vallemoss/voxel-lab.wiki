@@ -6,11 +6,11 @@ This wiki contains the detailed technical documentation for Voxel Lab, a C++ vox
 
 ## Current documentation baseline
 
-Checkpoint 3.44 computes tight chunk bounds from opposite corners of each axis-aligned face. [Mesh measurements](https://github.com/Vallemoss/voxel-lab/wiki/Mesh-Performance) include the test protocol and individual runs. The suite contains 28 CPU tests and a separate OpenGL integration test.
+Checkpoint 3.45 uses 16-bit vertex indices with wide draw counts. [Mesh measurements](https://github.com/Vallemoss/voxel-lab/wiki/Mesh-Performance) include the test protocol and individual runs. The suite contains 28 CPU tests and a separate OpenGL integration test.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current code baseline: [checkpoint 3.44, 5d31fe9](https://github.com/Vallemoss/voxel-lab/tree/5d31fe9f451aa40a688fc0f6d8acb39289bd7d86).
+Current code baseline: [checkpoint 3.45, 17eb099](https://github.com/Vallemoss/voxel-lab/tree/17eb0999c2a6082156fc12bda3ee3c23fde5d35d).
 
 ## Documentation
 

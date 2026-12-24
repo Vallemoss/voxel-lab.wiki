@@ -28,7 +28,7 @@ The renderer consumes these descriptors through voxel_mesh; the following totals
 
 ## TEXTURED CHUNK MESHES
 
-ChunkMeshData is built from each chunk surface independently of OpenGL. MeshVertex stores local x/y/z and u/v. Indices use std::uint32_t. GrassSideMaterial, GrassTopMaterial and DirtMaterial identify three contiguous index ranges; empty ranges are not drawn. Dirt uses its material on every face, while Grass uses side, top and dirt on the corresponding directions.
+ChunkMeshData is built from each chunk surface independently of OpenGL. MeshVertex stores local x/y/z and u/v. Indices use the 16-bit MeshIndex type. A 16-cell line has at most 17 interfaces, giving at most 3 x 256 x 17 faces or 52,224 vertices per chunk. Counts and offsets remain wide. GrassSideMaterial, GrassTopMaterial and DirtMaterial identify three contiguous index ranges; empty ranges are not drawn. Dirt uses its material on every face, while Grass uses side, top and dirt on the corresponding directions.
 
 Each quad uses four complete vertices and the local index pattern 0,1,2,2,3,0, shifted by its first vertex. faceCorners preserves the original cube UV orientation and outward counterclockwise winding. UVs span 0..1 for each unit face, so a 64 × 64 tile still covers one block face. Neighboring quads are not merged.
 
@@ -36,7 +36,7 @@ The CPU positions are chunk-local. A per-chunk model translation places them in 
 
 initializeRenderer receives World&, marks present chunks and synchronizes their initial geometry, skipping empty results. It creates one VAO, VBO and EBO for each nonempty chunk mesh. The VBO contains MeshVertex records; the EBO contains indices grouped by material. sizeof(MeshVertex) defines the stride, and offsetof(MeshVertex, u) defines the UV offset. The EBO is attached while the correct VAO is active.
 
-IndexRange stores firstIndex and indexCount in index units. drawFrame converts firstIndex to a byte offset with sizeof(std::uint32_t) for glDrawElements, while indexCount remains a number of indices. It uses GL_UNSIGNED_INT. View/projection are updated per frame, model and VAO per chunk, and texture plus draw call per nonempty material range.
+IndexRange stores firstIndex and indexCount in index units. drawFrame converts firstIndex to a byte offset with sizeof(MeshIndex) for glDrawElements, while indexCount remains a number of indices. It uses GL_UNSIGNED_SHORT. View/projection are updated per frame, model and VAO per chunk, and texture plus draw call per nonempty material range.
 
 GpuChunkMesh holds passive records of resource handles. RendererState alone owns and releases those resources, and its copying remains disabled. A record is registered in the staging list before GL allocation so partial failures can be cleaned. Preparation checks byte/count conversions, object creation, OpenGL errors and allocation failure. shutdownRenderer releases all mesh buffers/VAOs, textures and the shader program while the context is still current, clears the records and resets handles. Reinitialization requires a fresh or already-shut-down state.
 
