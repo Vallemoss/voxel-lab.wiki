@@ -6,11 +6,11 @@ This wiki contains the detailed technical documentation for Voxel Lab, a C++ vox
 
 ## Current documentation baseline
 
-Checkpoint 3.52 adds [paired charts and a breakdown of the longest frame in each run](https://github.com/Vallemoss/voxel-lab/wiki/Exploration-Comparisons). [Mesh measurements](https://github.com/Vallemoss/voxel-lab/wiki/Mesh-Performance) include the test protocol and individual runs. The suite contains 30 CPU tests, a comparison test when Python is installed and a separate OpenGL integration test.
+Checkpoint 3.53 introduces a seeded uplands profile and retains the original landscape as a control. [World profiles](https://github.com/Vallemoss/voxel-lab/wiki/World-Generation) covers the generator and the measured workloads.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current project baseline: [checkpoint 3.52, 2d81c83](https://github.com/Vallemoss/voxel-lab/tree/2d81c830fd609b0f710721d3070bce1a5a31411b). The [analysis tools](https://github.com/Vallemoss/voxel-lab/tree/2174b0fa5c6ff68f953c0c191e83c80a885ce0c1) and game code are unchanged in the README correction.
+Current project baseline: [checkpoint 3.53, 59d4512](https://github.com/Vallemoss/voxel-lab/tree/59d4512c1e48ab293dc0785013ea2a0166168bba).
 
 ## Documentation
 

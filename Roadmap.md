@@ -78,7 +78,7 @@ Checked features have been implemented and tested; the green check marker highli
 - [x] ✅ Select active regions around the player while protecting collision and spawn data.
 - [x] ✅ Stream generated chunks with explicit loading and unloading limits.
 - [x] ✅ Spread terrain generation and mesh updates across frames while keeping collision and rendering consistent.
-- [ ] Evaluate bounded octave-based terrain shaping with explicit scale/amplitude controls.
+- [x] ✅ Evaluate bounded octave-based terrain shaping with explicit scale/amplitude controls.
 - [ ] Prototype seeded 3D density/noise for caves, arches and overhangs, including hybrid 2D/3D generation.
 - [ ] Version richer generation rules and validate seams, materials, cave connectivity and safe spawn.
 - [ ] Add ore distribution.
@@ -128,6 +128,6 @@ Checked features have been implemented and tested; the green check marker highli
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Checkpoint 3.52 adds paired charts and a per-run breakdown of the longest frame. Investigate visible presentation waits and diagonal streaming. A production worker would need immutable inputs, cancellation and rejection of stale batches before the main thread submits or publishes them.
+Checkpoint 3.53 introduces a seeded uplands profile and retains the original landscape as a control. Introduce a rock layer and keep rendering, selection, collision and edits consistent.
 
 Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, occlusion culling, lighting and worker-thread rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube.

@@ -72,7 +72,7 @@ cmake --build build/debug --parallel 2
 ctest --test-dir build/debug --output-on-failure --no-tests=error
 ```
 
-CTest should report 30 passing C++ tests, plus exploration_comparison when Python 3 is detected. Use `ctest --test-dir build/debug -N` to list the tests registered by the current configuration. Run the game from the project root.
+CTest should report 31 passing C++ tests, plus exploration_comparison when Python 3 is detected. Use `ctest --test-dir build/debug -N` to list the tests registered by the current configuration. Run the game from the project root.
 
 ```powershell
 .\build\debug\voxel.exe
@@ -124,7 +124,7 @@ World.cpp, WorldChanges.cpp, Coordinates.cpp, SceneSpace.cpp, Raycast.cpp, Block
 | Option | Default used here | Purpose |
 | --- | --- | --- |
 | CMAKE_BUILD_TYPE | Debug or Release in separate directories | Select configuration-specific compiler options. |
-| BUILD_TESTING | ON | Build and register 30 C++ tests and the comparison test when Python 3 is available. |
+| BUILD_TESTING | ON | Build and register 31 C++ tests and the comparison test when Python 3 is available. |
 | VOXEL_BUILD_GAME | ON | Build the OpenGL application and its dependencies. Set OFF for data-only work. |
 | VOXEL_ENABLE_MESH_EDIT_DEMO | OFF | Add MeshEditDemo.cpp and its compile definition to the game. Use ON only in the separate development-demo build. |
 
@@ -271,7 +271,7 @@ cmake --build build/debug --target terrain_regions_tests
 ctest --test-dir build/debug -R '^terrain_regions_data$' --output-on-failure --no-tests=error
 ```
 
-Expect one passing test. The full suite contains 30 C++ cases and one optional Python case. No new dependencies or gameplay flags are required.
+Expect one passing test. The full suite contains 31 C++ cases and one optional Python case. No new dependencies or gameplay flags are required.
 
 ## Streaming terrain (checkpoint 3.35)
 
@@ -323,3 +323,7 @@ Each successful run gets its own directory. The final `exploration-series-*.json
 Use the existing capture commands after rebuilding. New reports declare `exploration_v4` and include host timing, air-only probes and visited keys in frames.csv. The Python verifier also reads versions 1 through 3. A repeated series requires matching report format as well as route, build and presentation settings.
 
 The series JSON includes each component's total host duration and the complete raw row where that component was largest. Retain the matching summary and frames.csv when investigating a spike.
+
+## World settings
+
+Pass `--world uplands --seed 1337` to the normal executable. See [World profiles](https://github.com/Vallemoss/voxel-lab/wiki/World-Generation) for all profiles. The optional headless benchmark target is `terrain_benchmark`. Fixed benchmark scenes and the mesh demo reject the gameplay options.

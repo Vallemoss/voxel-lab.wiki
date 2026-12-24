@@ -2,7 +2,7 @@
 
 ## DATA TESTS
 
-CTest runs 30 C++ cases and, when Python 3 is available, the exploration comparison suite. The OpenGL test runs separately. Use -V to inspect output on success.
+CTest runs 31 C++ cases and, when Python 3 is available, the exploration comparison suite. The OpenGL test runs separately. Use -V to inspect output on success.
 
 ```powershell
 ctest --test-dir build/debug -V --no-tests=error
@@ -231,7 +231,7 @@ The completed series has 18 distinct Release/islands64/960×540 captures: three 
 
 | Check | Expected result |
 | --- | --- |
-| Registered suite | 30 C++ cases plus an optional Python case, including terrain_data, terrain_scene_data, terrain_chunk_data, terrain_regions_data, terrain_stream_data, terrain_transition_data and exploration_data; build before running CTest. |
+| Registered suite | 31 C++ cases plus an optional Python case, including terrain_data, terrain_scene_data, terrain_chunk_data, terrain_regions_data, terrain_stream_data, terrain_transition_data and exploration_data; build before running CTest. |
 | Default seed/settings | Seed 1337, height limits 8..20, H(0,0)=16 and H(-17,15)=18. |
 | Invalid settings | Return false without replacing the output value. |
 | Request order | Global traversal and reversed chunk traversal produce identical samples. |
@@ -361,3 +361,7 @@ The worker tool compares the calling thread alone against one caller and one hel
 The Python suite checks settings mismatches, malformed samples, nonfinite values, outliers, cross-format comparisons, chart structure and the breakdown of the longest frame of each run. The normal CTest run includes the suite when Python 3 is available. Run `python -B tests/compare_exploration_tests.py` to check it independently. The GPU probe uses a current OpenGL context and a separate target.
 
 A fresh Release build at 2d81c83 used a new Ninja build directory and the MSYS2 UCRT64 toolchain. All 31 CTest cases and the separate OpenGL integration probe passed. The four regular configurations also passed at the same revision.
+
+### World generation 3.53
+
+All 32 registered tests passed in data-only, Debug, Release and mesh-demo builds. The OpenGL probe passed in Debug and Release. [Checks and measurements](https://github.com/Vallemoss/voxel-lab/wiki/World-Generation) include the 3.53 fixture.
