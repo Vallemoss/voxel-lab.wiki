@@ -128,6 +128,6 @@ Checked features have been implemented and tested; the green check marker highli
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Checkpoint 3.45 uses 16-bit vertex indices with wide draw counts. Compare packed corner coordinates with the existing float reference and verify pixel equality.
+Checkpoint 3.46 packs cube corners and texture coordinates into four bytes per GPU vertex. Measure which parts of the streaming budget still delay publication and test parallel CPU construction in isolation.
 
 Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, occlusion culling, lighting and worker-thread rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube. The compact statistics panel remains planned for the bottom-right corner.

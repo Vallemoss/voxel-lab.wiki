@@ -14,6 +14,7 @@ Each revision passes the CPU suite in Debug, Release, data-only and mesh-demo pl
 | [3.43](https://github.com/Vallemoss/voxel-lab/tree/4287bf48c8b37fc747478f44893e35ddd93f33f6) | 2.86010 | 0.05630 | 4.78330 | 26.60130 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-43.json) |
 | [3.44](https://github.com/Vallemoss/voxel-lab/tree/5d31fe9f451aa40a688fc0f6d8acb39289bd7d86) | 2.13810 | 0.05620 | 3.34690 | 15.99380 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-44.json) |
 | [3.45](https://github.com/Vallemoss/voxel-lab/tree/17eb0999c2a6082156fc12bda3ee3c23fde5d35d) | 1.93090 | 0.05650 | 3.04420 | 15.69630 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-45.json) |
+| [3.46](https://github.com/Vallemoss/voxel-lab/tree/714b9d7e91ddb7758bd07c42efdc4b341d58f9b6) | 2.03140 | 0.05640 | 3.13640 | 14.96490 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-46.json) |
 
 ## Implementation notes
 
@@ -40,3 +41,7 @@ The two diagonal corners span every axis of a cube face. The builder only emits 
 ### 3.45 - Halve index storage for bounded full-cube chunk meshes
 
 A checker chunk references 49,152 vertices with 73,728 indices. The number of indices can exceed 65,535 even though every referenced vertex fits. The interface bound is enforced at compile time and checked before emission. A face now submits 92 bytes instead of 104. Changes to the full-cube topology must revisit this bound. Both 320x180 RGBA readbacks (before and after the edit) match the 3.44 capture byte for byte on the reference GPU. The first walk submitted 10,329,024 bytes of mesh payload across 251 uploads. This excludes driver allocation overhead. Across 3 hills runs, total host mesh time ranged from 14.68 to 17.23 ms and frame P99 from 0.814 to 0.960 ms.
+
+### 3.46 - Pack full-cube GPU vertices into four bytes
+
+Positions become unsigned byte coordinates after adding half a cell. Two low bits encode binary UVs. The float CPU mesh remains the reference. The staging pass rejects non-representable corners or UVs and adds CPU work to the upload scope. Each quad now sends 28 bytes. Buffer readback verifies every decoded component. Smaller transfers alone do not establish a frame-rate gain. Both 320x180 RGBA readbacks (before and after the edit) match the 3.44 capture byte for byte on the reference GPU. The first walk submitted 3,143,616 bytes of mesh payload across 251 uploads. This excludes driver allocation overhead. Across 3 hills runs, total host mesh time ranged from 14.77 to 14.89 ms and frame P99 from 0.761 to 1.498 ms.

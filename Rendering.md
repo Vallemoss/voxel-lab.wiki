@@ -28,7 +28,7 @@ The renderer consumes these descriptors through voxel_mesh; the following totals
 
 ## TEXTURED CHUNK MESHES
 
-ChunkMeshData is built from each chunk surface independently of OpenGL. MeshVertex stores local x/y/z and u/v. Indices use the 16-bit MeshIndex type. A 16-cell line has at most 17 interfaces, giving at most 3 x 256 x 17 faces or 52,224 vertices per chunk. Counts and offsets remain wide. GrassSideMaterial, GrassTopMaterial and DirtMaterial identify three contiguous index ranges; empty ranges are not drawn. Dirt uses its material on every face, while Grass uses side, top and dirt on the corresponding directions.
+ChunkMeshData is built from each chunk surface independently of OpenGL. MeshVertex stores local x/y/z and u/v on the CPU. The GPU receives a four-byte packed vertex. The three integer positions store each corner shifted by +0.5, and the fourth byte stores U and V in bits 0 and 1. The vertex shader reconstructs the original values before applying the model transform. Indices use the 16-bit MeshIndex type. A 16-cell line has at most 17 interfaces, giving at most 3 x 256 x 17 faces or 52,224 vertices per chunk. Counts and offsets remain wide. GrassSideMaterial, GrassTopMaterial and DirtMaterial identify three contiguous index ranges; empty ranges are not drawn. Dirt uses its material on every face, while Grass uses side, top and dirt on the corresponding directions.
 
 Each quad uses four complete vertices and the local index pattern 0,1,2,2,3,0, shifted by its first vertex. faceCorners preserves the original cube UV orientation and outward counterclockwise winding. UVs span 0..1 for each unit face, so a 64 × 64 tile still covers one block face. Neighboring quads are not merged.
 
