@@ -212,3 +212,9 @@ A changed target, an applied edit or a reset invalidates pending work. Cancellat
 The flat route retains its fixed update count. The hills route uses `ExplorationRoute` to choose horizontal velocity from confirmed physical X, reverses at X=144 and finishes at X=0. Collision delays cannot shorten the intended distance. This controller belongs to the diagnostic workload; gameplay input is unchanged.
 
 `tools/capture_exploration.py` launches a series, checks every completed report and writes an aggregate JSON file after all runs succeed. It verifies frame indices, numerical summaries, return position, transition counts, per-stage duration bounds and sampled memory maxima. It requires Python 3 and the standard library.
+
+## Optional loading timers (checkpoint 3.39)
+
+`diagnostics/LoadingTimings.hpp` contains the sample record and a scoped steady-clock accumulator. The benchmark passes a record through `advanceTerrainLoading`, region preparation and mesh preparation. Default gameplay calls omit the record, so these additional clocks are not queried.
+
+The ordinary region activation/discard signatures remain available for callers and function pointers. Timed variants pass a generation accumulator to the same internal generator. A scoped accumulator records time even when a measured function returns early.

@@ -128,6 +128,6 @@ Checked features have been implemented and tested; the green check marker highli
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Checkpoint 3.38 adds repeated flat captures and a hills scenario with jumps and retained edits. The next step is to improve attribution of loading costs, including generation, mesh construction, uploads and publication. Diagonal traversal and sustained cache pressure remain useful extensions before deciding on worker threads.
+Checkpoint 3.39 separates host costs within exploration loading. The next candidate is a bounded worker for CPU mesh construction, using stable snapshots and rejecting stale results after edits or cancellation. Keep GL uploads and World publication on the context-owning thread. Measure the prototype with the same capture protocol before retaining it.
 
 Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, occlusion culling, lighting and worker-thread rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube. The compact statistics panel remains planned for the bottom-right corner.

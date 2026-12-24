@@ -245,3 +245,10 @@ Planning topics: octave layering combines spatial scales; 3D density classifies 
 - Reaching a target position and advancing a fixed number of updates give different route contracts when collisions delay motion.
 - Repeated captures show variation. Different terrain or presentation settings must remain separate series.
 - A coincident long loading call identifies a place to investigate, but does not isolate driver waits, scheduling or computation as its cause.
+
+## Attribution before optimization (checkpoint 3.39)
+
+- A slow loading update can include generation, CPU geometry work, driver calls and publication.
+- Nested intervals must be labeled before totals are added.
+- Wall-clock time includes interruptions by the operating system. A long call does not by itself identify a slow CPU algorithm.
+- Byte and work counters help establish what a measured upload actually processed.

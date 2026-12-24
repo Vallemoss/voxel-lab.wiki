@@ -4,6 +4,10 @@ Controlled captures, repeated-run charts and preserved historical observations. 
 
 **Reference PC:** i5-9400F · RTX 2060 6 GB · 16 GB DDR4-3200 single channel · 1 TB Kingston FURY Renegade NVMe M.2 · NVIDIA 621.47.
 
+## Loading attribution — checkpoint 3.39
+
+[Host timing components](https://github.com/Vallemoss/voxel-lab/wiki/Performance-Diagnostics#loading-attribution-checkpoint-339) identify generation, mesh construction, upload calls, publication and swap intervals within the moving-world workload.
+
 ## Repeated exploration — checkpoint 3.38
 
 [Scenario definitions and repeated observations](https://github.com/Vallemoss/voxel-lab/wiki/Performance-Diagnostics#exploration-scenarios-checkpoint-338) extend the moving-world protocol with seeded hills, jumps and edit preservation.

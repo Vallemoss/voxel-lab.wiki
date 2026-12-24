@@ -317,3 +317,9 @@ python tools/capture_exploration.py --scenario hills --runs 3 --hidden --no-vsyn
 The first command opens three successive visible captures. Keep each window focused. The other commands use a hidden window for unattended checks. Run the script from any directory; it locates the project root from its own path. Use `--executable build/debug/exploration_benchmark.exe` to select another build.
 
 Each successful run gets its own directory. The final `exploration-series-*.json` contains the summaries, transition records and the worst raw frame from each run. A failed capture or reconciliation stops the series. No aggregate is published for an incomplete series. Runs must share route, source context, build, visibility, requested swap interval, framebuffer and work budgets.
+
+## Detailed loading captures (checkpoint 3.39)
+
+Use the existing capture commands after rebuilding. New reports declare `exploration_v3` and add host timing components to frames.csv. The Python verifier reads older report layouts and adds detailed checks when v3 is present. A repeated series requires matching report format as well as route, build and presentation settings.
+
+The series JSON includes each component's total host duration and the complete raw row where that component was largest. Retain the matching summary and frames.csv when investigating a spike.

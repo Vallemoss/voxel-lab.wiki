@@ -229,3 +229,41 @@ All hills runs completed 151 jumps, eight transitions and both edit checks. All 
 The paced flat series was collected after the unpaced hills series. The machine was not isolated from other desktop activity. Hidden presentation and driver or scheduler effects remain possible contributors. Future work should separate CPU mesh construction, GL upload, publication and presentation waits, then repeat the same protocol.
 
 Full-precision [hills series](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/exploration-3-38-hills.json) and [paced flat series](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/exploration-3-38-flat-paced.json) retain each summary, transition list and worst-frame row. Raw frame CSVs remain local and Git-ignored.
+
+## Loading attribution (checkpoint 3.39)
+
+Report format `exploration_v3` adds optional host instrumentation to the exploration path. Ordinary game calls use the default null record. The benchmark enables the record for every loading update. Its additional clock queries have a cost, so comparisons with v1/v2 must account for the changed instrumentation.
+
+| New field | Measured interval |
+| --- | --- |
+| `terrain_step_s` | One preparation step, including snapshot, activation/restoration, cache validation or completion bookkeeping. |
+| `generation_s` | Calls to the region generator, including regeneration used to check whether cached data is unchanged. Nested inside terrain_step_s. |
+| `mesh_build_s` | CPU buildChunkMesh calls, including missing-chunk probes and temporary allocation. |
+| `upload_s` | Host calls in uploadMesh, including GL buffer allocation and data submission. |
+| `publication_s` | Commit of replacement meshes, World map swaps and destruction of the old staged snapshot. |
+| `swap_s` | The glfwSwapBuffers call before the frame's final timestamp. |
+| `rebuilt_chunks`, `uploaded_meshes` | Per-update work counts. Empty present chunks count as rebuilt; missing chunks do not. |
+| `upload_bytes` | Submitted vertex and index payload bytes in successful uploads. |
+
+terrain_step_s, mesh_build_s, upload_s and publication_s are disjoint and fall within loading_s. **Do not add generation_s to their sum**, because it is already inside terrain_step_s. The difference between loading_s and the disjoint sum includes request validation, capacity allocation, setup and other uninstrumented work.
+
+swap_s is part of interval_s. Driver waits may also occur during uploads or drawing, so swap_s alone does not describe all presentation-related waiting. The timers do not insert glFinish or force completion of GPU commands. A long host span can include scheduler interruptions as well as the measured function's work.
+
+Unattributed frame time can be calculated as interval_s minus physics_s, loading_s, draw_s and swap_s. It includes event processing, view/camera work, memory sampling, GL error checks and recorder overhead. Similarly, loading_s minus its four disjoint components includes setup and checks outside the measured functions. Preserve these residuals when investigating peaks.
+
+### Six runs at fe81d5d
+
+Release, clean tree at configure time, hidden 960x540 framebuffer on the RTX 2060. Each row is a separate launch with eight transitions. Hills requests interval 0 (6,134 updates). Flat requests interval 1 (5,760 updates). Compare within a route only. All times are in **ms**. P99 and max describe individual frame intervals. The remaining columns are totals over the run, with generation included in terrain.
+
+| Route and run | P99 | Max | Terrain | Of which generation | CPU mesh | Upload | Publish | Swap |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| hills 1 | 2.308 | 5.389 | 10.292 | 2.203 | 178.775 | 8.205 | 3.264 | 2419.427 |
+| hills 2 | 2.867 | 34.955 | 13.187 | 2.209 | 231.535 | 21.044 | 3.462 | 2585.538 |
+| hills 3 | 2.204 | 3.521 | 10.829 | 2.203 | 173.930 | 9.700 | 3.394 | 2333.579 |
+| flat-paced 1 | 19.327 | 62.154 | 17.464 | 2.342 | 113.177 | 28.248 | 3.865 | 590.362 |
+| flat-paced 2 | 19.374 | 103.304 | 12.644 | 1.201 | 90.769 | 18.664 | 2.775 | 439.706 |
+| flat-paced 3 | 19.705 | 54.149 | 12.074 | 1.399 | 93.530 | 25.353 | 5.313 | 530.542 |
+
+Mesh construction is the largest measured part of loading on hills (174 to 232 ms per route, versus about 2.2 ms for generation). In hills run 2 the 34.95 ms frame includes 17.67 ms of meshing, 7.81 ms of upload and 8.31 ms in swap. In flat run 1, frame 577 leaves more than 62 ms outside the four frame scopes. The 19.48 ms loading peak in that run is a different sample (355) and mostly outside the detailed loading scopes. These timings identify work worth investigating without assigning a cause to every stall. The host was not isolated.
+
+Full series with peak rows and transition samples: [hills](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/exploration-3-39-hills.json) and [flat, interval 1](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/exploration-3-39-flat-paced.json).

@@ -329,3 +329,13 @@ Before warmup, the hills scenario places Dirt one block above the generated surf
 Raw reports include Y, ground state and jump events. `tools/capture_exploration.py` independently recalculates percentiles, FPS, the slowest 1% average and sampled memory maxima. Reports and series stay Git-ignored under benchmark-results.
 
 The three repeated flat VSync captures also passed reconciliation. They each contained 5,760 frames and eight transitions. Source context was 35de222 and clean in all six accepted reports.
+
+## Loading timer validation (checkpoint 3.39)
+
+The CPU suite remains at 27 tests. The OpenGL integration test now also enables timing records during transitions and checks their generation containment and chunk/upload counters while comparing images and buffers.
+
+For every accepted v3 row, the capture verifier checks finite nonnegative component durations, generation contained by terrain preparation, disjoint loading components contained by the loading call, swap duration contained by the frame interval and the combined outer scopes contained by that interval. It verifies that uploaded meshes do not exceed rebuilt chunks or the per-update budget, and that nonzero upload counts have nonzero byte totals. Complete routes must contain generation work and uploads.
+
+After the final commit, all 27 CPU tests passed in data-only Release, Debug, Release and mesh-demo Debug. Timed OpenGL transition tests passed in both Debug and Release, including canceled uploads and restored frame equality.
+
+All six clean Release captures at fe81d5d passed the verifier, including eight transitions per run and retention of both edits on hills.

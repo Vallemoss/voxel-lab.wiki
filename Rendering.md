@@ -204,3 +204,9 @@ On a shift, synchronization removes obsolete meshes, builds incoming geometry an
 ## Incremental GPU updates (checkpoint 3.36)
 
 `prepareMeshes` reserves capacity before creating replacements and advances a cursor through the candidate's mesh keys. Only committed handles participate in drawing. When preparation completes, `commitMeshes` releases obsolete objects and transfers the replacement handles without allocating. `MeshBatch::clear` deletes uncommitted buffers on cancellation. The live renderer retains its previous meshes if preparation fails.
+
+## Host upload timing (checkpoint 3.39)
+
+`mesh_build_s` surrounds CPU extraction and mesh construction, including vector allocation. `upload_s` surrounds `uploadMesh`, including object creation, glBufferData, vertex attribute setup and its GL error checks. Upload byte counts include vertex and index payloads only.
+
+These are steady-clock host durations. Driver submission may block, and the GPU may continue working after a call returns. They do not measure GPU execution time. Existing GPU elapsed-query captures remain a separate scope.
