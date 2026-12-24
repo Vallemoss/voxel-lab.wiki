@@ -6,11 +6,11 @@ This wiki contains the detailed technical documentation for Voxel Lab, a C++ vox
 
 ## Current documentation baseline
 
-Checkpoint 3.41 uses a read-only chunk view for local surface queries. [Mesh measurements](https://github.com/Vallemoss/voxel-lab/wiki/Mesh-Performance) include the test protocol and individual runs. The suite contains 28 CPU tests and a separate OpenGL integration test.
+Checkpoint 3.42 caches six neighbor views for each surface extraction. [Mesh measurements](https://github.com/Vallemoss/voxel-lab/wiki/Mesh-Performance) include the test protocol and individual runs. The suite contains 28 CPU tests and a separate OpenGL integration test.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current code baseline: [checkpoint 3.41, dbd9452](https://github.com/Vallemoss/voxel-lab/tree/dbd94522a2cb2c5cca368e5150c6ab890c715b01).
+Current code baseline: [checkpoint 3.42, e5703ed](https://github.com/Vallemoss/voxel-lab/tree/e5703ed11696d3cb660435dd4c536ec1022ff488).
 
 ## Documentation
 
