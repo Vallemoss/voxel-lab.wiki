@@ -128,6 +128,6 @@ Checked features have been implemented and tested; the green check marker highli
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Checkpoint 3.50 adds a compact lower-right performance panel toggled with F3. Add an enlarged view for readability and measure the optional panel separately.
+Checkpoint 3.51 adds larger statistics text with F4 and repeatable measurements of both display sizes. Investigate presentation outliers on a visible window and extend exploration tests to diagonal movement before changing the live threading model.
 
 Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, occlusion culling, lighting and worker-thread rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube.

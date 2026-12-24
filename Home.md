@@ -6,11 +6,11 @@ This wiki contains the detailed technical documentation for Voxel Lab, a C++ vox
 
 ## Current documentation baseline
 
-Checkpoint 3.50 adds a compact lower-right performance panel toggled with F3. [Mesh measurements](https://github.com/Vallemoss/voxel-lab/wiki/Mesh-Performance) include the test protocol and individual runs. The suite contains 30 CPU tests, a comparison test when Python is installed and a separate OpenGL integration test.
+Checkpoint 3.51 adds larger statistics text with F4 and repeatable measurements of both display sizes. [Mesh measurements](https://github.com/Vallemoss/voxel-lab/wiki/Mesh-Performance) include the test protocol and individual runs. The suite contains 30 CPU tests, a comparison test when Python is installed and a separate OpenGL integration test.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current code baseline: [checkpoint 3.50, 2313361](https://github.com/Vallemoss/voxel-lab/tree/2313361db4e99d02be99e40e835108561772b726).
+Current code baseline: [checkpoint 3.51, 79fd9f9](https://github.com/Vallemoss/voxel-lab/tree/79fd9f93186d79926db6cbf8e895b52a287ac838).
 
 ## Documentation
 

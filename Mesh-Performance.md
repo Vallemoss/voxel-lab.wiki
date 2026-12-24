@@ -19,6 +19,7 @@ Each revision passes the CPU suite in Debug, Release, data-only and mesh-demo pl
 | [3.48](https://github.com/Vallemoss/voxel-lab/tree/b24d8c8b9e45f109afbd0fbe31a6fb1020c93ce4) | 1.96230 | 0.04510 | 3.11900 | 15.82440 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-48.json) |
 | [3.49](https://github.com/Vallemoss/voxel-lab/tree/b58330a42490a601c10fa0533b9639a22ca297fc) | 2.11330 | 0.04540 | 3.16300 | 15.53870 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-49.json) |
 | [3.50](https://github.com/Vallemoss/voxel-lab/tree/2313361db4e99d02be99e40e835108561772b726) | 1.99410 | 0.04520 | 3.16810 | 15.72610 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-50.json) |
+| [3.51](https://github.com/Vallemoss/voxel-lab/tree/79fd9f93186d79926db6cbf8e895b52a287ac838) | 2.08340 | 0.04480 | 3.27320 | 15.27540 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-51.json) |
 
 ## Implementation notes
 
@@ -96,3 +97,53 @@ The 35.077 and 75.296 ms maxima in runs 2 and 3 included 35.028 and 75.122 ms in
 ### 3.50 - Add an optional lower-right statistics panel with pixel readback checks
 
 The panel redraws its bitmap twice per active second and uses one nearest-neighbor color blit per visible frame. It is off by default and excluded from automated captures. OpenGL tests compare the full panel against the CPU bitmap and check that every pixel outside it remains unchanged. Both 320x180 RGBA readbacks (before and after the edit) match the 3.44 capture byte for byte on the reference GPU.
+
+### 3.51 - Add scalable performance text and measure overlay cost across display modes
+
+The enlarged panel increases integer pixel scale by one where space permits. Tiny windows clamp the scale or hide the panel to keep the crosshair clear. The GPU probe checks every expanded pixel against the reference bitmap. Both 320x180 RGBA readbacks (before and after the edit) match the 3.44 capture byte for byte on the reference GPU. The first walk submitted 3,143,616 bytes of mesh payload across 251 uploads. This excludes driver allocation overhead.
+
+Run `build/release/terrain_gpu_tests.exe --panel-benchmark` from the repository root. The hidden 960x540 Release probe fixes the scene and camera, requests swap interval 0, and rotates mode order. For each of three processes, one warm-up cycle precedes nine rounds of 60 frames per mode. The display refreshes every 30 frames to simulate a 60 Hz update schedule. Each batch starts and finishes with a GPU completion barrier. Times include drawing, swaps, polling and the final barrier. These are whole-frame measurements, not isolated GPU timings.
+
+| Mode | Median ms per frame across 27 batches |
+|---|---:|
+| Off | 0.4437 |
+| Standard | 0.4799 |
+| Large | 0.4861 |
+
+The following tables compare three launches per revision and route on the same reference machine. A higher FPS is favorable. For time and update counts, lower is favorable. The test environment was not isolated. Neither capture mode measures visible interactive latency.
+
+#### Hills
+
+fe81d5df (3 runs) vs 79fd9f93 (3 runs)
+hills_jump_edits_x144_return_v1, Release, 960x540, interval 0, hidden=1
+NVIDIA GeForce RTX 2060/PCIe/SSE2. Median [min, max] across runs. Positive change means a larger value.
+Versions differ. Rebuild counts are excluded because air accounting changed.
+
+| Metric | Before | After | Change |
+|---|---:|---:|---:|
+| CPU mesh ms per route | 178.775 [173.930, 231.535] | 14.877 [14.611, 15.237] | -91.7% |
+| Upload host ms per route | 9.700 [8.205, 21.044] | 7.505 [7.451, 7.925] | -22.6% |
+| Transition updates | 374.000 [374.000, 374.000] | 262.000 [262.000, 262.000] | -29.9% |
+| Median transition ms | 50.455 [46.338, 52.677] | 18.094 [17.931, 18.896] | -64.1% |
+| Frame P99 ms | 2.308 [2.204, 2.867] | 1.116 [0.800, 1.162] | -51.7% |
+| Longest frame ms | 5.389 [3.521, 34.955] | 41.447 [1.792, 53.335] | +669.1% |
+| FPS | 2042.711 [1806.827, 2054.277] | 2165.461 [2110.539, 2384.874] | +6.0% |
+
+#### Flat
+
+fe81d5df (3 runs) vs 79fd9f93 (3 runs)
+flat_x144_return_v1, Release, 960x540, interval 1, hidden=1
+NVIDIA GeForce RTX 2060/PCIe/SSE2. Median [min, max] across runs. Positive change means a larger value.
+Versions differ. Rebuild counts are excluded because air accounting changed.
+
+| Metric | Before | After | Change |
+|---|---:|---:|---:|
+| CPU mesh ms per route | 93.530 [90.769, 113.177] | 9.692 [7.562, 10.468] | -89.6% |
+| Upload host ms per route | 25.353 [18.664, 28.248] | 15.637 [13.565, 33.079] | -38.3% |
+| Transition updates | 372.000 [372.000, 372.000] | 204.000 [204.000, 204.000] | -45.2% |
+| Median transition ms | 775.327 [774.975, 776.316] | 424.845 [422.314, 425.154] | -45.2% |
+| Frame P99 ms | 19.374 [19.327, 19.705] | 18.388 [16.962, 18.990] | -5.1% |
+| Longest frame ms | 62.154 [54.149, 103.304] | 61.526 [49.941, 64.642] | -1.0% |
+| FPS | 59.942 [59.849, 59.963] | 59.870 [59.839, 59.953] | -0.1% |
+
+The flat and hills results use different terrain and swap settings. Within each route the settings match across revisions. Across 3 hills runs, total host mesh time ranged from 14.61 to 15.24 ms and frame P99 from 0.800 to 1.162 ms.

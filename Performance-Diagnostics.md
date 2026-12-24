@@ -20,7 +20,7 @@ Raw summaries and their measurement limitations are retained in [Benchmark Histo
 
 Raw frame-interval export and repeatable render-only captures are implemented. The wiki now provides comparison charts. In-game graphical history, percentile reports, memory workloads and broader simulation benchmarks remain planned. Optional benchmark GPU timing is implemented; process/system memory, CPU usage and hardware sensors are not. Storage capacity is not a RAM/VRAM reading.
 
-Press **F3** to show or hide the lower-right panel. FPS and mean frame time cover the last completed half-second reporting window. XYZ shows the latest sampled global feet position in block units. QUADS counts submitted full-cube faces (six indices each). DRAWS counts world and line draws before the panel blit. These submission counts describe the last frame in that window. The display starts with dashes, pauses on focus loss and resets its sampling window on resume. Fields that exceed the available width also show dashes. F9 prints full coordinates. Automated exploration and render benchmarks omit the overlay.
+Press **F3** to show or hide the lower-right panel. **F4** shows it and alternates text size. The scale adapts to framebuffer dimensions. FPS and mean frame time cover the last completed half-second reporting window. XYZ shows the latest sampled global feet position in block units. QUADS counts submitted full-cube faces (six indices each). DRAWS counts world and line draws before the panel blit. These submission counts describe the last frame in that window. The display starts with dashes, pauses on focus loss and resets its sampling window on resume. Fields that exceed the available width also show dashes. F9 prints full coordinates. Automated exploration and render benchmarks omit the overlay.
 
 Comparable captures require a Release build, source commit, scene, camera route, actual framebuffer resolution, VSync/frame-cap setting and measurement interval. GPU timing uses the separate asynchronous scope below; memory figures require explicit process/system and resident/private/resource scopes.
 
@@ -275,3 +275,9 @@ Full series with peak rows and transition samples: [hills](https://raw.githubuse
 ## Streaming budgets in exploration_v4
 
 From checkpoint 3.47, `visited_keys` counts every attempted key. A missing chunk or an air-only chunk uses one of 16 key slots. An occupied chunk also uses one of two mesh slots, even if every face is hidden. `air_chunks` records early returns and `rebuilt_chunks` now excludes them. Add both counters for the closest equivalent to v3 present-chunk counts. The inclusive update count for a shift is commit sample minus request sample plus one. The verifier reports all eight spans and total work per route. [Benchmark results](Mesh-Performance).
+
+## Display sizes and cost
+
+![Large lower-right panel on the 960x540 test scene](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/stats-panel.png)
+
+The OpenGL test uses fixed example timing and position values to verify the layout. Quads and draws come from the scene. The [mode comparison and route measurements](Mesh-Performance) use separate timed trials. In a small framebuffer both settings can resolve to the same integer scale.

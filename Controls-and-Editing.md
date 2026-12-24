@@ -18,6 +18,7 @@ The camera starts with a free cursor. A left click captures it without editing. 
 | Escape | Release the cursor and stop player control; gravity continues while the window remains active. |
 | R | Request a safe player/camera reset, including with a free cursor. On terrain, search stored columns for body clearance and solid support; refuse if no candidate is valid and preserve edited blocks. |
 | F3 | Toggle the lower-right statistics panel. Works with a free cursor too. |
+| F4 | Show the panel and switch between normal and large text. The scale is limited by the framebuffer size. |
 | F9 | Print selection and framebuffer details, global player feet, applied displacement, blocked X/Y/Z flags, last obstacle, controller lookup count, grounded, vertical velocity, support, ticks and discarded physics time; also visual feet, alpha, view mode, view-validation lookups and terrain region ranges, occupancy and shift status. |
 | F10 | Toggle positional visual interpolation once per fresh press; available with a free cursor. |
 | Window close button | Exit normally. |

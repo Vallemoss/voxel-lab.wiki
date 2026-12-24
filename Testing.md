@@ -343,3 +343,15 @@ All six clean Release captures at fe81d5d passed the verifier, including eight t
 ## CPU mesh experiments
 
 [Methods, results and per-revision samples](https://github.com/Vallemoss/voxel-lab/wiki/Mesh-Performance) cover the mesh fixtures and the independent surface reference test.
+
+## Statistics and timing tools
+
+Checkpoint 3.51 passed 30 C++ tests and the Python comparison test in Debug, Release, data-only and mesh-demo configurations. The separate OpenGL probe passed in Debug and Release. The expanded panel test uses a hidden 960x540 window. It checks the scaled bitmap before timing. It does not automate physical keyboard input.
+
+```powershell
+cmake --build build/release --target terrain_gpu_tests
+.\build\release\terrain_gpu_tests.exe --panel-benchmark
+.\build\release\mesh_worker_benchmark.exe
+```
+
+The worker tool compares the calling thread alone against one caller and one helper. It runs on a fixed world. The gameplay path remains single threaded.
