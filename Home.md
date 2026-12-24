@@ -6,11 +6,11 @@ This wiki contains the detailed technical documentation for Voxel Lab, a C++ vox
 
 ## Current documentation baseline
 
-Checkpoint 3.53 introduces a seeded uplands profile and retains the original landscape as a control. [World profiles](https://github.com/Vallemoss/voxel-lab/wiki/World-Generation) covers the generator and the measured workloads.
+Checkpoint 3.54 adds slate beneath two layers of soil in the strata profile. Key 3 selects slate for placement. [World profiles](https://github.com/Vallemoss/voxel-lab/wiki/World-Generation) covers the generator and the measured workloads.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current project baseline: [checkpoint 3.53, 59d4512](https://github.com/Vallemoss/voxel-lab/tree/59d4512c1e48ab293dc0785013ea2a0166168bba).
+Current project baseline: [checkpoint 3.54, aef18e6](https://github.com/Vallemoss/voxel-lab/tree/aef18e615ea5a5af37d84ca0cdd884935fb0a6f6).
 
 ## Documentation
 

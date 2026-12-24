@@ -128,6 +128,6 @@ Checked features have been implemented and tested; the green check marker highli
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Checkpoint 3.53 introduces a seeded uplands profile and retains the original landscape as a control. Introduce a rock layer and keep rendering, selection, collision and edits consistent.
+Checkpoint 3.54 adds slate beneath two layers of soil in the strata profile. Key 3 selects slate for placement. Next, use a seeded volume field to carve the layered landscape.
 
 Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, occlusion culling, lighting and worker-thread rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube.

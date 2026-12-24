@@ -9,7 +9,7 @@ The camera starts with a free cursor. A left click captures it without editing. 
 | Left click with free cursor | Capture the mouse without breaking a block. |
 | Left click with capture already active | Request one break using the current camera ray. |
 | Right click with capture active | Request one placement beside the hit face. |
-| 1 / 2 | Select Grass / Dirt for placement; Grass is the initial choice. |
+| 1 / 2 / 3 | Select Grass, Dirt or Slate. Grass is the initial choice. |
 | Captured mouse movement | Change yaw and pitch. |
 | W / S | Walk forward / backward on XZ according to yaw; looking up/down does not produce vertical flight. |
 | A / D | Move left / right relative to the camera. |
