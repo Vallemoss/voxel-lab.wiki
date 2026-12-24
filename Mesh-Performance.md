@@ -18,6 +18,7 @@ Each revision passes the CPU suite in Debug, Release, data-only and mesh-demo pl
 | [3.47](https://github.com/Vallemoss/voxel-lab/tree/4048bb1ee70d6324f65e1afe7947ffa37caeb088) | 1.93350 | 0.04410 | 3.16310 | 15.47300 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-47.json) |
 | [3.48](https://github.com/Vallemoss/voxel-lab/tree/b24d8c8b9e45f109afbd0fbe31a6fb1020c93ce4) | 1.96230 | 0.04510 | 3.11900 | 15.82440 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-48.json) |
 | [3.49](https://github.com/Vallemoss/voxel-lab/tree/b58330a42490a601c10fa0533b9639a22ca297fc) | 2.11330 | 0.04540 | 3.16300 | 15.53870 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-49.json) |
+| [3.50](https://github.com/Vallemoss/voxel-lab/tree/2313361db4e99d02be99e40e835108561772b726) | 1.99410 | 0.04520 | 3.16810 | 15.72610 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-50.json) |
 
 ## Implementation notes
 
@@ -86,4 +87,12 @@ Versions differ. Rebuild counts are excluded because air accounting changed.
 | Median transition ms | 50.455 [46.338, 52.677] | 18.221 [18.196, 18.578] | -63.9% |
 | Frame P99 ms | 2.308 [2.204, 2.867] | 0.971 [0.918, 1.061] | -57.9% |
 | Longest frame ms | 5.389 [3.521, 34.955] | 35.077 [3.182, 75.296] | +550.9% |
-| FPS | 2042.711 [1806.827, 2054.277] | 2190.739 [2143.924, 2337.032] | +7.2% | Across 3 hills runs, total host mesh time ranged from 14.83 to 15.12 ms and frame P99 from 0.918 to 1.061 ms.
+| FPS | 2042.711 [1806.827, 2054.277] | 2190.739 [2143.924, 2337.032] | +7.2% |
+
+Across 3 hills runs, total host mesh time ranged from 14.83 to 15.12 ms and frame P99 from 0.918 to 1.061 ms.
+
+The 35.077 and 75.296 ms maxima in runs 2 and 3 included 35.028 and 75.122 ms inside the swap call. Neither frame built a mesh. The improvement in P99 does not eliminate isolated stalls or establish their cause.
+
+### 3.50 - Add an optional lower-right statistics panel with pixel readback checks
+
+The panel redraws its bitmap twice per active second and uses one nearest-neighbor color blit per visible frame. It is off by default and excluded from automated captures. OpenGL tests compare the full panel against the CPU bitmap and check that every pixel outside it remains unchanged. Both 320x180 RGBA readbacks (before and after the edit) match the 3.44 capture byte for byte on the reference GPU.

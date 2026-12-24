@@ -210,3 +210,7 @@ On a shift, synchronization removes obsolete meshes, builds incoming geometry an
 `mesh_build_s` surrounds CPU extraction and mesh construction, including vector allocation. `upload_s` surrounds `uploadMesh`, including object creation, glBufferData, vertex attribute setup and its GL error checks. Upload byte counts include vertex and index payloads only.
 
 These are steady-clock host durations. Driver submission may block, and the GPU may continue working after a call returns. They do not measure GPU execution time. Existing GPU elapsed-query captures remain a separate scope.
+
+## Statistics overlay
+
+F3 enables a lazily allocated, opaque RGBA8 bitmap on a read framebuffer. The panel uses a small original bitmap alphabet. Its top row is stored first. A flipped nearest-neighbor blit places the panel above the lower-right margin of the default single-sample framebuffer without writing depth. Windows too small to protect the crosshair omit the pass. CPU tests cover placement, empty and oversize values. The integration test reads the panel back and compares its RGB pixels and surrounding scene against independent buffers.

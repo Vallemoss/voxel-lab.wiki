@@ -20,7 +20,7 @@ Raw summaries and their measurement limitations are retained in [Benchmark Histo
 
 Raw frame-interval export and repeatable render-only captures are implemented. The wiki now provides comparison charts. In-game graphical history, percentile reports, memory workloads and broader simulation benchmarks remain planned. Optional benchmark GPU timing is implemented; process/system memory, CPU usage and hardware sensors are not. Storage capacity is not a RAM/VRAM reading.
 
-The first graphical panel is planned as a compact overlay anchored in the bottom-right corner, with a dark background, light aligned text and a small edge margin. The current display is still the window title. The independent statistics module can feed that overlay later.
+Press **F3** to show or hide the lower-right panel. FPS and mean frame time cover the last completed half-second reporting window. XYZ shows the latest sampled global feet position in block units. QUADS counts submitted full-cube faces (six indices each). DRAWS counts world and line draws before the panel blit. These submission counts describe the last frame in that window. The display starts with dashes, pauses on focus loss and resets its sampling window on resume. Fields that exceed the available width also show dashes. F9 prints full coordinates. Automated exploration and render benchmarks omit the overlay.
 
 Comparable captures require a Release build, source commit, scene, camera route, actual framebuffer resolution, VSync/frame-cap setting and measurement interval. GPU timing uses the separate asynchronous scope below; memory figures require explicit process/system and resident/private/resource scopes.
 

@@ -111,7 +111,7 @@ Checked features have been implemented and tested; the green check marker highli
 - [x] ✅ Count submitted blocks, draw calls and triangles per frame, and report reserved world-data capacity.
 - [x] ✅ Sample process working set and private committed memory during exploration.
 - [ ] Measure process CPU usage with an explicitly labeled scope.
-- [ ] Add a compact, toggleable in-game statistics overlay anchored in the bottom-right corner.
+- [x] ✅ Add a compact, toggleable in-game statistics overlay anchored in the bottom-right corner.
 - [x] ✅ Publish comparison charts and an archived benchmark index in the wiki.
 - [ ] Add in-game frame-time history graphs and percentile reports.
 - [x] ✅ Add optional asynchronous GPU elapsed queries with indexed results and explicit coverage.
@@ -128,6 +128,6 @@ Checked features have been implemented and tested; the green check marker highli
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Checkpoint 3.49 compares repeated exploration series with matching routes, builds, hardware identifiers and presentation settings. Add optional on-screen diagnostics in the lower-right corner and keep automated captures free of the overlay.
+Checkpoint 3.50 adds a compact lower-right performance panel toggled with F3. Add an enlarged view for readability and measure the optional panel separately.
 
-Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, occlusion culling, lighting and worker-thread rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube. The compact statistics panel remains planned for the bottom-right corner.
+Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, occlusion culling, lighting and worker-thread rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube.
