@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="544" viewBox="0 0 820 544" role="img">
+<title>Exploration medians by revision</title>
+<desc>Paired bars use independent scales per row. Only FPS favors larger values.</desc>
+<style>text{font:15px system-ui,sans-serif;fill:#334155}.title{font-size:21px;font-weight:650}.value{font:15px monospace}@media(prefers-color-scheme:dark){text{fill:#dbeafe}}</style>
+<text x="10" y="26" class="title">Exploration medians</text>
+<text x="10" y="51">Each pair starts at zero. Compare only within a row. Higher is better for FPS.</text>
+<rect x="10" y="70" width="13" height="13" fill="#d48529"/>
+<text x="31" y="82">fe81d5df (3 runs)</text>
+<rect x="280" y="70" width="13" height="13" fill="#12978f"/>
+<text x="301" y="82">79fd9f93 (3 runs)</text>
+<text x="10" y="126">CPU mesh ms per route</text>
+<rect x="230" y="102" width="384.00" height="14" rx="2" fill="#d48529"/>
+<text x="626" y="115" class="value">178.775</text>
+<rect x="230" y="123" width="31.96" height="14" rx="2" fill="#12978f"/>
+<text x="626" y="136" class="value">14.877</text>
+<text x="810" text-anchor="end" y="126" class="value">-91.7%</text>
+<text x="10" y="188">Upload host ms per route</text>
+<rect x="230" y="164" width="384.00" height="14" rx="2" fill="#d48529"/>
+<text x="626" y="177" class="value">9.700</text>
+<rect x="230" y="185" width="297.11" height="14" rx="2" fill="#12978f"/>
+<text x="626" y="198" class="value">7.505</text>
+<text x="810" text-anchor="end" y="188" class="value">-22.6%</text>
+<text x="10" y="250">Transition updates</text>
+<rect x="230" y="226" width="384.00" height="14" rx="2" fill="#d48529"/>
+<text x="626" y="239" class="value">374.000</text>
+<rect x="230" y="247" width="269.01" height="14" rx="2" fill="#12978f"/>
+<text x="626" y="260" class="value">262.000</text>
+<text x="810" text-anchor="end" y="250" class="value">-29.9%</text>
+<text x="10" y="312">Median transition ms</text>
+<rect x="230" y="288" width="384.00" height="14" rx="2" fill="#d48529"/>
+<text x="626" y="301" class="value">50.455</text>
+<rect x="230" y="309" width="137.71" height="14" rx="2" fill="#12978f"/>
+<text x="626" y="322" class="value">18.094</text>
+<text x="810" text-anchor="end" y="312" class="value">-64.1%</text>
+<text x="10" y="374">Frame P99 ms</text>
+<rect x="230" y="350" width="384.00" height="14" rx="2" fill="#d48529"/>
+<text x="626" y="363" class="value">2.308</text>
+<rect x="230" y="371" width="185.64" height="14" rx="2" fill="#12978f"/>
+<text x="626" y="384" class="value">1.116</text>
+<text x="810" text-anchor="end" y="374" class="value">-51.7%</text>
+<text x="10" y="436">Longest frame ms</text>
+<rect x="230" y="412" width="49.93" height="14" rx="2" fill="#d48529"/>
+<text x="626" y="425" class="value">5.389</text>
+<rect x="230" y="433" width="384.00" height="14" rx="2" fill="#12978f"/>
+<text x="626" y="446" class="value">41.447</text>
+<text x="810" text-anchor="end" y="436" class="value">+669.1%</text>
+<text x="10" y="498">FPS</text>
+<rect x="230" y="474" width="362.23" height="14" rx="2" fill="#d48529"/>
+<text x="626" y="487" class="value">2,042.711</text>
+<rect x="230" y="495" width="384.00" height="14" rx="2" fill="#12978f"/>
+<text x="626" y="508" class="value">2,165.461</text>
+<text x="810" text-anchor="end" y="498" class="value">+6.0%</text>
+</svg>

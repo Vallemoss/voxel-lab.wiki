@@ -2,7 +2,7 @@
 
 ## DATA TESTS
 
-CTest runs twenty-seven independent executables from the selected build directory. Add -V to see their output on success:
+CTest runs 30 C++ cases and, when Python 3 is available, the exploration comparison suite. The OpenGL test runs separately. Use -V to inspect output on success.
 
 ```powershell
 ctest --test-dir build/debug -V --no-tests=error
@@ -231,7 +231,7 @@ The completed series has 18 distinct Release/islands64/960×540 captures: three 
 
 | Check | Expected result |
 | --- | --- |
-| Registered suite | Twenty-seven tests, including terrain_data, terrain_scene_data, terrain_chunk_data, terrain_regions_data, terrain_stream_data, terrain_transition_data and exploration_data; build before running CTest. |
+| Registered suite | 30 C++ cases plus an optional Python case, including terrain_data, terrain_scene_data, terrain_chunk_data, terrain_regions_data, terrain_stream_data, terrain_transition_data and exploration_data; build before running CTest. |
 | Default seed/settings | Seed 1337, height limits 8..20, H(0,0)=16 and H(-17,15)=18. |
 | Invalid settings | Return false without replacing the output value. |
 | Request order | Global traversal and reversed chunk traversal produce identical samples. |
@@ -253,7 +253,7 @@ No new render-capture series is required for this CPU-only milestone. CTest elap
 | Development demo | F5–F8 retain the original arena; F8 rebuilds that fixture, while R preserves block edits. |
 | Static benchmark | The islands64 regression retains 1,664 submitted blocks, 193 draws, 6,912 triangles and four line vertices with frustum off. |
 
-The twenty-seven-case suite is available in data-only, Debug, Release and mesh-demo builds. CPU data checks and raw benchmark reconciliation cover different contracts from native input and visual acceptance; retain the interactive checks alongside the automated suite.
+The headless suite is available in data-only, Debug, Release and mesh-demo builds. CPU data checks and raw benchmark reconciliation cover different contracts from native input and visual acceptance; retain the interactive checks alongside the automated suite.
 
 ## Chunk-generation acceptance (checkpoint 3.33)
 
@@ -316,7 +316,7 @@ The edited test route took 45, 49, 54, 54 and 54 loading calls. These counts inc
 
 ## Exploration acceptance (checkpoint 3.37)
 
-`exploration_data` covers empty and invalid intervals, nearest-rank percentiles, 1% tail rounding, a one-frame summary and the fixed route's reversal and total distance. The complete CPU suite contains 27 tests in all four configurations.
+`exploration_data` covers empty and invalid intervals, nearest-rank percentiles, 1% tail rounding, a one-frame summary and the fixed route's reversal and total distance. At checkpoint 3.37, the CPU suite contained 27 cases in all four configurations.
 
 The integration route requires every physics frame to succeed, retain ground support and avoid horizontal blocking. Completion requires eight committed shifts, no pending candidate, the original region center and the original X position. Raw CSVs can independently reproduce each metric. In the local accepted captures, all 5,760 indices, eight transition records, route positions and 96 memory samples were reconciled with the summary.
 
@@ -332,7 +332,7 @@ The three repeated flat VSync captures also passed reconciliation. They each con
 
 ## Loading timer validation (checkpoint 3.39)
 
-The CPU suite remains at 27 tests. The OpenGL integration test now also enables timing records during transitions and checks their generation containment and chunk/upload counters while comparing images and buffers.
+Checkpoint 3.39 retained 27 CPU tests. The OpenGL integration test also enables timing records during transitions and checks their generation containment and chunk/upload counters while comparing images and buffers.
 
 For every accepted v3 row, the capture verifier checks finite nonnegative component durations, generation contained by terrain preparation, disjoint loading components contained by the loading call, swap duration contained by the frame interval and the combined outer scopes contained by that interval. It verifies that uploaded meshes do not exceed rebuilt chunks or the per-update budget, and that nonzero upload counts have nonzero byte totals. Complete routes must contain generation work and uploads.
 
@@ -355,3 +355,7 @@ cmake --build build/release --target terrain_gpu_tests
 ```
 
 The worker tool compares the calling thread alone against one caller and one helper. It runs on a fixed world. The gameplay path remains single threaded.
+
+## Checkpoint 3.52
+
+The Python suite checks settings mismatches, malformed samples, nonfinite values, outliers, cross-format comparisons, chart structure and the breakdown of the longest frame of each run. The normal CTest run includes the suite when Python 3 is available. Run `python -B tests/compare_exploration_tests.py` to check it independently. The GPU probe uses a current OpenGL context and a separate target.

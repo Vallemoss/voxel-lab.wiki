@@ -218,3 +218,9 @@ The flat route retains its fixed update count. The hills route uses `Exploration
 `diagnostics/LoadingTimings.hpp` contains the sample record and a scoped steady-clock accumulator. The benchmark passes a record through `advanceTerrainLoading`, region preparation and mesh preparation. Default gameplay calls omit the record, so these additional clocks are not queried.
 
 The ordinary region activation/discard signatures remain available for callers and function pointers. Timed variants pass a generation accumulator to the same internal generator. A scoped accumulator records time even when a measured function returns early.
+
+## Measurement tools and diagnostics (3.40 through 3.52)
+
+The production renderer reads a stable chunk neighborhood, computes occupancy rows and submits packed corners plus 16-bit indices. The separate statistics panel uses a CPU bitmap in `src/diagnostics` and an optional framebuffer in `src/render`. Interactive rendering alone owns this pass.
+
+The optional `mesh_benchmark` target times serial work. With testing enabled, `mesh_worker_benchmark` compares a bounded pair of threads to the serial output on an immutable fixture. The live loop still owns world mutations and OpenGL calls on the context thread. `tools/compare_exploration.py` reads verified series offline and creates Markdown tables or transparent SVG charts.

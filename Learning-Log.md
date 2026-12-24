@@ -252,3 +252,11 @@ Planning topics: octave layering combines spatial scales; 3D density classifies 
 - Nested intervals must be labeled before totals are added.
 - Wall-clock time includes interruptions by the operating system. A long call does not by itself identify a slow CPU algorithm.
 - Byte and work counters help establish what a measured upload actually processed.
+
+## Mesh performance and measurement (3.40 through 3.52)
+
+- Resolve a chunk once and keep neighbor views inside the lifetime of an immutable world.
+- Compare ordered faces against independent global queries before and after bit-mask extraction.
+- Bound the largest index separately from the length of the index list. Verify quantization with decoded buffers and frame readbacks.
+- Measure synchronized worker batches separately from the live rendering loop.
+- Keep peak intervals visible alongside typical and percentile results. A host call can include time spent waiting.

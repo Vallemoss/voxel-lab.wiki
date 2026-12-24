@@ -20,6 +20,7 @@ Each revision passes the CPU suite in Debug, Release, data-only and mesh-demo pl
 | [3.49](https://github.com/Vallemoss/voxel-lab/tree/b58330a42490a601c10fa0533b9639a22ca297fc) | 2.11330 | 0.04540 | 3.16300 | 15.53870 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-49.json) |
 | [3.50](https://github.com/Vallemoss/voxel-lab/tree/2313361db4e99d02be99e40e835108561772b726) | 1.99410 | 0.04520 | 3.16810 | 15.72610 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-50.json) |
 | [3.51](https://github.com/Vallemoss/voxel-lab/tree/79fd9f93186d79926db6cbf8e895b52a287ac838) | 2.08340 | 0.04480 | 3.27320 | 15.27540 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-51.json) |
+| [3.52](https://github.com/Vallemoss/voxel-lab/tree/2174b0fa5c6ff68f953c0c191e83c80a885ce0c1) | 2.01100 | 0.04550 | 3.34830 | 16.82530 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/mesh-3-52.json) |
 
 ## Implementation notes
 
@@ -147,3 +148,7 @@ Versions differ. Rebuild counts are excluded because air accounting changed.
 | FPS | 59.942 [59.849, 59.963] | 59.870 [59.839, 59.953] | -0.1% |
 
 The flat and hills results use different terrain and swap settings. Within each route the settings match across revisions. Across 3 hills runs, total host mesh time ranged from 14.61 to 15.24 ms and frame P99 from 0.800 to 1.162 ms.
+
+### 3.52 - Chart matched exploration runs and reconcile peak frame intervals
+
+The comparator checks for duplicate runs and verifies that every peak matches its summary before separating physics, loading, draw, swap and other host time. The [transparent charts and tables](Exploration-Comparisons) use 3.39 and 3.51, the last runtime revision. This checkpoint changes reporting and documentation only. Both 320x180 RGBA readbacks (before and after the edit) match the 3.44 capture byte for byte on the reference GPU.

@@ -124,7 +124,7 @@ Future octave/3D-density prototypes need separate measurements of generation req
 
 ## Region lifecycle scope (checkpoint 3.34)
 
-Static render captures exclude region activation, caching and regeneration. The 512-key limit bounds pending mesh notifications for region transitions. It does not guarantee a frame-time budget. Future tests should time fresh generation, restoration, discard checks and mesh rebuilding separately before evaluating worker threads.
+Static render captures exclude region activation, caching and regeneration. The 512-key limit bounds pending mesh notifications for region transitions. It does not guarantee a frame-time budget. Exploration v3 added host scopes. Separating generation from cache restoration and discard checks remains useful for further work.
 
 ## Streaming scope (checkpoint 3.35)
 
@@ -192,7 +192,7 @@ These are one run per setting, collected as initial functional and reporting che
 
 ## Exploration scenarios (checkpoint 3.38)
 
-Reports now use `exploration_v2`. The flat route remains `flat_x144_return_v1` with 5,760 captured updates. The new `hills_jump_edits_x144_return_v1` uses the default seed 1337 and surface range 8..20.
+Checkpoint 3.38 introduced `exploration_v2`. The flat route remains `flat_x144_return_v1` with 5,760 captured updates. The new `hills_jump_edits_x144_return_v1` uses the default seed 1337 and surface range 8..20.
 
 The hills controller requests an automatic jump when grounded, walks toward X=144, reverses, and walks back to zero. It stops after returning, landing and completing any pending transition. It permits up to 12,000 captured updates, then reports failure if unfinished. It uses the existing physics and collision code. This is a repeatable diagnostic controller, without claiming to reproduce a human's path choices.
 
@@ -281,3 +281,7 @@ From checkpoint 3.47, `visited_keys` counts every attempted key. A missing chunk
 ![Large lower-right panel on the 960x540 test scene](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/stats-panel.png)
 
 The OpenGL test uses fixed example timing and position values to verify the layout. Quads and draws come from the scene. The [mode comparison and route measurements](Mesh-Performance) use separate timed trials. In a small framebuffer both settings can resolve to the same integer scale.
+
+## Cross-revision analysis
+
+[Paired comparisons and peak intervals](Exploration-Comparisons) separate loading, drawing and swap calls. GPU work can overlap host intervals.

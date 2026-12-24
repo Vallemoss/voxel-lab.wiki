@@ -128,6 +128,6 @@ Checked features have been implemented and tested; the green check marker highli
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Checkpoint 3.51 adds larger statistics text with F4 and repeatable measurements of both display sizes. Investigate presentation outliers on a visible window and extend exploration tests to diagonal movement before changing the live threading model.
+Checkpoint 3.52 adds paired charts and a per-run breakdown of the longest frame. Investigate visible presentation waits and diagonal streaming. A production worker would need immutable inputs, cancellation and rejection of stale batches before the main thread submits or publishes them.
 
 Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, occlusion culling, lighting and worker-thread rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube.

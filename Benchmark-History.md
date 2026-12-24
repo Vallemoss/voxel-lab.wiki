@@ -1,6 +1,8 @@
 # Benchmark History
 
-Controlled captures, repeated-run charts and preserved historical observations. [Environment](https://github.com/Vallemoss/voxel-lab/wiki/Benchmark-Environment) · [Measurement scopes](https://github.com/Vallemoss/voxel-lab/wiki/Performance-Diagnostics) · [Latest details](https://github.com/Vallemoss/voxel-lab/wiki/Benchmark-3-30).
+[3.39 to 3.51 comparisons](Exploration-Comparisons) cover terrain streaming, payload and frame peaks. [Per-checkpoint data](Mesh-Performance) include worker and overlay trials.
+
+Controlled captures, repeated-run charts and preserved historical observations. [Environment](https://github.com/Vallemoss/voxel-lab/wiki/Benchmark-Environment) · [Measurement scopes](https://github.com/Vallemoss/voxel-lab/wiki/Performance-Diagnostics) · [3.30 details](https://github.com/Vallemoss/voxel-lab/wiki/Benchmark-3-30).
 
 **Reference PC:** i5-9400F · RTX 2060 6 GB · 16 GB DDR4-3200 single channel · 1 TB Kingston FURY Renegade NVMe M.2 · NVIDIA 621.47.
 
