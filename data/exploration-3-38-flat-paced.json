@@ -1,0 +1,311 @@
+{
+  "format": "exploration_series_v1",
+  "runs": [
+    {
+      "directory": "exploration-1798131993453565000-0",
+      "summary": {
+        "format": "exploration_v2",
+        "route": "flat_x144_return_v1",
+        "status": "completed",
+        "build": "Release",
+        "source_revision_at_configure": "35de222a3a34d94ecea5ec1b556e17d575c0a873",
+        "source_tree_at_configure": "clean",
+        "hidden": "1",
+        "requested_swap_interval": "1",
+        "framebuffer": "960x540",
+        "renderer": "NVIDIA GeForce RTX 2060/PCIe/SSE2",
+        "simulation_step_s": "0.016666666666666666",
+        "minimum_surface_y": "0",
+        "maximum_surface_y": "0",
+        "seed": "1337",
+        "expected_edits": "0",
+        "simulated_capture_seconds": "96",
+        "warmup_updates": "120",
+        "samples": "5760",
+        "transitions": "8",
+        "sampled_peak_working_set_bytes": "73363456",
+        "sampled_peak_private_commit_bytes": "78151680",
+        "memory_samples": "96",
+        "memory_period_updates": "60",
+        "mesh_budget": "2",
+        "key_budget": "16",
+        "fps": "59.87927577038873",
+        "mean_ms": "16.700268784722279",
+        "p50_ms": "16.665200000000002",
+        "p95_ms": "18.829800000000002",
+        "p99_ms": "20.390999999999998",
+        "max_ms": "128.18669999999997",
+        "low_1_percent_fps": "39.371342834995993"
+      },
+      "transitions": [
+        {
+          "request_sample": "349",
+          "commit_sample": "393",
+          "wall_seconds": "0.74995089999999998"
+        },
+        {
+          "request_sample": "990",
+          "commit_sample": "1034",
+          "wall_seconds": "0.83362440000000004"
+        },
+        {
+          "request_sample": "1629",
+          "commit_sample": "1677",
+          "wall_seconds": "0.81725219999999998"
+        },
+        {
+          "request_sample": "2269",
+          "commit_sample": "2317",
+          "wall_seconds": "0.81792500000000001"
+        },
+        {
+          "request_sample": "3570",
+          "commit_sample": "3613",
+          "wall_seconds": "0.73343539999999996"
+        },
+        {
+          "request_sample": "4210",
+          "commit_sample": "4253",
+          "wall_seconds": "0.7336743"
+        },
+        {
+          "request_sample": "4849",
+          "commit_sample": "4896",
+          "wall_seconds": "0.8004734"
+        },
+        {
+          "request_sample": "5490",
+          "commit_sample": "5537",
+          "wall_seconds": "0.80013489999999998"
+        }
+      ],
+      "jump_frames": 0,
+      "max_loading_ms": 127.9913,
+      "worst_frame": {
+        "sample": "1000",
+        "interval_s": "0.12818669999999999",
+        "physics_s": "5.8000000000000004e-06",
+        "loading_s": "0.1279913",
+        "draw_s": "1.5500000000000001e-05",
+        "x": "50.049999999998228",
+        "y": "0.5",
+        "center_x": "1",
+        "phase": "2",
+        "mesh_work": "1",
+        "grounded": "1",
+        "jumped": "0",
+        "work_stage": "4",
+        "cached_regions": "4",
+        "draws": "7",
+        "meshes": "16",
+        "working_set_bytes": "",
+        "private_commit_bytes": ""
+      },
+      "median_transition_ms": 800.3041499999999
+    },
+    {
+      "directory": "exploration-1798132091978118600-0",
+      "summary": {
+        "format": "exploration_v2",
+        "route": "flat_x144_return_v1",
+        "status": "completed",
+        "build": "Release",
+        "source_revision_at_configure": "35de222a3a34d94ecea5ec1b556e17d575c0a873",
+        "source_tree_at_configure": "clean",
+        "hidden": "1",
+        "requested_swap_interval": "1",
+        "framebuffer": "960x540",
+        "renderer": "NVIDIA GeForce RTX 2060/PCIe/SSE2",
+        "simulation_step_s": "0.016666666666666666",
+        "minimum_surface_y": "0",
+        "maximum_surface_y": "0",
+        "seed": "1337",
+        "expected_edits": "0",
+        "simulated_capture_seconds": "96",
+        "warmup_updates": "120",
+        "samples": "5760",
+        "transitions": "8",
+        "sampled_peak_working_set_bytes": "72839168",
+        "sampled_peak_private_commit_bytes": "78094336",
+        "memory_samples": "96",
+        "memory_period_updates": "60",
+        "mesh_budget": "2",
+        "key_budget": "16",
+        "fps": "59.932058833083865",
+        "mean_ms": "16.68556060763888",
+        "p50_ms": "16.668399999999998",
+        "p95_ms": "17.161800000000003",
+        "p99_ms": "18.973500000000001",
+        "max_ms": "62.247599999999998",
+        "low_1_percent_fps": "39.064859993225618"
+      },
+      "transitions": [
+        {
+          "request_sample": "349",
+          "commit_sample": "393",
+          "wall_seconds": "0.75202179999999996"
+        },
+        {
+          "request_sample": "990",
+          "commit_sample": "1034",
+          "wall_seconds": "0.75021070000000001"
+        },
+        {
+          "request_sample": "1629",
+          "commit_sample": "1677",
+          "wall_seconds": "0.81696840000000004"
+        },
+        {
+          "request_sample": "2269",
+          "commit_sample": "2317",
+          "wall_seconds": "0.81700150000000005"
+        },
+        {
+          "request_sample": "3570",
+          "commit_sample": "3613",
+          "wall_seconds": "0.73344089999999995"
+        },
+        {
+          "request_sample": "4210",
+          "commit_sample": "4253",
+          "wall_seconds": "0.73365999999999998"
+        },
+        {
+          "request_sample": "4849",
+          "commit_sample": "4896",
+          "wall_seconds": "0.8002378"
+        },
+        {
+          "request_sample": "5490",
+          "commit_sample": "5537",
+          "wall_seconds": "0.8003673"
+        }
+      ],
+      "jump_frames": 0,
+      "max_loading_ms": 21.119,
+      "worst_frame": {
+        "sample": "5306",
+        "interval_s": "0.0622476",
+        "physics_s": "9.7999999999999993e-06",
+        "loading_s": "2.9999999999999999e-07",
+        "draw_s": "1.29e-05",
+        "x": "22.649999999999771",
+        "y": "0.5",
+        "center_x": "1",
+        "phase": "0",
+        "mesh_work": "0",
+        "grounded": "1",
+        "jumped": "0",
+        "work_stage": "-1",
+        "cached_regions": "8",
+        "draws": "17",
+        "meshes": "16",
+        "working_set_bytes": "",
+        "private_commit_bytes": ""
+      },
+      "median_transition_ms": 776.1297999999999
+    },
+    {
+      "directory": "exploration-1798132190637683400-0",
+      "summary": {
+        "format": "exploration_v2",
+        "route": "flat_x144_return_v1",
+        "status": "completed",
+        "build": "Release",
+        "source_revision_at_configure": "35de222a3a34d94ecea5ec1b556e17d575c0a873",
+        "source_tree_at_configure": "clean",
+        "hidden": "1",
+        "requested_swap_interval": "1",
+        "framebuffer": "960x540",
+        "renderer": "NVIDIA GeForce RTX 2060/PCIe/SSE2",
+        "simulation_step_s": "0.016666666666666666",
+        "minimum_surface_y": "0",
+        "maximum_surface_y": "0",
+        "seed": "1337",
+        "expected_edits": "0",
+        "simulated_capture_seconds": "96",
+        "warmup_updates": "120",
+        "samples": "5760",
+        "transitions": "8",
+        "sampled_peak_working_set_bytes": "72581120",
+        "sampled_peak_private_commit_bytes": "77762560",
+        "memory_samples": "96",
+        "memory_period_updates": "60",
+        "mesh_budget": "2",
+        "key_budget": "16",
+        "fps": "59.848703910389737",
+        "mean_ms": "16.708799600694444",
+        "p50_ms": "16.667100000000001",
+        "p95_ms": "18.362400000000001",
+        "p99_ms": "19.892400000000002",
+        "max_ms": "77.476900000000001",
+        "low_1_percent_fps": "37.661863220684104"
+      },
+      "transitions": [
+        {
+          "request_sample": "349",
+          "commit_sample": "393",
+          "wall_seconds": "0.75013569999999996"
+        },
+        {
+          "request_sample": "990",
+          "commit_sample": "1034",
+          "wall_seconds": "0.75018850000000004"
+        },
+        {
+          "request_sample": "1629",
+          "commit_sample": "1677",
+          "wall_seconds": "0.81695490000000004"
+        },
+        {
+          "request_sample": "2269",
+          "commit_sample": "2317",
+          "wall_seconds": "0.813523"
+        },
+        {
+          "request_sample": "3570",
+          "commit_sample": "3613",
+          "wall_seconds": "0.73366439999999999"
+        },
+        {
+          "request_sample": "4210",
+          "commit_sample": "4253",
+          "wall_seconds": "0.73329100000000003"
+        },
+        {
+          "request_sample": "4849",
+          "commit_sample": "4896",
+          "wall_seconds": "0.79938489999999995"
+        },
+        {
+          "request_sample": "5490",
+          "commit_sample": "5537",
+          "wall_seconds": "0.80025380000000002"
+        }
+      ],
+      "jump_frames": 0,
+      "max_loading_ms": 21.3745,
+      "worst_frame": {
+        "sample": "2057",
+        "interval_s": "0.077476900000000001",
+        "physics_s": "1.0900000000000001e-05",
+        "loading_s": "4.9999999999999998e-07",
+        "draw_s": "2.2799999999999999e-05",
+        "x": "102.90000000000627",
+        "y": "0.5",
+        "center_x": "3",
+        "phase": "0",
+        "mesh_work": "0",
+        "grounded": "1",
+        "jumped": "0",
+        "work_stage": "-1",
+        "cached_regions": "8",
+        "draws": "17",
+        "meshes": "16",
+        "working_set_bytes": "",
+        "private_commit_bytes": ""
+      },
+      "median_transition_ms": 774.7866999999999
+    }
+  ]
+}

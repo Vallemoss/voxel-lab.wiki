@@ -188,3 +188,44 @@ Both accepted runs used Release revision e8cb4f9 with a clean configure-time tre
 The paced run's longest interval coincided with a 70.290 ms host loading call. Its cause is unresolved. Scheduling, driver behavior and the loading operation need repeated observations before attribution. The uncapped run's longest loading call was 1.279 ms.
 
 These are one run per setting, collected as initial functional and reporting checks. Hidden presentation, different real durations and periodic memory sampling limit comparison. The flat route exercises streaming and collision without terrain-height obstacles. A representative gameplay benchmark still needs varied terrain, jumps, edits and multiple repeated runs. No conclusion about multithreading or a speed comparison with Minecraft follows from these captures.
+
+
+## Exploration scenarios (checkpoint 3.38)
+
+Reports now use `exploration_v2`. The flat route remains `flat_x144_return_v1` with 5,760 captured updates. The new `hills_jump_edits_x144_return_v1` uses the default seed 1337 and surface range 8..20.
+
+The hills controller requests an automatic jump when grounded, walks toward X=144, reverses, and walks back to zero. It stops after returning, landing and completing any pending transition. It permits up to 12,000 captured updates, then reports failure if unfinished. It uses the existing physics and collision code. This is a repeatable diagnostic controller, without claiming to reproduce a human's path choices.
+
+Two deterministic edits are applied and synchronized before warmup. Both are verified from stored content on return. The sampled physics and terrain work therefore include an edited world, while setup costs stay outside the measured intervals. No edit occurs during an in-flight transition in this workload; the separate OpenGL integration test covers cancellation on such edits.
+
+| Additional v2 field | Meaning |
+| --- | --- |
+| `y`, `grounded`, `jumped` | Physical feet Y, final support state and whether a jump occurred during the update. |
+| `work_stage` | Stage at loading-call entry: −1 means no prior candidate, 0 snapshot, 1 activation, 2 old-cache checks, 3 outgoing-cache checks, 4 mesh work. |
+| `minimum_surface_y`, `maximum_surface_y`, `seed` | Generator settings for this capture. |
+| `expected_edits` | Number of setup edits checked before reporting completion. |
+| `simulated_capture_seconds` | Accepted update count times 1/60 second. This can vary with hills collisions and jumps. |
+
+The stage field describes entry state. A call can finish a stage or begin another, and a new candidate's first snapshot is labeled −1. The measured loading duration includes all work performed in that call. The series JSON preserves the complete worst-frame row for attribution.
+
+Compare variation within the same route and presentation mode. Terrain height, jump timing and edited cache contents change the workload. Hidden, uncapped results describe throughput under that setup. Repeating a hidden capture does not establish visible gameplay performance.
+
+
+### Repeated local observations
+
+The accepted series use Release revision 35de222 with a clean configure-time tree, a hidden 960 × 540 context and the reference RTX 2060 PC. Each series contains three independent process launches with the same 120-update warmup. Every completed run is included. The two series use different routes and presentation settings, so the following rows describe variation within each series.
+
+| Scenario / requested swap | Run | Frames | FPS | P99 ms | Maximum ms | 1% low FPS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Hills / 0 | 1 | 6,134 | 2,074.28 | 2.422 | 4.987 | 326.76 |
+| Hills / 0 | 2 | 6,134 | 2,003.74 | 2.580 | 17.999 | 230.19 |
+| Hills / 0 | 3 | 6,134 | 2,034.11 | 2.473 | 6.175 | 300.22 |
+| Flat / 1 | 1 | 5,760 | 59.88 | 20.391 | 128.187 | 39.37 |
+| Flat / 1 | 2 | 5,760 | 59.93 | 18.974 | 62.248 | 39.07 |
+| Flat / 1 | 3 | 5,760 | 59.85 | 19.892 | 77.477 | 37.66 |
+
+All hills runs completed 151 jumps, eight transitions and both edit checks. All flat runs completed eight transitions. The flat series' longest interval coincided with 127.991 ms in the mesh preparation phase. The other two flat maxima occurred with no candidate at entry and less than 0.001 ms in the loading call. A hills maximum also occurred while loading was idle. These observations do not assign all spikes to terrain generation or demonstrate that worker threads would remove them.
+
+The paced flat series was collected after the unpaced hills series. The machine was not isolated from other desktop activity. Hidden presentation and driver or scheduler effects remain possible contributors. Future work should separate CPU mesh construction, GL upload, publication and presentation waits, then repeat the same protocol.
+
+Full-precision [hills series](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/exploration-3-38-hills.json) and [paced flat series](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/exploration-3-38-flat-paced.json) retain each summary, transition list and worst-frame row. Raw frame CSVs remain local and Git-ignored.

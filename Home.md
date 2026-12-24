@@ -6,11 +6,11 @@ This wiki contains the detailed technical documentation for Voxel Lab, a C++ vox
 
 ## Current documentation baseline
 
-Checkpoint 3.37 adds an automated exploration capture with frame intervals, percentiles, transition latency and sampled process memory. The [capture protocol](https://github.com/Vallemoss/voxel-lab/wiki/Performance-Diagnostics#exploration-capture-checkpoint-337) documents the route and measurement scopes. The suite contains 27 CPU tests and a separate OpenGL integration test.
+Checkpoint 3.38 adds repeated captures and a seeded hills route with automatic jumping and two edit-preservation checks. [Exploration scenarios](https://github.com/Vallemoss/voxel-lab/wiki/Performance-Diagnostics#exploration-scenarios-checkpoint-338) describe the protocol. The suite contains 27 CPU tests and a separate OpenGL integration test.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current code baseline: [checkpoint 3.37, e8cb4f9](https://github.com/Vallemoss/voxel-lab/tree/e8cb4f959e846eaf8c5fa85931403b63dc266831).
+Current code baseline: [checkpoint 3.38, 35de222](https://github.com/Vallemoss/voxel-lab/tree/35de222a3a34d94ecea5ec1b556e17d575c0a873).
 
 ## Documentation
 

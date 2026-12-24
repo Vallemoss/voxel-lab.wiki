@@ -319,3 +319,13 @@ The edited test route took 45, 49, 54, 54 and 54 loading calls. These counts inc
 `exploration_data` covers empty and invalid intervals, nearest-rank percentiles, 1% tail rounding, a one-frame summary and the fixed route's reversal and total distance. The complete CPU suite contains 27 tests in all four configurations.
 
 The integration route requires every physics frame to succeed, retain ground support and avoid horizontal blocking. Completion requires eight committed shifts, no pending candidate, the original region center and the original X position. Raw CSVs can independently reproduce each metric. In the local accepted captures, all 5,760 indices, eight transition records, route positions and 96 memory samples were reconciled with the summary.
+
+## Hills and repeated captures (checkpoint 3.38)
+
+The interval/route test adds endpoint clamping, reversal, arrival and finished-controller checks. The integration workload accepts temporary horizontal contact and airborne frames, then requires the complete 144-unit excursion, return to the starting area, eight published transitions and no pending candidate.
+
+Before warmup, the hills scenario places Dirt one block above the generated surface at X/Z=(0,3) and removes the bottom block at (0,0,4). At completion it queries stored data to confirm both changes survived unloading and restoration. Failure changes the report status to `edit_restoration_failed`. The edits are off the walking line and do not act as obstacles on the route.
+
+Raw reports include Y, ground state and jump events. `tools/capture_exploration.py` independently recalculates percentiles, FPS, the slowest 1% average and sampled memory maxima. Reports and series stay Git-ignored under benchmark-results.
+
+The three repeated flat VSync captures also passed reconciliation. They each contained 5,760 frames and eight transitions. Source context was 35de222 and clean in all six accepted reports.

@@ -300,8 +300,20 @@ Build normally with `VOXEL_BUILD_GAME=ON`. From the project root, start the dedi
 .\build\release\exploration_benchmark.exe
 ```
 
-Keep the 960 × 540 window focused until it closes. A completed run has 5,760 frames and eight transitions. Files appear in a unique `benchmark-results/exploration-*` directory. No prior capture is overwritten.
+Keep the 960 × 540 window focused until it closes. A completed default flat run has 5,760 frames and eight transitions. Files appear in a unique `benchmark-results/exploration-*` directory. No prior capture is overwritten.
 
 Use `--no-vsync` to request uncapped presentation. For automated unattended checks, `--hidden --no-vsync` creates a hidden context. Reports record both options. Each update advances 1/60 second of simulation, so an uncapped run traverses the route faster in real time. The route represents 96 simulated seconds plus 120 warmup updates.
 
 Window closure, focus loss in visible mode, or a framebuffer size change interrupts the capture. Completed reports have status `completed`. Interrupted reports are partial and the executable returns 1. Invalid command-line options return 2. Closing the terminal forcibly can prevent report export.
+
+## Repeat exploration scenarios (checkpoint 3.38)
+
+```powershell
+python tools/capture_exploration.py --scenario hills --runs 3
+python tools/capture_exploration.py --scenario flat --runs 3 --hidden
+python tools/capture_exploration.py --scenario hills --runs 3 --hidden --no-vsync
+```
+
+The first command opens three successive visible captures. Keep each window focused. The other commands use a hidden window for unattended checks. Run the script from any directory; it locates the project root from its own path. Use `--executable build/debug/exploration_benchmark.exe` to select another build.
+
+Each successful run gets its own directory. The final `exploration-series-*.json` contains the summaries, transition records and the worst raw frame from each run. A failed capture or reconciliation stops the series. No aggregate is published for an incomplete series. Runs must share route, source context, build, visibility, requested swap interval, framebuffer and work budgets.

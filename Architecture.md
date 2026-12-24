@@ -206,3 +206,9 @@ A changed target, an applied edit or a reset invalidates pending work. Cancellat
 ## Exploration capture (checkpoint 3.37)
 
 `voxel_exploration` supplies the route and summary statistics. It builds in data-only mode. `exploration_benchmark` links the game renderer, terrain loading and physics systems and uses the same generated build metadata as the game. It has no input-control callbacks. The capture reserves frame and transition storage before warmup and writes files after sampling.
+
+## Repeated exploration (checkpoint 3.38)
+
+The flat route retains its fixed update count. The hills route uses `ExplorationRoute` to choose horizontal velocity from confirmed physical X, reverses at X=144 and finishes at X=0. Collision delays cannot shorten the intended distance. This controller belongs to the diagnostic workload; gameplay input is unchanged.
+
+`tools/capture_exploration.py` launches a series, checks every completed report and writes an aggregate JSON file after all runs succeed. It verifies frame indices, numerical summaries, return position, transition counts, per-stage duration bounds and sampled memory maxima. It requires Python 3 and the standard library.

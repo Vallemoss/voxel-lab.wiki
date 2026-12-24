@@ -4,6 +4,10 @@ Controlled captures, repeated-run charts and preserved historical observations. 
 
 **Reference PC:** i5-9400F · RTX 2060 6 GB · 16 GB DDR4-3200 single channel · 1 TB Kingston FURY Renegade NVMe M.2 · NVIDIA 621.47.
 
+## Repeated exploration — checkpoint 3.38
+
+[Scenario definitions and repeated observations](https://github.com/Vallemoss/voxel-lab/wiki/Performance-Diagnostics#exploration-scenarios-checkpoint-338) extend the moving-world protocol with seeded hills, jumps and edit preservation.
+
 ## Automated exploration — checkpoint 3.37
 
 The [exploration protocol](https://github.com/Vallemoss/voxel-lab/wiki/Performance-Diagnostics#exploration-capture-checkpoint-337) defines a moving flat terrain workload. It exports raw frame and transition data and sampled memory. It is tracked separately from the static rendering history below.

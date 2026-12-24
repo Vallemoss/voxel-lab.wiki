@@ -128,6 +128,6 @@ Checked features have been implemented and tested; the green check marker highli
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Checkpoint 3.37 establishes an exploration capture protocol. Next measurements should add representative height variations, diagonal routes, edits and cache pressure, then compare repeated captures before selecting worker threads or changing loading budgets.
+Checkpoint 3.38 adds repeated flat captures and a hills scenario with jumps and retained edits. The next step is to improve attribution of loading costs, including generation, mesh construction, uploads and publication. Diagonal traversal and sustained cache pressure remain useful extensions before deciding on worker threads.
 
 Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, occlusion culling, lighting and worker-thread rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube. The compact statistics panel remains planned for the bottom-right corner.

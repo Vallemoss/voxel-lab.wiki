@@ -239,3 +239,9 @@ Planning topics: octave layering combines spatial scales; 3D density classifies 
 - Frame intervals, host call durations and transition latency describe different costs.
 - A percentile requires a documented selection rule. A 1% low calculation also needs a documented averaging rule.
 - Working set and private committed memory measure different aspects of process storage. Periodic samples can miss brief peaks.
+
+## Terrain variability (checkpoint 3.38)
+
+- Reaching a target position and advancing a fixed number of updates give different route contracts when collisions delay motion.
+- Repeated captures show variation. Different terrain or presentation settings must remain separate series.
+- A coincident long loading call identifies a place to investigate, but does not isolate driver waits, scheduling or computation as its cause.
