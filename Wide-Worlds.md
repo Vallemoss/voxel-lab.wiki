@@ -57,3 +57,19 @@ All 67 registered tests passed in Debug, Release, data-only and mesh-demo. Exist
 Distant top surfaces now consult active and cached edited regions before falling back to the deterministic generator. Local edits invalidate their tile and four adjacent tiles. F12 and Shift-F12 adjust the visual radius, and F3 reports requested radius, complete rings, distant submissions and pending work. Distinct counters keep nearby represented voxels separate from heightfield tiles. The finite edited-region cache and distant-heightfield limitations remain explicit.
 
 All 68 registered tests passed in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [8628978](https://github.com/Vallemoss/voxel-lab/tree/8628978fe729d9e217f032b2af15577d2605c7d7).
+
+## 3.88 — Measure wide-world costs and budget horizon generation
+
+Adds a repeatable 12/20/32-chunk GPU and cache benchmark with provenance, per-update loading timings, geometry payload, process memory and movement/eviction checks. CPU generation now observes a soft 2 ms budget as well as the four-tile gameplay limit. A tile already in progress is not preempted, and GPU upload cost is included in measured update-call totals. Maximum-radius tests verify bounded residency and progress. This series implements visual reach, not full-volume simulation at the requested radius.
+
+All 69 registered tests passed in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [26aea93](https://github.com/Vallemoss/voxel-lab/tree/26aea93c4df71143c8ee65d978d4ed62e77804f9).
+
+| Radius | Resident tiles | GPU buffer MiB | CPU geometry MiB | Host submit median ms | GPU median ms | Draws | Terrain loading update total ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 12 | 625 | 12.34 | 12.34 | 0.1215 | 0.1034 | 187 | 78.96 |
+| 20 | 1681 | 22.26 | 22.26 | 0.3298 | 0.1535 | 456 | 115.31 |
+| 32 | 4225 | 46.07 | 46.07 | 0.8785 | 0.2811 | 1022 | 235.36 |
+
+Three clean Release captures per radius, 720 GPU intervals per radius, fixed hidden 960×540 aerial view, seed 1337, Low16, day phase 0.45, effects enabled and requested swap interval 0. CPU and GPU geometry bytes describe payload, excluding capacity, maps, textures and driver allocations. Raw records also include process working set/private bytes, every loading step and four cache shifts per radius. Loading totals sum update calls without presentation waits and are not time to readiness at 60 FPS. GPU queries serialize each measured frame. These observations do not establish whole-game FPS or parity with Minecraft.
+
+[Full raw data](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/wide-worlds-3-88.json).
