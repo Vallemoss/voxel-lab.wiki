@@ -6,11 +6,11 @@ This wiki contains the detailed technical documentation for Voxel Lab, a C++ vox
 
 ## Current documentation baseline
 
-Checkpoint 3.72 adds [visual foundation](Visual-Foundation). encodes six outward face directions in three spare packed-vertex bits.
+Checkpoint 3.73 adds [visual foundation](Visual-Foundation). adds an independent 20-minute day clock, wraparound, pause and validated elapsed-time input.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current project baseline: [3.72, de3e991](https://github.com/Vallemoss/voxel-lab/tree/de3e99157fb9eb05c29315f6dc126429b4ee4d2e).
+Current project baseline: [3.73, bbc40f8](https://github.com/Vallemoss/voxel-lab/tree/bbc40f8c967a1a669dc85d13dc97158eecdae3b7).
 
 ## Documentation
 

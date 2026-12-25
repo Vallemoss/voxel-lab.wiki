@@ -161,3 +161,5 @@ Inventory, mining duration, placement previews, persistence, partial shapes, tra
 - [x] Checkpoint 3.71 - Render stone from its own authored texture.
 
 - [x] Checkpoint 3.72 - Pack full-cube face normals without increasing vertex size.
+
+- [x] Checkpoint 3.73 - Model a deterministic day clock and solar lighting state.

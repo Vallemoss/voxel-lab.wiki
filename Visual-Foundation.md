@@ -31,3 +31,9 @@ All 50 registered tests passed in Debug, Release, data-only and mesh-demo. OpenG
 encodes six outward face directions in three spare packed-vertex bits. CPU and worker paths agree, and GPU buffer readbacks verify the encoded direction. UVs and the stone material flag retain their bits. Vertices still occupy four bytes.
 
 All 51 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL integration passed in Debug and Release. [CPU generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/visual-3-72.json) preserve earlier generator fixtures.
+
+## 3.73 - Model a deterministic day clock and solar lighting state
+
+adds an independent 20-minute day clock, wraparound, pause and validated elapsed-time input. The CPU solar model provides a normalized sun direction and dawn/day/night lighting colors. It is separate from physics ticks. World files do not yet store time of day.
+
+All 52 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL integration passed in Debug and Release. [CPU generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/visual-3-73.json) preserve earlier generator fixtures.
