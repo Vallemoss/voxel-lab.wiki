@@ -51,3 +51,9 @@ adds the save_benchmark target. With a file argument it reports validated profil
 All 44 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL probes passed in Debug and Release. [Raw generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-65.json) record this source revision.
 
 [Save codec measurements](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/save-codec-3-65.json) exclude disk access, world regeneration and rendering.
+
+## Checkpoint 3.66 ? Sample deterministic climate fields for original biome rules
+
+adds independent seeded moisture and temperature fields on a smooth 64-cell lattice. Meadow, Drylands and Highlands classifications use global signed coordinates and bounded integer arithmetic. Existing world profiles remain unchanged. Tests cover repeatability, seed variation, all biome classes and extreme coordinates.
+
+All 45 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL probes passed in Debug and Release. [Raw generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-66.json) record this source revision.

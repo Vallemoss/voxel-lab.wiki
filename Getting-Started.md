@@ -72,7 +72,7 @@ cmake --build build/debug --parallel 2
 ctest --test-dir build/debug --output-on-failure --no-tests=error
 ```
 
-CTest should report 43 passing C++ tests, plus exploration_comparison when Python 3 is detected. Use `ctest --test-dir build/debug -N` to list the tests registered by the current configuration. Run the game from the project root.
+CTest should report 44 passing C++ tests, plus exploration_comparison when Python 3 is detected. Use `ctest --test-dir build/debug -N` to list the tests registered by the current configuration. Run the game from the project root.
 
 ```powershell
 .\build\debug\voxel.exe

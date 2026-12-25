@@ -147,3 +147,5 @@ Inventory, mining duration, placement previews, persistence, partial shapes, tra
 - [x] ? Checkpoint 3.64 ? Load edited worlds and save new snapshots from the game.
 
 - [x] ? Checkpoint 3.65 ? Add save inspection and repeatable codec measurements.
+
+- [x] ? Checkpoint 3.66 ? Sample deterministic climate fields for original biome rules.
