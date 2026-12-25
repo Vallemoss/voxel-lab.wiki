@@ -1,0 +1,317 @@
+{
+  "after_revision": "ebcd7fb5ed08c89f3774d283564f37b7a56de8c9",
+  "before_revision": "{\n  \"revision\": \"415c4081333ab3c57127c5e7b952274be0aefb5c\",\n  \"wiki\": \"87ba1779ec178555cb1435288c7d6a9be0db78ca\",\n  \"tests\": 61,\n  \"title\": \"Add versioned signed-elevation terrain and underground sampling\"\n}\n",
+  "fixture": "64 chunks, reaches7 seed1337, cy=-4,-3,0,1; one warmup and nine measured rounds per launch",
+  "runs": [
+    {
+      "renderer": "before",
+      "repeat": 0,
+      "samples": [
+        {
+          "round": "0",
+          "generation_ms": "21.6232",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "1",
+          "generation_ms": "20.6737",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "2",
+          "generation_ms": "21.3966",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "3",
+          "generation_ms": "22.1206",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "4",
+          "generation_ms": "20.5564",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "5",
+          "generation_ms": "20.6264",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "6",
+          "generation_ms": "21.0896",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "7",
+          "generation_ms": "21.7991",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "8",
+          "generation_ms": "21.9586",
+          "checksum": "13152937072643731358"
+        }
+      ]
+    },
+    {
+      "renderer": "after",
+      "repeat": 0,
+      "samples": [
+        {
+          "round": "0",
+          "generation_ms": "8.0184",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "1",
+          "generation_ms": "6.8404",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "2",
+          "generation_ms": "6.9825",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "3",
+          "generation_ms": "6.8419",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "4",
+          "generation_ms": "7.0459",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "5",
+          "generation_ms": "8.637",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "6",
+          "generation_ms": "6.9921",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "7",
+          "generation_ms": "7.2438",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "8",
+          "generation_ms": "6.8369",
+          "checksum": "13152937072643731358"
+        }
+      ]
+    },
+    {
+      "renderer": "after",
+      "repeat": 1,
+      "samples": [
+        {
+          "round": "0",
+          "generation_ms": "7.9766",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "1",
+          "generation_ms": "6.8302",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "2",
+          "generation_ms": "7.9939",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "3",
+          "generation_ms": "7.7203",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "4",
+          "generation_ms": "7.272",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "5",
+          "generation_ms": "6.8246",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "6",
+          "generation_ms": "8.1577",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "7",
+          "generation_ms": "6.8274",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "8",
+          "generation_ms": "6.9037",
+          "checksum": "13152937072643731358"
+        }
+      ]
+    },
+    {
+      "renderer": "before",
+      "repeat": 1,
+      "samples": [
+        {
+          "round": "0",
+          "generation_ms": "21.5952",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "1",
+          "generation_ms": "20.4771",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "2",
+          "generation_ms": "23.0705",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "3",
+          "generation_ms": "22.7707",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "4",
+          "generation_ms": "20.9743",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "5",
+          "generation_ms": "20.7898",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "6",
+          "generation_ms": "21.0999",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "7",
+          "generation_ms": "21.1257",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "8",
+          "generation_ms": "21.4898",
+          "checksum": "13152937072643731358"
+        }
+      ]
+    },
+    {
+      "renderer": "before",
+      "repeat": 2,
+      "samples": [
+        {
+          "round": "0",
+          "generation_ms": "20.5996",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "1",
+          "generation_ms": "21.5721",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "2",
+          "generation_ms": "21.7469",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "3",
+          "generation_ms": "20.4522",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "4",
+          "generation_ms": "21.3038",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "5",
+          "generation_ms": "21.9993",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "6",
+          "generation_ms": "20.5186",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "7",
+          "generation_ms": "20.9489",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "8",
+          "generation_ms": "21.9586",
+          "checksum": "13152937072643731358"
+        }
+      ]
+    },
+    {
+      "renderer": "after",
+      "repeat": 2,
+      "samples": [
+        {
+          "round": "0",
+          "generation_ms": "6.8279",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "1",
+          "generation_ms": "8.2349",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "2",
+          "generation_ms": "6.8278",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "3",
+          "generation_ms": "6.8981",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "4",
+          "generation_ms": "6.8337",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "5",
+          "generation_ms": "7.3804",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "6",
+          "generation_ms": "6.8453",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "7",
+          "generation_ms": "6.8189",
+          "checksum": "13152937072643731358"
+        },
+        {
+          "round": "8",
+          "generation_ms": "6.957",
+          "checksum": "13152937072643731358"
+        }
+      ]
+    }
+  ],
+  "median_ms": {
+    "before": 21.3038,
+    "after": 6.957
+  }
+}

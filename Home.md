@@ -10,7 +10,7 @@ Checkpoint 3.78 provides a fixed hidden 960 × 540 frontier capture with seven v
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current project baseline: [3.80, 415c408](https://github.com/Vallemoss/voxel-lab/tree/415c4081333ab3c57127c5e7b952274be0aefb5c).
+Current project baseline: [3.81, ebcd7fb](https://github.com/Vallemoss/voxel-lab/tree/ebcd7fb5ed08c89f3774d283564f37b7a56de8c9).
 
 The current environment artwork uses reference-derived GIMP textures in 16/32/64px, with [continuous tile borders and atlas batching](Texture-Atlas).
 

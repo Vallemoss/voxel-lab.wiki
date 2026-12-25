@@ -13,3 +13,11 @@ All 60 registered tests passed in Debug, Release, data-only and mesh-demo. Exist
 Adds the opt-in reaches generator profile 7, with broad continental relief above and below sea reference Y=0. Generation supports the inclusive -256..256 domain, three basal support cells and correctly floor-divided negative cave coordinates. Point, column and chunk sampling agree at negative and positive boundaries. Earlier profiles keep their sampling rules and checksums. Playable vertical streaming and save support follow next.
 
 All 61 registered tests passed in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [415c408](https://github.com/Vallemoss/voxel-lab/tree/415c4081333ab3c57127c5e7b952274be0aefb5c).
+
+## 3.81 — Preserve signed terrain saves and cache negative cave planes
+
+Save decoding now reconstructs signed elevation settings without changing the existing little-endian format or earlier profiles. Reaches edits outside -256..256 are rejected, and bounded worlds report outside cells as unavailable. Signed column generation caches adjacent cave lattice planes, while differential tests retain point-sampler equivalence.
+
+All 62 registered tests passed in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [ebcd7fb](https://github.com/Vallemoss/voxel-lab/tree/ebcd7fb5ed08c89f3774d283564f37b7a56de8c9).
+
+Paired CPU column timing, three alternating launches per path and 27 samples per path, produced 21.3038 → 6.9570 ms per identical 64 chunks. [Raw samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/signed-column-3-81.json) retain the matching cell checksum. This is CPU generation only.

@@ -177,3 +177,5 @@ Inventory, mining duration, placement previews, persistence, partial shapes, tra
 - [x] Checkpoint 3.79 — Define bounded view distance and signed world-height contracts.
 
 - [x] Checkpoint 3.80 — Add versioned signed-elevation terrain and underground sampling.
+
+- [x] Checkpoint 3.81 — Preserve signed terrain saves and cache negative cave planes.
