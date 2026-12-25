@@ -244,3 +244,5 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 - [x] Checkpoint 3.111 — Select exact-column ownership before submitting distant tiles.
 
 - [x] Checkpoint 3.112 — Prefetch full-height exact geometry around the camera.
+
+- [x] Checkpoint 3.113 — Prioritize current-altitude mesh work within a soft frame budget.

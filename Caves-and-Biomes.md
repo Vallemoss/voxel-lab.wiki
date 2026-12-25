@@ -220,3 +220,9 @@ All 11 registered suites passed, covering 86 C++ cases and two Python tool suite
 Gameplay maintains a camera-centered nine-by-nine column target with at least 64 blocks of horizontal margin, independent of the physical region center. Previous columns remain during replacement, with a hard 162-column cap. Legacy fixed fixtures retain their smaller explicit coverage. The moving material oracle must now pass with effects disabled.
 
 All 11 registered suites passed, covering 87 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [4d99599](https://github.com/Vallemoss/voxel-lab/tree/4d99599bc50af0baf9265112b359ad1627337a55).
+
+## 3.113 — Prioritize current-altitude mesh work within a soft frame budget
+
+Vertical work now starts near the camera altitude and tracks every prepared slice explicitly, including empty slices that can receive edits. Full-column publication remains atomic. Interactive updates stop between meshes at a soft two-millisecond budget; initialization and deterministic bulk tests can explicitly remain unbudgeted.
+
+All 11 registered suites passed, covering 87 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [5bbe649](https://github.com/Vallemoss/voxel-lab/tree/5bbe6495dd43eee3fe10d8b4e3fbffa36d3d7b30).
