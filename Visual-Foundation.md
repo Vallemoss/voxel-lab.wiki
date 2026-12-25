@@ -74,13 +74,13 @@ Three clean Release runs used the same hidden 960 by 540 camera and native Low t
 
 | Mode | GPU median ms | Host submit median ms | Synchronous frame median ms |
 |---|---:|---:|---:|
-| off | 0.0293 | 0.0517 | 0.4465 |
-| noon | 0.0555 | 0.0546 | 0.4883 |
-| dawn | 0.0554 | 0.0545 | 0.4767 |
-| night | 0.0553 | 0.0544 | 0.4724 |
-| lighting_only | 0.0360 | 0.0514 | 0.4498 |
-| sky_only | 0.0415 | 0.0545 | 0.4578 |
-| fog_only | 0.0292 | 0.0515 | 0.4440 |
+| off | 0.0290 | 0.0517 | 0.4617 |
+| noon | 0.0574 | 0.0548 | 0.4821 |
+| dawn | 0.0573 | 0.0546 | 0.4779 |
+| night | 0.0573 | 0.0548 | 0.4748 |
+| lighting_only | 0.0360 | 0.0513 | 0.4491 |
+| sky_only | 0.0434 | 0.0544 | 0.4578 |
+| fog_only | 0.0290 | 0.0514 | 0.4422 |
 
 [Raw visual data](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/visual-modes-3-78.json)
 
@@ -100,4 +100,4 @@ Three clean Release runs used the same hidden 960 by 540 camera and native Low t
 
 ### Final validation and equivalent CPU generation
 
-The final capture revision is 7f9bd251abbcb0b7ea1b7877dd737e28f51abb1e. The seven timing modes retain one fixed terrain camera. The extra upward sky views are image-only and excluded from timing comparisons. Testing the exposure mask before neighboring-height queries preserves every generated cell. Four alternating runs per executable, each with nine measured rounds after warm-up, produced 4.9627 ms before and 3.1741 ms after for the same 64 chunks. [Paired CPU data](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/terrain-pruning-3-78.json) record both revisions and matching checksums. This is a CPU generation measurement, separate from rendering.
+The final capture revision is eb18acf6f0086cf120ad63430db488c6f3361e98. The seven timing modes retain one fixed terrain camera. The extra upward sky views are image-only and excluded from timing comparisons. Testing the exposure mask before neighboring-height queries preserves every generated cell. Four alternating runs per executable, each with nine measured rounds after warm-up, produced 4.9782 ms before and 3.0989 ms after for the same 64 chunks. [Paired CPU data](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/terrain-pruning-3-78.json) record both revisions and matching checksums. This is a CPU generation measurement, separate from rendering.
