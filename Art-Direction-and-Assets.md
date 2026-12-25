@@ -38,3 +38,7 @@ Near vertices still occupy four bytes: each axis uses five bits, UV uses two, no
 ## Surface vegetation
 
 F2 cycles volumetric, off and flat vegetation. Short grass, two-block tall grass and three flowers use the approved alpha-cutout artwork. Volumetric prototypes extrude native Low pixel runs into crossed block reliefs; flat mode uses crossed cards. The same geometry supports all texture tiers. Five instanced draws bound submission cost; instances refresh on four-block movement, vertical relocation, mesh commits and edits. Placement requires stored Grass and two available Air cells. Plants are decorative and are not inventory or collision objects yet. The local 24-block radius is independent of terrain view distance.
+
+## Animated liquid presentation
+
+Water and lava have separate eight-frame surface and vertical-flow sequences, selected by face orientation. Terrain fluid cells produce a separate mesh: adjacent equal fluids and solid contacts remove hidden faces, including across chunk boundaries. Lava writes depth and remains emissive. Water blends after opaque geometry with depth writes disabled; visible fluid chunks sort from far to near. Sorting is per chunk, so intersecting transparent surfaces are an acknowledged limitation. No fluid propagation, swimming, buoyancy, damage or lighting emission simulation is implied. Dry spawn selection rejects water/lava columns.

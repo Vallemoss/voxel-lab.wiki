@@ -178,3 +178,9 @@ All 11 registered suites passed, covering 80 C++ cases and two Python tool suite
 Adds deterministic supported short grass, two-block tall grass and three flowers. Native pixel-run models provide real thickness; F2 switches between volumetric, flat and disabled presentation. Instanced prototypes reuse the approved texture array at every quality tier.
 
 All 11 registered suites passed, covering 81 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [8bc8a30](https://github.com/Vallemoss/voxel-lab/tree/8bc8a30aee808be5f3df27ac2c4ebdd84e71d88c).
+
+## 3.106 — Render animated water and lava with separate fluid surfaces
+
+Adds seam-aware liquid meshes to complete visual columns, oriented eight-frame animations, emissive lava and transparent water. Opaque cells, collision and ray targets remain independent of fluid presentation. Dry spawn selection excludes liquid columns.
+
+All 11 registered suites passed, covering 82 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [bad4064](https://github.com/Vallemoss/voxel-lab/tree/bad4064f9729bddaa078cacfa61f3a6333ec1380).
