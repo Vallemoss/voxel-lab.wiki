@@ -43,3 +43,11 @@ All 42 registered tests passed in Debug, Release, data-only and mesh-demo. OpenG
 integrates explicit --load and --save options into normal gameplay. Loaded settings drive generation, edits are applied before safe spawn, and normal shutdown saves to a new path. Fixed render benchmarks and mesh demos reject persistence options. Failed saves return an error while preserving existing files. No autosave or player-pose persistence is provided.
 
 All 43 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL probes passed in Debug and Release. [Raw generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-64.json) record this source revision.
+
+## Checkpoint 3.65 ? Add save inspection and repeatable codec measurements
+
+adds the save_benchmark target. With a file argument it reports validated profile, seed, edit count and byte size. Without arguments it measures encoding and decoding of 0, 1024 and 65536 edits after warm-up. Measurements exclude disk I/O and terrain regeneration.
+
+All 44 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL probes passed in Debug and Release. [Raw generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-65.json) record this source revision.
+
+[Save codec measurements](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/save-codec-3-65.json) exclude disk access, world regeneration and rendering.

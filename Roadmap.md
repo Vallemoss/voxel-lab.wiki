@@ -145,3 +145,5 @@ Inventory, mining duration, placement previews, persistence, partial shapes, tra
 - [x] ? Checkpoint 3.63 ? Restore bounded worlds and cached edits transactionally.
 
 - [x] ? Checkpoint 3.64 ? Load edited worlds and save new snapshots from the game.
+
+- [x] ? Checkpoint 3.65 ? Add save inspection and repeatable codec measurements.

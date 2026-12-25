@@ -1,0 +1,168 @@
+{
+  "revision": "b81f8df819cb9c3fdb9ec4455709371f8711d82e",
+  "scope": "host codec only; one warmup and nine samples per size",
+  "samples": [
+    {
+      "edits": "0",
+      "bytes": "28",
+      "encode_ms": "0.0004",
+      "decode_ms": "0.0001"
+    },
+    {
+      "edits": "0",
+      "bytes": "28",
+      "encode_ms": "0.0006",
+      "decode_ms": "0"
+    },
+    {
+      "edits": "0",
+      "bytes": "28",
+      "encode_ms": "0.0003",
+      "decode_ms": "0.0001"
+    },
+    {
+      "edits": "0",
+      "bytes": "28",
+      "encode_ms": "0.0003",
+      "decode_ms": "0"
+    },
+    {
+      "edits": "0",
+      "bytes": "28",
+      "encode_ms": "0.0004",
+      "decode_ms": "0"
+    },
+    {
+      "edits": "0",
+      "bytes": "28",
+      "encode_ms": "0.0002",
+      "decode_ms": "0.0001"
+    },
+    {
+      "edits": "0",
+      "bytes": "28",
+      "encode_ms": "0.0002",
+      "decode_ms": "0"
+    },
+    {
+      "edits": "0",
+      "bytes": "28",
+      "encode_ms": "0.0002",
+      "decode_ms": "0"
+    },
+    {
+      "edits": "0",
+      "bytes": "28",
+      "encode_ms": "0.0002",
+      "decode_ms": "0.0001"
+    },
+    {
+      "edits": "1024",
+      "bytes": "13340",
+      "encode_ms": "0.0225",
+      "decode_ms": "0.0108"
+    },
+    {
+      "edits": "1024",
+      "bytes": "13340",
+      "encode_ms": "0.0201",
+      "decode_ms": "0.0098"
+    },
+    {
+      "edits": "1024",
+      "bytes": "13340",
+      "encode_ms": "0.0199",
+      "decode_ms": "0.0098"
+    },
+    {
+      "edits": "1024",
+      "bytes": "13340",
+      "encode_ms": "0.0206",
+      "decode_ms": "0.0099"
+    },
+    {
+      "edits": "1024",
+      "bytes": "13340",
+      "encode_ms": "0.0201",
+      "decode_ms": "0.0098"
+    },
+    {
+      "edits": "1024",
+      "bytes": "13340",
+      "encode_ms": "0.02",
+      "decode_ms": "0.01"
+    },
+    {
+      "edits": "1024",
+      "bytes": "13340",
+      "encode_ms": "0.0202",
+      "decode_ms": "0.0101"
+    },
+    {
+      "edits": "1024",
+      "bytes": "13340",
+      "encode_ms": "0.02",
+      "decode_ms": "0.0098"
+    },
+    {
+      "edits": "1024",
+      "bytes": "13340",
+      "encode_ms": "0.0204",
+      "decode_ms": "0.0101"
+    },
+    {
+      "edits": "65536",
+      "bytes": "851996",
+      "encode_ms": "1.3319",
+      "decode_ms": "0.444"
+    },
+    {
+      "edits": "65536",
+      "bytes": "851996",
+      "encode_ms": "1.0118",
+      "decode_ms": "0.4685"
+    },
+    {
+      "edits": "65536",
+      "bytes": "851996",
+      "encode_ms": "1.0032",
+      "decode_ms": "0.6836"
+    },
+    {
+      "edits": "65536",
+      "bytes": "851996",
+      "encode_ms": "1.1979",
+      "decode_ms": "0.4399"
+    },
+    {
+      "edits": "65536",
+      "bytes": "851996",
+      "encode_ms": "0.9744",
+      "decode_ms": "0.4371"
+    },
+    {
+      "edits": "65536",
+      "bytes": "851996",
+      "encode_ms": "0.9893",
+      "decode_ms": "0.4385"
+    },
+    {
+      "edits": "65536",
+      "bytes": "851996",
+      "encode_ms": "1.2263",
+      "decode_ms": "0.4106"
+    },
+    {
+      "edits": "65536",
+      "bytes": "851996",
+      "encode_ms": "0.9807",
+      "decode_ms": "0.4358"
+    },
+    {
+      "edits": "65536",
+      "bytes": "851996",
+      "encode_ms": "1.2988",
+      "decode_ms": "0.518"
+    }
+  ]
+}
