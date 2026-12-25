@@ -75,3 +75,7 @@ These images use the fixed material/effect fixture from the first clean capture.
 ![Low 16px with flat vegetation](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/surface-3-108-low-1.png)
 
 [Automated acceptance report](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/acceptance-3-108.json) records successful CPU, graphics, liquid/plant, rapid-edit, cave, horizon and vertical-material checks against the same clean source revision.
+
+## Command-line compatibility fix
+
+The texture-quality spelling documented on this page is accepted alongside the original --textures option. Main now prints expanded startup help and points invalid commands to --help. The additional regression covers every quality, both names, the exact natural-world command, malformed values, missing values, mixed duplicates and fixed-benchmark restrictions. All 11 suites passed in Debug and Release. Both Release launch spellings stayed running for six seconds and were then stopped by the test harness; these were startup checks, not performance captures. Source [5d88716](https://github.com/Vallemoss/voxel-lab/tree/5d8871628118cc88850de1debe709b33d48fc2ca).

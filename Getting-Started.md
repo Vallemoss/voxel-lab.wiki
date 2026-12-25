@@ -339,3 +339,12 @@ Create world-saves locally. Start voxel.exe --save world-saves/first.vlw and clo
 ## Environment texture quality
 
 Use --textures low, medium or high with a normal game build. These select native 16, 32 or 64px block textures recovered directly from the approved reference. High best preserves the source artwork. Low remains the default. See [Texture reconstruction](Texture-Reconstruction) for comparisons and PNG/color validation.
+
+## Current natural terrain launch
+
+```powershell
+.\build\release\voxel.exe --world natural --texture-quality low
+.\build\release\voxel.exe --help
+```
+
+--textures remains a compatible alias for --texture-quality. Start the executable from the project root so the atlas paths resolve.
