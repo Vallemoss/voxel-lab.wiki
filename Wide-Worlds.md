@@ -21,3 +21,9 @@ Save decoding now reconstructs signed elevation settings without changing the ex
 All 62 registered tests passed in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [ebcd7fb](https://github.com/Vallemoss/voxel-lab/tree/ebcd7fb5ed08c89f3774d283564f37b7a56de8c9).
 
 Paired CPU column timing, three alternating launches per path and 27 samples per path, produced 21.3038 → 6.9570 ms per identical 64 chunks. [Raw samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/signed-column-3-81.json) retain the matching cell checksum. This is CPU generation only.
+
+## 3.82 — Stream the player window vertically and spawn in signed terrain
+
+The default new-world profile is reaches. The eight-region detailed window now follows the player vertically as well as horizontally for profile 7, with hysteresis and the existing transactional mesh publication. Safe spawn, reset, local edits and save restoration work at negative and positive elevations. Legacy worlds retain their original vertical layout. The bounded edit cache remains unchanged and can still refuse shifts when full.
+
+All 63 registered tests passed in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [1770068](https://github.com/Vallemoss/voxel-lab/tree/17700687ec59218f076e4f7a12a7b0e0283fed9e).

@@ -179,3 +179,5 @@ Inventory, mining duration, placement previews, persistence, partial shapes, tra
 - [x] Checkpoint 3.80 — Add versioned signed-elevation terrain and underground sampling.
 
 - [x] Checkpoint 3.81 — Preserve signed terrain saves and cache negative cave planes.
+
+- [x] Checkpoint 3.82 — Stream the player window vertically and spawn in signed terrain.
