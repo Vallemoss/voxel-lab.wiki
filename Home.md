@@ -6,11 +6,11 @@ This wiki contains the detailed technical documentation for Voxel Lab, a C++ vox
 
 ## Current documentation baseline
 
-Checkpoint 3.59 adds [world storage and generation](World-Storage). adds a fixed little-endian binary format with VLWS magic, format version 1 and generator profile IDs.
+Checkpoint 3.60 adds [world storage and generation](World-Storage). adds transactional decoding with exact size and count checks before allocation.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current project baseline: [checkpoint 3.59, f347fa2](https://github.com/Vallemoss/voxel-lab/tree/f347fa2224710f3a89b86a5d3e68ac734308503b).
+Current project baseline: [checkpoint 3.60, d1e771a](https://github.com/Vallemoss/voxel-lab/tree/d1e771acd0565126ab92585cbdf84456da72f6e1).
 
 ## Documentation
 

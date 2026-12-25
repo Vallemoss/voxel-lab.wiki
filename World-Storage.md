@@ -13,3 +13,9 @@ All 37 registered tests passed in Debug, Release, data-only and mesh-demo. OpenG
 adds a fixed little-endian binary format with VLWS magic, format version 1 and generator profile IDs. Signed coordinates use their explicit 32-bit representation. Serialization is deterministic and independent of structure padding.
 
 All 38 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL probes passed in Debug and Release. [Raw generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-59.json) record this source revision.
+
+## Checkpoint 3.60 ? Validate save input before committing decoded state
+
+adds transactional decoding with exact size and count checks before allocation. Tests cover every truncation, unknown versions and block IDs, trailing bytes, extreme signed coordinates and invalid counts. Rejected input preserves the prior output.
+
+All 39 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL probes passed in Debug and Release. [Raw generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-60.json) record this source revision.
