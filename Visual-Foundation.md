@@ -37,3 +37,9 @@ All 51 registered tests passed in Debug, Release, data-only and mesh-demo. OpenG
 adds an independent 20-minute day clock, wraparound, pause and validated elapsed-time input. The CPU solar model provides a normalized sun direction and dawn/day/night lighting colors. It is separate from physics ticks. World files do not yet store time of day.
 
 All 52 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL integration passed in Debug and Release. [CPU generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/visual-3-73.json) preserve earlier generator fixtures.
+
+## 3.74 - Shade voxel faces with optional sun and ambient lighting
+
+adds directional and ambient lighting from the packed face normals and solar model. Uniform locations are cached at initialization. Normal gameplay enables the effects foundation; fixed benchmarks keep the unlit control. GPU tests compare noon, night and exact restoration of the unlit image. This first lighting pass does not provide occlusion, propagated light or shadow maps.
+
+All 53 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL integration passed in Debug and Release. [CPU generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/visual-3-74.json) preserve earlier generator fixtures.

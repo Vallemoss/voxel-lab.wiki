@@ -163,3 +163,5 @@ Inventory, mining duration, placement previews, persistence, partial shapes, tra
 - [x] Checkpoint 3.72 - Pack full-cube face normals without increasing vertex size.
 
 - [x] Checkpoint 3.73 - Model a deterministic day clock and solar lighting state.
+
+- [x] Checkpoint 3.74 - Shade voxel faces with optional sun and ambient lighting.
