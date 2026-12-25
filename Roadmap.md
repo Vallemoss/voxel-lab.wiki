@@ -232,3 +232,5 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 - [x] Checkpoint 3.105 — Render instanced volumetric grass and flowers with a flat quality mode.
 
 - [x] Checkpoint 3.106 — Render animated water and lava with separate fluid surfaces.
+
+- [x] Checkpoint 3.107 — Add animated waterfall foam and water impact ripples.

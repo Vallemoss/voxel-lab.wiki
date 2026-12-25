@@ -184,3 +184,9 @@ All 11 registered suites passed, covering 81 C++ cases and two Python tool suite
 Adds seam-aware liquid meshes to complete visual columns, oriented eight-frame animations, emissive lava and transparent water. Opaque cells, collision and ray targets remain independent of fluid presentation. Dry spawn selection excludes liquid columns.
 
 All 11 registered suites passed, covering 82 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [bad4064](https://github.com/Vallemoss/voxel-lab/tree/bad4064f9729bddaa078cacfa61f3a6333ec1380).
+
+## 3.107 — Add animated waterfall foam and water impact ripples
+
+Adds bounded impact detection for descending water meeting open pools. Transparent billboard foam and horizontal ripple animation reuse the approved native assets, update after edits and respect opaque depth.
+
+All 11 registered suites passed, covering 83 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [0d45026](https://github.com/Vallemoss/voxel-lab/tree/0d45026dcbde41e9887b7dda30e684b3b57007bd).

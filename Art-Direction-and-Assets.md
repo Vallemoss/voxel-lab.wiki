@@ -42,3 +42,7 @@ F2 cycles volumetric, off and flat vegetation. Short grass, two-block tall grass
 ## Animated liquid presentation
 
 Water and lava have separate eight-frame surface and vertical-flow sequences, selected by face orientation. Terrain fluid cells produce a separate mesh: adjacent equal fluids and solid contacts remove hidden faces, including across chunk boundaries. Lava writes depth and remains emissive. Water blends after opaque geometry with depth writes disabled; visible fluid chunks sort from far to near. Sorting is per chunk, so intersecting transparent surfaces are an acknowledged limitation. No fluid propagation, swimming, buoyancy, damage or lighting emission simulation is implied. Dry spawn selection rejects water/lava columns.
+
+## Waterfall contact effects
+
+Stored descending Water that meets an open lateral water body creates bounded impact markers. Up to 64 foam billboards and horizontal ripple quads reuse the approved transparent eight-frame layers. Blending preserves alpha; depth testing remains enabled and depth writes are disabled during the effect pass. Updates follow edits, mesh commits and camera relocation. This detects existing voxel arrangements; it does not create a waterfall, solve flow or simulate spray particles.
