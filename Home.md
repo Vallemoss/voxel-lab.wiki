@@ -6,11 +6,11 @@ This wiki contains the detailed technical documentation for Voxel Lab, a C++ vox
 
 ## Current documentation baseline
 
-Checkpoint 3.61 adds [world storage and generation](World-Storage). adds bounded disk reads and exclusive publication of complete save files.
+Checkpoint 3.62 adds [world storage and generation](World-Storage). captures only changes relative to the recorded generator and seed, including active and cached regions.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current project baseline: [checkpoint 3.61, c364d44](https://github.com/Vallemoss/voxel-lab/tree/c364d447dcc7000a10c02b3a90fad36bf6f3a52f).
+Current project baseline: [checkpoint 3.62, 4d3853d](https://github.com/Vallemoss/voxel-lab/tree/4d3853db7c8a81342e1a3eceaeeeff9862c3847e).
 
 ## Documentation
 

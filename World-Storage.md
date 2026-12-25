@@ -25,3 +25,9 @@ All 39 registered tests passed in Debug, Release, data-only and mesh-demo. OpenG
 adds bounded disk reads and exclusive publication of complete save files. Existing destinations remain untouched. Temporary files live in a newly owned directory beside the destination. The prototype requires hard-link support and an existing parent directory. It does not guarantee durability across power loss.
 
 All 40 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL probes passed in Debug and Release. [Raw generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-61.json) record this source revision.
+
+## Checkpoint 3.62 ? Capture edits against deterministic generated chunks
+
+captures only changes relative to the recorded generator and seed, including active and cached regions. Reverting a block removes it from the snapshot. Chunk generation supplies the reference in batches. Capture does not mutate the live world.
+
+All 41 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL probes passed in Debug and Release. [Raw generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-62.json) record this source revision.
