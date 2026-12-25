@@ -159,3 +159,5 @@ Inventory, mining duration, placement previews, persistence, partial shapes, tra
 - [x] Checkpoint 3.70 - Author native low-resolution materials and define quality tiers.
 
 - [x] Checkpoint 3.71 - Render stone from its own authored texture.
+
+- [x] Checkpoint 3.72 - Pack full-cube face normals without increasing vertex size.

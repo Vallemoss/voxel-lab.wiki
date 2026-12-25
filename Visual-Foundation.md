@@ -25,3 +25,9 @@ Rows list grass top, grass side, dirt, stone; sand, gravel, oak bark, oak end; l
 replaces the procedural blue slate treatment with the original warm-gray 16px stone texture. The existing packed material bit selects a second bound sampler, retaining the four-byte GPU vertex and current draw grouping. Stone remains selectable, breakable and placeable with key 3.
 
 All 50 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL integration passed in Debug and Release. [CPU generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/visual-3-71.json) preserve earlier generator fixtures.
+
+## 3.72 - Pack full-cube face normals without increasing vertex size
+
+encodes six outward face directions in three spare packed-vertex bits. CPU and worker paths agree, and GPU buffer readbacks verify the encoded direction. UVs and the stone material flag retain their bits. Vertices still occupy four bytes.
+
+All 51 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL integration passed in Debug and Release. [CPU generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/visual-3-72.json) preserve earlier generator fixtures.
