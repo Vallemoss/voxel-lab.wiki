@@ -1,0 +1,546 @@
+{
+  "revision": "2b0a1424907ed8a701c45a9ef47ce6702374b1bb",
+  "tests": 49,
+  "generation": [
+    {
+      "profile": "uplands",
+      "round": "1",
+      "seed": "1337",
+      "blocks": "69191",
+      "faces": "13904",
+      "fingerprint": "1195963488529117178",
+      "generation_ms": "1.2655",
+      "mesh_ms": "2.1391"
+    },
+    {
+      "profile": "strata",
+      "round": "1",
+      "seed": "1337",
+      "blocks": "69191",
+      "faces": "13904",
+      "fingerprint": "14218593403533267447",
+      "generation_ms": "1.2867",
+      "mesh_ms": "2.1182"
+    },
+    {
+      "profile": "hollows",
+      "round": "1",
+      "seed": "1337",
+      "blocks": "58521",
+      "faces": "18134",
+      "fingerprint": "6126465929678736573",
+      "generation_ms": "2.0779",
+      "mesh_ms": "2.6379"
+    },
+    {
+      "profile": "frontier-legacy",
+      "round": "1",
+      "seed": "1337",
+      "blocks": "67450",
+      "faces": "20932",
+      "fingerprint": "14895531434787675996",
+      "generation_ms": "2.432",
+      "mesh_ms": "2.8063"
+    },
+    {
+      "profile": "frontier",
+      "round": "1",
+      "seed": "1337",
+      "blocks": "67450",
+      "faces": "20932",
+      "fingerprint": "14660567952280679793",
+      "generation_ms": "4.9711",
+      "mesh_ms": "2.8449"
+    },
+    {
+      "profile": "classic",
+      "round": "1",
+      "seed": "1337",
+      "blocks": "64659",
+      "faces": "13708",
+      "fingerprint": "7262926717575441254",
+      "generation_ms": "0.28",
+      "mesh_ms": "2.0321"
+    },
+    {
+      "profile": "strata",
+      "round": "2",
+      "seed": "1337",
+      "blocks": "69191",
+      "faces": "13904",
+      "fingerprint": "14218593403533267447",
+      "generation_ms": "1.3076",
+      "mesh_ms": "2.0069"
+    },
+    {
+      "profile": "hollows",
+      "round": "2",
+      "seed": "1337",
+      "blocks": "58521",
+      "faces": "18134",
+      "fingerprint": "6126465929678736573",
+      "generation_ms": "2.0556",
+      "mesh_ms": "2.4233"
+    },
+    {
+      "profile": "frontier-legacy",
+      "round": "2",
+      "seed": "1337",
+      "blocks": "67450",
+      "faces": "20932",
+      "fingerprint": "14895531434787675996",
+      "generation_ms": "2.4316",
+      "mesh_ms": "2.6969"
+    },
+    {
+      "profile": "frontier",
+      "round": "2",
+      "seed": "1337",
+      "blocks": "67450",
+      "faces": "20932",
+      "fingerprint": "14660567952280679793",
+      "generation_ms": "4.9595",
+      "mesh_ms": "2.8289"
+    },
+    {
+      "profile": "classic",
+      "round": "2",
+      "seed": "1337",
+      "blocks": "64659",
+      "faces": "13708",
+      "fingerprint": "7262926717575441254",
+      "generation_ms": "0.2831",
+      "mesh_ms": "1.9302"
+    },
+    {
+      "profile": "uplands",
+      "round": "2",
+      "seed": "1337",
+      "blocks": "69191",
+      "faces": "13904",
+      "fingerprint": "1195963488529117178",
+      "generation_ms": "1.256",
+      "mesh_ms": "1.9933"
+    },
+    {
+      "profile": "hollows",
+      "round": "3",
+      "seed": "1337",
+      "blocks": "58521",
+      "faces": "18134",
+      "fingerprint": "6126465929678736573",
+      "generation_ms": "2.0542",
+      "mesh_ms": "2.5873"
+    },
+    {
+      "profile": "frontier-legacy",
+      "round": "3",
+      "seed": "1337",
+      "blocks": "67450",
+      "faces": "20932",
+      "fingerprint": "14895531434787675996",
+      "generation_ms": "2.6339",
+      "mesh_ms": "2.5863"
+    },
+    {
+      "profile": "frontier",
+      "round": "3",
+      "seed": "1337",
+      "blocks": "67450",
+      "faces": "20932",
+      "fingerprint": "14660567952280679793",
+      "generation_ms": "4.8359",
+      "mesh_ms": "2.6685"
+    },
+    {
+      "profile": "classic",
+      "round": "3",
+      "seed": "1337",
+      "blocks": "64659",
+      "faces": "13708",
+      "fingerprint": "7262926717575441254",
+      "generation_ms": "0.2734",
+      "mesh_ms": "1.7115"
+    },
+    {
+      "profile": "uplands",
+      "round": "3",
+      "seed": "1337",
+      "blocks": "69191",
+      "faces": "13904",
+      "fingerprint": "1195963488529117178",
+      "generation_ms": "1.2226",
+      "mesh_ms": "1.7423"
+    },
+    {
+      "profile": "strata",
+      "round": "3",
+      "seed": "1337",
+      "blocks": "69191",
+      "faces": "13904",
+      "fingerprint": "14218593403533267447",
+      "generation_ms": "1.7526",
+      "mesh_ms": "2.3277"
+    },
+    {
+      "profile": "frontier-legacy",
+      "round": "4",
+      "seed": "1337",
+      "blocks": "67450",
+      "faces": "20932",
+      "fingerprint": "14895531434787675996",
+      "generation_ms": "2.3759",
+      "mesh_ms": "2.3371"
+    },
+    {
+      "profile": "frontier",
+      "round": "4",
+      "seed": "1337",
+      "blocks": "67450",
+      "faces": "20932",
+      "fingerprint": "14660567952280679793",
+      "generation_ms": "5.5173",
+      "mesh_ms": "2.5203"
+    },
+    {
+      "profile": "classic",
+      "round": "4",
+      "seed": "1337",
+      "blocks": "64659",
+      "faces": "13708",
+      "fingerprint": "7262926717575441254",
+      "generation_ms": "0.2723",
+      "mesh_ms": "1.8226"
+    },
+    {
+      "profile": "uplands",
+      "round": "4",
+      "seed": "1337",
+      "blocks": "69191",
+      "faces": "13904",
+      "fingerprint": "1195963488529117178",
+      "generation_ms": "1.225",
+      "mesh_ms": "1.7746"
+    },
+    {
+      "profile": "strata",
+      "round": "4",
+      "seed": "1337",
+      "blocks": "69191",
+      "faces": "13904",
+      "fingerprint": "14218593403533267447",
+      "generation_ms": "1.2587",
+      "mesh_ms": "1.6735"
+    },
+    {
+      "profile": "hollows",
+      "round": "4",
+      "seed": "1337",
+      "blocks": "58521",
+      "faces": "18134",
+      "fingerprint": "6126465929678736573",
+      "generation_ms": "2.0055",
+      "mesh_ms": "2.2035"
+    },
+    {
+      "profile": "frontier",
+      "round": "5",
+      "seed": "1337",
+      "blocks": "67450",
+      "faces": "20932",
+      "fingerprint": "14660567952280679793",
+      "generation_ms": "4.959",
+      "mesh_ms": "2.234"
+    },
+    {
+      "profile": "classic",
+      "round": "5",
+      "seed": "1337",
+      "blocks": "64659",
+      "faces": "13708",
+      "fingerprint": "7262926717575441254",
+      "generation_ms": "0.2731",
+      "mesh_ms": "1.626"
+    },
+    {
+      "profile": "uplands",
+      "round": "5",
+      "seed": "1337",
+      "blocks": "69191",
+      "faces": "13904",
+      "fingerprint": "1195963488529117178",
+      "generation_ms": "1.4103",
+      "mesh_ms": "1.7466"
+    },
+    {
+      "profile": "strata",
+      "round": "5",
+      "seed": "1337",
+      "blocks": "69191",
+      "faces": "13904",
+      "fingerprint": "14218593403533267447",
+      "generation_ms": "1.2543",
+      "mesh_ms": "1.8389"
+    },
+    {
+      "profile": "hollows",
+      "round": "5",
+      "seed": "1337",
+      "blocks": "58521",
+      "faces": "18134",
+      "fingerprint": "6126465929678736573",
+      "generation_ms": "2.004",
+      "mesh_ms": "2.5869"
+    },
+    {
+      "profile": "frontier-legacy",
+      "round": "5",
+      "seed": "1337",
+      "blocks": "67450",
+      "faces": "20932",
+      "fingerprint": "14895531434787675996",
+      "generation_ms": "2.4061",
+      "mesh_ms": "2.458"
+    },
+    {
+      "profile": "classic",
+      "round": "6",
+      "seed": "1337",
+      "blocks": "64659",
+      "faces": "13708",
+      "fingerprint": "7262926717575441254",
+      "generation_ms": "0.2732",
+      "mesh_ms": "1.6439"
+    },
+    {
+      "profile": "uplands",
+      "round": "6",
+      "seed": "1337",
+      "blocks": "69191",
+      "faces": "13904",
+      "fingerprint": "1195963488529117178",
+      "generation_ms": "1.2268",
+      "mesh_ms": "1.8861"
+    },
+    {
+      "profile": "strata",
+      "round": "6",
+      "seed": "1337",
+      "blocks": "69191",
+      "faces": "13904",
+      "fingerprint": "14218593403533267447",
+      "generation_ms": "1.2833",
+      "mesh_ms": "1.6779"
+    },
+    {
+      "profile": "hollows",
+      "round": "6",
+      "seed": "1337",
+      "blocks": "58521",
+      "faces": "18134",
+      "fingerprint": "6126465929678736573",
+      "generation_ms": "2.006",
+      "mesh_ms": "1.862"
+    },
+    {
+      "profile": "frontier-legacy",
+      "round": "6",
+      "seed": "1337",
+      "blocks": "67450",
+      "faces": "20932",
+      "fingerprint": "14895531434787675996",
+      "generation_ms": "2.4822",
+      "mesh_ms": "2.2004"
+    },
+    {
+      "profile": "frontier",
+      "round": "6",
+      "seed": "1337",
+      "blocks": "67450",
+      "faces": "20932",
+      "fingerprint": "14660567952280679793",
+      "generation_ms": "4.8369",
+      "mesh_ms": "2.347"
+    },
+    {
+      "profile": "uplands",
+      "round": "7",
+      "seed": "1337",
+      "blocks": "69191",
+      "faces": "13904",
+      "fingerprint": "1195963488529117178",
+      "generation_ms": "1.2262",
+      "mesh_ms": "1.7413"
+    },
+    {
+      "profile": "strata",
+      "round": "7",
+      "seed": "1337",
+      "blocks": "69191",
+      "faces": "13904",
+      "fingerprint": "14218593403533267447",
+      "generation_ms": "1.2523",
+      "mesh_ms": "1.6789"
+    },
+    {
+      "profile": "hollows",
+      "round": "7",
+      "seed": "1337",
+      "blocks": "58521",
+      "faces": "18134",
+      "fingerprint": "6126465929678736573",
+      "generation_ms": "2.0067",
+      "mesh_ms": "2.1136"
+    },
+    {
+      "profile": "frontier-legacy",
+      "round": "7",
+      "seed": "1337",
+      "blocks": "67450",
+      "faces": "20932",
+      "fingerprint": "14895531434787675996",
+      "generation_ms": "2.371",
+      "mesh_ms": "2.275"
+    },
+    {
+      "profile": "frontier",
+      "round": "7",
+      "seed": "1337",
+      "blocks": "67450",
+      "faces": "20932",
+      "fingerprint": "14660567952280679793",
+      "generation_ms": "4.9494",
+      "mesh_ms": "2.228"
+    },
+    {
+      "profile": "classic",
+      "round": "7",
+      "seed": "1337",
+      "blocks": "64659",
+      "faces": "13708",
+      "fingerprint": "7262926717575441254",
+      "generation_ms": "0.2722",
+      "mesh_ms": "1.7192"
+    },
+    {
+      "profile": "strata",
+      "round": "8",
+      "seed": "1337",
+      "blocks": "69191",
+      "faces": "13904",
+      "fingerprint": "14218593403533267447",
+      "generation_ms": "1.2537",
+      "mesh_ms": "1.8586"
+    },
+    {
+      "profile": "hollows",
+      "round": "8",
+      "seed": "1337",
+      "blocks": "58521",
+      "faces": "18134",
+      "fingerprint": "6126465929678736573",
+      "generation_ms": "2.0205",
+      "mesh_ms": "1.9723"
+    },
+    {
+      "profile": "frontier-legacy",
+      "round": "8",
+      "seed": "1337",
+      "blocks": "67450",
+      "faces": "20932",
+      "fingerprint": "14895531434787675996",
+      "generation_ms": "2.3731",
+      "mesh_ms": "2.0946"
+    },
+    {
+      "profile": "frontier",
+      "round": "8",
+      "seed": "1337",
+      "blocks": "67450",
+      "faces": "20932",
+      "fingerprint": "14660567952280679793",
+      "generation_ms": "5.3261",
+      "mesh_ms": "2.3044"
+    },
+    {
+      "profile": "classic",
+      "round": "8",
+      "seed": "1337",
+      "blocks": "64659",
+      "faces": "13708",
+      "fingerprint": "7262926717575441254",
+      "generation_ms": "0.2731",
+      "mesh_ms": "1.5814"
+    },
+    {
+      "profile": "uplands",
+      "round": "8",
+      "seed": "1337",
+      "blocks": "69191",
+      "faces": "13904",
+      "fingerprint": "1195963488529117178",
+      "generation_ms": "1.3784",
+      "mesh_ms": "1.7112"
+    },
+    {
+      "profile": "hollows",
+      "round": "9",
+      "seed": "1337",
+      "blocks": "58521",
+      "faces": "18134",
+      "fingerprint": "6126465929678736573",
+      "generation_ms": "2.0053",
+      "mesh_ms": "1.86"
+    },
+    {
+      "profile": "frontier-legacy",
+      "round": "9",
+      "seed": "1337",
+      "blocks": "67450",
+      "faces": "20932",
+      "fingerprint": "14895531434787675996",
+      "generation_ms": "2.3726",
+      "mesh_ms": "2.1331"
+    },
+    {
+      "profile": "frontier",
+      "round": "9",
+      "seed": "1337",
+      "blocks": "67450",
+      "faces": "20932",
+      "fingerprint": "14660567952280679793",
+      "generation_ms": "4.8385",
+      "mesh_ms": "2.1691"
+    },
+    {
+      "profile": "classic",
+      "round": "9",
+      "seed": "1337",
+      "blocks": "64659",
+      "faces": "13708",
+      "fingerprint": "7262926717575441254",
+      "generation_ms": "0.347",
+      "mesh_ms": "1.5836"
+    },
+    {
+      "profile": "uplands",
+      "round": "9",
+      "seed": "1337",
+      "blocks": "69191",
+      "faces": "13904",
+      "fingerprint": "1195963488529117178",
+      "generation_ms": "1.2238",
+      "mesh_ms": "1.6778"
+    },
+    {
+      "profile": "strata",
+      "round": "9",
+      "seed": "1337",
+      "blocks": "69191",
+      "faces": "13904",
+      "fingerprint": "14218593403533267447",
+      "generation_ms": "1.2544",
+      "mesh_ms": "1.6736"
+    }
+  ]
+}

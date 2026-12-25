@@ -9,3 +9,13 @@ References consulted in full on 2026-12-25 include [Hytale art introduction](htt
 corrects frontier soil coverage with generator profile 6. Stone ID 3 replaces the slate name without changing saved block IDs. New terrain keeps at least three dirt cells below the top before stone begins at Y <= min(12, surface - 4). Exposed stone is restricted to sampled steep slopes. Biome temperature no longer turns every flat surface into stone. Profile 5 remains frontier-legacy for existing saves and test fixtures.
 
 All 47 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL integration passed in Debug and Release. [CPU generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/visual-3-69.json) preserve earlier generator fixtures.
+
+## 3.70 - Author native low-resolution materials and define quality tiers
+
+adds twelve original native 16x16 Aseprite drawings. A single palette system, clustered forms and restrained contrast govern grass, dirt, stone, sand, gravel, timber, leaves and ore studies. Environment tiers are 16/32/64 and character/equipment/tool tiers are 32/64/128. Only Low is available. Higher tiers are planned independent artwork. Tests inspect every exported PNG header. Historical 64px textures are retained for reference and are no longer the runtime defaults.
+
+All 49 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL integration passed in Debug and Release. [CPU generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/visual-3-70.json) preserve earlier generator fixtures.
+
+![Native 16px materials](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/native-low-3-70.png)
+
+Rows list grass top, grass side, dirt, stone; sand, gravel, oak bark, oak end; leaves, coal ore, copper ore, mossy stone. Future assets are authored references and do not imply implemented gameplay. Editable Aseprite masters and the ImageGen concept sheet remain private under art/.

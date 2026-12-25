@@ -6,11 +6,11 @@ This wiki contains the detailed technical documentation for Voxel Lab, a C++ vox
 
 ## Current documentation baseline
 
-Checkpoint 3.69 adds [visual foundation](Visual-Foundation). corrects frontier soil coverage with generator profile 6.
+Checkpoint 3.70 adds [visual foundation](Visual-Foundation). adds twelve original native 16x16 Aseprite drawings.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current project baseline: [3.69, d801c49](https://github.com/Vallemoss/voxel-lab/tree/d801c49d20ee6928edb0b2d4c482eed49e054807).
+Current project baseline: [3.70, 2b0a142](https://github.com/Vallemoss/voxel-lab/tree/2b0a1424907ed8a701c45a9ef47ce6702374b1bb).
 
 ## Documentation
 
