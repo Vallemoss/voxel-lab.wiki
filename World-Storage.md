@@ -65,3 +65,13 @@ adds opt-in generator profile 5 through --world frontier. Climate changes elevat
 All 46 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL probes passed in Debug and Release. [Raw generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-67.json) record this source revision.
 
 [Final clean Release exploration captures](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/exploration-3-67.json) contain three classic hills and three hollows runs at hidden 960 by 540 without VSync. These preserve earlier routes. Frontier has a separate nine-round CPU generation fixture and has not been measured on the exploration route. No Minecraft comparison has been performed.
+
+## Checkpoint 3.68 ? Validate frontier rendering and archive clean world benchmarks
+
+adds a hidden OpenGL capture for the frontier profile. Final source-identified exploration captures, save-codec measurements and generation fixtures establish separate baselines. The frontier image exercises the real GPU mesh path. Existing classic and hollows routes retain their workload identities. No result establishes a Minecraft performance comparison.
+
+All 46 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL probes passed in Debug and Release. [Raw generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-68.json) record this source revision.
+
+![Frontier rendered through OpenGL at seed 1337](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/frontier-3-68.png)
+
+[Final clean Release exploration captures](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/exploration-3-68.json) contain three classic hills and three hollows runs at hidden 960 by 540 without VSync. These preserve earlier routes. Frontier has a separate nine-round CPU generation fixture and has not been measured on the exploration route. No Minecraft comparison has been performed.

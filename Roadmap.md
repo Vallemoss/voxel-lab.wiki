@@ -151,3 +151,5 @@ Inventory, mining duration, placement previews, persistence, partial shapes, tra
 - [x] ? Checkpoint 3.66 ? Sample deterministic climate fields for original biome rules.
 
 - [x] ? Checkpoint 3.67 ? Generate climate-driven frontier terrain with layered caves.
+
+- [x] ? Checkpoint 3.68 ? Validate frontier rendering and archive clean world benchmarks.

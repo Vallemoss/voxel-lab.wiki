@@ -6,11 +6,11 @@ This wiki contains the detailed technical documentation for Voxel Lab, a C++ vox
 
 ## Current documentation baseline
 
-Checkpoint 3.67 adds [world storage and generation](World-Storage). adds opt-in generator profile 5 through --world frontier.
+Checkpoint 3.68 adds [world storage and generation](World-Storage). adds a hidden OpenGL capture for the frontier profile.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current project baseline: [checkpoint 3.67, 30b54e7](https://github.com/Vallemoss/voxel-lab/tree/30b54e7b7f2e609b91676c1ead645ec7535d9f41).
+Current project baseline: [checkpoint 3.68, 12d9627](https://github.com/Vallemoss/voxel-lab/tree/12d9627fafc500ee5598367d9cb99498abe4135f).
 
 ## Documentation
 
