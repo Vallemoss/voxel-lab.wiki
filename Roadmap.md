@@ -250,3 +250,5 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 - [x] Checkpoint 3.114 — Use density-based distant geometry for underground views.
 
 - [x] Checkpoint 3.115 — Reduce ground-cover density and make flower placement sparse.
+
+- [x] Checkpoint 3.116 — Extend vegetation coverage with bounded volumetric and flat LODs.

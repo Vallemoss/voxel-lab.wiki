@@ -238,3 +238,9 @@ All 11 registered suites passed, covering 88 C++ cases and two Python tool suite
 Ground cover now has one deterministic candidate per four-by-four cell, with half the cells selected. Most plants are short grass, tall grass is less common and flowers occupy only one selection in 32. Support queries include retained or generated cells through a separate bounded CPU cache, invalidated on edits.
 
 All 11 registered suites passed, covering 89 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [850af7a](https://github.com/Vallemoss/voxel-lab/tree/850af7a00afac139f7625bf586adb289e534d8cb).
+
+## 3.116 — Extend vegetation coverage with bounded volumetric and flat LODs
+
+Gameplay preloads sparse vegetation to 104 blocks and fades it over 80-96 blocks. Volumetric plants blend into flat distant cards over 24-32 blocks using complementary screen-door masks. Only nearby instances enter the expensive model buffer; flat quality keeps cards throughout. The four-block anchor has a preload margin, and support is sampled beyond the physical window.
+
+All 11 registered suites passed, covering 90 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [a146914](https://github.com/Vallemoss/voxel-lab/tree/a146914234415f346448989f44c3f5eeef0f9b4d).
