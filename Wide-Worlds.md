@@ -45,3 +45,9 @@ All 65 registered tests passed in Debug, Release, data-only and mesh-demo. Exist
 Gameplay now accepts --view-distance 12..32, default 12. Detailed voxels retain the bounded interactive window, while distant tiles are generated and uploaded incrementally with their own vertex layout and the shared texture array. The shader clips the distant representation inside the committed detailed volume. Frustum culling applies to both paths, and the far plane follows the requested radius. Fixed benchmark fixtures reject view overrides. New OpenGL probes verify actual distant pixels, buffer ownership and cleanup.
 
 All 66 registered tests passed in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [d083191](https://github.com/Vallemoss/voxel-lab/tree/d08319156e1d36f3c97dfeccbb764693ba6f8c91).
+
+## 3.86 — Blend the loaded horizon with adaptive distance fog
+
+Gameplay horizon fog now measures horizontal distance and reaches full opacity before the requested outer edge. Its safe range also follows complete cache rings and the committed detailed footprint. Lost coverage contracts immediately, while expanding coverage eases outward over time. Fog matches the time-dependent sky horizon, or the flat background when sky is disabled. F5 and F8 still control effects and fog. Disabling fog can expose ordinary LOD/loading transitions.
+
+All 67 registered tests passed in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [c765d46](https://github.com/Vallemoss/voxel-lab/tree/c765d46d95aa847f8cf9ef28574ccc2ea0abe2dd).
