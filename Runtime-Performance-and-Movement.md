@@ -13,3 +13,9 @@ All 11 registered suites passed, covering 92 C++ cases and two Python tool suite
 Walking now covers six blocks per second and sprint covers ten. Either Shift enables sprint while movement is captured. A shared normalized horizontal input helper prevents diagonal acceleration and keeps speed independent of pitch or render frequency. Physics validates the sprint limit and retains swept collision.
 
 All 11 registered suites passed, covering 93 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [d9c27ac](https://github.com/Vallemoss/voxel-lab/tree/d9c27ac7b073d2632a864403ced98b92ab40b3ff).
+
+## 3.121 — Cache stable ground-cover placements across anchor changes
+
+The measured vegetation refresh repeated procedural height/support queries for the entire view footprint. A bounded four-block-cell placement cache now retains overlapping results, regenerates entering cells and invalidates local edits. Cached and uncached placements are compared across signed boundaries and water-support edits.
+
+All 11 registered suites passed, covering 94 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [8fa8fc0](https://github.com/Vallemoss/voxel-lab/tree/8fa8fc09fa6ddd173cabeaa2584e871608f50ffe).
