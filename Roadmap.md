@@ -133,3 +133,5 @@ Checkpoint 3.57 makes hollows the default playable landscape and adds a repeatab
 Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, occlusion culling, lighting and worker-thread rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube.
 
 - [x] ? Checkpoint 3.58 ? Define bounded versioned world edit snapshots.
+
+- [x] ? Checkpoint 3.59 ? Encode portable world settings and sparse edits.

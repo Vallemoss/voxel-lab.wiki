@@ -7,3 +7,9 @@ Milestones following the versioned terrain profiles. Saves contain settings and 
 defines a graphics-independent world-save model. Records are strictly sorted global coordinates with explicit block IDs. Duplicate coordinates, unknown materials, invalid generator settings and oversized snapshots are rejected.
 
 All 37 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL probes passed in Debug and Release. [Raw generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-58.json) record this source revision.
+
+## Checkpoint 3.59 ? Encode portable world settings and sparse edits
+
+adds a fixed little-endian binary format with VLWS magic, format version 1 and generator profile IDs. Signed coordinates use their explicit 32-bit representation. Serialization is deterministic and independent of structure padding.
+
+All 38 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL probes passed in Debug and Release. [Raw generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-59.json) record this source revision.
