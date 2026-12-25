@@ -101,3 +101,7 @@ Three clean Release runs used the same hidden 960 by 540 camera and native Low t
 ### Final validation and equivalent CPU generation
 
 The final capture revision is eb18acf6f0086cf120ad63430db488c6f3361e98. The seven timing modes retain one fixed terrain camera. The extra upward sky views are image-only and excluded from timing comparisons. Testing the exposure mask before neighboring-height queries preserves every generated cell. Four alternating runs per executable, each with nine measured rounds after warm-up, produced 4.9782 ms before and 3.0989 ms after for the same 64 chunks. [Paired CPU data](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/terrain-pruning-3-78.json) record both revisions and matching checksums. This is a CPU generation measurement, separate from rendering.
+
+## Texture reference correction
+
+[Texture reconstruction](Texture-Reconstruction) supersedes the manually redrawn 3.70 artwork with direct GIMP recovery from the approved ImageGen sheet. Low remains the 16px default. Medium 32px and High 64px environment textures are now available. Character assets remain planned. Earlier images and measurements on this page retain their original source-revision scope.

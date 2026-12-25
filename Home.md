@@ -10,7 +10,9 @@ Checkpoint 3.78 adds [visual foundation](Visual-Foundation). adds a fixed hidden
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current project baseline: [3.78, eb18acf](https://github.com/Vallemoss/voxel-lab/tree/eb18acf6f0086cf120ad63430db488c6f3361e98).
+Current project baseline: [texture reference correction, 46a7dc2](https://github.com/Vallemoss/voxel-lab/tree/46a7dc245c3d1df0220d8aa2469091b5a92d832e).
+
+The current environment artwork uses [reference-faithful GIMP reconstructions](Texture-Reconstruction) in 16/32/64px.
 
 ## Documentation
 

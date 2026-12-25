@@ -1,0 +1,373 @@
+{
+  "reference": "Approved ImageGen concept (private original)",
+  "reference_size": [
+    1448,
+    1086
+  ],
+  "rectangles": [
+    {
+      "name": "grass_top",
+      "x": 83,
+      "y": 91,
+      "width": 275,
+      "height": 270
+    },
+    {
+      "name": "grass_side",
+      "x": 419,
+      "y": 91,
+      "width": 275,
+      "height": 270
+    },
+    {
+      "name": "dirt",
+      "x": 755,
+      "y": 91,
+      "width": 275,
+      "height": 270
+    },
+    {
+      "name": "stone",
+      "x": 1090,
+      "y": 91,
+      "width": 276,
+      "height": 270
+    },
+    {
+      "name": "sand",
+      "x": 83,
+      "y": 420,
+      "width": 275,
+      "height": 262
+    },
+    {
+      "name": "gravel",
+      "x": 419,
+      "y": 420,
+      "width": 275,
+      "height": 262
+    },
+    {
+      "name": "oak_bark",
+      "x": 755,
+      "y": 420,
+      "width": 275,
+      "height": 262
+    },
+    {
+      "name": "oak_end",
+      "x": 1090,
+      "y": 420,
+      "width": 276,
+      "height": 262
+    },
+    {
+      "name": "leaves",
+      "x": 83,
+      "y": 740,
+      "width": 275,
+      "height": 264
+    },
+    {
+      "name": "coal_ore",
+      "x": 419,
+      "y": 740,
+      "width": 275,
+      "height": 264
+    },
+    {
+      "name": "copper_ore",
+      "x": 755,
+      "y": 740,
+      "width": 275,
+      "height": 264
+    },
+    {
+      "name": "mossy_stone",
+      "x": 1090,
+      "y": 740,
+      "width": 276,
+      "height": 264
+    }
+  ],
+  "interpolation": "NONE / direct nearest sampling",
+  "exports": [
+    {
+      "name": "grass_top",
+      "size": 16,
+      "source_pixel_matches": 256,
+      "pixel_count": 256,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "grass_top",
+      "size": 32,
+      "source_pixel_matches": 1024,
+      "pixel_count": 1024,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "grass_top",
+      "size": 64,
+      "source_pixel_matches": 4096,
+      "pixel_count": 4096,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "grass_side",
+      "size": 16,
+      "source_pixel_matches": 256,
+      "pixel_count": 256,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "grass_side",
+      "size": 32,
+      "source_pixel_matches": 1024,
+      "pixel_count": 1024,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "grass_side",
+      "size": 64,
+      "source_pixel_matches": 4096,
+      "pixel_count": 4096,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "dirt",
+      "size": 16,
+      "source_pixel_matches": 256,
+      "pixel_count": 256,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "dirt",
+      "size": 32,
+      "source_pixel_matches": 1024,
+      "pixel_count": 1024,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "dirt",
+      "size": 64,
+      "source_pixel_matches": 4096,
+      "pixel_count": 4096,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "stone",
+      "size": 16,
+      "source_pixel_matches": 256,
+      "pixel_count": 256,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "stone",
+      "size": 32,
+      "source_pixel_matches": 1024,
+      "pixel_count": 1024,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "stone",
+      "size": 64,
+      "source_pixel_matches": 4096,
+      "pixel_count": 4096,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "sand",
+      "size": 16,
+      "source_pixel_matches": 256,
+      "pixel_count": 256,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "sand",
+      "size": 32,
+      "source_pixel_matches": 1024,
+      "pixel_count": 1024,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "sand",
+      "size": 64,
+      "source_pixel_matches": 4096,
+      "pixel_count": 4096,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "gravel",
+      "size": 16,
+      "source_pixel_matches": 256,
+      "pixel_count": 256,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "gravel",
+      "size": 32,
+      "source_pixel_matches": 1024,
+      "pixel_count": 1024,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "gravel",
+      "size": 64,
+      "source_pixel_matches": 4096,
+      "pixel_count": 4096,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "oak_bark",
+      "size": 16,
+      "source_pixel_matches": 256,
+      "pixel_count": 256,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "oak_bark",
+      "size": 32,
+      "source_pixel_matches": 1024,
+      "pixel_count": 1024,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "oak_bark",
+      "size": 64,
+      "source_pixel_matches": 4096,
+      "pixel_count": 4096,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "oak_end",
+      "size": 16,
+      "source_pixel_matches": 256,
+      "pixel_count": 256,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "oak_end",
+      "size": 32,
+      "source_pixel_matches": 1024,
+      "pixel_count": 1024,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "oak_end",
+      "size": 64,
+      "source_pixel_matches": 4096,
+      "pixel_count": 4096,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "leaves",
+      "size": 16,
+      "source_pixel_matches": 256,
+      "pixel_count": 256,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "leaves",
+      "size": 32,
+      "source_pixel_matches": 1024,
+      "pixel_count": 1024,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "leaves",
+      "size": 64,
+      "source_pixel_matches": 4096,
+      "pixel_count": 4096,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "coal_ore",
+      "size": 16,
+      "source_pixel_matches": 256,
+      "pixel_count": 256,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "coal_ore",
+      "size": 32,
+      "source_pixel_matches": 1024,
+      "pixel_count": 1024,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "coal_ore",
+      "size": 64,
+      "source_pixel_matches": 4096,
+      "pixel_count": 4096,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "copper_ore",
+      "size": 16,
+      "source_pixel_matches": 256,
+      "pixel_count": 256,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "copper_ore",
+      "size": 32,
+      "source_pixel_matches": 1024,
+      "pixel_count": 1024,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "copper_ore",
+      "size": 64,
+      "source_pixel_matches": 4096,
+      "pixel_count": 4096,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "mossy_stone",
+      "size": 16,
+      "source_pixel_matches": 256,
+      "pixel_count": 256,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "mossy_stone",
+      "size": 32,
+      "source_pixel_matches": 1024,
+      "pixel_count": 1024,
+      "png_round_trip_exact": true
+    },
+    {
+      "name": "mossy_stone",
+      "size": 64,
+      "source_pixel_matches": 4096,
+      "pixel_count": 4096,
+      "png_round_trip_exact": true
+    }
+  ],
+  "source_revision": "46a7dc245c3d1df0220d8aa2469091b5a92d832e",
+  "source_crops_exact": true,
+  "tests": 58,
+  "gpu_review": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "dimensions": [
+      16,
+      32,
+      64
+    ],
+    "camera": [
+      18,
+      24,
+      20
+    ],
+    "framebuffer": [
+      960,
+      540
+    ],
+    "effects": "off to inspect albedo",
+    "renderer": "NVIDIA GeForce RTX 2060"
+  }
+}

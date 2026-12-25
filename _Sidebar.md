@@ -18,3 +18,5 @@
 [Source repository](https://github.com/Vallemoss/voxel-lab)
 
 - [World storage and generation](World-Storage)
+
+- [Texture reconstruction](Texture-Reconstruction)

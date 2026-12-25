@@ -335,3 +335,7 @@ The normal executable starts the hollows profile with seed 1337. Use --world cla
 ## Explicit world snapshots
 
 Create world-saves locally. Start voxel.exe --save world-saves/first.vlw and close normally. Resume with --load world-saves/first.vlw --save world-saves/second.vlw. Existing files are never overwritten. Parent directories must exist. See [World storage](World-Storage) for format, cache and spawn limits.
+
+## Environment texture quality
+
+Use --textures low, medium or high with a normal game build. These select native 16, 32 or 64px block textures recovered directly from the approved reference. High best preserves the source artwork. Low remains the default. See [Texture reconstruction](Texture-Reconstruction) for comparisons and PNG/color validation.
