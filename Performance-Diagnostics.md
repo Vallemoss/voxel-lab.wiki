@@ -289,3 +289,7 @@ The OpenGL test uses fixed example timing and position values to verify the layo
 ## Wide-world capture
 
 Run `.\build\release\wide_world_benchmark.exe benchmark-results\my-new-wide-capture` from the project root. The destination must not exist. The tool captures radii 12/20/32 using a fixed hidden aerial camera, Low16 and serialized GPU queries. It writes source/build provenance, every loading step, 240 frame samples per radius, geometry/process memory summaries, four horizon cache shifts per radius and raw RGBA previews. These scopes differ from interactive cadence and the older static renderer protocol. [Results and limitations](Wide-Worlds#final-clean-captures) define the fixture.
+
+## Provenance-aware regression captures
+
+The headless CPU suites and explicit OpenGL fixtures can be recorded with tools/run_regressions.py. --require-clean verifies that the current source revision and state match generated build metadata. The output stores validation.json, command logs and probe artifacts in a new local directory. Validation elapsed time is separate from frame or GPU performance. [The current data](Caves-and-Biomes) include paired horizon schedules and independent biome baselines.

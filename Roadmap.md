@@ -214,3 +214,5 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 - [x] Checkpoint 3.96 — Expose biome surface surveys and headless geographic fixtures.
 
 - [x] Checkpoint 3.97 — Use measured spare time to schedule coarse horizon tiles.
+
+- [x] Checkpoint 3.98 — Automate clean regression captures and publish biome baselines.

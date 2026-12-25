@@ -159,8 +159,12 @@ Press F9 during a crossing. `preparing terrain` indicates region work. `preparin
 | F8 | Toggle horizon fog |
 | F11 | Toggle procedural sky |
 
-All quality tiers are defined in assets/textures/quality.json. Only Low is currently authored. World files preserve generator profile IDs, so existing profile-5 worlds retain their original generation; new --world frontier worlds use profile 6. Stone keeps numeric block ID 3. Day time and visual preferences are currently session-local.
+All quality tiers are defined in assets/textures/quality.json. Environment textures are available in Low, Medium and High; character asset tiers remain planned. World files preserve generator profile IDs, so existing profile-5 worlds retain their original generation; new --world frontier worlds use profile 6. Stone keeps numeric block ID 3. Day time and visual preferences are currently session-local.
 
 ## View distance
 
 F12 increases the visual radius by four chunks and Shift-F12 decreases it. The value wraps inside 12..32. --view-distance accepts any integer in that interval. F3 now shows requested view, complete loaded rings, submitted distant tiles and pending tile jobs. Distant meshes consult stored edited top surfaces while near/cached data exist. Coarse sampling can omit small changes visually. The heightfield cannot represent distant tunnels or overhangs fully. The detailed region cache still has its documented finite edit limit.
+
+## Spatial debugging
+
+F3+G toggles cyan chunk and gold region boundaries for the detailed window. F3+H switches the lower-right panel to chunk, local, region and facing information. F3+C copies camera spatial diagnostics to the clipboard only when explicitly pressed. F9 prints player-space coordinates, selection/loading counters and generated biome/feature information. Generated terrain diagnostics do not claim to reflect player edits. F3 released on its own toggles the panel; a modifier chord does not also toggle it.

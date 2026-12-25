@@ -1,0 +1,241 @@
+{
+  "revision": "7b050c36bce7947a85b802c943536aa182faff8d",
+  "state": "clean",
+  "build": "Release",
+  "seed": 1337,
+  "resolution": [
+    960,
+    540
+  ],
+  "texture_quality": "low16",
+  "swap_interval": 0,
+  "scope": "serialized GPU query baseline; different geometry, no cross-biome speedup claim",
+  "biomes": {
+    "plains": {
+      "metadata": "revision=7b050c36bce7947a85b802c943536aa182faff8d\nstate=clean\nbuild=Release\nrenderer=NVIDIA GeForce RTX 2060/PCIe/SSE2\nversion=3.3.0 NVIDIA 621.47\nprofile=9\npolicy=adaptive\nseed=1337\nresolution=960x540\ntextures=low16\nswap_interval=0\nscope=hidden_synchronous_gpu_query\n",
+      "radii": {
+        "12": {
+          "gpu_median_ms": 0.16792,
+          "host_median_ms": 0.14475,
+          "summary": {
+            "radius": "12",
+            "tiles": "625",
+            "cpu_payload_bytes": "9932004",
+            "gpu_payload_bytes": "9932004",
+            "working_set_bytes": "97275904",
+            "private_bytes": "115556352",
+            "loading_steps": "94",
+            "loading_update_ms": "97.051"
+          },
+          "frame_sha256": "4b007c8f047097b21b686755d577e0a45ecc3ce5439a333e6081b48f37c6303d"
+        },
+        "20": {
+          "gpu_median_ms": 0.234976,
+          "host_median_ms": 0.38244999999999996,
+          "summary": {
+            "radius": "20",
+            "tiles": "1681",
+            "cpu_payload_bytes": "18165060",
+            "gpu_payload_bytes": "18165060",
+            "working_set_bytes": "153849856",
+            "private_bytes": "178810880",
+            "loading_steps": "160",
+            "loading_update_ms": "150.648"
+          },
+          "frame_sha256": "94407254ae6648852dd808a4b37f1c25ae93dfcbac60eb58ac249b934e373780"
+        },
+        "32": {
+          "gpu_median_ms": 0.452384,
+          "host_median_ms": 1.04285,
+          "summary": {
+            "radius": "32",
+            "tiles": "4225",
+            "cpu_payload_bytes": "37831860",
+            "gpu_payload_bytes": "37831860",
+            "working_set_bytes": "215244800",
+            "private_bytes": "275087360",
+            "loading_steps": "319",
+            "loading_update_ms": "305.987"
+          },
+          "frame_sha256": "b7823b4bd44ae6b1e3ccdc8bb261655f2d91334cd5cf4cdf9bfe73dfe1a25c92"
+        }
+      }
+    },
+    "highlands": {
+      "metadata": "revision=7b050c36bce7947a85b802c943536aa182faff8d\nstate=clean\nbuild=Release\nrenderer=NVIDIA GeForce RTX 2060/PCIe/SSE2\nversion=3.3.0 NVIDIA 621.47\nprofile=10\npolicy=adaptive\nseed=1337\nresolution=960x540\ntextures=low16\nswap_interval=0\nscope=hidden_synchronous_gpu_query\n",
+      "radii": {
+        "12": {
+          "gpu_median_ms": 0.188288,
+          "host_median_ms": 0.15295,
+          "summary": {
+            "radius": "12",
+            "tiles": "625",
+            "cpu_payload_bytes": "10844496",
+            "gpu_payload_bytes": "10844496",
+            "working_set_bytes": "119013376",
+            "private_bytes": "135221248",
+            "loading_steps": "95",
+            "loading_update_ms": "130.039"
+          },
+          "frame_sha256": "9c18b39430f489b97da7169f003a2610c4c1b4169d6bb344761a1a48cc2c1816"
+        },
+        "20": {
+          "gpu_median_ms": 0.315392,
+          "host_median_ms": 0.40859999999999996,
+          "summary": {
+            "radius": "20",
+            "tiles": "1681",
+            "cpu_payload_bytes": "18403200",
+            "gpu_payload_bytes": "18403200",
+            "working_set_bytes": "170192896",
+            "private_bytes": "193806336",
+            "loading_steps": "160",
+            "loading_update_ms": "206.13"
+          },
+          "frame_sha256": "2c023cf1c553fcb65886056626649ffe7c1e88362a83e9bf5a010323fac47fcc"
+        },
+        "32": {
+          "gpu_median_ms": 0.591872,
+          "host_median_ms": 1.0686499999999999,
+          "summary": {
+            "radius": "32",
+            "tiles": "4225",
+            "cpu_payload_bytes": "36539856",
+            "gpu_payload_bytes": "36539856",
+            "working_set_bytes": "235405312",
+            "private_bytes": "283893760",
+            "loading_steps": "319",
+            "loading_update_ms": "425.628"
+          },
+          "frame_sha256": "5abf574fed787b17f4af51fa8ab2b693b90e9bd7217e78c9c4de85ff7dbb7804"
+        }
+      }
+    }
+  },
+  "validation": {
+    "revision": "7b050c36bce7947a85b802c943536aa182faff8d",
+    "source_state": "clean",
+    "build_directory": "C:\\dev\\projects\\voxel-lab\\build\\release",
+    "build_metadata": {
+      "BuildConfiguration": "Release",
+      "SourceRevisionAtConfigure": "7b050c36bce7947a85b802c943536aa182faff8d",
+      "SourceTreeAtConfigure": "clean"
+    },
+    "checks": [
+      {
+        "name": "cpu",
+        "return_code": 0,
+        "elapsed_seconds": 5.814580700010993,
+        "command": [
+          "ctest",
+          "--test-dir",
+          "C:\\dev\\projects\\voxel-lab\\build\\release",
+          "--output-on-failure",
+          "--no-tests=error"
+        ]
+      },
+      {
+        "name": "graphics",
+        "return_code": 0,
+        "elapsed_seconds": 0.7209755999501795,
+        "command": [
+          "C:\\dev\\projects\\voxel-lab\\build\\release\\terrain_gpu_tests.exe"
+        ]
+      },
+      {
+        "name": "sealed_ceiling_and_real_shaft",
+        "return_code": 0,
+        "elapsed_seconds": 0.4203526000492275,
+        "command": [
+          "C:\\dev\\projects\\voxel-lab\\build\\release\\terrain_gpu_tests.exe",
+          "--cave-probe",
+          "C:\\dev\\projects\\voxel-lab\\benchmark-results\\final-biomes-7b050c3\\validation\\ceiling.rgba"
+        ]
+      },
+      {
+        "name": "rapid_edit_loading",
+        "return_code": 0,
+        "elapsed_seconds": 0.9391946999821812,
+        "command": [
+          "C:\\dev\\projects\\voxel-lab\\build\\release\\terrain_gpu_tests.exe",
+          "--fast-dig-probe",
+          "C:\\dev\\projects\\voxel-lab\\benchmark-results\\final-biomes-7b050c3\\validation\\rapid-edit.txt"
+        ]
+      },
+      {
+        "name": "horizon_and_borders",
+        "return_code": 0,
+        "elapsed_seconds": 0.47553769999649376,
+        "command": [
+          "C:\\dev\\projects\\voxel-lab\\build\\release\\terrain_gpu_tests.exe",
+          "--horizon-probe",
+          "C:\\dev\\projects\\voxel-lab\\benchmark-results\\final-biomes-7b050c3\\validation\\horizon.rgba"
+        ]
+      }
+    ],
+    "passed": true
+  },
+  "debug_validation": {
+    "revision": "7b050c36bce7947a85b802c943536aa182faff8d",
+    "source_state": "clean",
+    "build_directory": "C:\\dev\\projects\\voxel-lab\\build\\debug",
+    "build_metadata": {
+      "BuildConfiguration": "Debug",
+      "SourceRevisionAtConfigure": "7b050c36bce7947a85b802c943536aa182faff8d",
+      "SourceTreeAtConfigure": "clean"
+    },
+    "checks": [
+      {
+        "name": "cpu",
+        "return_code": 0,
+        "elapsed_seconds": 17.222884500049986,
+        "command": [
+          "ctest",
+          "--test-dir",
+          "C:\\dev\\projects\\voxel-lab\\build\\debug",
+          "--output-on-failure",
+          "--no-tests=error"
+        ]
+      },
+      {
+        "name": "graphics",
+        "return_code": 0,
+        "elapsed_seconds": 0.8822739999741316,
+        "command": [
+          "C:\\dev\\projects\\voxel-lab\\build\\debug\\terrain_gpu_tests.exe"
+        ]
+      },
+      {
+        "name": "sealed_ceiling_and_real_shaft",
+        "return_code": 0,
+        "elapsed_seconds": 0.6696128000039607,
+        "command": [
+          "C:\\dev\\projects\\voxel-lab\\build\\debug\\terrain_gpu_tests.exe",
+          "--cave-probe",
+          "C:\\dev\\projects\\voxel-lab\\benchmark-results\\final-biomes-7b050c3\\validation-debug\\ceiling.rgba"
+        ]
+      },
+      {
+        "name": "rapid_edit_loading",
+        "return_code": 0,
+        "elapsed_seconds": 2.9825179999461398,
+        "command": [
+          "C:\\dev\\projects\\voxel-lab\\build\\debug\\terrain_gpu_tests.exe",
+          "--fast-dig-probe",
+          "C:\\dev\\projects\\voxel-lab\\benchmark-results\\final-biomes-7b050c3\\validation-debug\\rapid-edit.txt"
+        ]
+      },
+      {
+        "name": "horizon_and_borders",
+        "return_code": 0,
+        "elapsed_seconds": 0.704381600022316,
+        "command": [
+          "C:\\dev\\projects\\voxel-lab\\build\\debug\\terrain_gpu_tests.exe",
+          "--horizon-probe",
+          "C:\\dev\\projects\\voxel-lab\\benchmark-results\\final-biomes-7b050c3\\validation-debug\\horizon.rgba"
+        ]
+      }
+    ],
+    "passed": true
+  }
+}

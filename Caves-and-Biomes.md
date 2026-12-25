@@ -71,4 +71,48 @@ Release; three repetitions per policy, alternating order; same profile 7, seed 1
 
 Nominal readiness is updates / 60, not measured elapsed gameplay time. Total generation work is comparable; the scheduler uses idle budget to complete coarse coverage in fewer frames. GPU medians remain separately recorded in the raw data and are not presented as an FPS improvement.
 
-[Raw summaries and compressed per-update/frame CSV](data/horizon-scheduling-f5914e2/summary.json).
+[Raw summaries and compressed per-update/frame CSV](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/horizon-scheduling-f5914e2/summary.json).
+
+## 3.98 — Automate clean regression captures and publish biome baselines
+
+Adds a provenance-aware CPU/GPU validation tool, focused case selection and round-trip tests for all new biome profiles across three seeds. Final captures repeat the underground, real-shaft, rapid-edit and border probes. Independent Plains and Highlands render fixtures establish new baselines; their different geometry is not treated as an optimization comparison.
+
+All 11 registered suites passed, covering 74 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [7b050c3](https://github.com/Vallemoss/voxel-lab/tree/7b050c36bce7947a85b802c943536aa182faff8d).
+
+## Final reproducible battery and biome baselines
+
+Release captures record the committed revision and a clean tree. The regression tool preserves return codes, elapsed validation time and the exact commands in validation.json; validation duration is not a gameplay benchmark. Sealed distant roofs write depth, a real excavated shaft remains open, continuous edits complete staged transitions, border overlays restore their previous frame, and GPU buffers match fresh CPU meshes.
+
+The 32-region inactive cache is bounded (at most 1 MiB of dense cell payload, excluding metadata); it can still refuse travel when filled with edited regions. The visual radius is separate from the 64×64×64 detailed voxel window. Distant terrain is still a heightfield proxy: two-sided rendering corrects the reported sky leaks but does not add a complete distant cave model.
+
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/horizon-scheduling-3-98-dark.svg">
+<img alt="Equivalent coarse loading policies: readiness and p99 update time" src="https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/horizon-scheduling-3-98-light.svg">
+</picture>
+
+New biome captures use adaptive scheduling, Low textures, 960×540, VSync off and serialized GPU queries. The following values are separate geometry baselines, not a performance comparison between biomes.
+
+| Biome | Radius | GPU median ms | Host submission median ms | GPU payload MiB |
+| --- | ---: | ---: | ---: | ---: |
+| plains | 12 | 0.1679 | 0.1447 | 9.47 |
+| plains | 20 | 0.2350 | 0.3824 | 17.32 |
+| plains | 32 | 0.4524 | 1.0429 | 36.08 |
+| highlands | 12 | 0.1883 | 0.1530 | 10.34 |
+| highlands | 20 | 0.3154 | 0.4086 | 17.55 |
+| highlands | 32 | 0.5919 | 1.0686 | 34.85 |
+
+[Raw biome records](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/biome-baselines-7b050c3/summary.json). Timing is host/GPU work in the stated hidden synchronous scope, not unrestricted gameplay FPS.
+
+![Plains fixture](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/plains-3-98.png)
+
+![Highlands fixture](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/highlands-3-98.png)
+
+## Underground regression fixture
+
+A sealed distant roof previously left sky visible from below. Its corrected two-sided visual proxy writes depth, while a separately excavated real shaft still leaves the sky visible. Near opaque voxel meshes retain back-face culling. The following 320×180 frames use the same controlled roof fixture before and after the correction.
+
+| Before | Corrected |
+| --- | --- |
+| ![Missing proxy backside](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/ceiling-before-3-98.png) | ![Sealed roof preserved](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/ceiling-after-3-98.png) |
+
+The rapid-edit regression applies an edit every other update. The cancellation reference does not finish in 200 updates; replaying edits into the staged candidate finishes in 46 updates in this fixture, with final GPU buffers checked against freshly extracted CPU meshes. This is a transition-completion test, not a frame-rate benchmark. Full-depth CPU excavation reaches Y=-254 and verifies save/restore and returning to edited columns.

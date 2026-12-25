@@ -236,3 +236,7 @@ The persistence module owns bounded snapshot validation, deterministic encoding,
 ## Wide-world rendering boundary
 
 HorizonMesh constructs CPU heightfield tiles independently of OpenGL. HorizonCache owns bounded requests, LOD selection and edited-column sampling. HorizonRenderer owns GPU uploads and deletion. Renderer shares material lighting with detailed meshes and masks distant geometry inside the committed near volume. View distance expands visualization rather than active world storage. [Wide worlds](Wide-Worlds) records the resource scopes and limits.
+
+## Surface and regression modules
+
+terrain/BiomeFields defines deterministic Plains/Highlands influence. Terrain profiles 8–10 connect those fields to versioned voxel density, while SurfaceSurvey exposes read-only generated feature tags. diagnostics/DebugView formats spatial information and constructs border line geometry without GLFW/OpenGL dependencies. Test sources are grouped by subsystem with a shared harness and descriptive cases. GPU integration remains separate. app/TerrainLoading replays live edits into prepared candidates and selectively invalidates stale pending meshes instead of starving the transition.

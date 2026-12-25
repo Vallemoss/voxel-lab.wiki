@@ -393,3 +393,11 @@ All 69 CTest entries passed in Debug, Release, data-only and mesh-demo. The Debu
 ## Semantic test suites
 
 CPU regressions are grouped by world, player, terrain, rendering, persistence and diagnostics. Atlas decoding and the two Python tools retain their explicit entry points. Every former checkpoint case was audited and retained under a descriptive name because it protects an active contract. Numeric historical filenames and orphaned standalone executables were removed. tests/manifest.json records the migration. CTest labels select a subsystem without reducing the complete regression battery. GPU probes remain opt-in and separate from headless data tests.
+
+## Current regression workflow
+
+Eleven registered CTest suites group durable world, player, terrain, rendering, persistence, diagnostics, allocation-fault, atlas, worker-equivalence and Python-tool checks. Historical checkpoint numbers are replaced by descriptive contracts; tests/manifest.json records the source migration. Allocation failure injection stays process-isolated because it overrides global allocation operators. GPU probes are explicit and are not part of data-only builds.
+
+Run ctest --test-dir build/release --output-on-failure for the complete CPU battery. Add -L terrain or another subsystem label for focused checks. A suite executable accepts --list and --case <name>. Build terrain_gpu_tests explicitly, then run python tools/run_regressions.py --build-dir build/release --output benchmark-results/new-validation --gpu --require-clean for a combined provenance-aware capture. Destinations are never overwritten. Reconfigure and rebuild after a commit when a clean benchmark of that revision is required; this is not necessary after every documentation-only commit.
+
+Manual acceptance: dig a narrow shaft, look up from below and through a real opening, repeat rapid downward edits, return to the surface, toggle F3+G at negative chunk coordinates, and compare Plains/Highlands. Automated probes cover their underlying contracts; visual acceptance remains a separate check.

@@ -80,3 +80,7 @@ Only matched settings are compared; historical interactive/capped/different-scen
 ## Visual foundation, checkpoints 3.69 to 3.78
 
 [Visual foundation](Visual-Foundation) includes native Low art, corrected frontier coverage, optional day lighting, sky and fog, raw GPU/host timing scopes and day/night captures. Fixed visual measurements serialize query readback and cannot be read as normal gameplay FPS. Terrain generation fixtures are a separate CPU workload.
+
+## Cave regressions and surface biomes, checkpoints 3.89–3.98
+
+[Cave regressions, diagnostics and biomes](Caves-and-Biomes) records reproducible underground probes, continuous-edit loading, bounded excavation persistence, reorganized suites, Plains/Highlands contracts and clean timing captures. Paired horizon schedules use matching image hashes and mesh payloads. Nominal readiness is derived from update count at 60 updates/s; it is not measured gameplay FPS. Raw compressed per-frame/per-update records remain available alongside transparent light/dark charts.

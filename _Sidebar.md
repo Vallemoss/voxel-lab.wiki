@@ -25,3 +25,5 @@
 
 - [Wide worlds](Wide-Worlds)
 - [Geography and habitats](Geography-and-Habitats)
+
+- [Cave regressions and surface biomes](Caves-and-Biomes)

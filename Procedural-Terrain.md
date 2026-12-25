@@ -130,3 +130,7 @@ Implementation criteria: bounded octave count and useful scales relative to bloc
 ## Signed vertical streaming
 
 Reaches profile 7 is the default for new games. Its terrain and edit domain is Y=-256..256, with sea reference at zero. The eight-region interactive window follows all three axes. Safe spawn searches the loaded vertical range. Reset and save restoration reconstruct the versioned origin window. Earlier profiles retain their fixed vertical window. Sea level is a reference and water simulation remains planned.
+
+## Current surface generation
+
+The default is now Wilds (profile 8), blending Plains and Highlands. Profiles 9 and 10 force each biome for fixtures. Grass and three dirt layers cover ordinary surface columns; stone appears below the soil and on steep highland slopes or localized outcrops. Six top cells are protected from generic cave carving except rare entrance candidates. Earlier profile IDs retain their sampling rules. [Current contracts and data](Caves-and-Biomes) supersede the historical status above.
