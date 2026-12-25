@@ -39,3 +39,9 @@ All 64 registered tests passed in Debug, Release, data-only and mesh-demo. Exist
 Adds near-first square-ring requests, 1/2/4-block LOD selection, explicit per-step tile budgets and bounded cache eviction for radii 12–32. A changed destination supersedes unfinished requests, while retained tiles survive until their replacement is ready. Coverage tracks complete rings, allowing fog to hide incomplete outer terrain later. Tests cover negative coordinates, budget refusal, cancellation, seed changes, movement and maximum queue size. GPU publication follows next.
 
 All 65 registered tests passed in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [f46330f](https://github.com/Vallemoss/voxel-lab/tree/f46330f3f15b108f48ea83d410ba4a684299d707).
+
+## 3.85 — Render a streamed 12-to-32-chunk horizon on the GPU
+
+Gameplay now accepts --view-distance 12..32, default 12. Detailed voxels retain the bounded interactive window, while distant tiles are generated and uploaded incrementally with their own vertex layout and the shared texture array. The shader clips the distant representation inside the committed detailed volume. Frustum culling applies to both paths, and the far plane follows the requested radius. Fixed benchmark fixtures reject view overrides. New OpenGL probes verify actual distant pixels, buffer ownership and cleanup.
+
+All 66 registered tests passed in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [d083191](https://github.com/Vallemoss/voxel-lab/tree/d08319156e1d36f3c97dfeccbb764693ba6f8c91).

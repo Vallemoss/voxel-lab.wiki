@@ -185,3 +185,5 @@ Inventory, mining duration, placement previews, persistence, partial shapes, tra
 - [x] Checkpoint 3.83 — Build textured distant terrain with bounded level-of-detail meshes.
 
 - [x] Checkpoint 3.84 — Prioritize and bound distant terrain cache work.
+
+- [x] Checkpoint 3.85 — Render a streamed 12-to-32-chunk horizon on the GPU.
