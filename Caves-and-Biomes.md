@@ -196,3 +196,9 @@ All 11 registered suites passed, covering 83 C++ cases and two Python tool suite
 Adds a controlled 960x540 OpenGL fixture covering native texture tiers, volumetric/flat/off plants, transparent water, emissive lava, waterfall effects and animation. The regression runner includes this probe alongside rapid digging and vertical material continuity. Fixes submerged column bounds and removes per-frame fluid draw-list allocation.
 
 All 11 registered suites passed, covering 84 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [e89d109](https://github.com/Vallemoss/voxel-lab/tree/e89d1095a88f62e50cfce128bb492e758d8e4319).
+
+## 3.109 — Add moving-camera material oracles for streaming regressions
+
+Introduces a 24-pose source-versus-GPU material probe, flat-tile depth auditing and a documented ten-stage stabilization plan. Baseline failures remain visible in raw records rather than being hidden by fog or counted as fixed.
+
+All 11 registered suites passed, covering 85 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [97cfdff](https://github.com/Vallemoss/voxel-lab/tree/97cfdff6942f2081fc1160c4e3981a4b48ad0fae).
