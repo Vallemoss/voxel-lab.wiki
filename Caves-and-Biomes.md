@@ -126,3 +126,13 @@ All 11 registered suites passed, covering 75 C++ cases and two Python tool suite
 ## 3.99 vertical continuity correction
 
 The earlier two-sided heightfield fix did not preserve underground material or cavity geometry when the physical Y window moved. Exact full-height visual columns now use retained edits and generated voxel neighbors. Completed columns replace physical provisional cut planes and suppress overlapping surface proxies at every Y. Six neighboring chunks are sampled before extraction. A bounded cache retains at most 32 columns during horizontal replacement; only nearby physics remains active. Editing refreshes affected visual chunks without restarting a whole column. The GPU depth/material fixture compares the same buried stone roof from multiple depths and verifies an actual open shaft separately.
+
+## 3.100 — Measure full-height visual costs and guard sealed chunk seams
+
+Adds a clean reproducible cost baseline for exact visual columns, including startup work, per-update latency, resident GPU bytes and separate surface/room GPU scopes. A sealed-neighborhood regression rejects fabricated chunk cut planes, and the standard capture tool now includes the vertical material fixture.
+
+All 11 registered suites passed, covering 76 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [635b556](https://github.com/Vallemoss/voxel-lab/tree/635b556f71fb228ede5542e4f5460bc6ab868940).
+
+## Full-height visual cost baseline
+
+A dedicated hidden Release fixture records per-update CPU plus upload time, resident mesh bytes and serialized GPU/host timings for a surface view and an enclosed excavated room. All three runs record the committed clean source revision. This measures the cost of the corrected representation; the old surface-only proxy is not used as an equivalent underground baseline. The automated regression-capture tool now includes vertical material/depth continuity. [Raw records](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/volume-baseline-635b556.json).
