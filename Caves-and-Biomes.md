@@ -208,3 +208,9 @@ All 11 registered suites passed, covering 85 C++ cases and two Python tool suite
 Removes the per-tile walls extending to bedrock. A native one-block perimeter shares exact boundary samples across all surface LODs, while coarser interior patches retain bounded geometry. Wall spans connect represented neighboring heights rather than an invented world-bottom skirt.
 
 All 11 registered suites passed, covering 86 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [dd81bb7](https://github.com/Vallemoss/voxel-lab/tree/dd81bb7135d53dde9fb4ad9c130632d72ad7e893).
+
+## 3.111 — Select exact-column ownership before submitting distant tiles
+
+Completed exact columns now suppress the corresponding horizon tile on the CPU. The fragment shader no longer scans a fixed 32-column array, removing overlapping ownership and the previous shader-side column limit. Physical fallback clipping remains active until exact columns are committed.
+
+All 11 registered suites passed, covering 86 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [70756cf](https://github.com/Vallemoss/voxel-lab/tree/70756cfa7e377c7b8955b2a6cd9d8c46420f9b5a).

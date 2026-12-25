@@ -240,3 +240,5 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 - [x] Checkpoint 3.109 — Add moving-camera material oracles for streaming regressions.
 
 - [x] Checkpoint 3.110 — Stitch surface LOD edges without artificial deep chunk walls.
+
+- [x] Checkpoint 3.111 — Select exact-column ownership before submitting distant tiles.
