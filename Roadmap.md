@@ -196,3 +196,5 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 
 - [ ] Revisit terrain and species using the [geography and fantasy habitat catalog](Geography-and-Habitats).
 - [ ] Expand visual radius beyond 32 after measuring hierarchical LOD, submission cost and memory.
+
+- [x] Checkpoint 3.89 — Fix underground visibility of distant terrain proxies.
