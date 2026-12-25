@@ -1,14 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="820" height="450" viewBox="0 0 820 450" role="img" aria-labelledby="t d">
-<title id="t">GPU time by optional visual mode</title><desc id="d">Transparent chart. Three clean Release runs at 960 by 540 using native Low textures. Median GPU milliseconds; lower is faster. GPU queries serialize each frame.</desc>
-<g font-family="sans-serif" fill="#767676" font-size="16">
-<text x="20" y="27">Optional visuals - GPU median milliseconds</text>
-<text x="20" y="73">off</text><rect x="155" y="54" width="216.60" height="27" rx="3" fill="#818a92"/><text x="381.60" y="73">0.0294</text>
-<text x="20" y="121">noon</text><rect x="155" y="102" width="414.47" height="27" rx="3" fill="#c79837"/><text x="579.47" y="121">0.0563</text>
-<text x="20" y="169">dawn</text><rect x="155" y="150" width="410.58" height="27" rx="3" fill="#bc775c"/><text x="575.58" y="169">0.0557</text>
-<text x="20" y="217">night</text><rect x="155" y="198" width="416.00" height="27" rx="3" fill="#677ca6"/><text x="581.00" y="217">0.0565</text>
-<text x="20" y="265">lighting only</text><rect x="155" y="246" width="270.34" height="27" rx="3" fill="#559f8c"/><text x="435.34" y="265">0.0367</text>
-<text x="20" y="313">sky only</text><rect x="155" y="294" width="307.82" height="27" rx="3" fill="#759ebb"/><text x="472.82" y="313">0.0418</text>
-<text x="20" y="361">fog only</text><rect x="155" y="342" width="214.95" height="27" rx="3" fill="#aa8ca3"/><text x="379.95" y="361">0.0292</text>
-<text x="20" y="418">960 x 540 / Low 16px / 3 x 240 measured frames per mode</text>
-<text x="20" y="442">Query waits are excluded from GPU elapsed time. Separate from gameplay FPS.</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="450" viewBox="0 0 820 450" role="img" aria-labelledby="t d"><title id="t">GPU elapsed time by visual mode</title><desc id="d">Transparent chart. Three clean Release runs at 960 by 540, Low textures. GPU query readback serializes each frame.</desc><g font-family="sans-serif" font-size="16" fill="#767676"><text x="20" y="27">Optional visuals - GPU median milliseconds</text>
+<text x="20" y="73">off</text><rect x="155" y="54" width="219.76" height="27" rx="3" fill="#818a92"/><text x="384.76" y="73">0.0293</text>
+<text x="20" y="121">noon</text><rect x="155" y="102" width="416.00" height="27" rx="3" fill="#c79837"/><text x="581.00" y="121">0.0555</text>
+<text x="20" y="169">dawn</text><rect x="155" y="150" width="415.28" height="27" rx="3" fill="#bc775c"/><text x="580.28" y="169">0.0554</text>
+<text x="20" y="217">night</text><rect x="155" y="198" width="414.80" height="27" rx="3" fill="#677ca6"/><text x="579.80" y="217">0.0553</text>
+<text x="20" y="265">lighting only</text><rect x="155" y="246" width="269.81" height="27" rx="3" fill="#559f8c"/><text x="434.81" y="265">0.0360</text>
+<text x="20" y="313">sky only</text><rect x="155" y="294" width="311.58" height="27" rx="3" fill="#759ebb"/><text x="476.58" y="313">0.0415</text>
+<text x="20" y="361">fog only</text><rect x="155" y="342" width="218.68" height="27" rx="3" fill="#aa8ca3"/><text x="383.68" y="361">0.0292</text>
+<text x="20" y="418">960 x 540 / Low 16px / 3 x 240 measured frames per mode</text><text x="20" y="442">Separate from normal gameplay FPS. Lower GPU time is faster.</text></g></svg>

@@ -2,7 +2,7 @@
 
 Original pixel art with shared material palettes and readable clusters. Optional lighting supports the artwork.
 
-References consulted in full on 2026-12-25 include [Hytale art introduction](https://hytale.com/news/2025/12/an-introduction-to-making-models-for-hytale), [SLYNYRD top-down tiles](https://raymond-schlitter.squarespace.com/blog/2019/8/27/pixelblog-20-top-down-tiles) and [SLYNYRD side-view tiles](https://www.slynyrd.com/blog/2020/5/21/pixelblog-28-side-view-tiles). These inform readability, coherent texel density, restrained contrast and cluster design. Assets are original. The project uses its own Low/Medium/High density rules.
+References consulted for this series include [Hytale art introduction](https://hytale.com/news/2025/12/an-introduction-to-making-models-for-hytale), [SLYNYRD top-down tiles](https://raymond-schlitter.squarespace.com/blog/2019/8/27/pixelblog-20-top-down-tiles) and [SLYNYRD side-view tiles](https://www.slynyrd.com/blog/2020/5/21/pixelblog-28-side-view-tiles). These inform readability, coherent texel density, restrained contrast and cluster design. Assets are original. The project uses its own Low/Medium/High density rules.
 
 ## 3.69 - Restore soil coverage and rename slate to stone
 
@@ -74,13 +74,13 @@ Three clean Release runs used the same hidden 960 by 540 camera and native Low t
 
 | Mode | GPU median ms | Host submit median ms | Synchronous frame median ms |
 |---|---:|---:|---:|
-| off | 0.0294 | 0.0520 | 0.4622 |
-| noon | 0.0563 | 0.0548 | 0.4886 |
-| dawn | 0.0557 | 0.0552 | 0.4889 |
-| night | 0.0565 | 0.0550 | 0.4805 |
-| lighting_only | 0.0367 | 0.0517 | 0.4558 |
-| sky_only | 0.0418 | 0.0554 | 0.4686 |
-| fog_only | 0.0292 | 0.0515 | 0.4464 |
+| off | 0.0293 | 0.0517 | 0.4465 |
+| noon | 0.0555 | 0.0546 | 0.4883 |
+| dawn | 0.0554 | 0.0545 | 0.4767 |
+| night | 0.0553 | 0.0544 | 0.4724 |
+| lighting_only | 0.0360 | 0.0514 | 0.4498 |
+| sky_only | 0.0415 | 0.0545 | 0.4578 |
+| fog_only | 0.0292 | 0.0515 | 0.4440 |
 
 [Raw visual data](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/visual-modes-3-78.json)
 
@@ -93,3 +93,11 @@ Three clean Release runs used the same hidden 960 by 540 camera and native Low t
 ![Frontier Low - dawn](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/visual-3-78-dawn.png)
 
 ![Frontier Low - night](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/visual-3-78-night.png)
+
+![Image-only celestial view - sky_day](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/visual-3-78-sky_day.png)
+
+![Image-only celestial view - sky_night](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/visual-3-78-sky_night.png)
+
+### Final validation and equivalent CPU generation
+
+The final capture revision is 7f9bd251abbcb0b7ea1b7877dd737e28f51abb1e. The seven timing modes retain one fixed terrain camera. The extra upward sky views are image-only and excluded from timing comparisons. Testing the exposure mask before neighboring-height queries preserves every generated cell. Four alternating runs per executable, each with nine measured rounds after warm-up, produced 4.9627 ms before and 3.1741 ms after for the same 64 chunks. [Paired CPU data](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/terrain-pruning-3-78.json) record both revisions and matching checksums. This is a CPU generation measurement, separate from rendering.

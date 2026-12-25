@@ -1,0 +1,779 @@
+{
+  "before_revision": "0964d6877ac21a97656394d9effd944551c5bb6b",
+  "after_revision": "7f9bd251abbcb0b7ea1b7877dd737e28f51abb1e",
+  "fixture": "frontier profile 6, seed 1337, 64 chunks",
+  "runs": [
+    {
+      "executable": "before",
+      "repeat": 0,
+      "samples": [
+        {
+          "profile": "frontier",
+          "round": "1",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "4.9591",
+          "mesh_ms": "2.8995"
+        },
+        {
+          "profile": "frontier",
+          "round": "2",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "4.9599",
+          "mesh_ms": "2.8982"
+        },
+        {
+          "profile": "frontier",
+          "round": "3",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "5.0034",
+          "mesh_ms": "2.6492"
+        },
+        {
+          "profile": "frontier",
+          "round": "4",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "4.9696",
+          "mesh_ms": "2.5165"
+        },
+        {
+          "profile": "frontier",
+          "round": "5",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "4.9592",
+          "mesh_ms": "2.4717"
+        },
+        {
+          "profile": "frontier",
+          "round": "6",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "5.0516",
+          "mesh_ms": "2.2237"
+        },
+        {
+          "profile": "frontier",
+          "round": "7",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "4.9621",
+          "mesh_ms": "2.6435"
+        },
+        {
+          "profile": "frontier",
+          "round": "8",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "4.9632",
+          "mesh_ms": "2.2295"
+        },
+        {
+          "profile": "frontier",
+          "round": "9",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "5.0232",
+          "mesh_ms": "2.61"
+        }
+      ]
+    },
+    {
+      "executable": "after",
+      "repeat": 0,
+      "samples": [
+        {
+          "profile": "frontier",
+          "round": "1",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.2702",
+          "mesh_ms": "2.9016"
+        },
+        {
+          "profile": "frontier",
+          "round": "2",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.1465",
+          "mesh_ms": "2.7577"
+        },
+        {
+          "profile": "frontier",
+          "round": "3",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.0963",
+          "mesh_ms": "2.7333"
+        },
+        {
+          "profile": "frontier",
+          "round": "4",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.1773",
+          "mesh_ms": "2.4858"
+        },
+        {
+          "profile": "frontier",
+          "round": "5",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.0962",
+          "mesh_ms": "2.3838"
+        },
+        {
+          "profile": "frontier",
+          "round": "6",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.0922",
+          "mesh_ms": "2.5182"
+        },
+        {
+          "profile": "frontier",
+          "round": "7",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.0916",
+          "mesh_ms": "2.2148"
+        },
+        {
+          "profile": "frontier",
+          "round": "8",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.153",
+          "mesh_ms": "2.5137"
+        },
+        {
+          "profile": "frontier",
+          "round": "9",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.2648",
+          "mesh_ms": "2.5731"
+        }
+      ]
+    },
+    {
+      "executable": "after",
+      "repeat": 1,
+      "samples": [
+        {
+          "profile": "frontier",
+          "round": "1",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "4.3562",
+          "mesh_ms": "4.3597"
+        },
+        {
+          "profile": "frontier",
+          "round": "2",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.409",
+          "mesh_ms": "2.921"
+        },
+        {
+          "profile": "frontier",
+          "round": "3",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.6373",
+          "mesh_ms": "5.4136"
+        },
+        {
+          "profile": "frontier",
+          "round": "4",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "4.9093",
+          "mesh_ms": "3.649"
+        },
+        {
+          "profile": "frontier",
+          "round": "5",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.1643",
+          "mesh_ms": "2.8757"
+        },
+        {
+          "profile": "frontier",
+          "round": "6",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.3731",
+          "mesh_ms": "2.3861"
+        },
+        {
+          "profile": "frontier",
+          "round": "7",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.1015",
+          "mesh_ms": "2.73"
+        },
+        {
+          "profile": "frontier",
+          "round": "8",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.0958",
+          "mesh_ms": "2.3441"
+        },
+        {
+          "profile": "frontier",
+          "round": "9",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.0218",
+          "mesh_ms": "2.2966"
+        }
+      ]
+    },
+    {
+      "executable": "before",
+      "repeat": 1,
+      "samples": [
+        {
+          "profile": "frontier",
+          "round": "1",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "4.9561",
+          "mesh_ms": "3.0004"
+        },
+        {
+          "profile": "frontier",
+          "round": "2",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "5.013",
+          "mesh_ms": "2.7708"
+        },
+        {
+          "profile": "frontier",
+          "round": "3",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "4.9599",
+          "mesh_ms": "2.7785"
+        },
+        {
+          "profile": "frontier",
+          "round": "4",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "5.0722",
+          "mesh_ms": "2.5206"
+        },
+        {
+          "profile": "frontier",
+          "round": "5",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "5.0493",
+          "mesh_ms": "2.4408"
+        },
+        {
+          "profile": "frontier",
+          "round": "6",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "4.9589",
+          "mesh_ms": "2.3848"
+        },
+        {
+          "profile": "frontier",
+          "round": "7",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "5.0667",
+          "mesh_ms": "2.2226"
+        },
+        {
+          "profile": "frontier",
+          "round": "8",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "4.9584",
+          "mesh_ms": "2.2244"
+        },
+        {
+          "profile": "frontier",
+          "round": "9",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "4.8354",
+          "mesh_ms": "2.6831"
+        }
+      ]
+    },
+    {
+      "executable": "before",
+      "repeat": 2,
+      "samples": [
+        {
+          "profile": "frontier",
+          "round": "1",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "4.9612",
+          "mesh_ms": "3.2052"
+        },
+        {
+          "profile": "frontier",
+          "round": "2",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "5.5022",
+          "mesh_ms": "2.8353"
+        },
+        {
+          "profile": "frontier",
+          "round": "3",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "4.8375",
+          "mesh_ms": "2.8194"
+        },
+        {
+          "profile": "frontier",
+          "round": "4",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "4.8382",
+          "mesh_ms": "2.5304"
+        },
+        {
+          "profile": "frontier",
+          "round": "5",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "4.8357",
+          "mesh_ms": "2.3294"
+        },
+        {
+          "profile": "frontier",
+          "round": "6",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "5.3285",
+          "mesh_ms": "2.293"
+        },
+        {
+          "profile": "frontier",
+          "round": "7",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "5.238",
+          "mesh_ms": "2.4211"
+        },
+        {
+          "profile": "frontier",
+          "round": "8",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "5.5703",
+          "mesh_ms": "8.3546"
+        },
+        {
+          "profile": "frontier",
+          "round": "9",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "5.3382",
+          "mesh_ms": "2.4717"
+        }
+      ]
+    },
+    {
+      "executable": "after",
+      "repeat": 2,
+      "samples": [
+        {
+          "profile": "frontier",
+          "round": "1",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.3027",
+          "mesh_ms": "3.0138"
+        },
+        {
+          "profile": "frontier",
+          "round": "2",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.1738",
+          "mesh_ms": "2.7913"
+        },
+        {
+          "profile": "frontier",
+          "round": "3",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.3706",
+          "mesh_ms": "2.6745"
+        },
+        {
+          "profile": "frontier",
+          "round": "4",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.1244",
+          "mesh_ms": "2.5683"
+        },
+        {
+          "profile": "frontier",
+          "round": "5",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.1465",
+          "mesh_ms": "2.1822"
+        },
+        {
+          "profile": "frontier",
+          "round": "6",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.0949",
+          "mesh_ms": "2.3103"
+        },
+        {
+          "profile": "frontier",
+          "round": "7",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.4453",
+          "mesh_ms": "2.2451"
+        },
+        {
+          "profile": "frontier",
+          "round": "8",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.1339",
+          "mesh_ms": "2.2215"
+        },
+        {
+          "profile": "frontier",
+          "round": "9",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.1743",
+          "mesh_ms": "2.2236"
+        }
+      ]
+    },
+    {
+      "executable": "after",
+      "repeat": 3,
+      "samples": [
+        {
+          "profile": "frontier",
+          "round": "1",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.1014",
+          "mesh_ms": "3.0053"
+        },
+        {
+          "profile": "frontier",
+          "round": "2",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.1027",
+          "mesh_ms": "2.7895"
+        },
+        {
+          "profile": "frontier",
+          "round": "3",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.3188",
+          "mesh_ms": "2.7568"
+        },
+        {
+          "profile": "frontier",
+          "round": "4",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.2067",
+          "mesh_ms": "2.672"
+        },
+        {
+          "profile": "frontier",
+          "round": "5",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.2779",
+          "mesh_ms": "2.6539"
+        },
+        {
+          "profile": "frontier",
+          "round": "6",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.1396",
+          "mesh_ms": "2.2867"
+        },
+        {
+          "profile": "frontier",
+          "round": "7",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.2148",
+          "mesh_ms": "2.5024"
+        },
+        {
+          "profile": "frontier",
+          "round": "8",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.5218",
+          "mesh_ms": "2.2411"
+        },
+        {
+          "profile": "frontier",
+          "round": "9",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "3.2138",
+          "mesh_ms": "2.2396"
+        }
+      ]
+    },
+    {
+      "executable": "before",
+      "repeat": 3,
+      "samples": [
+        {
+          "profile": "frontier",
+          "round": "1",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "4.9587",
+          "mesh_ms": "2.977"
+        },
+        {
+          "profile": "frontier",
+          "round": "2",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "4.9602",
+          "mesh_ms": "2.765"
+        },
+        {
+          "profile": "frontier",
+          "round": "3",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "4.961",
+          "mesh_ms": "2.8483"
+        },
+        {
+          "profile": "frontier",
+          "round": "4",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "4.8348",
+          "mesh_ms": "2.6069"
+        },
+        {
+          "profile": "frontier",
+          "round": "5",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "5.0649",
+          "mesh_ms": "2.606"
+        },
+        {
+          "profile": "frontier",
+          "round": "6",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "4.9634",
+          "mesh_ms": "2.5372"
+        },
+        {
+          "profile": "frontier",
+          "round": "7",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "5.0175",
+          "mesh_ms": "2.2297"
+        },
+        {
+          "profile": "frontier",
+          "round": "8",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "4.9746",
+          "mesh_ms": "2.2243"
+        },
+        {
+          "profile": "frontier",
+          "round": "9",
+          "seed": "1337",
+          "blocks": "67450",
+          "faces": "20932",
+          "fingerprint": "14660567952280679793",
+          "generation_ms": "4.9575",
+          "mesh_ms": "2.2685"
+        }
+      ]
+    }
+  ],
+  "median_ms": {
+    "before": 4.96265,
+    "after": 3.1740500000000003
+  }
+}
