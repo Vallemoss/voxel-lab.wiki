@@ -25,3 +25,9 @@ All 11 registered suites passed, covering 94 C++ cases and two Python tool suite
 Native visual meshing now classifies the target before loading six neighbor chunks. Air and fluid-only targets return an empty ready opaque mesh immediately. A regression verifies one source read for empty targets and correct faces after an authoritative block edit.
 
 All 11 registered suites passed, covering 95 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [c9e1035](https://github.com/Vallemoss/voxel-lab/tree/c9e10353b7cf734bf02b8da76bbd74f19c090111).
+
+## 3.123 — Skip fluid neighborhood work for dry chunks
+
+Dry chunks no longer load six fluid neighbors or scan the target separately for both liquid species. Target-first classification preserves water/lava interface ownership and the existing opaque neighbor contract. Tests cover generated dry terrain and an edited isolated water cell.
+
+All 11 registered suites passed, covering 96 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [9f12a63](https://github.com/Vallemoss/voxel-lab/tree/9f12a63a64c42e7209257116c5201c3c41ec9657).

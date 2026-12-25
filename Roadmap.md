@@ -264,3 +264,5 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 - [x] Checkpoint 3.121 — Cache stable ground-cover placements across anchor changes.
 
 - [x] Checkpoint 3.122 — Avoid neighbor generation for empty opaque targets.
+
+- [x] Checkpoint 3.123 — Skip fluid neighborhood work for dry chunks.
