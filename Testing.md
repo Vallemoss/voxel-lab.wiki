@@ -389,3 +389,7 @@ All 59 CTest entries pass in Debug, Release, data-only and mesh-demo. The `atlas
 ## Wide worlds — checkpoint 3.88
 
 All 69 CTest entries passed in Debug, Release, data-only and mesh-demo. The Debug/Release OpenGL probes additionally test distant pixels, fog switching, buffer ownership and cleanup. New CPU tests cover signed generation equivalence, signed save settings, vertical spawn/streaming, tile winding, cache cancellation/eviction, fog coverage, edited heightfields, controls and maximum-radius bounds. [Final data](Wide-Worlds#final-clean-captures) record the clean Release capture revision.
+
+## Semantic test suites
+
+CPU regressions are grouped by world, player, terrain, rendering, persistence and diagnostics. Atlas decoding and the two Python tools retain their explicit entry points. Every former checkpoint case was audited and retained under a descriptive name because it protects an active contract. Numeric historical filenames and orphaned standalone executables were removed. tests/manifest.json records the migration. CTest labels select a subsystem without reducing the complete regression battery. GPU probes remain opt-in and separate from headless data tests.

@@ -204,3 +204,5 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 - [x] Checkpoint 3.91 — Retain bounded excavation edits throughout signed world depth.
 
 - [x] Checkpoint 3.92 — Add chunk borders and an extended spatial debug view.
+
+- [x] Checkpoint 3.93 — Organize durable regressions into semantic labeled suites.

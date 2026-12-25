@@ -25,3 +25,9 @@ All 70 registered tests passed in Debug, Release, data-only and mesh-demo. Exist
 Adds F3+G chunk/region wireframes, F3+H compact chunk/local/region/facing information and F3+C explicit clipboard copying. F9 prints the same spatial description. Debug geometry is cached until the loaded center changes, remains disabled by default and restores depth state after drawing. GPU tests verify visible lines and unchanged output after disabling them. Signed coordinate and invalid-input tests protect the diagnostics.
 
 All 71 regression entries passed in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [39a1c2a](https://github.com/Vallemoss/voxel-lab/tree/39a1c2a5ab679d026346e96a92ade00cae1670fc).
+
+## 3.93 — Organize durable regressions into semantic labeled suites
+
+Replaces the historical checkpoint-named executables with subsystem suites and descriptive source paths. Existing correctness, benchmark and debug-tool cases remain covered, while redundant executable wrappers and stale artifacts are removed. The manifest makes coverage traceable, and CTest labels support focused checks. This reduces test-discovery clutter without deleting protections needed for reliable optimization.
+
+All 11 registered suites passed, covering 69 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [c9d201c](https://github.com/Vallemoss/voxel-lab/tree/c9d201c41865a67b1b050ccc68556b5839f7f5b9).
