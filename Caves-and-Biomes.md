@@ -202,3 +202,9 @@ All 11 registered suites passed, covering 84 C++ cases and two Python tool suite
 Introduces a 24-pose source-versus-GPU material probe, flat-tile depth auditing and a documented ten-stage stabilization plan. Baseline failures remain visible in raw records rather than being hidden by fog or counted as fixed.
 
 All 11 registered suites passed, covering 85 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [97cfdff](https://github.com/Vallemoss/voxel-lab/tree/97cfdff6942f2081fc1160c4e3981a4b48ad0fae).
+
+## 3.110 — Stitch surface LOD edges without artificial deep chunk walls
+
+Removes the per-tile walls extending to bedrock. A native one-block perimeter shares exact boundary samples across all surface LODs, while coarser interior patches retain bounded geometry. Wall spans connect represented neighboring heights rather than an invented world-bottom skirt.
+
+All 11 registered suites passed, covering 86 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [dd81bb7](https://github.com/Vallemoss/voxel-lab/tree/dd81bb7135d53dde9fb4ad9c130632d72ad7e893).
