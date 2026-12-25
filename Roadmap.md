@@ -208,3 +208,5 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 - [x] Checkpoint 3.93 — Organize durable regressions into semantic labeled suites.
 
 - [x] Checkpoint 3.94 — Define seeded Plains and Highlands biome fields.
+
+- [x] Checkpoint 3.95 — Generate versioned Plains and Highlands with protected topsoil.

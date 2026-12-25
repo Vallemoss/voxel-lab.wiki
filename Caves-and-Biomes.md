@@ -37,3 +37,9 @@ All 11 registered suites passed, covering 69 C++ cases and two Python tool suite
 Introduces continuous deterministic biome influence, bounded climate fields, low-relief Plains, ridged Highlands, rare rock-outcrop shapes and dry-swale/entrance candidates. Forced biome modes provide repeatable debug fixtures. Existing saved generator profiles remain unchanged because these fields are not connected to gameplay until a separately versioned generator is added.
 
 All 11 registered suites passed, covering 70 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [adafdad](https://github.com/Vallemoss/voxel-lab/tree/adafdadcd5620f786b78f4c1536f394d91f6811f).
+
+## 3.95 — Generate versioned Plains and Highlands with protected topsoil
+
+Adds a new default Wilds generator and forced Plains/Highlands fixtures. Continuous biome weights blend low-relief grassland into ridged highlands; localized outcrops and steep slopes expose stone while dirt covers normal ground. Six-cell surface protection prevents ubiquitous cave holes without removing underground 3D caves. Profiles 1–7 and their saved sampling contracts remain unchanged.
+
+All 11 registered suites passed, covering 71 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [3024482](https://github.com/Vallemoss/voxel-lab/tree/3024482a16ef6b4eefff5acb0a4cbc6b51610afd).
