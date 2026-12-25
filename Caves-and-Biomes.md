@@ -172,3 +172,9 @@ All 11 registered suites passed, covering 79 C++ cases and two Python tool suite
 Adds versioned natural, plains-v2 and highlands-v2 generation with soil-covered foothills, coherent rocky peaks, sandy water beds and stored water/lava cells. Existing generator IDs remain unchanged. Point/column sampling agrees across signed heights and mixed surfaces.
 
 All 11 registered suites passed, covering 80 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [07264e4](https://github.com/Vallemoss/voxel-lab/tree/07264e4a8dc78a8807b8d273af1e46494ce0b9ec).
+
+## 3.105 — Render instanced volumetric grass and flowers with a flat quality mode
+
+Adds deterministic supported short grass, two-block tall grass and three flowers. Native pixel-run models provide real thickness; F2 switches between volumetric, flat and disabled presentation. Instanced prototypes reuse the approved texture array at every quality tier.
+
+All 11 registered suites passed, covering 81 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [8bc8a30](https://github.com/Vallemoss/voxel-lab/tree/8bc8a30aee808be5f3df27ac2c4ebdd84e71d88c).

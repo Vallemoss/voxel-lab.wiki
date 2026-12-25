@@ -172,3 +172,7 @@ F3+G toggles cyan chunk and gold region boundaries for the detailed window. F3+H
 ## Material and processing prototype
 
 Keys 4–8 select Cobblestone, Oak Planks, Oak Log, Sand and Gravel. Breaking Stone collects Cobblestone into the session-local prototype inventory. Breaking a placed Oak Log collects that log; P consumes one collected log and produces four Oak Planks. Creative placement remains unlimited. Inventory is not yet included in world saves. Original block IDs 0–3 remain unchanged; appended IDs are validated when loading edits.
+
+## Surface vegetation
+
+F2 cycles volumetric, off and flat vegetation. Short grass, two-block tall grass and three flowers use the approved alpha-cutout artwork. Volumetric prototypes extrude native Low pixel runs into crossed block reliefs; flat mode uses crossed cards. The same geometry supports all texture tiers. Five instanced draws bound submission cost; instances refresh on four-block movement, vertical relocation, mesh commits and edits. Placement requires stored Grass and two available Air cells. Plants are decorative and are not inventory or collision objects yet. The local 24-block radius is independent of terrain view distance.

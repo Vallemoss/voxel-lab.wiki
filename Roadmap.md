@@ -228,3 +228,5 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 - [x] Checkpoint 3.103 — Integrate approved material atlases and compact extended material IDs.
 
 - [x] Checkpoint 3.104 — Connect landform fields to soil-covered plains and highlands.
+
+- [x] Checkpoint 3.105 — Render instanced volumetric grass and flowers with a flat quality mode.
