@@ -149,3 +149,5 @@ Inventory, mining duration, placement previews, persistence, partial shapes, tra
 - [x] ? Checkpoint 3.65 ? Add save inspection and repeatable codec measurements.
 
 - [x] ? Checkpoint 3.66 ? Sample deterministic climate fields for original biome rules.
+
+- [x] ? Checkpoint 3.67 ? Generate climate-driven frontier terrain with layered caves.

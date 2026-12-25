@@ -6,11 +6,11 @@ This wiki contains the detailed technical documentation for Voxel Lab, a C++ vox
 
 ## Current documentation baseline
 
-Checkpoint 3.66 adds [world storage and generation](World-Storage). adds independent seeded moisture and temperature fields on a smooth 64-cell lattice.
+Checkpoint 3.67 adds [world storage and generation](World-Storage). adds opt-in generator profile 5 through --world frontier.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current project baseline: [checkpoint 3.66, 76d0550](https://github.com/Vallemoss/voxel-lab/tree/76d0550ebd4e15962055976c739152fbf6bb1b22).
+Current project baseline: [checkpoint 3.67, 30b54e7](https://github.com/Vallemoss/voxel-lab/tree/30b54e7b7f2e609b91676c1ead645ec7535d9f41).
 
 ## Documentation
 

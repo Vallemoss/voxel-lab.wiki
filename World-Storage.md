@@ -57,3 +57,11 @@ All 44 registered tests passed in Debug, Release, data-only and mesh-demo. OpenG
 adds independent seeded moisture and temperature fields on a smooth 64-cell lattice. Meadow, Drylands and Highlands classifications use global signed coordinates and bounded integer arithmetic. Existing world profiles remain unchanged. Tests cover repeatability, seed variation, all biome classes and extreme coordinates.
 
 All 45 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL probes passed in Debug and Release. [Raw generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-66.json) record this source revision.
+
+## Checkpoint 3.67 ? Generate climate-driven frontier terrain with layered caves
+
+adds opt-in generator profile 5 through --world frontier. Climate changes elevation within the existing height bounds and chooses grassy meadows, bare dry soil or exposed slate highlands. It shares cave carving and safe-spawn support with hollows. Point and batched queries agree across signed chunk boundaries. Settings and edits round-trip through the save format. The default remains hollows. Biome boundaries are discrete, and water, vegetation, NPCs and combat remain future work.
+
+All 46 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL probes passed in Debug and Release. [Raw generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-67.json) record this source revision.
+
+[Final clean Release exploration captures](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/exploration-3-67.json) contain three classic hills and three hollows runs at hidden 960 by 540 without VSync. These preserve earlier routes. Frontier has a separate nine-round CPU generation fixture and has not been measured on the exploration route. No Minecraft comparison has been performed.
