@@ -61,3 +61,35 @@ All 55 registered tests passed in Debug, Release, data-only and mesh-demo. OpenG
 connects active gameplay time to the 20-minute day cycle. F5 toggles all optional effects, F6 pauses time, F7 toggles lighting, F8 toggles fog and F11 toggles sky. Press transitions prevent repeated toggles while held. Existing camera/edit keys are preserved. Inactive-window pauses do not accumulate time. Disabling effects preserves a playable unlit view; OpenGL Core still uses its required base shaders.
 
 All 56 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL integration passed in Debug and Release. [CPU generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/visual-3-77.json) preserve earlier generator fixtures.
+
+## 3.78 - Capture optional visual effects with isolated host and GPU measurements
+
+adds a fixed hidden 960x540 frontier capture with seven visual modes. Each mode discards 64 warm-up frames and measures 240 frames with a GL_TIME_ELAPSED query. Host submission excludes waiting for the GPU query result; the synchronous frame interval includes query waits and presentation. This diagnostic serializes CPU/GPU work and does not represent normal gameplay FPS. Artwork and geometry are shared between modes. Final captures include effects off, noon, dawn, night and individual lighting, sky and fog passes. Shadow mapping, propagated light, SSAO, bloom and volumetric fog remain future work.
+
+All 57 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL integration passed in Debug and Release. [CPU generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/visual-3-78.json) preserve earlier generator fixtures.
+
+### Fixed visual capture
+
+Three clean Release runs used the same hidden 960 by 540 camera and native Low textures. Each mode warmed up for 64 frames before 240 measured samples. GPU elapsed time is measured by OpenGL. Host submission excludes query waiting. Synchronous frame time includes waiting and swap; it is not gameplay FPS.
+
+| Mode | GPU median ms | Host submit median ms | Synchronous frame median ms |
+|---|---:|---:|---:|
+| off | 0.0294 | 0.0520 | 0.4622 |
+| noon | 0.0563 | 0.0548 | 0.4886 |
+| dawn | 0.0557 | 0.0552 | 0.4889 |
+| night | 0.0565 | 0.0550 | 0.4805 |
+| lighting_only | 0.0367 | 0.0517 | 0.4558 |
+| sky_only | 0.0418 | 0.0554 | 0.4686 |
+| fog_only | 0.0292 | 0.0515 | 0.4464 |
+
+[Raw visual data](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/visual-modes-3-78.json)
+
+![GPU elapsed time per visual mode](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/visual-3-78-gpu.svg)
+
+![Frontier Low - off](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/visual-3-78-off.png)
+
+![Frontier Low - noon](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/visual-3-78-noon.png)
+
+![Frontier Low - dawn](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/visual-3-78-dawn.png)
+
+![Frontier Low - night](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/visual-3-78-night.png)

@@ -6,11 +6,11 @@ This wiki contains the detailed technical documentation for Voxel Lab, a C++ vox
 
 ## Current documentation baseline
 
-Checkpoint 3.77 adds [visual foundation](Visual-Foundation). connects active gameplay time to the 20-minute day cycle.
+Checkpoint 3.78 adds [visual foundation](Visual-Foundation). adds a fixed hidden 960x540 frontier capture with seven visual modes.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current project baseline: [3.77, 1211fa9](https://github.com/Vallemoss/voxel-lab/tree/1211fa91a819ef62c6e276b12800f4e5a7032010).
+Current project baseline: [3.78, aec350c](https://github.com/Vallemoss/voxel-lab/tree/aec350c44282cab83a651128dde1295b0ea0803d).
 
 ## Documentation
 

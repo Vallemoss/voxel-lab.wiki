@@ -9,7 +9,7 @@ The camera starts with a free cursor. A left click captures it without editing. 
 | Left click with free cursor | Capture the mouse without breaking a block. |
 | Left click with capture already active | Request one break using the current camera ray. |
 | Right click with capture active | Request one placement beside the hit face. |
-| 1 / 2 / 3 | Select Grass, Dirt or Slate. Grass is the initial choice. |
+| 1 / 2 / 3 | Select Grass, Dirt or Stone. Grass is the initial choice. |
 | Captured mouse movement | Change yaw and pitch. |
 | W / S | Walk forward / backward on XZ according to yaw; looking up/down does not produce vertical flight. |
 | A / D | Move left / right relative to the camera. |
@@ -148,3 +148,15 @@ Press F9 during a crossing. `preparing terrain` indicates region work. `preparin
 ## Automated exploration executable
 
 `exploration_benchmark.exe` controls its own walk and camera. Close its window to interrupt the run. Gameplay keyboard and mouse controls apply to `voxel.exe`.
+
+## Optional visuals
+
+| Key | Action |
+|---|---|
+| F5 | Toggle optional effects as a group |
+| F6 | Pause/resume the 20-minute day cycle |
+| F7 | Toggle directional lighting |
+| F8 | Toggle horizon fog |
+| F11 | Toggle procedural sky |
+
+All quality tiers are defined in assets/textures/quality.json. Only Low is currently authored. World files preserve generator profile IDs, so existing profile-5 worlds retain their original generation; new --world frontier worlds use profile 6. Stone keeps numeric block ID 3. Day time and visual preferences are currently session-local.

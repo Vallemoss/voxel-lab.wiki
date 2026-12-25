@@ -66,3 +66,7 @@ Only matched settings are compared; historical interactive/capped/different-scen
 ## Terrain profiles and diagonal exploration, checkpoints 3.53 to 3.57
 
 [World generation](World-Generation) records octave terrain, layered materials, caves and the paired sampling optimization. The 3.57 JSON contains three clean Release captures each for classic hills and the new hollows diagonal survey. Their routes, geometry and movement differ, so their frame rates are separate baselines. The survey records submitted indices, memory samples, loading components and retained edits. No Minecraft comparison has been made.
+
+## Visual foundation, checkpoints 3.69 to 3.78
+
+[Visual foundation](Visual-Foundation) includes native Low art, corrected frontier coverage, optional day lighting, sky and fog, raw GPU/host timing scopes and day/night captures. Fixed visual measurements serialize query readback and cannot be read as normal gameplay FPS. Terrain generation fixtures are a separate CPU workload.

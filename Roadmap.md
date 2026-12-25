@@ -171,3 +171,5 @@ Inventory, mining duration, placement previews, persistence, partial shapes, tra
 - [x] Checkpoint 3.76 - Blend distant terrain into the time-dependent horizon.
 
 - [x] Checkpoint 3.77 - Expose visual switches and advance the active day night cycle.
+
+- [x] Checkpoint 3.78 - Capture optional visual effects with isolated host and GPU measurements.
