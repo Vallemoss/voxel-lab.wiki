@@ -28,6 +28,10 @@ Run `cmake --build build/release --target terrain_benchmark` followed by `.\buil
 | 3.56 | strata | 69,191 | 13,904 | 1.4482 | 2.0973 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-56.json) |
 | 3.56 | hollows | 58,521 | 18,134 | 2.1573 | 2.6269 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-56.json) |
 | 3.56 | classic | 64,659 | 13,708 | 0.3350 | 2.2679 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-56.json) |
+| 3.57 | uplands | 69,191 | 13,904 | 1.2919 | 1.9966 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-57.json) |
+| 3.57 | strata | 69,191 | 13,904 | 1.3025 | 2.1133 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-57.json) |
+| 3.57 | hollows | 58,521 | 18,134 | 2.0714 | 2.4542 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-57.json) |
+| 3.57 | classic | 64,659 | 13,708 | 0.3175 | 2.0142 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-57.json) |
 
 ## Design and verification
 
@@ -48,3 +52,9 @@ Hollows samples a seeded volume field on a 12 by 7 by 12 lattice and interpolate
 ### 3.56 - Reuse cave lattice planes and skip empty vertical chunks
 
 A column keeps its two adjacent cave planes until its Y lattice interval changes. The point sampler remains an independent reference for batched output. Bounds validation precedes the empty-chunk exit. Tests cover signed coordinates, extreme horizontal integers, seeds, all profiles, chunk boundaries and clearing previously occupied output. Alternating six runs of each executable, with nine timed rounds per profile per run, produced these generation medians for the same 64 chunks. classic 0.9367 to 0.3208 ms; uplands 2.9902 to 1.3283 ms; strata 3.0130 to 1.3478 ms; hollows 6.7957 to 2.1479 ms. All cell checksums, block totals and face totals match. The full 960 by 540 GPU readback is byte-identical. These host measurements do not establish an FPS gain or a comparison with Minecraft.
+
+### 3.57 - Validate diagonal exploration and enable the hollows landscape
+
+The default world now uses seed 1337 and generator profile 4. Launch with --world classic to reproduce the earlier terrain. The fixed aerial survey is selected through exploration_benchmark --scenario hollows. Each of 5,760 positions is derived from its sample index, independent of presentation rate. CSV rows now include Z, region Z and submitted indices. The capture verifier checks the entire path, matching X/Z region centers and the return to the origin. CPU tests repeat the route and verify edit restoration and bounded region caching. The interactive game still uses collision, gravity and jumping. The survey is a separate diagnostic. Water, biomes, ores, NPCs, combat and disk saves remain future features. The active world is still a bounded moving window. No controlled Minecraft Java comparison has been performed. Three hidden 960 by 540 Release captures without VSync passed for each of hollows and classic hills. Reports record the committed revision and clean source tree. Raw frame intervals, submitted indices, memory samples and nested loading scopes are recorded locally under benchmark-results. The archived JSON includes reconciled statistics and transition evidence. The new route is a fixed aerial survey at feet Y=34 along X=Z from 0 to 144 and back, with eight diagonal region transitions and two retained edits. It measures streaming and rendering. The hills route continues to test physical walking and jumping. These workloads do not establish a speedup over each other.
+
+![Paired terrain generation timings](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/terrain-generation-3-56.svg)

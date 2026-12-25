@@ -2,7 +2,7 @@
 
 ## Implementation status
 
-[World profiles](https://github.com/Vallemoss/voxel-lab/wiki/World-Generation) describes all current profiles as of 3.56. The sections below preserve the classic generator and earlier test fixtures.
+[World profiles](https://github.com/Vallemoss/voxel-lab/wiki/World-Generation) describes all current profiles as of 3.57. The sections below preserve the classic generator and earlier test fixtures.
 
 ## Classic reference
 

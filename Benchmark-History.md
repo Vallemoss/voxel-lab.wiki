@@ -62,3 +62,7 @@ Only matched settings are compared; historical interactive/capped/different-scen
 ## CPU mesh experiments
 
 [Methods, results and per-revision samples](https://github.com/Vallemoss/voxel-lab/wiki/Mesh-Performance) cover the mesh fixtures and the independent surface reference test.
+
+## Terrain profiles and diagonal exploration, checkpoints 3.53 to 3.57
+
+[World generation](World-Generation) records octave terrain, layered materials, caves and the paired sampling optimization. The 3.57 JSON contains three clean Release captures each for classic hills and the new hollows diagonal survey. Their routes, geometry and movement differ, so their frame rates are separate baselines. The survey records submitted indices, memory samples, loading components and retained edits. No Minecraft comparison has been made.

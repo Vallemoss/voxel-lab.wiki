@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="350" viewBox="0 0 840 350" role="img" aria-labelledby="title desc">
+<title id="title">Paired terrain generation timings</title><desc id="desc">Median milliseconds for 64 identical chunks, before and after column sampling optimization. Transparent background.</desc>
+<g font-family="sans-serif" font-size="15" fill="#8796a7">
+<text x="20" y="25">Terrain generation ? median ms per 64 chunks ? lower is faster</text>
+<text x="20" y="77">Classic</text>
+<rect x="115" y="64" width="76.28" height="18" rx="2" fill="#cd741c"/><text x="201.28" y="78">0.937</text>
+<rect x="115" y="89" width="26.13" height="18" rx="2" fill="#1caa9a"/><text x="151.13" y="103">0.321</text>
+<text x="20" y="142">Uplands</text>
+<rect x="115" y="129" width="243.49" height="18" rx="2" fill="#cd741c"/><text x="368.49" y="143">2.990</text>
+<rect x="115" y="154" width="108.16" height="18" rx="2" fill="#1caa9a"/><text x="233.16" y="168">1.328</text>
+<text x="20" y="207">Strata</text>
+<rect x="115" y="194" width="245.34" height="18" rx="2" fill="#cd741c"/><text x="370.34" y="208">3.013</text>
+<rect x="115" y="219" width="109.75" height="18" rx="2" fill="#1caa9a"/><text x="234.75" y="233">1.348</text>
+<text x="20" y="272">Hollows</text>
+<rect x="115" y="259" width="553.37" height="18" rx="2" fill="#cd741c"/><text x="678.37" y="273">6.796</text>
+<rect x="115" y="284" width="174.90" height="18" rx="2" fill="#1caa9a"/><text x="299.90" y="298">2.148</text>
+<text x="20" y="344">Orange ? 3.55     Teal ? 3.56     Six alternating runs each, nine rounds per run</text>
+</g></svg>

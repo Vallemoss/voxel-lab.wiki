@@ -128,6 +128,6 @@ Checked features have been implemented and tested; the green check marker highli
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Checkpoint 3.56 reduces repeated sampling with cached cave planes and an early exit for known-empty chunks. Next, validate streaming and edit retention along a fixed diagonal route through the new landscape.
+Checkpoint 3.57 makes hollows the default playable landscape and adds a repeatable diagonal survey with retained block edits. Next, evaluate biome rules, water boundaries and persistent edits before increasing the active radius.
 
 Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, occlusion culling, lighting and worker-thread rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube.

@@ -72,7 +72,7 @@ cmake --build build/debug --parallel 2
 ctest --test-dir build/debug --output-on-failure --no-tests=error
 ```
 
-CTest should report 34 passing C++ tests, plus exploration_comparison when Python 3 is detected. Use `ctest --test-dir build/debug -N` to list the tests registered by the current configuration. Run the game from the project root.
+CTest should report 35 passing C++ tests, plus exploration_comparison when Python 3 is detected. Use `ctest --test-dir build/debug -N` to list the tests registered by the current configuration. Run the game from the project root.
 
 ```powershell
 .\build\debug\voxel.exe
@@ -124,7 +124,7 @@ World.cpp, WorldChanges.cpp, Coordinates.cpp, SceneSpace.cpp, Raycast.cpp, Block
 | Option | Default used here | Purpose |
 | --- | --- | --- |
 | CMAKE_BUILD_TYPE | Debug or Release in separate directories | Select configuration-specific compiler options. |
-| BUILD_TESTING | ON | Build and register 34 C++ tests and the comparison test when Python 3 is available. |
+| BUILD_TESTING | ON | Build and register 35 C++ tests and the comparison test when Python 3 is available. |
 | VOXEL_BUILD_GAME | ON | Build the OpenGL application and its dependencies. Set OFF for data-only work. |
 | VOXEL_ENABLE_MESH_EDIT_DEMO | OFF | Add MeshEditDemo.cpp and its compile definition to the game. Use ON only in the separate development-demo build. |
 
@@ -271,7 +271,7 @@ cmake --build build/debug --target terrain_regions_tests
 ctest --test-dir build/debug -R '^terrain_regions_data$' --output-on-failure --no-tests=error
 ```
 
-Expect one passing test. The full suite contains 34 C++ cases and one optional Python case. No new dependencies or gameplay flags are required.
+Expect one passing test. The full suite contains 35 C++ cases and one optional Python case. No new dependencies or gameplay flags are required.
 
 ## Streaming terrain (checkpoint 3.35)
 
@@ -327,3 +327,7 @@ The series JSON includes each component's total host duration and the complete r
 ## World settings
 
 Pass `--world uplands --seed 1337` to the normal executable. See [World profiles](https://github.com/Vallemoss/voxel-lab/wiki/World-Generation) for all profiles. The optional headless benchmark target is `terrain_benchmark`. Fixed benchmark scenes and the mesh demo reject the gameplay options.
+
+## Default landscape from checkpoint 3.57
+
+The normal executable starts the hollows profile with seed 1337. Use --world classic for the earlier terrain or --world uplands, --world strata and --seed N for the other profiles. Profile selection does not change the fixed benchmark scenes. Run python tools/capture_exploration.py --scenario hollows --runs 3 --hidden --no-vsync to capture the fixed aerial survey. Use --scenario hills for the physical walking control.

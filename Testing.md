@@ -2,7 +2,7 @@
 
 ## DATA TESTS
 
-CTest runs 34 C++ cases and, when Python 3 is available, the exploration comparison suite. The OpenGL test runs separately. Use -V to inspect output on success.
+CTest runs 35 C++ cases and, when Python 3 is available, the exploration comparison suite. The OpenGL test runs separately. Use -V to inspect output on success.
 
 ```powershell
 ctest --test-dir build/debug -V --no-tests=error
@@ -231,7 +231,7 @@ The completed series has 18 distinct Release/islands64/960×540 captures: three 
 
 | Check | Expected result |
 | --- | --- |
-| Registered suite | 34 C++ cases plus an optional Python case, including terrain_data, terrain_scene_data, terrain_chunk_data, terrain_regions_data, terrain_stream_data, terrain_transition_data and exploration_data; build before running CTest. |
+| Registered suite | 35 C++ cases plus an optional Python case, including terrain_data, terrain_scene_data, terrain_chunk_data, terrain_regions_data, terrain_stream_data, terrain_transition_data and exploration_data; build before running CTest. |
 | Default seed/settings | Seed 1337, height limits 8..20, H(0,0)=16 and H(-17,15)=18. |
 | Invalid settings | Return false without replacing the output value. |
 | Request order | Global traversal and reversed chunk traversal produce identical samples. |
@@ -303,7 +303,7 @@ A separate OpenGL check with Debug and Release libraries compared the RTX 2060 v
 
 ## Incremental transitions (checkpoint 3.36)
 
-All 34 CPU tests passed in data-only Release, Debug, Release and mesh-demo Debug. `terrain_transition_data` covers private snapshots, activation limits, changed destinations and continuous physics with a simulated delay before publication. Previous tests still cover cache exhaustion, rejected resets and signed boundaries.
+All 35 CPU tests passed in data-only Release, Debug, Release and mesh-demo Debug. `terrain_transition_data` covers private snapshots, activation limits, changed destinations and continuous physics with a simulated delay before publication. Previous tests still cover cache exhaustion, rejected resets and signed boundaries.
 
 The [optional GPU test](https://github.com/Vallemoss/voxel-lab/wiki/Getting-Started#incremental-streaming-and-source-layout-checkpoint-336) passed on an RTX 2060 in Debug and Release. It verifies the following behavior with a fixed camera.
 
@@ -332,11 +332,11 @@ The three repeated flat VSync captures also passed reconciliation. They each con
 
 ## Loading timer validation (checkpoint 3.39)
 
-Checkpoint 3.39 retained 34 CPU tests. The OpenGL integration test also enables timing records during transitions and checks their generation containment and chunk/upload counters while comparing images and buffers.
+Checkpoint 3.39 retained 35 CPU tests. The OpenGL integration test also enables timing records during transitions and checks their generation containment and chunk/upload counters while comparing images and buffers.
 
 For every accepted v3 row, the capture verifier checks finite nonnegative component durations, generation contained by terrain preparation, disjoint loading components contained by the loading call, swap duration contained by the frame interval and the combined outer scopes contained by that interval. It verifies that uploaded meshes do not exceed rebuilt chunks or the per-update budget, and that nonzero upload counts have nonzero byte totals. Complete routes must contain generation work and uploads.
 
-After the final commit, all 34 CPU tests passed in data-only Release, Debug, Release and mesh-demo Debug. Timed OpenGL transition tests passed in both Debug and Release, including canceled uploads and restored frame equality.
+After the final commit, all 35 CPU tests passed in data-only Release, Debug, Release and mesh-demo Debug. Timed OpenGL transition tests passed in both Debug and Release, including canceled uploads and restored frame equality.
 
 All six clean Release captures at fe81d5d passed the verifier, including eight transitions per run and retention of both edits on hills.
 
@@ -377,3 +377,7 @@ All 34 registered tests passed in data-only, Debug, Release and mesh-demo builds
 ### World generation 3.56
 
 All 35 registered tests passed in data-only, Debug, Release and mesh-demo builds. The OpenGL probe passed in Debug and Release. [Checks and measurements](https://github.com/Vallemoss/voxel-lab/wiki/World-Generation) include the 3.56 fixture.
+
+### World generation 3.57
+
+All 36 registered tests passed in data-only, Debug, Release and mesh-demo builds. The OpenGL probe passed in Debug and Release. [Checks and measurements](https://github.com/Vallemoss/voxel-lab/wiki/World-Generation) include the 3.57 fixture.

@@ -6,11 +6,11 @@ This wiki contains the detailed technical documentation for Voxel Lab, a C++ vox
 
 ## Current documentation baseline
 
-Checkpoint 3.56 reduces repeated sampling with cached cave planes and an early exit for known-empty chunks. [World profiles](https://github.com/Vallemoss/voxel-lab/wiki/World-Generation) covers the generator and the measured workloads.
+Checkpoint 3.57 makes hollows the default playable landscape and adds a repeatable diagonal survey with retained block edits. [World profiles](https://github.com/Vallemoss/voxel-lab/wiki/World-Generation) covers the generator and the measured workloads.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current project baseline: [checkpoint 3.56, c73c206](https://github.com/Vallemoss/voxel-lab/tree/c73c20682a2ea604451810745db9079e4baa8137).
+Current project baseline: [checkpoint 3.57, 13bf325](https://github.com/Vallemoss/voxel-lab/tree/13bf325800ab0f057966e40c5aeab4e80dfbfdab).
 
 ## Documentation
 
