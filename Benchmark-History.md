@@ -1,5 +1,10 @@
 # Benchmark History
 
+## Wide worlds — checkpoint 3.88
+
+[Wide-world captures](Wide-Worlds#final-clean-captures) compare view radii 12, 20 and 32 on the same fixed terrain and camera. Transparent charts show host submission, GPU elapsed time and geometry payload. The data include loading updates and cache shifts. This is an expanded-world rendering fixture and is separate from older terrain, exploration and static-fixture series.
+
+
 ## Tile continuity and atlas batching
 
 [Controlled atlas comparison](Texture-Atlas) records identical-art tests and all raw samples. Effects-off draws decrease from 66 to 30, with 36,868 triangles unchanged. Three runs per renderer use fixed frontier Low16, hidden 960 × 540 and requested swap interval 0. GPU timings are close. This is a render-submission comparison, separate from interactive cadence and terrain streaming.

@@ -163,4 +163,4 @@ All quality tiers are defined in assets/textures/quality.json. Only Low is curre
 
 ## View distance
 
-F12 increases the visual radius by four chunks and Shift-F12 decreases it. The value wraps inside 12..32. --view-distance accepts any integer in that interval. F3 now shows requested view, complete loaded rings, submitted distant tiles and pending tile jobs. Distant meshes preserve stored edited top surfaces while near/cached data exist. The heightfield cannot represent distant tunnels or overhangs fully. The detailed region cache still has its documented finite edit limit.
+F12 increases the visual radius by four chunks and Shift-F12 decreases it. The value wraps inside 12..32. --view-distance accepts any integer in that interval. F3 now shows requested view, complete loaded rings, submitted distant tiles and pending tile jobs. Distant meshes consult stored edited top surfaces while near/cached data exist. Coarse sampling can omit small changes visually. The heightfield cannot represent distant tunnels or overhangs fully. The detailed region cache still has its documented finite edit limit.

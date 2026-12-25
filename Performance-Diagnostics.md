@@ -285,3 +285,7 @@ The OpenGL test uses fixed example timing and position values to verify the layo
 ## Cross-revision analysis
 
 [Paired comparisons and peak intervals](Exploration-Comparisons) separate loading, drawing and swap calls. GPU work can overlap host intervals.
+
+## Wide-world capture
+
+Run `.\build\release\wide_world_benchmark.exe benchmark-results\my-new-wide-capture` from the project root. The destination must not exist. The tool captures radii 12/20/32 using a fixed hidden aerial camera, Low16 and serialized GPU queries. It writes source/build provenance, every loading step, 240 frame samples per radius, geometry/process memory summaries, four horizon cache shifts per radius and raw RGBA previews. These scopes differ from interactive cadence and the older static renderer protocol. [Results and limitations](Wide-Worlds#final-clean-captures) define the fixture.

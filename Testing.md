@@ -385,3 +385,7 @@ All 36 registered tests passed in data-only, Debug, Release and mesh-demo builds
 ## Atlas and continuity validation
 
 All 59 CTest entries pass in Debug, Release, data-only and mesh-demo. The `atlas_data` suite validates every active tile edge at each resolution, the grass-side/dirt join, packed material/normal combinations and failure preservation. Asset validation checks the 12-tile manifest and sheet dimensions. Independent GIMP validation covers all 36 prepared tiles. Debug and Release OpenGL probes verify array depth, layer size and frame identity with the former renderer using the same corrected artwork. [Data and fixtures](Texture-Atlas) distinguish art corrections from submission changes.
+
+## Wide worlds — checkpoint 3.88
+
+All 69 CTest entries passed in Debug, Release, data-only and mesh-demo. The Debug/Release OpenGL probes additionally test distant pixels, fog switching, buffer ownership and cleanup. New CPU tests cover signed generation equivalence, signed save settings, vertical spawn/streaming, tile winding, cache cancellation/eviction, fog coverage, edited heightfields, controls and maximum-radius bounds. [Final data](Wide-Worlds#final-clean-captures) record the clean Release capture revision.

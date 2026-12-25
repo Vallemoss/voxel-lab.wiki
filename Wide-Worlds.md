@@ -64,12 +64,50 @@ Adds a repeatable 12/20/32-chunk GPU and cache benchmark with provenance, per-up
 
 All 69 registered tests passed in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [26aea93](https://github.com/Vallemoss/voxel-lab/tree/26aea93c4df71143c8ee65d978d4ed62e77804f9).
 
-| Radius | Resident tiles | GPU buffer MiB | CPU geometry MiB | Host submit median ms | GPU median ms | Draws | Terrain loading update total ms |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| 12 | 625 | 12.34 | 12.34 | 0.1215 | 0.1034 | 187 | 78.96 |
-| 20 | 1681 | 22.26 | 22.26 | 0.3298 | 0.1535 | 456 | 115.31 |
-| 32 | 4225 | 46.07 | 46.07 | 0.8785 | 0.2811 | 1022 | 235.36 |
+### Final clean captures
 
-Three clean Release captures per radius, 720 GPU intervals per radius, fixed hidden 960×540 aerial view, seed 1337, Low16, day phase 0.45, effects enabled and requested swap interval 0. CPU and GPU geometry bytes describe payload, excluding capacity, maps, textures and driver allocations. Raw records also include process working set/private bytes, every loading step and four cache shifts per radius. Loading totals sum update calls without presentation waits and are not time to readiness at 60 FPS. GPU queries serialize each measured frame. These observations do not establish whole-game FPS or parity with Minecraft.
+Final source [c272940](https://github.com/Vallemoss/voxel-lab/tree/c2729401dd86cb49490a554e1cf0e26073db4f21) includes a guarded Windows platform macro and a clarification of distant LOD limits. Release, Debug and mesh-demo were rebuilt without warnings. The engine code passed all 69 CTest entries in all four configurations and the Debug/Release OpenGL probes. Three final clean Release launches repeated the capture.
 
-[Full raw data](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/wide-worlds-3-88.json).
+| View radius | Resident tiles | GPU geometry MiB | Host median ms | GPU median ms | Maximum cold update ms |
+|---|---:|---:|---:|---:|---:|
+| 12 | 625 | 12.34 | 0.0859 | 0.1044 | 3.017 |
+| 20 | 1681 | 22.26 | 0.2443 | 0.1595 | 3.558 |
+| 32 | 4225 | 46.07 | 1.0295 | 0.2913 | 2.104 |
+
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/wide-worlds-3-88-dark.svg">
+<img alt="Host and GPU render costs and geometry payload at view radii 12, 20 and 32" src="https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/wide-worlds-3-88-light.svg">
+</picture>
+
+Bars show pooled interval medians and dots show per-launch medians. Three clean Release launches provide 720 measured intervals per radius. The fixed hidden 960×540 aerial view uses reaches profile 7, seed 1337, Low16, phase 0.45, effects enabled and requested swap interval zero. Each radius has 120 warm-up frames and 240 measured frames per launch. The GPU query serializes each measured frame, so these figures are separate from gameplay FPS.
+
+The CPU retains a matching geometry payload. Payload bytes exclude vector capacity, map nodes, textures and driver allocations. Process working set and private bytes are also recorded. Every loading update and four cache shifts per radius are preserved. Loading update totals exclude presentation waits and are not seconds to readiness at 60 FPS. The 2 ms CPU target is soft, permits one indivisible tile and excludes upload cost; cold-update maxima include upload and scheduling.
+
+[Full final samples and metadata](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/wide-worlds-3-88.json) and the [original pre-cleanup captures](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/wide-worlds-3-88-26aea93.json) retain both source revisions. No controlled Minecraft comparison has been performed.
+
+### Visual comparison
+
+The camera and generation seed are identical. These native-size captures use the final build and Low16.
+
+![Twelve-chunk view with horizon fog](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/wide-view-12-3-88.png)
+
+![Thirty-two-chunk view with horizon fog](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/wide-view-32-3-88.png)
+
+### Limits and next measurements
+
+- View distance is a horizontal radius of 12–32 chunks, equivalent to 192–512 blocks. Each chunk measures 16 blocks per side.
+- Reaches uses the inclusive block-height domain -256..256, with sea reference zero. Water is planned and no water body is implied by the height reference.
+- Full collision, selection and editing use the eight-region detailed window, which follows all three axes. The complete visual radius is not a fully simulated voxel volume.
+- Distant geometry is a heightfield. It cannot preserve cave interiors or overhangs, and coarse sampling can omit small edits visually. Stored edits are retained by the existing near/cache system and restored on return.
+- The finite edited-region cache can refuse a shift when full. Unbounded edit persistence and background workers remain separate work.
+- Fog hides incomplete outer coverage when enabled. Turning off F5/F8 effects can reveal loading and LOD changes.
+- The current two-bit packed near-material field still supports four active texture layers. Future materials need an explicit format revision.
+- Batch submission and a hierarchical far-terrain representation are candidates for larger radii. Their value should be measured against this baseline.
+
+Run the benchmark from the project root with a new destination directory.
+
+    .\build\release\wide_world_benchmark.exe benchmark-results\my-wide-capture
+
+The executable refuses to overwrite an existing destination. Gameplay uses --view-distance 12..32. F12 increases the radius by four chunks, Shift-F12 decreases it and the value wraps within the limits. F3 reports view, loaded rings and queued work. Small edits are consulted by the distant sampler, while detailed voxel geometry remains authoritative near the player.
+
+[Geography and fantasy habitat catalog](Geography-and-Habitats) records the future landform, climate, water and species layers.

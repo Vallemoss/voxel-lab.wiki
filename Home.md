@@ -10,7 +10,7 @@ Checkpoint 3.78 provides a fixed hidden 960 × 540 frontier capture with seven v
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current project baseline: [3.88, 26aea93](https://github.com/Vallemoss/voxel-lab/tree/26aea93c4df71143c8ee65d978d4ed62e77804f9).
+Current project baseline: [3.88 final validation, c272940](https://github.com/Vallemoss/voxel-lab/tree/c2729401dd86cb49490a554e1cf0e26073db4f21).
 
 The current environment artwork uses reference-derived GIMP textures in 16/32/64px, with [continuous tile borders and atlas batching](Texture-Atlas).
 
@@ -19,6 +19,8 @@ The current environment artwork uses reference-derived GIMP textures in 16/32/64
 | Page | Contents |
 | --- | --- |
 | [Getting Started](https://github.com/Vallemoss/voxel-lab/wiki/Getting-Started) | Install dependencies, configure CMake, build, run and set up IntelliSense. |
+| [Wide worlds](Wide-Worlds) | Visual radius, vertical streaming, LOD, fog and measured costs. |
+| [Geography and habitats](Geography-and-Habitats) | Planned real landforms, biome controls and habitat-aware fantasy fauna. |
 | [Architecture](https://github.com/Vallemoss/voxel-lab/wiki/Architecture) | Source tree, module boundaries and technical direction. |
 | [World and Regions](https://github.com/Vallemoss/voxel-lab/wiki/World-and-Regions) | Known/missing data, signed coordinates, storage and mutation contracts. |
 | [Procedural Terrain](https://github.com/Vallemoss/voxel-lab/wiki/Procedural-Terrain) | Whole-chunk sampling, region streaming, safe spawn and planned octave/3D-density experiments. |

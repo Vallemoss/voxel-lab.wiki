@@ -232,3 +232,7 @@ The persistence module owns bounded snapshot validation, deterministic encoding,
 ## Atlas decoder boundary
 
 `voxel_atlas` and the shared `voxel_stb` decoder can run without a graphics context. `src/render/Atlas.hpp` defines the fixed sheet contract, and `Atlas.cpp` validates dimensions and extracts four active RGBA layers. OpenGL texture creation and ownership remain in Renderer. The [atlas page](Texture-Atlas) records the packed-vertex material budget and matching-edge checks.
+
+## Wide-world rendering boundary
+
+HorizonMesh constructs CPU heightfield tiles independently of OpenGL. HorizonCache owns bounded requests, LOD selection and edited-column sampling. HorizonRenderer owns GPU uploads and deletion. Renderer shares material lighting with detailed meshes and masks distant geometry inside the committed near volume. View distance expands visualization rather than active world storage. [Wide worlds](Wide-Worlds) records the resource scopes and limits.

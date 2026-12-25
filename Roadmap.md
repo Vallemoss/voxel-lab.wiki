@@ -128,9 +128,9 @@ Checked features have been implemented and tested; the green check marker highli
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Checkpoint 3.57 makes hollows the default playable landscape and adds a repeatable diagonal survey with retained block edits. Next, evaluate biome rules, water boundaries and persistent edits before increasing the active radius.
+Checkpoint 3.88 expands visual reach to 12–32 chunks, with signed terrain, vertical near streaming and adaptive fog. Next candidates include hydrology/water, biome transitions, a larger durable edit store and measured far-terrain batching or hierarchy.
 
-Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, occlusion culling, lighting and worker-thread rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube.
+Inventory, mining duration, placement previews, partial shapes, transparency, greedy merging, occlusion culling, advanced lighting and worker-thread rebuilding remain separate work. Prototype local save/load and optional directional lighting are implemented. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube.
 
 - [x] ? Checkpoint 3.58 ? Define bounded versioned world edit snapshots.
 
@@ -193,3 +193,6 @@ Inventory, mining duration, placement previews, persistence, partial shapes, tra
 - [x] Checkpoint 3.87 — Preserve edited distant surfaces and expose view-distance controls.
 
 - [x] Checkpoint 3.88 — Measure wide-world costs and budget horizon generation.
+
+- [ ] Revisit terrain and species using the [geography and fantasy habitat catalog](Geography-and-Habitats).
+- [ ] Expand visual radius beyond 32 after measuring hierarchical LOD, submission cost and memory.
