@@ -234,3 +234,5 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 - [x] Checkpoint 3.106 — Render animated water and lava with separate fluid surfaces.
 
 - [x] Checkpoint 3.107 — Add animated waterfall foam and water impact ripples.
+
+- [x] Checkpoint 3.108 — Validate surface materials, liquid effects and subterranean continuity.

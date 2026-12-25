@@ -240,3 +240,7 @@ HorizonMesh constructs CPU heightfield tiles independently of OpenGL. HorizonCac
 ## Surface and regression modules
 
 terrain/BiomeFields defines deterministic Plains/Highlands influence. Terrain profiles 8–10 connect those fields to versioned voxel density, while SurfaceSurvey exposes read-only generated feature tags. diagnostics/DebugView formats spatial information and constructs border line geometry without GLFW/OpenGL dependencies. Test sources are grouped by subsystem with a shared harness and descriptive cases. GPU integration remains separate. app/TerrainLoading replays live edits into prepared candidates and selectively invalidates stale pending meshes instead of starving the transition.
+
+## Surface and fluid presentation
+
+TerrainVisual owns bounded CPU sample reuse for exact vertical geometry. SurfaceFeatures constructs shared pixel-run plant prototypes and deterministic supported instances. FeatureRenderer owns their instanced GL buffers. FluidSurface extracts seam-aware fluid faces; FluidRenderer handles opaque lava and sorted transparent water. WaterEffects identifies bounded pool impacts, and WaterEffectRenderer draws animated foam/ripples. Tests remain grouped by subsystem rather than checkpoint number.

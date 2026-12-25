@@ -25,6 +25,8 @@ The current official [World Structure reference](https://docs.hytale.com/hytale-
 | Features | Contextual vegetation and later geographic structures | Ground support, clearance, deterministic ownership |
 | Simulation and rendering | Editable nearby world, exact visual columns and distant approximations | Material/depth probes, rebuild correctness and controlled timings |
 
-New fixed-point gradient fields introduce a deterministic foundation without changing saved generator profiles. Mountain rock coverage will use a continuous elevation/slope/patch mask rather than the earlier broad cliff threshold. Dense ground cover will use shared placement rules regardless of flat or volumetric rendering mode. Liquids require a separate transparent/animated path.
+New fixed-point gradient fields introduce a deterministic foundation without changing saved generator profiles. New profiles 11-13 use a continuous elevation/slope/patch mask rather than the earlier broad cliff threshold. Dense ground cover uses shared placement rules regardless of flat or volumetric rendering mode. Liquids use a separate transparent/animated path. Gradient 3D noise remains a validated density building block; the current caves retain the established interpolated density sampler.
 
 A noise contour is only a drainage candidate, not a hydrological river network. Watersheds, connected downstream routing, erosion simulation, aquifer pressure and dynamic fluid flow need explicit models and tests before being described as implemented. A node editor and multithreading remain later tools; modular pure samplers and bounded job inputs are prerequisites.
+
+The public [Hytale Density Java API](https://docs.hytale.com/api/com/hypixel/hytale/builtin/hytalegenerator/density/Density) was also inspected. It exposes an abstract density evaluator with context and configurable density inputs. This verifies a composition interface, not the implementation of its noise or cache classes.

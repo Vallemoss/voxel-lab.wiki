@@ -190,3 +190,9 @@ All 11 registered suites passed, covering 82 C++ cases and two Python tool suite
 Adds bounded impact detection for descending water meeting open pools. Transparent billboard foam and horizontal ripple animation reuse the approved native assets, update after edits and respect opaque depth.
 
 All 11 registered suites passed, covering 83 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [0d45026](https://github.com/Vallemoss/voxel-lab/tree/0d45026dcbde41e9887b7dda30e684b3b57007bd).
+
+## 3.108 — Validate surface materials, liquid effects and subterranean continuity
+
+Adds a controlled 960x540 OpenGL fixture covering native texture tiers, volumetric/flat/off plants, transparent water, emissive lava, waterfall effects and animation. The regression runner includes this probe alongside rapid digging and vertical material continuity. Fixes submerged column bounds and removes per-frame fluid draw-list allocation.
+
+All 11 registered suites passed, covering 84 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [e89d109](https://github.com/Vallemoss/voxel-lab/tree/e89d1095a88f62e50cfce128bb492e758d8e4319).

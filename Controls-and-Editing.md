@@ -176,3 +176,5 @@ Keys 4–8 select Cobblestone, Oak Planks, Oak Log, Sand and Gravel. Breaking St
 ## Surface vegetation
 
 F2 cycles volumetric, off and flat vegetation. Short grass, two-block tall grass and three flowers use the approved alpha-cutout artwork. Volumetric prototypes extrude native Low pixel runs into crossed block reliefs; flat mode uses crossed cards. The same geometry supports all texture tiers. Five instanced draws bound submission cost; instances refresh on four-block movement, vertical relocation, mesh commits and edits. Placement requires stored Grass and two available Air cells. Plants are decorative and are not inventory or collision objects yet. The local 24-block radius is independent of terrain view distance.
+
+New sessions default to natural terrain. Explicit profiles: --world natural, --world plains-v2 and --world highlands-v2. Existing saved generator IDs remain unchanged. Use --texture-quality low, medium or high independently of F2 vegetation presentation.
