@@ -175,3 +175,5 @@ Inventory, mining duration, placement previews, persistence, partial shapes, tra
 - [x] Checkpoint 3.78 - Capture optional visual effects with isolated host and GPU measurements.
 
 - [x] Checkpoint 3.79 — Define bounded view distance and signed world-height contracts.
+
+- [x] Checkpoint 3.80 — Add versioned signed-elevation terrain and underground sampling.
