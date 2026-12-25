@@ -1,0 +1,255 @@
+{
+  "source": "f5914e259ed07ab0d1e01189913e83224f21c1a6",
+  "state": "clean",
+  "build": "Release",
+  "profile": "reaches/7",
+  "seed": 1337,
+  "resolution": [
+    960,
+    540
+  ],
+  "swap_interval": 0,
+  "scope": "hidden, serialized GPU queries; not gameplay FPS",
+  "runs": [
+    {
+      "repeat": 1,
+      "policy": "fixed4",
+      "metadata": "revision=f5914e259ed07ab0d1e01189913e83224f21c1a6\nstate=clean\nbuild=Release\nrenderer=NVIDIA GeForce RTX 2060/PCIe/SSE2\nversion=3.3.0 NVIDIA 621.47\nprofile=7\npolicy=fixed4\nseed=1337\nresolution=960x540\ntextures=low16\nswap_interval=0\nscope=hidden_synchronous_gpu_query\n",
+      "radii": {
+        "12": {
+          "steps": 157,
+          "loading_total_ms": 79.4255,
+          "update_p99_ms": 1.7068,
+          "update_max_ms": 1.7551,
+          "gpu_median_ms": 0.1536,
+          "host_median_ms": 0.146,
+          "gpu_payload_bytes": 12938076,
+          "cpu_payload_bytes": 12938076,
+          "frame_sha256": "6d363a6afa79c1809a9b525be7b66690df1486c81949bf0b180b3c358e517e1c"
+        },
+        "20": {
+          "steps": 421,
+          "loading_total_ms": 119.8766,
+          "update_p99_ms": 1.2651,
+          "update_max_ms": 1.4426,
+          "gpu_median_ms": 0.20878400000000003,
+          "host_median_ms": 0.37260000000000004,
+          "gpu_payload_bytes": 23339232,
+          "cpu_payload_bytes": 23339232,
+          "frame_sha256": "ef575917990ce76d7a7cf54f6abb97d78bd708ba050bdb8aa6b5999387ec739a"
+        },
+        "32": {
+          "steps": 1057,
+          "loading_total_ms": 236.5522,
+          "update_p99_ms": 1.0174,
+          "update_max_ms": 1.627,
+          "gpu_median_ms": 0.39856,
+          "host_median_ms": 1.0322,
+          "gpu_payload_bytes": 48306888,
+          "cpu_payload_bytes": 48306888,
+          "frame_sha256": "92719560e8bc1b4ee6348c02e0a041516c3c4a2053077c5a015f2d58ad4bd176"
+        }
+      }
+    },
+    {
+      "repeat": 1,
+      "policy": "adaptive",
+      "metadata": "revision=f5914e259ed07ab0d1e01189913e83224f21c1a6\nstate=clean\nbuild=Release\nrenderer=NVIDIA GeForce RTX 2060/PCIe/SSE2\nversion=3.3.0 NVIDIA 621.47\nprofile=7\npolicy=adaptive\nseed=1337\nresolution=960x540\ntextures=low16\nswap_interval=0\nscope=hidden_synchronous_gpu_query\n",
+      "radii": {
+        "12": {
+          "steps": 94,
+          "loading_total_ms": 82.8786,
+          "update_p99_ms": 1.9237,
+          "update_max_ms": 2.3653,
+          "gpu_median_ms": 0.140352,
+          "host_median_ms": 0.1761,
+          "gpu_payload_bytes": 12938076,
+          "cpu_payload_bytes": 12938076,
+          "frame_sha256": "6d363a6afa79c1809a9b525be7b66690df1486c81949bf0b180b3c358e517e1c"
+        },
+        "20": {
+          "steps": 160,
+          "loading_total_ms": 121.0455,
+          "update_p99_ms": 1.7304,
+          "update_max_ms": 2.0577,
+          "gpu_median_ms": 0.206288,
+          "host_median_ms": 0.3636,
+          "gpu_payload_bytes": 23339232,
+          "cpu_payload_bytes": 23339232,
+          "frame_sha256": "ef575917990ce76d7a7cf54f6abb97d78bd708ba050bdb8aa6b5999387ec739a"
+        },
+        "32": {
+          "steps": 319,
+          "loading_total_ms": 241.1525,
+          "update_p99_ms": 1.3302,
+          "update_max_ms": 1.6026,
+          "gpu_median_ms": 0.392656,
+          "host_median_ms": 1.2529,
+          "gpu_payload_bytes": 48306888,
+          "cpu_payload_bytes": 48306888,
+          "frame_sha256": "92719560e8bc1b4ee6348c02e0a041516c3c4a2053077c5a015f2d58ad4bd176"
+        }
+      }
+    },
+    {
+      "repeat": 2,
+      "policy": "adaptive",
+      "metadata": "revision=f5914e259ed07ab0d1e01189913e83224f21c1a6\nstate=clean\nbuild=Release\nrenderer=NVIDIA GeForce RTX 2060/PCIe/SSE2\nversion=3.3.0 NVIDIA 621.47\nprofile=7\npolicy=adaptive\nseed=1337\nresolution=960x540\ntextures=low16\nswap_interval=0\nscope=hidden_synchronous_gpu_query\n",
+      "radii": {
+        "12": {
+          "steps": 94,
+          "loading_total_ms": 88.0004,
+          "update_p99_ms": 2.2033,
+          "update_max_ms": 2.3724,
+          "gpu_median_ms": 0.155648,
+          "host_median_ms": 0.14675,
+          "gpu_payload_bytes": 12938076,
+          "cpu_payload_bytes": 12938076,
+          "frame_sha256": "6d363a6afa79c1809a9b525be7b66690df1486c81949bf0b180b3c358e517e1c"
+        },
+        "20": {
+          "steps": 160,
+          "loading_total_ms": 118.9191,
+          "update_p99_ms": 1.5213,
+          "update_max_ms": 2.4817,
+          "gpu_median_ms": 0.212992,
+          "host_median_ms": 0.38695,
+          "gpu_payload_bytes": 23339232,
+          "cpu_payload_bytes": 23339232,
+          "frame_sha256": "ef575917990ce76d7a7cf54f6abb97d78bd708ba050bdb8aa6b5999387ec739a"
+        },
+        "32": {
+          "steps": 319,
+          "loading_total_ms": 237.3032,
+          "update_p99_ms": 1.2971,
+          "update_max_ms": 1.4174,
+          "gpu_median_ms": 0.383008,
+          "host_median_ms": 1.1875499999999999,
+          "gpu_payload_bytes": 48306888,
+          "cpu_payload_bytes": 48306888,
+          "frame_sha256": "92719560e8bc1b4ee6348c02e0a041516c3c4a2053077c5a015f2d58ad4bd176"
+        }
+      }
+    },
+    {
+      "repeat": 2,
+      "policy": "fixed4",
+      "metadata": "revision=f5914e259ed07ab0d1e01189913e83224f21c1a6\nstate=clean\nbuild=Release\nrenderer=NVIDIA GeForce RTX 2060/PCIe/SSE2\nversion=3.3.0 NVIDIA 621.47\nprofile=7\npolicy=fixed4\nseed=1337\nresolution=960x540\ntextures=low16\nswap_interval=0\nscope=hidden_synchronous_gpu_query\n",
+      "radii": {
+        "12": {
+          "steps": 157,
+          "loading_total_ms": 88.4624,
+          "update_p99_ms": 1.9568,
+          "update_max_ms": 2.0952,
+          "gpu_median_ms": 0.15568,
+          "host_median_ms": 0.14895,
+          "gpu_payload_bytes": 12938076,
+          "cpu_payload_bytes": 12938076,
+          "frame_sha256": "6d363a6afa79c1809a9b525be7b66690df1486c81949bf0b180b3c358e517e1c"
+        },
+        "20": {
+          "steps": 421,
+          "loading_total_ms": 118.6829,
+          "update_p99_ms": 1.2495,
+          "update_max_ms": 1.3382,
+          "gpu_median_ms": 0.195904,
+          "host_median_ms": 0.3401,
+          "gpu_payload_bytes": 23339232,
+          "cpu_payload_bytes": 23339232,
+          "frame_sha256": "ef575917990ce76d7a7cf54f6abb97d78bd708ba050bdb8aa6b5999387ec739a"
+        },
+        "32": {
+          "steps": 1057,
+          "loading_total_ms": 239.8548,
+          "update_p99_ms": 1.061,
+          "update_max_ms": 1.5619,
+          "gpu_median_ms": 0.377552,
+          "host_median_ms": 1.16405,
+          "gpu_payload_bytes": 48306888,
+          "cpu_payload_bytes": 48306888,
+          "frame_sha256": "92719560e8bc1b4ee6348c02e0a041516c3c4a2053077c5a015f2d58ad4bd176"
+        }
+      }
+    },
+    {
+      "repeat": 3,
+      "policy": "fixed4",
+      "metadata": "revision=f5914e259ed07ab0d1e01189913e83224f21c1a6\nstate=clean\nbuild=Release\nrenderer=NVIDIA GeForce RTX 2060/PCIe/SSE2\nversion=3.3.0 NVIDIA 621.47\nprofile=7\npolicy=fixed4\nseed=1337\nresolution=960x540\ntextures=low16\nswap_interval=0\nscope=hidden_synchronous_gpu_query\n",
+      "radii": {
+        "12": {
+          "steps": 157,
+          "loading_total_ms": 84.0095,
+          "update_p99_ms": 1.9057,
+          "update_max_ms": 1.9801,
+          "gpu_median_ms": 0.153728,
+          "host_median_ms": 0.1452,
+          "gpu_payload_bytes": 12938076,
+          "cpu_payload_bytes": 12938076,
+          "frame_sha256": "6d363a6afa79c1809a9b525be7b66690df1486c81949bf0b180b3c358e517e1c"
+        },
+        "20": {
+          "steps": 421,
+          "loading_total_ms": 116.2781,
+          "update_p99_ms": 1.2363,
+          "update_max_ms": 1.34,
+          "gpu_median_ms": 0.195616,
+          "host_median_ms": 0.36585,
+          "gpu_payload_bytes": 23339232,
+          "cpu_payload_bytes": 23339232,
+          "frame_sha256": "ef575917990ce76d7a7cf54f6abb97d78bd708ba050bdb8aa6b5999387ec739a"
+        },
+        "32": {
+          "steps": 1057,
+          "loading_total_ms": 240.2247,
+          "update_p99_ms": 1.0769,
+          "update_max_ms": 1.5072,
+          "gpu_median_ms": 0.378656,
+          "host_median_ms": 1.0232999999999999,
+          "gpu_payload_bytes": 48306888,
+          "cpu_payload_bytes": 48306888,
+          "frame_sha256": "92719560e8bc1b4ee6348c02e0a041516c3c4a2053077c5a015f2d58ad4bd176"
+        }
+      }
+    },
+    {
+      "repeat": 3,
+      "policy": "adaptive",
+      "metadata": "revision=f5914e259ed07ab0d1e01189913e83224f21c1a6\nstate=clean\nbuild=Release\nrenderer=NVIDIA GeForce RTX 2060/PCIe/SSE2\nversion=3.3.0 NVIDIA 621.47\nprofile=7\npolicy=adaptive\nseed=1337\nresolution=960x540\ntextures=low16\nswap_interval=0\nscope=hidden_synchronous_gpu_query\n",
+      "radii": {
+        "12": {
+          "steps": 94,
+          "loading_total_ms": 94.4404,
+          "update_p99_ms": 2.0411,
+          "update_max_ms": 7.8987,
+          "gpu_median_ms": 0.14928,
+          "host_median_ms": 0.15845,
+          "gpu_payload_bytes": 12938076,
+          "cpu_payload_bytes": 12938076,
+          "frame_sha256": "6d363a6afa79c1809a9b525be7b66690df1486c81949bf0b180b3c358e517e1c"
+        },
+        "20": {
+          "steps": 160,
+          "loading_total_ms": 124.8684,
+          "update_p99_ms": 2.2329,
+          "update_max_ms": 2.3619,
+          "gpu_median_ms": 0.195072,
+          "host_median_ms": 0.41100000000000003,
+          "gpu_payload_bytes": 23339232,
+          "cpu_payload_bytes": 23339232,
+          "frame_sha256": "ef575917990ce76d7a7cf54f6abb97d78bd708ba050bdb8aa6b5999387ec739a"
+        },
+        "32": {
+          "steps": 319,
+          "loading_total_ms": 240.7517,
+          "update_p99_ms": 1.2947,
+          "update_max_ms": 1.6975,
+          "gpu_median_ms": 0.377488,
+          "host_median_ms": 0.97525,
+          "gpu_payload_bytes": 48306888,
+          "cpu_payload_bytes": 48306888,
+          "frame_sha256": "92719560e8bc1b4ee6348c02e0a041516c3c4a2053077c5a015f2d58ad4bd176"
+        }
+      }
+    }
+  ]
+}

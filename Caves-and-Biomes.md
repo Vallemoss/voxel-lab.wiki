@@ -49,3 +49,26 @@ All 11 registered suites passed, covering 71 C++ cases and two Python tool suite
 Adds deterministic surface-feature classification, a CSV terrain_probe tool and F9 biome diagnostics. Feature tags reflect existing generator geometry and remain independent of player edits. Tests cover all six implemented tags, negative chunk/region boundaries and extreme valid coordinates, without changing generation rules.
 
 All 11 registered suites passed, covering 72 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [af4abed](https://github.com/Vallemoss/voxel-lab/tree/af4abed908806dbe89ea9726b72b507f47860885).
+
+## 3.97 — Use measured spare time to schedule coarse horizon tiles
+
+Raises the coarse-tile cap from four to sixteen after near coverage is ready, retaining the existing soft two-millisecond CPU limit. Foreground terrain transitions keep the four-tile cap. No geometry, radius or LOD rule changes. The wide-world tool now names the generator and scheduling policy and normalizes fog state before comparing images.
+
+All 11 registered suites passed, covering 73 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [f5914e2](https://github.com/Vallemoss/voxel-lab/tree/f5914e259ed07ab0d1e01189913e83224f21c1a6).
+
+## Controlled coarse-loading comparison
+
+Release; three repetitions per policy, alternating order; same profile 7, seed 1337, Low textures, 960x540, VSync off. Final frame hashes and CPU/GPU mesh payloads are identical at all radii. The soft CPU budget excludes GL upload and cannot split one tile.
+
+| Radius | Policy | Median loading updates | Nominal readiness at 60 updates/s | Median CPU+upload total (ms) | Median p99 update (ms) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 12 | fixed4 | 157 | 2.62 s | 84.01 | 1.91 |
+| 12 | adaptive | 94 | 1.57 s | 88.00 | 2.04 |
+| 20 | fixed4 | 421 | 7.02 s | 118.68 | 1.25 |
+| 20 | adaptive | 160 | 2.67 s | 121.05 | 1.73 |
+| 32 | fixed4 | 1057 | 17.62 s | 239.85 | 1.06 |
+| 32 | adaptive | 319 | 5.32 s | 240.75 | 1.30 |
+
+Nominal readiness is updates / 60, not measured elapsed gameplay time. Total generation work is comparable; the scheduler uses idle budget to complete coarse coverage in fewer frames. GPU medians remain separately recorded in the raw data and are not presented as an FPS improvement.
+
+[Raw summaries and compressed per-update/frame CSV](data/horizon-scheduling-f5914e2/summary.json).

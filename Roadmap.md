@@ -212,3 +212,5 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 - [x] Checkpoint 3.95 — Generate versioned Plains and Highlands with protected topsoil.
 
 - [x] Checkpoint 3.96 — Expose biome surface surveys and headless geographic fixtures.
+
+- [x] Checkpoint 3.97 — Use measured spare time to schedule coarse horizon tiles.
