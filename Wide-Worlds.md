@@ -51,3 +51,9 @@ All 66 registered tests passed in Debug, Release, data-only and mesh-demo. Exist
 Gameplay horizon fog now measures horizontal distance and reaches full opacity before the requested outer edge. Its safe range also follows complete cache rings and the committed detailed footprint. Lost coverage contracts immediately, while expanding coverage eases outward over time. Fog matches the time-dependent sky horizon, or the flat background when sky is disabled. F5 and F8 still control effects and fog. Disabling fog can expose ordinary LOD/loading transitions.
 
 All 67 registered tests passed in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [c765d46](https://github.com/Vallemoss/voxel-lab/tree/c765d46d95aa847f8cf9ef28574ccc2ea0abe2dd).
+
+## 3.87 — Preserve edited distant surfaces and expose view-distance controls
+
+Distant top surfaces now consult active and cached edited regions before falling back to the deterministic generator. Local edits invalidate their tile and four adjacent tiles. F12 and Shift-F12 adjust the visual radius, and F3 reports requested radius, complete rings, distant submissions and pending work. Distinct counters keep nearby represented voxels separate from heightfield tiles. The finite edited-region cache and distant-heightfield limitations remain explicit.
+
+All 68 registered tests passed in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [8628978](https://github.com/Vallemoss/voxel-lab/tree/8628978fe729d9e217f032b2af15577d2605c7d7).

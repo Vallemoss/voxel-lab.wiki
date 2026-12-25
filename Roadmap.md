@@ -189,3 +189,5 @@ Inventory, mining duration, placement previews, persistence, partial shapes, tra
 - [x] Checkpoint 3.85 — Render a streamed 12-to-32-chunk horizon on the GPU.
 
 - [x] Checkpoint 3.86 — Blend the loaded horizon with adaptive distance fog.
+
+- [x] Checkpoint 3.87 — Preserve edited distant surfaces and expose view-distance controls.

@@ -160,3 +160,7 @@ Press F9 during a crossing. `preparing terrain` indicates region work. `preparin
 | F11 | Toggle procedural sky |
 
 All quality tiers are defined in assets/textures/quality.json. Only Low is currently authored. World files preserve generator profile IDs, so existing profile-5 worlds retain their original generation; new --world frontier worlds use profile 6. Stone keeps numeric block ID 3. Day time and visual preferences are currently session-local.
+
+## View distance
+
+F12 increases the visual radius by four chunks and Shift-F12 decreases it. The value wraps inside 12..32. --view-distance accepts any integer in that interval. F3 now shows requested view, complete loaded rings, submitted distant tiles and pending tile jobs. Distant meshes preserve stored edited top surfaces while near/cached data exist. The heightfield cannot represent distant tunnels or overhangs fully. The detailed region cache still has its documented finite edit limit.
