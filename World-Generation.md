@@ -24,6 +24,10 @@ Run `cmake --build build/release --target terrain_benchmark` followed by `.\buil
 | 3.55 | strata | 69,191 | 13,904 | 2.9652 | 2.0186 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-55.json) |
 | 3.55 | hollows | 58,521 | 18,134 | 6.5607 | 2.3381 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-55.json) |
 | 3.55 | classic | 64,659 | 13,708 | 0.9350 | 1.8571 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-55.json) |
+| 3.56 | uplands | 69,191 | 13,904 | 1.3448 | 2.3048 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-56.json) |
+| 3.56 | strata | 69,191 | 13,904 | 1.4482 | 2.0973 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-56.json) |
+| 3.56 | hollows | 58,521 | 18,134 | 2.1573 | 2.6269 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-56.json) |
+| 3.56 | classic | 64,659 | 13,708 | 0.3350 | 2.2679 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-56.json) |
 
 ## Design and verification
 
@@ -40,3 +44,7 @@ Strata keeps the uplands height function. The grass cap covers two dirt cells an
 Hollows samples a seeded volume field on a 12 by 7 by 12 lattice and interpolates cubic weights using integers. The threshold removes cells inside the height envelope, including surface openings and roofs. Three basal cells and a seven by seven column around the spawn remain solid. This is an explicit initial spawn constraint. Tests verify underground air reachable from the surface with two-cell clearance, overhangs, signed boundaries, independent seeds and safe spawning. The camera image is a real 960 by 540 OpenGL capture. Height sampling returns the uncarved envelope. Ground and collisions query the stored world. The versioned profile is experimental. There are no biomes, water, ores or persistent saves yet.
 
 ![Hollows in the OpenGL test scene](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/world-55.png)
+
+### 3.56 - Reuse cave lattice planes and skip empty vertical chunks
+
+A column keeps its two adjacent cave planes until its Y lattice interval changes. The point sampler remains an independent reference for batched output. Bounds validation precedes the empty-chunk exit. Tests cover signed coordinates, extreme horizontal integers, seeds, all profiles, chunk boundaries and clearing previously occupied output. Alternating six runs of each executable, with nine timed rounds per profile per run, produced these generation medians for the same 64 chunks. classic 0.9367 to 0.3208 ms; uplands 2.9902 to 1.3283 ms; strata 3.0130 to 1.3478 ms; hollows 6.7957 to 2.1479 ms. All cell checksums, block totals and face totals match. The full 960 by 540 GPU readback is byte-identical. These host measurements do not establish an FPS gain or a comparison with Minecraft.

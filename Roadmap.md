@@ -128,6 +128,6 @@ Checked features have been implemented and tested; the green check marker highli
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Checkpoint 3.55 adds the hollows profile with deterministic three-dimensional cave carving and surface openings. Next, reduce repeated lattice sampling while preserving every generated cell.
+Checkpoint 3.56 reduces repeated sampling with cached cave planes and an early exit for known-empty chunks. Next, validate streaming and edit retention along a fixed diagonal route through the new landscape.
 
 Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, occlusion culling, lighting and worker-thread rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube.
