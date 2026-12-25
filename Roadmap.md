@@ -254,3 +254,5 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 - [x] Checkpoint 3.116 — Extend vegetation coverage with bounded volumetric and flat LODs.
 
 - [x] Checkpoint 3.117 — Reuse prepared vertical terrain fields in distant cave sampling.
+
+- [x] Checkpoint 3.118 — Validate streaming coverage and preserve unbiased terrain depth.

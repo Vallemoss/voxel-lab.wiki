@@ -250,3 +250,9 @@ All 11 registered suites passed, covering 90 C++ cases and two Python tool suite
 Distant volumetric columns now prepare height, material and cave-plane context once for the full signed vertical span, then overlay stored edits. The new bounded range sampler is checked cell-for-cell against existing sixteen-cell columns across legacy and current profiles. Source geometry and material acceptance remain unchanged; paired captures measure construction cost.
 
 All 11 registered suites passed, covering 91 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [0aa8b08](https://github.com/Vallemoss/voxel-lab/tree/0aa8b08740aa5094ac989ef6b6c8c0b39ebeead9).
+
+## 3.118 — Validate streaming coverage and preserve unbiased terrain depth
+
+The durable GPU regression now checks source hit distance and material, moving-camera coverage, natural surface boundaries and the fallback-only ceiling beside a known-Air physical window. Solid ownership determines boundary clipping. Filled terrain no longer receives slope-dependent polygon offset; only selection lines receive a small clip-space bias. F9 distinguishes native coverage from distant loading.
+
+All 11 registered suites passed, covering 92 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [9dc378f](https://github.com/Vallemoss/voxel-lab/tree/9dc378fbf7bec2e8a916b97a133a92525e8e5bad).
