@@ -33,3 +33,9 @@ All 63 registered tests passed in Debug, Release, data-only and mesh-demo. Exist
 Adds CPU-only distant meshes at 1, 2 or 4 block sampling steps. Columns find the actual uppermost generated solid, including surface cave cuts. The representation is still a heightfield, so distant cave interiors and overhangs remain approximate. Repeated UVs retain texel density, directional faces preserve lighting, and layered skirts cover tile/LOD gaps. Near meshes continue to represent editable full voxels. Tests check winding, material ranges, index bounds, signed sampling and invalid coordinates.
 
 All 64 registered tests passed in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [02a831e](https://github.com/Vallemoss/voxel-lab/tree/02a831e7e827a0dc9b12d8bb4ec7f3723aed1f63).
+
+## 3.84 — Prioritize and bound distant terrain cache work
+
+Adds near-first square-ring requests, 1/2/4-block LOD selection, explicit per-step tile budgets and bounded cache eviction for radii 12–32. A changed destination supersedes unfinished requests, while retained tiles survive until their replacement is ready. Coverage tracks complete rings, allowing fog to hide incomplete outer terrain later. Tests cover negative coordinates, budget refusal, cancellation, seed changes, movement and maximum queue size. GPU publication follows next.
+
+All 65 registered tests passed in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [f46330f](https://github.com/Vallemoss/voxel-lab/tree/f46330f3f15b108f48ea83d410ba4a684299d707).
