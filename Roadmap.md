@@ -258,3 +258,5 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 - [x] Checkpoint 3.118 — Validate streaming coverage and preserve unbiased terrain depth.
 
 - [x] Checkpoint 3.119 — Add natural-world runtime attribution with asynchronous GPU timing.
+
+- [x] Checkpoint 3.120 — Increase walking speed and add held Shift sprint.

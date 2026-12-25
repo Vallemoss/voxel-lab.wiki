@@ -184,3 +184,7 @@ New sessions default to natural terrain. Explicit profiles: --world natural, --w
 The canonical texture option is --texture-quality low|medium|high. The earlier --textures spelling remains a supported alias. Both reject missing, unknown or repeated quality values, including a mixture of the two spellings. Fixed benchmark captures continue to use their prescribed Low textures. The launch help lists all supported world profiles, including natural, plains-v2 and highlands-v2.
 
 F9 also prints native visual-column coverage, pending native slices and distant mode/queue. These are separate from physical-region loading.
+
+## Exploration movement, 3.120
+
+Walking speed is 6 blocks/s; holding either Shift while moving raises horizontal speed to 10 blocks/s. Diagonal input shares the same speed budget. Shift+F12 remains a view-distance chord and suppresses sprint for that frame. Fixed-tick gravity, jump height and swept collision remain unchanged. Sprint does not persist after releasing Shift or losing cursor capture.

@@ -151,3 +151,7 @@ This is a bounded startup/reset operation, not a per-frame search, cave-finding 
 ## Movement during loading
 
 Physics and selection continue to use the current area while the next area is prepared. Unknown cells still stop movement. The final clearance check uses the player's latest physical body. The game invalidates visual history only when the replacement becomes active or another event requires it.
+
+## Exploration movement, 3.120
+
+Walking speed is 6 blocks/s; holding either Shift while moving raises horizontal speed to 10 blocks/s. Diagonal input shares the same speed budget. Shift+F12 remains a view-distance chord and suppresses sprint for that frame. Fixed-tick gravity, jump height and swept collision remain unchanged. Sprint does not persist after releasing Shift or losing cursor capture.

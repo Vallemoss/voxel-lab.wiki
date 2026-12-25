@@ -7,3 +7,9 @@ Component timings use a deterministic natural-terrain camera survey, independent
 A deterministic natural-terrain camera survey now exercises the current exact visual window, physical streaming, distant terrain, vegetation and water presentation. Per-frame CSV separates construction, rendering and swap costs. Asynchronous GPU queries avoid serialized readback inside measured frames. The fixture does not simulate player physics or an interactive desktop overlay.
 
 All 11 registered suites passed, covering 92 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [e6af091](https://github.com/Vallemoss/voxel-lab/tree/e6af091d13cfea76288c333688c8d6135eb717ff).
+
+## 3.120 — Increase walking speed and add held Shift sprint
+
+Walking now covers six blocks per second and sprint covers ten. Either Shift enables sprint while movement is captured. A shared normalized horizontal input helper prevents diagonal acceleration and keeps speed independent of pitch or render frequency. Physics validates the sprint limit and retains swept collision.
+
+All 11 registered suites passed, covering 93 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [d9c27ac](https://github.com/Vallemoss/voxel-lab/tree/d9c27ac7b073d2632a864403ced98b92ab40b3ff).
