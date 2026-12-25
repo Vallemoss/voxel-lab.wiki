@@ -7,6 +7,7 @@ Run from the project root with a normal game build. Each profile has a fixed gen
 | Classic | 1 | `voxel.exe --world classic --seed 1337` |
 | Uplands | 2 | `voxel.exe --world uplands --seed 1337` |
 | Strata | 3 | `voxel.exe --world strata --seed 1337` |
+| Hollows | 4 | `voxel.exe --world hollows --seed 1337` |
 
 ## Measurements
 
@@ -19,6 +20,10 @@ Run `cmake --build build/release --target terrain_benchmark` followed by `.\buil
 | 3.54 | uplands | 69,191 | 13,904 | 2.8831 | 1.9822 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-54.json) |
 | 3.54 | strata | 69,191 | 13,904 | 2.8762 | 2.0212 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-54.json) |
 | 3.54 | classic | 64,659 | 13,708 | 0.7184 | 1.9576 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-54.json) |
+| 3.55 | uplands | 69,191 | 13,904 | 2.9669 | 2.0471 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-55.json) |
+| 3.55 | strata | 69,191 | 13,904 | 2.9652 | 2.0186 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-55.json) |
+| 3.55 | hollows | 58,521 | 18,134 | 6.5607 | 2.3381 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-55.json) |
+| 3.55 | classic | 64,659 | 13,708 | 0.9350 | 1.8571 | [JSON](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-55.json) |
 
 ## Design and verification
 
@@ -29,3 +34,9 @@ Uplands blends value noise at spacings 64, 32, 16 and 8 with integer weights 6, 
 ### 3.54 - Add editable slate layers and a packed material flag
 
 Strata keeps the uplands height function. The grass cap covers two dirt cells and a slate foundation. A single opaque-cube predicate controls ray selection, editing and face extraction. The new material shares a draw range with dirt. A single spare bit in the four-byte GPU vertex selects blue-gray bands in the fragment shader. Tests drill through the column, place slate, check packed attributes and compare GPU readbacks for dirt, slate and the restored scene.
+
+### 3.55 - Carve seeded caves and overhangs into layered terrain
+
+Hollows samples a seeded volume field on a 12 by 7 by 12 lattice and interpolates cubic weights using integers. The threshold removes cells inside the height envelope, including surface openings and roofs. Three basal cells and a seven by seven column around the spawn remain solid. This is an explicit initial spawn constraint. Tests verify underground air reachable from the surface with two-cell clearance, overhangs, signed boundaries, independent seeds and safe spawning. The camera image is a real 960 by 540 OpenGL capture. Height sampling returns the uncarved envelope. Ground and collisions query the stored world. The versioned profile is experimental. There are no biomes, water, ores or persistent saves yet.
+
+![Hollows in the OpenGL test scene](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/world-55.png)

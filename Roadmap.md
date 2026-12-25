@@ -79,8 +79,8 @@ Checked features have been implemented and tested; the green check marker highli
 - [x] ✅ Stream generated chunks with explicit loading and unloading limits.
 - [x] ✅ Spread terrain generation and mesh updates across frames while keeping collision and rendering consistent.
 - [x] ✅ Evaluate bounded octave-based terrain shaping with explicit scale/amplitude controls.
-- [ ] Prototype seeded 3D density/noise for caves, arches and overhangs, including hybrid 2D/3D generation.
-- [ ] Version richer generation rules and validate seams, materials, cave connectivity and safe spawn.
+- [x] ✅ Prototype seeded 3D density/noise for caves, arches and overhangs, including hybrid 2D/3D generation.
+- [x] ✅ Version richer generation rules and validate seams, materials, cave connectivity and safe spawn.
 - [ ] Add ore distribution.
 - [ ] Add biome variation.
 - [ ] Save and load worlds.
@@ -128,6 +128,6 @@ Checked features have been implemented and tested; the green check marker highli
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Checkpoint 3.54 adds slate beneath two layers of soil in the strata profile. Key 3 selects slate for placement. Next, use a seeded volume field to carve the layered landscape.
+Checkpoint 3.55 adds the hollows profile with deterministic three-dimensional cave carving and surface openings. Next, reduce repeated lattice sampling while preserving every generated cell.
 
 Inventory, mining duration, placement previews, persistence, partial shapes, transparency, greedy merging, occlusion culling, lighting and worker-thread rebuilding remain separate work. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube.
