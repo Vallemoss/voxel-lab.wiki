@@ -83,7 +83,7 @@ All 11 registered suites passed, covering 74 C++ cases and two Python tool suite
 
 Release captures record the committed revision and a clean tree. The regression tool preserves return codes, elapsed validation time and the exact commands in validation.json; validation duration is not a gameplay benchmark. Sealed distant roofs write depth, a real excavated shaft remains open, continuous edits complete staged transitions, border overlays restore their previous frame, and GPU buffers match fresh CPU meshes.
 
-The 32-region inactive cache is bounded (at most 1 MiB of dense cell payload, excluding metadata); it can still refuse travel when filled with edited regions. The visual radius is separate from the 64×64×64 detailed voxel window. Distant terrain is still a heightfield proxy: two-sided rendering corrects the reported sky leaks but does not add a complete distant cave model.
+The 32-region inactive cache is bounded (1 MiB of dense cell payload with the explicit 8-bit storage introduced in 3.102; earlier 32-bit cells required 4 MiB, excluding metadata); it can still refuse travel when filled with edited regions. The visual radius is separate from the 64×64×64 detailed voxel window. Distant terrain is still a heightfield proxy: two-sided rendering corrects the reported sky leaks but does not add a complete distant cave model.
 
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/horizon-scheduling-3-98-dark.svg">
@@ -142,3 +142,21 @@ A dedicated hidden Release fixture records per-update CPU plus upload time, resi
 Introduces fixed-point 2D/3D gradient noise and independent continentalness, erosion, ridge, climate and drainage-candidate fields. Existing saved profiles and gameplay remain unchanged while the new terrain foundation is validated. The reference study distinguishes public Minecraft-related source from Hytale documentation and records the staged design decisions.
 
 All 11 registered suites passed, covering 77 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [5e6f8da](https://github.com/Vallemoss/voxel-lab/tree/5e6f8da5831153ab24ee463db32eee2691f652d1).
+
+## 3.102 — Reuse exact visual samples and compact voxel cell storage
+
+Keeps exact geometry while replacing temporary World neighborhoods with direct chunk views, caching deterministic chunk samples and using explicit one-byte block IDs. Edits invalidate the owning cached chunk before neighbor extraction. The cache is bounded, and the draw path uses a fixed column-uniform array. Paired captures separate uncached extraction from sample reuse.
+
+All 11 registered suites passed, covering 78 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [6cce229](https://github.com/Vallemoss/voxel-lab/tree/6cce229cb15900d642771e8af59b453b588b218d).
+
+## Exact-column sample reuse
+
+Three interleaved clean Release repetitions use identical profile 8, seed 1337, edited-room geometry and fixed cameras. Submitted counters and GPU mesh payload match across all modes. Before uses 32-bit cells and temporary World neighborhoods; uncached uses 8-bit cells and direct neighborhoods; cached additionally reuses source chunks. These are CPU construction measurements, not gameplay FPS.
+
+| Mode | Median total construction ms | Median p99 update ms | Cell bytes |
+| --- | ---: | ---: | ---: |
+| before | 1265.29 | 9.80 | 4 |
+| uncached | 1142.62 | 9.56 | 1 |
+| cached | 391.16 | 5.54 | 1 |
+
+[Full records](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/volume-cache-6cce229.json). The cache holds at most 4096 chunks (16 MiB of cell payload); it is owned by the render thread and invalidated on local edits. GL upload remains in the timed update scope.

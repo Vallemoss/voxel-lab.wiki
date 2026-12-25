@@ -222,3 +222,5 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 - [x] Checkpoint 3.100 — Measure full-height visual costs and guard sealed chunk seams.
 
 - [x] Checkpoint 3.101 — Separate deterministic landform fields from biome and surface rules.
+
+- [x] Checkpoint 3.102 — Reuse exact visual samples and compact voxel cell storage.
