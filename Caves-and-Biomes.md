@@ -13,3 +13,9 @@ All 69 registered tests passed in Debug, Release, data-only and mesh-demo. Exist
 Repeated edits no longer cancel an entire terrain transition. A validated edit is replayed into the private candidate and invalidates only affected prepared meshes, while generation and unaffected uploads retain progress. Allocation or replay refusal still falls back to safe cancellation. The GPU regression reproduces starvation under the old cancellation policy for 200 frames, then requires completion under the same edit stream and compares every committed GPU buffer with fresh CPU extraction.
 
 All 69 registered tests passed in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [ffe3568](https://github.com/Vallemoss/voxel-lab/tree/ffe3568ce2a701d63e750c1959b93d9aadcc760e).
+
+## 3.91 — Retain bounded excavation edits throughout signed world depth
+
+Signed-height worlds now retain up to 32 inactive regions, while legacy profiles retain their existing eight-region contract. The extra dense cell capacity is bounded to one MiB and avoids the previous early cache refusal during a single deep shaft. Activation, transition trimming and save/load share the instance limit. A regression excavates to Y=-254, checks body availability throughout and round-trips the full edit set before resetting. This remains a finite cache, not unbounded persistence.
+
+All 70 registered tests passed in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [3bd5a84](https://github.com/Vallemoss/voxel-lab/tree/3bd5a841787fe6b7744b5e61517a668dff711818).
