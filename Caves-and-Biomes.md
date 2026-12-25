@@ -166,3 +166,9 @@ Three interleaved clean Release repetitions use identical profile 8, seed 1337, 
 Adds the approved 69-layer native atlases, distinct Stone/Cobblestone, oak planks/logs and animation assets. A revised 32-bit vertex layout retains the four-byte stride while extending material addressing. Stable appended block IDs, session-local drops and log-to-plank processing are validated without changing old saved numeric IDs.
 
 All 11 registered suites passed, covering 79 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [9251be1](https://github.com/Vallemoss/voxel-lab/tree/9251be14e678209dcc2ffa3981fd237079ac68cd).
+
+## 3.104 — Connect landform fields to soil-covered plains and highlands
+
+Adds versioned natural, plains-v2 and highlands-v2 generation with soil-covered foothills, coherent rocky peaks, sandy water beds and stored water/lava cells. Existing generator IDs remain unchanged. Point/column sampling agrees across signed heights and mixed surfaces.
+
+All 11 registered suites passed, covering 80 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [07264e4](https://github.com/Vallemoss/voxel-lab/tree/07264e4a8dc78a8807b8d273af1e46494ce0b9ec).

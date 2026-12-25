@@ -226,3 +226,5 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 - [x] Checkpoint 3.102 — Reuse exact visual samples and compact voxel cell storage.
 
 - [x] Checkpoint 3.103 — Integrate approved material atlases and compact extended material IDs.
+
+- [x] Checkpoint 3.104 — Connect landform fields to soil-covered plains and highlands.

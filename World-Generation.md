@@ -62,3 +62,7 @@ The default world now uses seed 1337 and generator profile 4. Launch with --worl
 ## Versioned surface biomes
 
 New worlds default to wilds (profile 8), blending Plains and Highlands. --world plains (9) and --world highlands (10) provide forced-biome fixtures. --world reaches preserves profile 7. The new density contract protects six surface cells from cave noise except rare entrance candidates; three dirt cells separate grass from deep stone. Rocky exposure is confined to highland slopes and outcrop shapes. Sea reference remains Y=0; water and vegetation entities are not implemented. Profiles remain encoded in saves, so old worlds retain their original generation rules.
+
+## Landscape material revision
+
+New profile IDs 11 (natural), 12 (plains-v2) and 13 (highlands-v2) connect the continentalness, erosion, ridge and river-distance fields to terrain. New unsaved sessions default to natural. Previous profile IDs 1-10 retain their generation rules. Foothills retain grass and three soil cells; coherent altitude/slope exposure gradually introduces smooth Stone on peaks and steep walls. Beaches and submerged beds use Sand. Sea-level water and rare deep cave lava are stored as fluid cells; the dedicated fluid presentation stage follows. Fluids are not solid collision or ray targets. These profiles provide static bodies, not a fluid simulation or watershed solver.
