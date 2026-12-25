@@ -31,3 +31,9 @@ All 11 registered suites passed, covering 95 C++ cases and two Python tool suite
 Dry chunks no longer load six fluid neighbors or scan the target separately for both liquid species. Target-first classification preserves water/lava interface ownership and the existing opaque neighbor contract. Tests cover generated dry terrain and an edited isolated water cell.
 
 All 11 registered suites passed, covering 96 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [9f12a63](https://github.com/Vallemoss/voxel-lab/tree/9f12a63a64c42e7209257116c5201c3c41ec9657).
+
+## 3.124 — Prepare native vertical columns with shared terrain fields
+
+The native mesh cache can now generate all signed vertical slices from prepared column fields, reusing the range sampler already checked against all thirteen generators. Stored active and retained edits override generated cells before publication. The batching mode is enabled only for native rendering, retaining the bounded chunk cache and independent plant behavior.
+
+All 11 registered suites passed, covering 97 C++ cases and 2 Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [b6146f1](https://github.com/Vallemoss/voxel-lab/tree/b6146f10acc5e7540bf2405506252f88a2c8f6e7).

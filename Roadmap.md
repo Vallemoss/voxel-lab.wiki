@@ -266,3 +266,5 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 - [x] Checkpoint 3.122 — Avoid neighbor generation for empty opaque targets.
 
 - [x] Checkpoint 3.123 — Skip fluid neighborhood work for dry chunks.
+
+- [x] Checkpoint 3.124 — Prepare native vertical columns with shared terrain fields.
