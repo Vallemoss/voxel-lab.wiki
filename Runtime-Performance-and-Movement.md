@@ -19,3 +19,9 @@ All 11 registered suites passed, covering 93 C++ cases and two Python tool suite
 The measured vegetation refresh repeated procedural height/support queries for the entire view footprint. A bounded four-block-cell placement cache now retains overlapping results, regenerates entering cells and invalidates local edits. Cached and uncached placements are compared across signed boundaries and water-support edits.
 
 All 11 registered suites passed, covering 94 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [8fa8fc0](https://github.com/Vallemoss/voxel-lab/tree/8fa8fc09fa6ddd173cabeaa2584e871608f50ffe).
+
+## 3.122 — Avoid neighbor generation for empty opaque targets
+
+Native visual meshing now classifies the target before loading six neighbor chunks. Air and fluid-only targets return an empty ready opaque mesh immediately. A regression verifies one source read for empty targets and correct faces after an authoritative block edit.
+
+All 11 registered suites passed, covering 95 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [c9e1035](https://github.com/Vallemoss/voxel-lab/tree/c9e10353b7cf734bf02b8da76bbd74f19c090111).

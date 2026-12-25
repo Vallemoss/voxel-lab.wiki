@@ -262,3 +262,5 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 - [x] Checkpoint 3.120 — Increase walking speed and add held Shift sprint.
 
 - [x] Checkpoint 3.121 — Cache stable ground-cover placements across anchor changes.
+
+- [x] Checkpoint 3.122 — Avoid neighbor generation for empty opaque targets.
