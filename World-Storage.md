@@ -31,3 +31,9 @@ All 40 registered tests passed in Debug, Release, data-only and mesh-demo. OpenG
 captures only changes relative to the recorded generator and seed, including active and cached regions. Reverting a block removes it from the snapshot. Chunk generation supplies the reference in batches. Capture does not mutate the live world.
 
 All 41 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL probes passed in Debug and Release. [Raw generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-62.json) record this source revision.
+
+## Checkpoint 3.63 ? Restore bounded worlds and cached edits transactionally
+
+restores the origin window and edited distant regions into a separately owned world. The stored settings regenerate unchanged data. Exceeding the existing eight-region edited cache rejects loading. Player position is not serialized; startup selects a safe spawn in the restored world.
+
+All 42 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL probes passed in Debug and Release. [Raw generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-63.json) record this source revision.

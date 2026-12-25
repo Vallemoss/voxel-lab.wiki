@@ -141,3 +141,5 @@ Inventory, mining duration, placement previews, persistence, partial shapes, tra
 - [x] ? Checkpoint 3.61 ? Publish complete local save files without overwriting worlds.
 
 - [x] ? Checkpoint 3.62 ? Capture edits against deterministic generated chunks.
+
+- [x] ? Checkpoint 3.63 ? Restore bounded worlds and cached edits transactionally.
