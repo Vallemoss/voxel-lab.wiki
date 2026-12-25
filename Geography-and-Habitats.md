@@ -39,3 +39,9 @@ Sources used for the geographic/ecological distinction include [USGS hydrologic 
 ## First biome pair
 
 Plains and Highlands are the first pair. Plains provide readable low-relief travel, dry swales and future grassland/river-margin features. Highlands provide ridges, rocky outcrops, steep-slope exposure and future springs, waterfalls and cliff habitats. Seeded fields blend their influence continuously; these fields are introduced before connecting a new generator version. Proposed fauna remain habitat-driven grazers, burrowers and pollinators in Plains, with cliff-adapted herbivores, birds and cave fauna in Highlands. Fantasy variants preserve those ecological roles. Entities are still planned.
+
+## Surface-feature inspection
+
+The implemented first pair exposes generated grassland, hillside, dry-swale, rock-outcrop, rocky-slope and cave-entrance tags. These describe the existing profile 8–10 geometry; they do not add entities or water and do not change saved terrain rules. F9 prints the generated biome, feature, height, slope and moisture at the player column. The headless command terrain_probe wilds 1337 -64 32 exports a single CSV record for reproducible surveys. Player-edited collision remains a separate stored-world query.
+
+Future Plains features: floodplains, meanders, oxbow lakes, terraces, seasonal wetlands, grass and shrubs. Future Highlands features: cliffs, scree, springs, waterfalls, hanging valleys, rocky plateaus and sparse woodland. Hydrology precedes water-dependent habitat placement. Fantasy fauna should preserve habitat roles rather than replace the geographic basis.

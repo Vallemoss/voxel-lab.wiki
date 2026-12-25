@@ -43,3 +43,9 @@ All 11 registered suites passed, covering 70 C++ cases and two Python tool suite
 Adds a new default Wilds generator and forced Plains/Highlands fixtures. Continuous biome weights blend low-relief grassland into ridged highlands; localized outcrops and steep slopes expose stone while dirt covers normal ground. Six-cell surface protection prevents ubiquitous cave holes without removing underground 3D caves. Profiles 1–7 and their saved sampling contracts remain unchanged.
 
 All 11 registered suites passed, covering 71 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [3024482](https://github.com/Vallemoss/voxel-lab/tree/3024482a16ef6b4eefff5acb0a4cbc6b51610afd).
+
+## 3.96 — Expose biome surface surveys and headless geographic fixtures
+
+Adds deterministic surface-feature classification, a CSV terrain_probe tool and F9 biome diagnostics. Feature tags reflect existing generator geometry and remain independent of player edits. Tests cover all six implemented tags, negative chunk/region boundaries and extreme valid coordinates, without changing generation rules.
+
+All 11 registered suites passed, covering 72 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [af4abed](https://github.com/Vallemoss/voxel-lab/tree/af4abed908806dbe89ea9726b72b507f47860885).
