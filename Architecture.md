@@ -224,3 +224,7 @@ The ordinary region activation/discard signatures remain available for callers a
 The production renderer reads a stable chunk neighborhood, computes occupancy rows and submits packed corners plus 16-bit indices. The separate statistics panel uses a CPU bitmap in `src/diagnostics` and an optional framebuffer in `src/render`. Interactive rendering alone owns this pass.
 
 The optional `mesh_benchmark` target times serial work. With testing enabled, `mesh_worker_benchmark` compares a bounded pair of threads to the serial output on an immutable fixture. The live loop still owns world mutations and OpenGL calls on the context thread. `tools/compare_exploration.py` reads verified series offline and creates Markdown tables or transparent SVG charts.
+
+## World persistence
+
+The persistence module owns bounded snapshot validation, deterministic encoding, exclusive disk publication and reconstruction. It depends on CPU terrain and world data. Application startup restores before renderer creation and chooses a safe origin spawn. Explicit shutdown capture includes active and cached edits. The renderer does not own world files.

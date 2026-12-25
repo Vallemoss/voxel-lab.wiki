@@ -72,7 +72,7 @@ cmake --build build/debug --parallel 2
 ctest --test-dir build/debug --output-on-failure --no-tests=error
 ```
 
-CTest should report 41 passing C++ tests, plus exploration_comparison when Python 3 is detected. Use `ctest --test-dir build/debug -N` to list the tests registered by the current configuration. Run the game from the project root.
+CTest should report 42 passing C++ tests, plus exploration_comparison when Python 3 is detected. Use `ctest --test-dir build/debug -N` to list the tests registered by the current configuration. Run the game from the project root.
 
 ```powershell
 .\build\debug\voxel.exe
@@ -331,3 +331,7 @@ Pass `--world uplands --seed 1337` to the normal executable. See [World profiles
 ## Default landscape from checkpoint 3.57
 
 The normal executable starts the hollows profile with seed 1337. Use --world classic for the earlier terrain or --world uplands, --world strata and --seed N for the other profiles. Profile selection does not change the fixed benchmark scenes. Run python tools/capture_exploration.py --scenario hollows --runs 3 --hidden --no-vsync to capture the fixed aerial survey. Use --scenario hills for the physical walking control.
+
+## Explicit world snapshots
+
+Create world-saves locally. Start voxel.exe --save world-saves/first.vlw and close normally. Resume with --load world-saves/first.vlw --save world-saves/second.vlw. Existing files are never overwritten. Parent directories must exist. See [World storage](World-Storage) for format, cache and spawn limits.

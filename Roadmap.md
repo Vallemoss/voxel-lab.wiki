@@ -143,3 +143,5 @@ Inventory, mining duration, placement previews, persistence, partial shapes, tra
 - [x] ? Checkpoint 3.62 ? Capture edits against deterministic generated chunks.
 
 - [x] ? Checkpoint 3.63 ? Restore bounded worlds and cached edits transactionally.
+
+- [x] ? Checkpoint 3.64 ? Load edited worlds and save new snapshots from the game.
