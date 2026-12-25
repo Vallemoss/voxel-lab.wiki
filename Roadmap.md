@@ -252,3 +252,5 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 - [x] Checkpoint 3.115 — Reduce ground-cover density and make flower placement sparse.
 
 - [x] Checkpoint 3.116 — Extend vegetation coverage with bounded volumetric and flat LODs.
+
+- [x] Checkpoint 3.117 — Reuse prepared vertical terrain fields in distant cave sampling.
