@@ -6,11 +6,11 @@ This wiki contains the detailed technical documentation for Voxel Lab, a C++ vox
 
 ## Current documentation baseline
 
-Checkpoint 3.57 makes hollows the default playable landscape and adds a repeatable diagonal survey with retained block edits. [World profiles](https://github.com/Vallemoss/voxel-lab/wiki/World-Generation) covers the generator and the measured workloads.
+Checkpoint 3.58 adds [world storage and generation](World-Storage). defines a graphics-independent world-save model.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current project baseline: [checkpoint 3.57, 13bf325](https://github.com/Vallemoss/voxel-lab/tree/13bf325800ab0f057966e40c5aeab4e80dfbfdab).
+Current project baseline: [checkpoint 3.58, 67f987d](https://github.com/Vallemoss/voxel-lab/tree/67f987d2f9939ea45bdec5e6afe894a10f763eb7).
 
 ## Documentation
 
