@@ -116,3 +116,13 @@ A sealed distant roof previously left sky visible from below. Its corrected two-
 | ![Missing proxy backside](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/ceiling-before-3-98.png) | ![Sealed roof preserved](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/ceiling-after-3-98.png) |
 
 The rapid-edit regression applies an edit every other update. The cancellation reference does not finish in 200 updates; replaying edits into the staged candidate finishes in 46 updates in this fixture, with final GPU buffers checked against freshly extracted CPU meshes. This is a transition-completion test, not a frame-rate benchmark. Full-depth CPU excavation reaches Y=-254 and verifies save/restore and returning to edited columns.
+
+## 3.99 — Preserve exact underground geometry across vertical streaming
+
+Adds bounded full-height visual columns so deep shafts and caves retain their real materials and exposed faces outside the physical Y window. Completed columns suppress overlapping heightfield proxies and provisional region cut planes. Local edits selectively refresh both retained and staged visual geometry.
+
+All 11 registered suites passed, covering 75 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [04c2f08](https://github.com/Vallemoss/voxel-lab/tree/04c2f08871ff573426841a4e6a7d8b27e1edefb9).
+
+## 3.99 vertical continuity correction
+
+The earlier two-sided heightfield fix did not preserve underground material or cavity geometry when the physical Y window moved. Exact full-height visual columns now use retained edits and generated voxel neighbors. Completed columns replace physical provisional cut planes and suppress overlapping surface proxies at every Y. Six neighboring chunks are sampled before extraction. A bounded cache retains at most 32 columns during horizontal replacement; only nearby physics remains active. Editing refreshes affected visual chunks without restarting a whole column. The GPU depth/material fixture compares the same buried stone roof from multiple depths and verifies an actual open shaft separately.

@@ -216,3 +216,5 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 - [x] Checkpoint 3.97 — Use measured spare time to schedule coarse horizon tiles.
 
 - [x] Checkpoint 3.98 — Automate clean regression captures and publish biome baselines.
+
+- [x] Checkpoint 3.99 — Preserve exact underground geometry across vertical streaming.
