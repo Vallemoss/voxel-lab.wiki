@@ -22,3 +22,6 @@
 - [Texture reconstruction](Texture-Reconstruction)
 
 - [Texture atlas and tile continuity](Texture-Atlas)
+
+- [Wide worlds](Wide-Worlds)
+- [Geography and habitats](Geography-and-Habitats)
