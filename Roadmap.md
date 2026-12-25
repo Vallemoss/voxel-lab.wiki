@@ -137,3 +137,5 @@ Inventory, mining duration, placement previews, persistence, partial shapes, tra
 - [x] ? Checkpoint 3.59 ? Encode portable world settings and sparse edits.
 
 - [x] ? Checkpoint 3.60 ? Validate save input before committing decoded state.
+
+- [x] ? Checkpoint 3.61 ? Publish complete local save files without overwriting worlds.

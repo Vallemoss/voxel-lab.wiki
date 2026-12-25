@@ -19,3 +19,9 @@ All 38 registered tests passed in Debug, Release, data-only and mesh-demo. OpenG
 adds transactional decoding with exact size and count checks before allocation. Tests cover every truncation, unknown versions and block IDs, trailing bytes, extreme signed coordinates and invalid counts. Rejected input preserves the prior output.
 
 All 39 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL probes passed in Debug and Release. [Raw generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-60.json) record this source revision.
+
+## Checkpoint 3.61 ? Publish complete local save files without overwriting worlds
+
+adds bounded disk reads and exclusive publication of complete save files. Existing destinations remain untouched. Temporary files live in a newly owned directory beside the destination. The prototype requires hard-link support and an existing parent directory. It does not guarantee durability across power loss.
+
+All 40 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL probes passed in Debug and Release. [Raw generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/world-3-61.json) record this source revision.
