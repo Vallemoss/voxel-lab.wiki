@@ -35,3 +35,7 @@ Species definitions need habitat tags, temperature/moisture/elevation ranges, wa
 Water simulation, geographical drainage, these landforms, animals, NPCs and magical overlays are planned separately. The current climate classifier remains a prototype. A planned sequence is macro relief and drainage, biome/ecotone rules, vegetation and resources, then habitat-aware entities and NPCs.
 
 Sources used for the geographic/ecological distinction include [USGS hydrologic interactions](https://pubs.usgs.gov/circ/circ1139/htdocs/natural_processes_of_ground.htm), [NPS ecosystems](https://www.nps.gov/subjects/swscience/ecosystems.htm) and [NPS habitat factors](https://www.nps.gov/care/learn/nature/naturalfeaturesandecosystems.htm). Their descriptions are references for the environmental model. Fantasy creature concepts in this table are original project proposals.
+
+## First biome pair
+
+Plains and Highlands are the first pair. Plains provide readable low-relief travel, dry swales and future grassland/river-margin features. Highlands provide ridges, rocky outcrops, steep-slope exposure and future springs, waterfalls and cliff habitats. Seeded fields blend their influence continuously; these fields are introduced before connecting a new generator version. Proposed fauna remain habitat-driven grazers, burrowers and pollinators in Plains, with cliff-adapted herbivores, birds and cave fauna in Highlands. Fantasy variants preserve those ecological roles. Entities are still planned.

@@ -31,3 +31,9 @@ All 71 regression entries passed in Debug, Release, data-only and mesh-demo. Exi
 Replaces the historical checkpoint-named executables with subsystem suites and descriptive source paths. Existing correctness, benchmark and debug-tool cases remain covered, while redundant executable wrappers and stale artifacts are removed. The manifest makes coverage traceable, and CTest labels support focused checks. This reduces test-discovery clutter without deleting protections needed for reliable optimization.
 
 All 11 registered suites passed, covering 69 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [c9d201c](https://github.com/Vallemoss/voxel-lab/tree/c9d201c41865a67b1b050ccc68556b5839f7f5b9).
+
+## 3.94 — Define seeded Plains and Highlands biome fields
+
+Introduces continuous deterministic biome influence, bounded climate fields, low-relief Plains, ridged Highlands, rare rock-outcrop shapes and dry-swale/entrance candidates. Forced biome modes provide repeatable debug fixtures. Existing saved generator profiles remain unchanged because these fields are not connected to gameplay until a separately versioned generator is added.
+
+All 11 registered suites passed, covering 70 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [adafdad](https://github.com/Vallemoss/voxel-lab/tree/adafdadcd5620f786b78f4c1536f394d91f6811f).
