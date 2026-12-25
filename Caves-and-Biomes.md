@@ -232,3 +232,9 @@ All 11 registered suites passed, covering 87 C++ cases and two Python tool suite
 Underground views now request a separate four-block volumetric LOD, including genuine downward-facing cave ceilings and retained edits. Surface views keep native-perimeter height fields with a wider one-block detail zone. An eight/four-block depth hysteresis avoids mode oscillation. The oracle checks geometry distance as well as material; the obsolete cave camera is placed inside its actual excavation.
 
 All 11 registered suites passed, covering 88 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [21f3dd7](https://github.com/Vallemoss/voxel-lab/tree/21f3dd7efedc246a3bea3b760549817be51c8e02).
+
+## 3.115 — Reduce ground-cover density and make flower placement sparse
+
+Ground cover now has one deterministic candidate per four-by-four cell, with half the cells selected. Most plants are short grass, tall grass is less common and flowers occupy only one selection in 32. Support queries include retained or generated cells through a separate bounded CPU cache, invalidated on edits.
+
+All 11 registered suites passed, covering 89 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [850af7a](https://github.com/Vallemoss/voxel-lab/tree/850af7a00afac139f7625bf586adb289e534d8cb).

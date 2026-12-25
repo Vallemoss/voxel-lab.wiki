@@ -248,3 +248,5 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 - [x] Checkpoint 3.113 — Prioritize current-altitude mesh work within a soft frame budget.
 
 - [x] Checkpoint 3.114 — Use density-based distant geometry for underground views.
+
+- [x] Checkpoint 3.115 — Reduce ground-cover density and make flower placement sparse.
