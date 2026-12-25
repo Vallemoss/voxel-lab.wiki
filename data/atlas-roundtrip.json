@@ -1,0 +1,6 @@
+{
+  "atlas_round_trip_tiles": 36,
+  "wrapped_gutters_exact": true,
+  "tile_interiors_exact": true,
+  "resampling_during_packing": false
+}

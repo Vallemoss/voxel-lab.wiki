@@ -20,3 +20,5 @@
 - [World storage and generation](World-Storage)
 
 - [Texture reconstruction](Texture-Reconstruction)
+
+- [Texture atlas and tile continuity](Texture-Atlas)

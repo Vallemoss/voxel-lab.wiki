@@ -381,3 +381,7 @@ All 35 registered tests passed in data-only, Debug, Release and mesh-demo builds
 ### World generation 3.57
 
 All 36 registered tests passed in data-only, Debug, Release and mesh-demo builds. The OpenGL probe passed in Debug and Release. [Checks and measurements](https://github.com/Vallemoss/voxel-lab/wiki/World-Generation) include the 3.57 fixture.
+
+## Atlas and continuity validation
+
+All 59 CTest entries pass in Debug, Release, data-only and mesh-demo. The `atlas_data` suite validates every active tile edge at each resolution, the grass-side/dirt join, packed material/normal combinations and failure preservation. Asset validation checks the 12-tile manifest and sheet dimensions. Independent GIMP validation covers all 36 prepared tiles. Debug and Release OpenGL probes verify array depth, layer size and frame identity with the former renderer using the same corrected artwork. [Data and fixtures](Texture-Atlas) distinguish art corrections from submission changes.

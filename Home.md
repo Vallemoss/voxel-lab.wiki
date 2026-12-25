@@ -6,13 +6,13 @@ This wiki contains the detailed technical documentation for Voxel Lab, a C++ vox
 
 ## Current documentation baseline
 
-Checkpoint 3.78 adds [visual foundation](Visual-Foundation). adds a fixed hidden 960x540 frontier capture with seven visual modes.
+Checkpoint 3.78 provides a fixed hidden 960 × 540 frontier capture with seven visual modes. [Visual foundation](Visual-Foundation) documents that series.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current project baseline: [texture reference correction, 46a7dc2](https://github.com/Vallemoss/voxel-lab/tree/46a7dc245c3d1df0220d8aa2469091b5a92d832e).
+Current project baseline: [continuous tiles and atlas batching, 5bc20ed](https://github.com/Vallemoss/voxel-lab/tree/5bc20eda6ec85646f2636bef8d50047bde0f614d).
 
-The current environment artwork uses [reference-faithful GIMP reconstructions](Texture-Reconstruction) in 16/32/64px.
+The current environment artwork uses reference-derived GIMP textures in 16/32/64px, with [continuous tile borders and atlas batching](Texture-Atlas).
 
 ## Documentation
 
@@ -26,7 +26,7 @@ The current environment artwork uses [reference-faithful GIMP reconstructions](T
 | [Rendering](https://github.com/Vallemoss/voxel-lab/wiki/Rendering) | CPU surfaces, textured meshes, tight geometry bounds, synchronization and selection visuals. |
 | [Controls and Editing](https://github.com/Vallemoss/voxel-lab/wiki/Controls-and-Editing) | Camera controls, break/place rules and useful settings. |
 | [Testing](https://github.com/Vallemoss/voxel-lab/wiki/Testing) | Data tests and current interactive acceptance checks. |
-| [Art Direction and Assets](https://github.com/Vallemoss/voxel-lab/wiki/Art-Direction-and-Assets) | Visual commitments, native 64 × 64 textures and asset workflow. |
+| [Art Direction and Assets](https://github.com/Vallemoss/voxel-lab/wiki/Art-Direction-and-Assets) | Visual commitments, texture quality tiers and asset workflow. |
 | [Roadmap](https://github.com/Vallemoss/voxel-lab/wiki/Roadmap) | Completed features and planned work. |
 | [Performance Diagnostics](https://github.com/Vallemoss/voxel-lab/wiki/Performance-Diagnostics) | Interactive cadence, controlled capture commands, raw CSVs and measurement scopes. |
 | [Benchmark History](https://github.com/Vallemoss/voxel-lab/wiki/Benchmark-History) | Comparison charts, latest results and links to preserved historical observations. |

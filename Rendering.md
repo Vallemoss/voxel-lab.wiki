@@ -4,7 +4,7 @@
 
 buildChunkSurface receives a global chunk address, scans its cells and emits descriptors only for blocks owned by that chunk. ExposedFace stores the global block address, FaceDirection and BlockType. There are no GPU vertices, UVs or handles in this module.
 
-Grass and Dirt are the two supported full opaque cubes. Each owner checks only its six face-adjacent World neighbors. A known opaque neighbor hides the face even when its material differs. Known Air exposes it; diagonal contact does not cover a face. Transparent or partial shapes need separate coverage rules.
+Grass, Dirt and Stone are the supported full opaque cubes. Each owner checks only its six face-adjacent World neighbors. A known opaque neighbor hides the face even when its material differs. Known Air exposes it; diagonal contact does not cover a face. Transparent or partial shapes need separate coverage rules.
 
 Missing neighbors expose provisional exterior faces and increment missingNeighborFaces. This is an explicit construction policy, not a claim that absent terrain is known Air. Ready means extraction succeeded under that policy and can include provisional faces. A missing target region instead returns RegionMissing with no invented geometry.
 
@@ -28,21 +28,23 @@ The renderer consumes these descriptors through voxel_mesh; the following totals
 
 ## TEXTURED CHUNK MESHES
 
-ChunkMeshData is built from each chunk surface independently of OpenGL. MeshVertex stores local x/y/z, u/v and a slate flag on the CPU. The GPU receives a four-byte packed vertex. The three integer positions store each corner shifted by +0.5, and the fourth byte stores U and V in bits 0 and 1. Bit 2 selects the slate treatment. Slate shares the dirt index range and 64 by 64 grain, with stepped blue-gray bedding in the fragment shader. The vertex shader reconstructs the original values before applying the model transform. Indices use the 16-bit MeshIndex type. A 16-cell line has at most 17 interfaces, giving at most 3 x 256 x 17 faces or 52,224 vertices per chunk. Counts and offsets remain wide. GrassSideMaterial, GrassTopMaterial and DirtMaterial identify three contiguous index ranges; empty ranges are not drawn. Dirt uses its material on every face, while Grass uses side, top and dirt on the corresponding directions.
+ChunkMeshData is built from each chunk surface independently of OpenGL. MeshVertex stores local position, UV, face normal, material and a compatibility stone flag on the CPU. The GPU receives four-byte packed vertices. UVs use bits 0–1, stone uses bit 2, normals use bits 3–5 and material uses bits 6–7. Position bytes store corners shifted by +0.5. The shader reconstructs these values and samples one of four texture-array layers. The active materials are grass side, grass top, dirt and stone. Three contiguous CPU index ranges remain for reference, with dirt and stone sharing a range. The renderer submits one indexed terrain draw per visible chunk. [Texture atlas and tile continuity](Texture-Atlas) documents assets, sampling and measurements.
 
-Each quad uses four complete vertices and the local index pattern 0,1,2,2,3,0, shifted by its first vertex. faceCorners preserves the original cube UV orientation and outward counterclockwise winding. UVs span 0..1 for each unit face, so a 64 × 64 tile still covers one block face. Neighboring quads are not merged.
+Indices use the 16-bit MeshIndex type. A 16-cell line has at most 17 interfaces, giving at most 3 × 256 × 17 faces or 52,224 vertices per chunk. Counts and offsets remain wide.
+
+Each quad uses four complete vertices and the local index pattern 0,1,2,2,3,0, shifted by its first vertex. faceCorners preserves the original cube UV orientation and outward counterclockwise winding. UVs span 0..1 for each unit face, so the selected 16, 32 or 64px tile covers one block face. Neighboring quads are not merged.
 
 The CPU positions are chunk-local. A per-chunk model translation places them in the existing scene frame, preserving its centering. For ChunkSize = 16, global x = -1 has local x = 15 in chunk -1 and is translated by -16 before the fixture framing adjustment. Local mesh positions do not by themselves solve floating-point precision for a distant camera; floating-origin support remains future work.
 
-initializeRenderer receives World&, marks present chunks and synchronizes their initial geometry, skipping empty results. It creates one VAO, VBO and EBO for each nonempty chunk mesh. The VBO contains MeshVertex records; the EBO contains indices grouped by material. sizeof(MeshVertex) defines the stride, and offsetof(MeshVertex, u) defines the UV offset. The EBO is attached while the correct VAO is active.
+initializeRenderer receives World&, marks present chunks and synchronizes their initial geometry, skipping empty results. It creates one VAO, VBO and EBO for each nonempty chunk mesh. The VBO contains PackedVertex records with a four-byte stride. The EBO retains indices grouped by material. The EBO is attached while the correct VAO is active.
 
-IndexRange stores firstIndex and indexCount in index units. drawFrame converts firstIndex to a byte offset with sizeof(MeshIndex) for glDrawElements, while indexCount remains a number of indices. It uses GL_UNSIGNED_SHORT. View/projection are updated per frame, model and VAO per chunk, and texture plus draw call per nonempty material range.
+IndexRange stores firstIndex and indexCount in index units. The renderer sums the three contiguous ranges and issues glDrawElements from offset zero with GL_UNSIGNED_SHORT. View/projection and the texture array are bound per frame, with model, VAO and one draw per visible chunk.
 
 GpuChunkMesh holds passive records of resource handles. RendererState alone owns and releases those resources, and its copying remains disabled. A record is registered in the staging list before GL allocation so partial failures can be cleaned. Preparation checks byte/count conversions, object creation, OpenGL errors and allocation failure. shutdownRenderer releases all mesh buffers/VAOs, textures and the shader program while the context is still current, clears the records and resets handles. Reinitialization requires a fresh or already-shut-down state.
 
 drawFrame still does not receive World and performs no block queries, extraction or buffer uploads. main synchronizes notified mutations before drawing, and drawFrame reuses the resulting cached buffers. Direct writes bypassing the World mutation interface do not trigger reconstruction.
 
-### Original CPU fixture: GPU geometry and submission scopes
+### Historical material-pass fixture, before atlas batching
 
 | Measure | Previous full-cube submissions | Current chunk meshes |
 | --- | ---: | ---: |
@@ -61,7 +63,7 @@ Chunk meshes: 4; vertices: 312; indices: 468; faces: 78; provisional faces: 0; r
 
 opaqueBlocks counts all processed opaque cells. representedBlocks counts distinct cells with at least one face in the submitted mesh; the frame's blocks counter now sums this second quantity. Fully covered cells are absent from that counter. It remains a submission count rather than pixel visibility: frustum rejection skips whole boxes, while retained meshes can still be occluded or partially clipped.
 
-For the original CPU fixture, 20-byte MeshVertex records and four-byte indices contain 312 × 20 + 468 × 4 = 8,112 bytes. The previous 624-byte cube was reused for every block, so fewer submissions do not imply smaller geometry buffers in this scene. These figures exclude textures, driver allocations, metadata and temporary CPU storage; they are not total RAM/VRAM measurements. Texture arrays/atlases, greedy merging, lighting, occlusion culling and asynchronous meshing remain unimplemented. Back-face culling is enabled for the full opaque cube pass.
+For the original CPU fixture, 20-byte MeshVertex records and four-byte indices contain 312 × 20 + 468 × 4 = 8,112 bytes. The previous 624-byte cube was reused for every block, so fewer submissions do not imply smaller geometry buffers in this scene. These figures exclude textures, driver allocations, metadata and temporary CPU storage; they are not total RAM/VRAM measurements. The historical byte counts above predate packed vertices and atlas batching. Optional directional lighting and atlas-backed texture arrays are now implemented. Occlusion culling, greedy merging and live asynchronous meshing remain future work. Back-face culling is enabled for the full opaque cube pass.
 
 ## SELECTIVE MESH RECONSTRUCTION
 

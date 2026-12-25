@@ -1,5 +1,10 @@
 # Benchmark History
 
+## Tile continuity and atlas batching
+
+[Controlled atlas comparison](Texture-Atlas) records identical-art tests and all raw samples. Effects-off draws decrease from 66 to 30, with 36,868 triangles unchanged. Three runs per renderer use fixed frontier Low16, hidden 960 × 540 and requested swap interval 0. GPU timings are close. This is a render-submission comparison, separate from interactive cadence and terrain streaming.
+
+
 [3.39 to 3.51 comparisons](Exploration-Comparisons) cover terrain streaming, payload and frame peaks. [Per-checkpoint data](Mesh-Performance) include worker and overlay trials.
 
 Controlled captures, repeated-run charts and preserved historical observations. [Environment](https://github.com/Vallemoss/voxel-lab/wiki/Benchmark-Environment) · [Measurement scopes](https://github.com/Vallemoss/voxel-lab/wiki/Performance-Diagnostics) · [3.30 details](https://github.com/Vallemoss/voxel-lab/wiki/Benchmark-3-30).

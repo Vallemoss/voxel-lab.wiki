@@ -1,0 +1,347 @@
+{
+  "checks": [
+    {
+      "tier": "low",
+      "name": "grass_side",
+      "size": 16,
+      "band": 1,
+      "horizontal_exact": true,
+      "vertical_exact": false,
+      "center_preserved": true
+    },
+    {
+      "tier": "low",
+      "name": "grass_top",
+      "size": 16,
+      "band": 1,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "low",
+      "name": "dirt",
+      "size": 16,
+      "band": 1,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "low",
+      "name": "stone",
+      "size": 16,
+      "band": 1,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "low",
+      "name": "sand",
+      "size": 16,
+      "band": 1,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "low",
+      "name": "gravel",
+      "size": 16,
+      "band": 1,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "low",
+      "name": "oak_bark",
+      "size": 16,
+      "band": 1,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "low",
+      "name": "oak_end",
+      "size": 16,
+      "band": 1,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "low",
+      "name": "leaves",
+      "size": 16,
+      "band": 1,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "low",
+      "name": "coal_ore",
+      "size": 16,
+      "band": 1,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "low",
+      "name": "copper_ore",
+      "size": 16,
+      "band": 1,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "low",
+      "name": "mossy_stone",
+      "size": 16,
+      "band": 1,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "medium",
+      "name": "grass_side",
+      "size": 32,
+      "band": 2,
+      "horizontal_exact": true,
+      "vertical_exact": false,
+      "center_preserved": true
+    },
+    {
+      "tier": "medium",
+      "name": "grass_top",
+      "size": 32,
+      "band": 2,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "medium",
+      "name": "dirt",
+      "size": 32,
+      "band": 2,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "medium",
+      "name": "stone",
+      "size": 32,
+      "band": 2,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "medium",
+      "name": "sand",
+      "size": 32,
+      "band": 2,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "medium",
+      "name": "gravel",
+      "size": 32,
+      "band": 2,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "medium",
+      "name": "oak_bark",
+      "size": 32,
+      "band": 2,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "medium",
+      "name": "oak_end",
+      "size": 32,
+      "band": 2,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "medium",
+      "name": "leaves",
+      "size": 32,
+      "band": 2,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "medium",
+      "name": "coal_ore",
+      "size": 32,
+      "band": 2,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "medium",
+      "name": "copper_ore",
+      "size": 32,
+      "band": 2,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "medium",
+      "name": "mossy_stone",
+      "size": 32,
+      "band": 2,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "high",
+      "name": "grass_side",
+      "size": 64,
+      "band": 4,
+      "horizontal_exact": true,
+      "vertical_exact": false,
+      "center_preserved": true
+    },
+    {
+      "tier": "high",
+      "name": "grass_top",
+      "size": 64,
+      "band": 4,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "high",
+      "name": "dirt",
+      "size": 64,
+      "band": 4,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "high",
+      "name": "stone",
+      "size": 64,
+      "band": 4,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "high",
+      "name": "sand",
+      "size": 64,
+      "band": 4,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "high",
+      "name": "gravel",
+      "size": 64,
+      "band": 4,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "high",
+      "name": "oak_bark",
+      "size": 64,
+      "band": 4,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "high",
+      "name": "oak_end",
+      "size": 64,
+      "band": 4,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "high",
+      "name": "leaves",
+      "size": 64,
+      "band": 4,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "high",
+      "name": "coal_ore",
+      "size": 64,
+      "band": 4,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "high",
+      "name": "copper_ore",
+      "size": 64,
+      "band": 4,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    },
+    {
+      "tier": "high",
+      "name": "mossy_stone",
+      "size": 64,
+      "band": 4,
+      "horizontal_exact": true,
+      "vertical_exact": true,
+      "center_preserved": true
+    }
+  ],
+  "grass_side_to_dirt": true,
+  "center_preservation_fraction": 0.765625,
+  "order": [
+    "grass_side",
+    "grass_top",
+    "dirt",
+    "stone",
+    "sand",
+    "gravel",
+    "oak_bark",
+    "oak_end",
+    "leaves",
+    "coal_ore",
+    "copper_ore",
+    "mossy_stone"
+  ],
+  "columns": 4,
+  "rows": 3,
+  "gutter": 2
+}

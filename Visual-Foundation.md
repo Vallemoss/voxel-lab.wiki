@@ -105,3 +105,7 @@ The final capture revision is eb18acf6f0086cf120ad63430db488c6f3361e98. The seve
 ## Texture reference correction
 
 [Texture reconstruction](Texture-Reconstruction) supersedes the manually redrawn 3.70 artwork with direct GIMP recovery from the approved ImageGen sheet. Low remains the 16px default. Medium 32px and High 64px environment textures are now available. Character assets remain planned. Earlier images and measurements on this page retain their original source-revision scope.
+
+## Current texture packaging
+
+The reference recovery supersedes the initial Aseprite tile drawings. The follow-up [texture atlas](Texture-Atlas) preserves the central reference artwork, corrects opposing borders and reduces terrain submission to one draw per visible chunk. Earlier per-material draw descriptions in this page record the historical implementation.

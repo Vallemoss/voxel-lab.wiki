@@ -1,25 +1,30 @@
 # Art Direction and Assets
 
-## VISUAL COMMITMENTS
+## Visual commitments
 
-| Area | Planned direction |
-| --- | --- |
-| Block surfaces | Pixel art at 64 × 64 texels per full block face, with independent face assignments and shared textures where appropriate. |
-| World objects and items | Volumetric models built from block-shaped parts, including flowers, stairs, rails, tools and item previews. |
-| Characters and skins | Detailed silhouettes and raised skin layers with thickness, including features such as hair, cuffs and boots. |
+| Area | Direction |
+|---|---|
+| Blocks, furniture and similar assets | Pixel art at Low16, Medium32 or High64 texels per full block face. |
+| Characters, equipment and tools | Planned Low32, Medium64 and High128 texture tiers. |
+| World objects | Volumetric models, including flowers, stairs, rails and item previews. |
+| Characters and skins | Detailed silhouettes and raised layers with thickness. |
 | Animation | Expressive poses, weight shifts, anticipation, follow-through and smooth transitions. |
-| Lighting | A rich, shader-enhanced voxel landscape, developed through separate lighting, shadow, atmosphere and water milestones. |
+| Lighting | Optional directional lighting, sky and fog, with further shadow and atmosphere work planned. |
 
-Actions & Stuff and Fresh Animations are movement references, and 3D Skin Layers a reference for skin volume. Original models, textures, rigs and animations will be developed.
+Actions & Stuff and Fresh Animations inform movement. 3D Skin Layers informs skin volume. Project models, textures, rigs and animations are original.
 
-## TEXTURE ASSETS AND DECODER
+## Current environment pipeline
 
-The grass-and-dirt material uses three approved PNG tiles authored natively at 64 × 64: grass_top.png, grass_side.png and dirt.png under assets/textures/blocks/. The four sides share grass_side.png, the top uses grass_top.png and the bottom uses dirt.png.
+The approved ImageGen concept provides the material shapes and palette. GIMP crops each swatch and samples Low16, Medium32 and High64 independently. Narrow border corrections make the tiles repeat while preserving the central 76.5625% exactly. [Reference recovery](Texture-Reconstruction) records the source stage and [tile continuity](Texture-Atlas) records the current exports and measurements.
 
-Using Aseprite 1.3.18.7 with layered masters and 1:1 PNG export. The current tiles were composed directly on the 64 × 64 grid using Lua-assisted bases and editable detail layers. The earlier concept was explored with ImageGen; these replacement tiles were produced locally in Aseprite without resampling the earlier images.
+Runtime uses one padded atlas PNG per quality under `assets/textures/{low,medium,high}/atlas.png`. The manifest includes twelve tiles, with four active layers for grass side, grass top, dirt and stone. The other eight are prepared references for future gameplay. Low is the default. `--textures medium` and `--textures high` select higher environment tiers.
 
-Editable .aseprite masters and earlier .xcf/review files remain locally under art/textures/blocks/. The entire art/ directory is ignored and is not part of the public source tree. A separate private backup protects these ignored files, which normal Git commits do not preserve. A clean checkout needs only the exported PNGs to run.
+Private XCF masters and pre-correction exports remain under `art/earth-canopy-seamless/`. The approved concept and original crops remain under `art/earth-canopy-reference/`. The ignored art directory needs a separate private backup. Public checkout requires only the runtime exports.
 
-Texture review includes native size, integer nearest-neighbor enlargement, repeated tiles and the material on the cube. Image dimensions alone do not establish the scale or quality of its drawn details. Production PNGs keep their native dimensions; enlargement is used only for review.
+Review uses native size, nearest-neighbor enlargement, repeated tiles and an in-game material view. PNG export is lossless. F5 disables optional lighting, sky and fog for raw-art inspection. Lighting intentionally changes the rendered colors.
 
-The decoder header, license and pinned source record remain under external/stb/. Its integration source enables STB_IMAGE_IMPLEMENTATION in exactly one translation unit and STBI_ONLY_PNG for this build. Preserve upstream notices.
+Earlier Aseprite-authored 64px and 16px tiles remain historical private studies. They were superseded by the approved reference-derived pipeline.
+
+## Decoder and ownership
+
+The stb header, license and pinned source record stay under `external/stb/`. Exactly one translation unit enables STB_IMAGE_IMPLEMENTATION with STBI_ONLY_PNG. The shared decoder and atlas extraction are CPU-only. Renderer owns the OpenGL texture array. Third-party notices remain intact.

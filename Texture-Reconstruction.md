@@ -1,5 +1,7 @@
 # Reference-faithful texture reconstruction
 
+This page records the reference-recovery stage. The current exports additionally use [border corrections and atlas packaging](Texture-Atlas). Original sample-identity checks below apply to the preserved pre-correction masters.
+
 The approved ImageGen concept is the source of the block texture artwork. The previous manually redrawn pixel maps are superseded. The recovery uses the same original shapes and colors, without a replacement palette.
 
 ## Source and export
@@ -20,8 +22,7 @@ PNG compression is lossless. Export disables palette optimization and retains th
 
 From PowerShell in the repository root, run the following command.
 
-    .uild
-eleaseoxel.exe --world frontier --textures high
+    .\build\release\voxel.exe --world frontier --textures high
 
 Medium and Low use the same option with medium or low. The setting selects environment textures and does not alter world generation, saves, UV coordinates or geometry. The character/equipment/tool policy remains 32/64/128 and those assets are planned separately.
 

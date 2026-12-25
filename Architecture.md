@@ -26,7 +26,7 @@ voxel-lab/
     terrain/      Sampling, generation, region ownership and streaming
     world/        Coordinates, blocks, chunks, regions and change tracking
   tests/          CPU suites and the optional OpenGL integration test
-  assets/textures/blocks/
+  assets/textures/{low,medium,high}/atlas.png
   external/glad/
   external/stb/
   licenses/
@@ -228,3 +228,7 @@ The optional `mesh_benchmark` target times serial work. With testing enabled, `m
 ## World persistence
 
 The persistence module owns bounded snapshot validation, deterministic encoding, exclusive disk publication and reconstruction. It depends on CPU terrain and world data. Application startup restores before renderer creation and chooses a safe origin spawn. Explicit shutdown capture includes active and cached edits. The renderer does not own world files.
+
+## Atlas decoder boundary
+
+`voxel_atlas` and the shared `voxel_stb` decoder can run without a graphics context. `src/render/Atlas.hpp` defines the fixed sheet contract, and `Atlas.cpp` validates dimensions and extracts four active RGBA layers. OpenGL texture creation and ownership remain in Renderer. The [atlas page](Texture-Atlas) records the packed-vertex material budget and matching-edge checks.
