@@ -42,3 +42,5 @@ The current environment artwork uses reference-derived GIMP textures in 16/32/64
 - [Third-party notices](https://github.com/Vallemoss/voxel-lab/blob/main/THIRD_PARTY_NOTICES.md)
 
 Original project material, including this documentation, is source-available under the project license. Third-party notices retain their own terms. Editable art masters and personal checkpoint guides remain outside this public wiki.
+
+[Surface materials and fluids](Surface-Materials-and-Fluids) provides the native atlas decisions, runtime controls, validated images, clean GPU comparisons and terrain coverage audit.

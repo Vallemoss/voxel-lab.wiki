@@ -29,3 +29,5 @@
 - [Cave regressions and surface biomes](Caves-and-Biomes)
 
 - [World generation reference study](Worldgen-Reference-Study)
+
+- [Surface materials and fluids](Surface-Materials-and-Fluids)

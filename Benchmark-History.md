@@ -84,3 +84,7 @@ Only matched settings are compared; historical interactive/capped/different-scen
 ## Cave regressions and surface biomes, checkpoints 3.89–3.98
 
 [Cave regressions, diagnostics and biomes](Caves-and-Biomes) records reproducible underground probes, continuous-edit loading, bounded excavation persistence, reorganized suites, Plains/Highlands contracts and clean timing captures. Paired horizon schedules use matching image hashes and mesh payloads. Nominal readiness is derived from update count at 60 updates/s; it is not measured gameplay FPS. Raw compressed per-frame/per-update records remain available alongside transparent light/dark charts.
+
+## Surface material and fluid validation
+
+[Surface materials and fluids](Surface-Materials-and-Fluids) collects the approved atlas decisions, supported vegetation modes, liquid/effect limitations, transparent GPU chart, raw clean captures and three-seed surface coverage audit.

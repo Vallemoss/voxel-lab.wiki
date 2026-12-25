@@ -46,3 +46,7 @@ Water and lava have separate eight-frame surface and vertical-flow sequences, se
 ## Waterfall contact effects
 
 Stored descending Water that meets an open lateral water body creates bounded impact markers. Up to 64 foam billboards and horizontal ripple quads reuse the approved transparent eight-frame layers. Blending preserves alpha; depth testing remains enabled and depth writes are disabled during the effect pass. Updates follow edits, mesh commits and camera relocation. This detects existing voxel arrangements; it does not create a waterfall, solve flow or simulate spray particles.
+
+## Surface material and fluid validation
+
+[Surface materials and fluids](Surface-Materials-and-Fluids) collects the approved atlas decisions, supported vegetation modes, liquid/effect limitations, transparent GPU chart, raw clean captures and three-seed surface coverage audit.

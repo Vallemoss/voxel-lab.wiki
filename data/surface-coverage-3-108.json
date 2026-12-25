@@ -1,0 +1,115 @@
+{
+  "revision": "e89d1095a88f62e50cfce128bb492e758d8e4319",
+  "source_state": "clean",
+  "extent": "X,Z=-1024..1024 inclusive, spacing 16; seed 1337,42,2026; per profile",
+  "rows": [
+    {
+      "profile": "natural",
+      "seed": "1337",
+      "samples": "16641",
+      "grass": "10516",
+      "stone": "2233",
+      "sand": "3892",
+      "water_columns": "2808",
+      "min_height": "-22",
+      "max_height": "113",
+      "cpu_ms": "108.496"
+    },
+    {
+      "profile": "natural",
+      "seed": "42",
+      "samples": "16641",
+      "grass": "12731",
+      "stone": "958",
+      "sand": "2952",
+      "water_columns": "1986",
+      "min_height": "-9",
+      "max_height": "107",
+      "cpu_ms": "115.589"
+    },
+    {
+      "profile": "natural",
+      "seed": "2026",
+      "samples": "16641",
+      "grass": "11059",
+      "stone": "819",
+      "sand": "4763",
+      "water_columns": "3177",
+      "min_height": "-18",
+      "max_height": "114",
+      "cpu_ms": "103.003"
+    },
+    {
+      "profile": "plains-v2",
+      "seed": "1337",
+      "samples": "16641",
+      "grass": "5985",
+      "stone": "0",
+      "sand": "10656",
+      "water_columns": "7480",
+      "min_height": "-27",
+      "max_height": "10",
+      "cpu_ms": "64.1151"
+    },
+    {
+      "profile": "plains-v2",
+      "seed": "42",
+      "samples": "16641",
+      "grass": "7399",
+      "stone": "0",
+      "sand": "9242",
+      "water_columns": "5561",
+      "min_height": "-15",
+      "max_height": "11",
+      "cpu_ms": "72.6381"
+    },
+    {
+      "profile": "plains-v2",
+      "seed": "2026",
+      "samples": "16641",
+      "grass": "6677",
+      "stone": "0",
+      "sand": "9964",
+      "water_columns": "6011",
+      "min_height": "-18",
+      "max_height": "8",
+      "cpu_ms": "68.5547"
+    },
+    {
+      "profile": "highlands-v2",
+      "seed": "1337",
+      "samples": "16641",
+      "grass": "12396",
+      "stone": "4245",
+      "sand": "0",
+      "water_columns": "0",
+      "min_height": "18",
+      "max_height": "116",
+      "cpu_ms": "135.742"
+    },
+    {
+      "profile": "highlands-v2",
+      "seed": "42",
+      "samples": "16641",
+      "grass": "12538",
+      "stone": "4103",
+      "sand": "0",
+      "water_columns": "0",
+      "min_height": "32",
+      "max_height": "117",
+      "cpu_ms": "136.125"
+    },
+    {
+      "profile": "highlands-v2",
+      "seed": "2026",
+      "samples": "16641",
+      "grass": "12843",
+      "stone": "3798",
+      "sand": "0",
+      "water_columns": "0",
+      "min_height": "23",
+      "max_height": "114",
+      "cpu_ms": "134.992"
+    }
+  ]
+}

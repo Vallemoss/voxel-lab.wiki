@@ -1,0 +1,83 @@
+{
+  "revision": "e89d1095a88f62e50cfce128bb492e758d8e4319",
+  "source_state": "clean",
+  "build_directory": "C:\\dev\\projects\\voxel-lab\\build\\release",
+  "build_metadata": {
+    "BuildConfiguration": "Release",
+    "SourceRevisionAtConfigure": "e89d1095a88f62e50cfce128bb492e758d8e4319",
+    "SourceTreeAtConfigure": "clean"
+  },
+  "checks": [
+    {
+      "name": "cpu",
+      "return_code": 0,
+      "elapsed_seconds": 6.5093125000130385,
+      "command": [
+        "ctest",
+        "--test-dir",
+        "C:\\dev\\projects\\voxel-lab\\build\\release",
+        "--output-on-failure",
+        "--no-tests=error"
+      ]
+    },
+    {
+      "name": "graphics",
+      "return_code": 0,
+      "elapsed_seconds": 0.4703371999785304,
+      "command": [
+        "C:\\dev\\projects\\voxel-lab\\build\\release\\terrain_gpu_tests.exe"
+      ]
+    },
+    {
+      "name": "surface_features_and_liquids",
+      "return_code": 0,
+      "elapsed_seconds": 0.7116127000190318,
+      "command": [
+        "C:\\dev\\projects\\voxel-lab\\build\\release\\surface_features_benchmark.exe",
+        "C:\\dev\\projects\\voxel-lab\\benchmark-results\\acceptance-3-108-e89d109\\surface-features",
+        "--smoke"
+      ]
+    },
+    {
+      "name": "sealed_ceiling_and_real_shaft",
+      "return_code": 0,
+      "elapsed_seconds": 0.4035690000746399,
+      "command": [
+        "C:\\dev\\projects\\voxel-lab\\build\\release\\terrain_gpu_tests.exe",
+        "--cave-probe",
+        "C:\\dev\\projects\\voxel-lab\\benchmark-results\\acceptance-3-108-e89d109\\ceiling.rgba"
+      ]
+    },
+    {
+      "name": "rapid_edit_loading",
+      "return_code": 0,
+      "elapsed_seconds": 0.82715210004244,
+      "command": [
+        "C:\\dev\\projects\\voxel-lab\\build\\release\\terrain_gpu_tests.exe",
+        "--fast-dig-probe",
+        "C:\\dev\\projects\\voxel-lab\\benchmark-results\\acceptance-3-108-e89d109\\rapid-edit.txt"
+      ]
+    },
+    {
+      "name": "horizon_and_borders",
+      "return_code": 0,
+      "elapsed_seconds": 0.4259209999581799,
+      "command": [
+        "C:\\dev\\projects\\voxel-lab\\build\\release\\terrain_gpu_tests.exe",
+        "--horizon-probe",
+        "C:\\dev\\projects\\voxel-lab\\benchmark-results\\acceptance-3-108-e89d109\\horizon.rgba"
+      ]
+    },
+    {
+      "name": "vertical_material_continuity",
+      "return_code": 0,
+      "elapsed_seconds": 0.4949246000032872,
+      "command": [
+        "C:\\dev\\projects\\voxel-lab\\build\\release\\terrain_gpu_tests.exe",
+        "--depth-probe",
+        "C:\\dev\\projects\\voxel-lab\\benchmark-results\\acceptance-3-108-e89d109\\vertical-material"
+      ]
+    }
+  ],
+  "passed": true
+}
