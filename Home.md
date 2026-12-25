@@ -6,11 +6,11 @@ This wiki contains the detailed technical documentation for Voxel Lab, a C++ vox
 
 ## Current documentation baseline
 
-Checkpoint 3.74 adds [visual foundation](Visual-Foundation). adds directional and ambient lighting from the packed face normals and solar model.
+Checkpoint 3.75 adds [visual foundation](Visual-Foundation). adds a procedural sky background using one full-screen triangle.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current project baseline: [3.74, 4b4aabc](https://github.com/Vallemoss/voxel-lab/tree/4b4aabcc5b19846692fafc13b48dc5213e13141a).
+Current project baseline: [3.75, 00d6f70](https://github.com/Vallemoss/voxel-lab/tree/00d6f7099359f8d5769cf8f3a2427dc4d81657af).
 
 ## Documentation
 

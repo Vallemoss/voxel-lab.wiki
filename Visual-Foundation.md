@@ -43,3 +43,9 @@ All 52 registered tests passed in Debug, Release, data-only and mesh-demo. OpenG
 adds directional and ambient lighting from the packed face normals and solar model. Uniform locations are cached at initialization. Normal gameplay enables the effects foundation; fixed benchmarks keep the unlit control. GPU tests compare noon, night and exact restoration of the unlit image. This first lighting pass does not provide occlusion, propagated light or shadow maps.
 
 All 53 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL integration passed in Debug and Release. [CPU generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/visual-3-74.json) preserve earlier generator fixtures.
+
+## 3.75 - Render an infinite procedural sky with sun moon and stars
+
+adds a procedural sky background using one full-screen triangle. It follows camera rotation without parallax, with solar gradient, dusk tint, sun, moon and night stars. No cubemap textures are required. The pass preserves depth/cull state, and diagnostics include its draw and non-indexed triangle. Unlit control captures retain their flat clear color.
+
+All 54 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL integration passed in Debug and Release. [CPU generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/visual-3-75.json) preserve earlier generator fixtures.

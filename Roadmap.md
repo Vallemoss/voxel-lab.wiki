@@ -165,3 +165,5 @@ Inventory, mining duration, placement previews, persistence, partial shapes, tra
 - [x] Checkpoint 3.73 - Model a deterministic day clock and solar lighting state.
 
 - [x] Checkpoint 3.74 - Shade voxel faces with optional sun and ambient lighting.
+
+- [x] Checkpoint 3.75 - Render an infinite procedural sky with sun moon and stars.
