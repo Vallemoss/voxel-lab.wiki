@@ -226,3 +226,9 @@ All 11 registered suites passed, covering 87 C++ cases and two Python tool suite
 Vertical work now starts near the camera altitude and tracks every prepared slice explicitly, including empty slices that can receive edits. Full-column publication remains atomic. Interactive updates stop between meshes at a soft two-millisecond budget; initialization and deterministic bulk tests can explicitly remain unbudgeted.
 
 All 11 registered suites passed, covering 87 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [5bbe649](https://github.com/Vallemoss/voxel-lab/tree/5bbe6495dd43eee3fe10d8b4e3fbffa36d3d7b30).
+
+## 3.114 — Use density-based distant geometry for underground views
+
+Underground views now request a separate four-block volumetric LOD, including genuine downward-facing cave ceilings and retained edits. Surface views keep native-perimeter height fields with a wider one-block detail zone. An eight/four-block depth hysteresis avoids mode oscillation. The oracle checks geometry distance as well as material; the obsolete cave camera is placed inside its actual excavation.
+
+All 11 registered suites passed, covering 88 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [21f3dd7](https://github.com/Vallemoss/voxel-lab/tree/21f3dd7efedc246a3bea3b760549817be51c8e02).
