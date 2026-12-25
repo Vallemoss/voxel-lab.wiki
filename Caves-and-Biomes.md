@@ -214,3 +214,9 @@ All 11 registered suites passed, covering 86 C++ cases and two Python tool suite
 Completed exact columns now suppress the corresponding horizon tile on the CPU. The fragment shader no longer scans a fixed 32-column array, removing overlapping ownership and the previous shader-side column limit. Physical fallback clipping remains active until exact columns are committed.
 
 All 11 registered suites passed, covering 86 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [70756cf](https://github.com/Vallemoss/voxel-lab/tree/70756cfa7e377c7b8955b2a6cd9d8c46420f9b5a).
+
+## 3.112 — Prefetch full-height exact geometry around the camera
+
+Gameplay maintains a camera-centered nine-by-nine column target with at least 64 blocks of horizontal margin, independent of the physical region center. Previous columns remain during replacement, with a hard 162-column cap. Legacy fixed fixtures retain their smaller explicit coverage. The moving material oracle must now pass with effects disabled.
+
+All 11 registered suites passed, covering 87 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [4d99599](https://github.com/Vallemoss/voxel-lab/tree/4d99599bc50af0baf9265112b359ad1627337a55).

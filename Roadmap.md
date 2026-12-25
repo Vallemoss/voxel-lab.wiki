@@ -242,3 +242,5 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 - [x] Checkpoint 3.110 — Stitch surface LOD edges without artificial deep chunk walls.
 
 - [x] Checkpoint 3.111 — Select exact-column ownership before submitting distant tiles.
+
+- [x] Checkpoint 3.112 — Prefetch full-height exact geometry around the camera.

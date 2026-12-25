@@ -10,7 +10,7 @@ Checkpoints 3.89–3.98 correct underground visibility and rapid-edit loading, o
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current project baseline: [3.111, 70756cf](https://github.com/Vallemoss/voxel-lab/tree/70756cfa7e377c7b8955b2a6cd9d8c46420f9b5a).
+Current project baseline: [3.112, 4d99599](https://github.com/Vallemoss/voxel-lab/tree/4d99599bc50af0baf9265112b359ad1627337a55).
 
 The current environment artwork uses reference-derived GIMP textures in 16/32/64px, with [continuous tile borders and atlas batching](Texture-Atlas).
 
