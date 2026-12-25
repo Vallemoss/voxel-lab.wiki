@@ -14,13 +14,13 @@ The approved first smooth Stone is the active material. The second Stone concept
 | 4 / 5 / 6 / 7 / 8 | Cobblestone / Oak Planks / Oak Log / Sand / Gravel |
 | P | Convert one collected Oak Log into four Oak Planks |
 
-Short grass, two-block tall grass and three flowers use deterministic supported placement and shared instanced models. Volumetric mode uses native pixel-run relief boxes; flat mode uses crossed alpha-cutout cards. Geometry is shared across texture tiers. Plant placement is bounded to 24 blocks and remains decorative. Drops and processing use a session-local inventory; creative placement remains unlimited.
+Short grass, two-block tall grass and three flowers use deterministic supported placement and shared instanced models. Volumetric mode uses native pixel-run relief boxes; flat mode uses crossed alpha-cutout cards. Geometry is shared across texture tiers. Plant placement remains decorative. Sparse support is preloaded to 104 blocks, visible to 96 blocks and faded over 80-96 blocks. Volumetric models transition to flat cards over 24-32 blocks; see Streaming-Stability for current coverage and measurements. Drops and processing use a session-local inventory; creative placement remains unlimited.
 
 Water/lava surface and vertical-flow sequences each contain eight native frames. Lava writes depth and remains emissive. Water blends after opaque geometry, with depth testing and no depth writes. Waterfall impact foam and horizontal ripples use separate transparent eight-frame sequences and at most 64 markers. Fluid chunks sort from far to near; intersecting transparency within a chunk is not fully sorted.
 
 Static fluid cells and presentation are implemented. Fluid propagation, swimming, buoyancy, damage, dynamic lighting emission, spray simulation, hydrological routing and aquifers are not implemented. A noise-contour lowland is a drainage candidate rather than a complete river network. Previous generator IDs 1-10 retain their original rules.
 
-## Controlled GPU comparison
+## Historical controlled GPU comparison
 
 Three clean Release repetitions use an identical flat Reaches fixture with water, lava, a waterfall, supported plants and material samples. Each of nine tier/mode pairs warms up for 32 frames and measures 96. GPU queries serialize readback; these are component timings, not gameplay FPS or a Minecraft comparison. Host time excludes query waiting. Lower elapsed time is better.
 

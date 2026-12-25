@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="195" viewBox="0 0 850 195" role="img" aria-labelledby="title">
+<title id="title">Host construction per fixed cave route - median milliseconds</title>
+<g font-family="sans-serif" fill="#767676" font-size="15">
+<text x="16" y="25">Host construction per fixed cave route - median milliseconds</text>
+<text x="16" y="66">Before prepared ranges</text>
+<rect x="260" y="48" width="430.00" height="26" rx="3" fill="#7c94bb"/>
+<text x="700.00" y="66">584.049</text>
+<text x="16" y="111">After prepared ranges</text>
+<rect x="260" y="93" width="402.47" height="26" rx="3" fill="#499d88"/>
+<text x="672.47" y="111">546.661</text>
+<text x="16" y="175">Three alternating runs per executable; same geometry; includes uploads, excludes draw.</text>
+</g></svg>

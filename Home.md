@@ -6,7 +6,7 @@ This wiki contains the detailed technical documentation for Voxel Lab, a C++ vox
 
 ## Current documentation baseline
 
-Checkpoints 3.89–3.98 correct underground visibility and rapid-edit loading, organize durable regression suites and introduce Plains/Highlands surface generation. [Cave regressions and surface biomes](Caves-and-Biomes) documents the current contracts, fixtures and clean captures. Earlier benchmark pages retain their historical revisions.
+Checkpoints 3.109-3.118 stabilize [streaming and visual coverage](Streaming-Stability), remove artificial cave walls, widen camera-centered exact geometry and reduce vegetation density. Earlier benchmark pages retain their historical revisions.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 

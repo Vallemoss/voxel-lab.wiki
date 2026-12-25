@@ -1,0 +1,25 @@
+{
+  "scope": "Temporary diagnostic instrumentation; correctness observation, not a performance capture",
+  "source_revision_at_configure": "0aa8b08740aa5094ac989ef6b6c8c0b39ebeead9",
+  "source_state": "dirty; checkpoint 3.118 changes plus a diagnostic print",
+  "camera_eye": [
+    24,
+    -64,
+    0
+  ],
+  "pitch_degrees": 30,
+  "pixel": [
+    160,
+    30
+  ],
+  "resolution": [
+    320,
+    180
+  ],
+  "reference_material": 4,
+  "gpu_material": 4,
+  "reference_distance_blocks": 120.31,
+  "ray_distance_error_blocks": 13.3084,
+  "representation": "distant four-block volumetric LOD",
+  "conclusion": "Material agrees. Distant source sampling can move an intersection; native acceptance passes independently."
+}

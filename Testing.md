@@ -2,13 +2,15 @@
 
 ## DATA TESTS
 
-CTest runs 35 C++ cases and, when Python 3 is available, the exploration comparison suite. The OpenGL test runs separately. Use -V to inspect output on success.
+CTest runs 11 labeled subsystem/tool suites covering 92 C++ regression cases and two Python tool suites. OpenGL checks are explicit and require a graphics context. Use -V to inspect output on success.
 
 ```powershell
 ctest --test-dir build/debug -V --no-tests=error
 ```
 
-With the default dimensions, the output includes:
+The historical small-fixture output below remains useful for individual contracts. Current suite names are regression.world, regression.player, regression.terrain, regression.render, regression.persistence and regression.diagnostics. See [Streaming stability](Streaming-Stability) for the full current GPU battery.
+
+Historical fixture output:
 
 ```text
 World tests passed; scene cells: 75; scene blocks: 27; regions: 4

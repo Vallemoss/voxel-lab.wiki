@@ -1,5 +1,10 @@
 # Benchmark History
 
+## Streaming stability - checkpoints 3.109-3.118
+
+[Streaming stability](Streaming-Stability) records reproduced roof-depth errors, clean moving-camera acceptance, vegetation coverage and equivalent-work CPU measurements. Transparent charts and raw metadata distinguish correctness, construction cost and approximate distant LOD from interactive FPS.
+
+
 ## Wide worlds — checkpoint 3.88
 
 [Wide-world captures](Wide-Worlds#final-clean-captures) compare view radii 12, 20 and 32 on the same fixed terrain and camera. Transparent charts show host submission, GPU elapsed time and geometry payload. The data include loading updates and cache shifts. This is an expanded-world rendering fixture and is separate from older terrain, exploration and static-fixture series.

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="285" viewBox="0 0 850 285" role="img" aria-labelledby="title">
+<title id="title">Vertical terrain sampling - median CPU milliseconds</title>
+<g font-family="sans-serif" fill="#767676" font-size="15">
+<text x="16" y="25">Vertical terrain sampling - median CPU milliseconds</text>
+<text x="16" y="66">natural / slices</text>
+<rect x="260" y="48" width="430.00" height="26" rx="3" fill="#7c94bb"/>
+<text x="700.00" y="66">7.089</text>
+<text x="16" y="111">natural / prepared</text>
+<rect x="260" y="93" width="24.83" height="26" rx="3" fill="#499d88"/>
+<text x="294.83" y="111">0.409</text>
+<text x="16" y="156">reaches / slices</text>
+<rect x="260" y="138" width="26.42" height="26" rx="3" fill="#7c94bb"/>
+<text x="296.42" y="156">0.436</text>
+<text x="16" y="201">reaches / prepared</text>
+<rect x="260" y="183" width="7.89" height="26" rx="3" fill="#499d88"/>
+<text x="277.89" y="201">0.130</text>
+<text x="16" y="265">Nine alternating rounds per method; 36 columns x 513 cells; matching checksums.</text>
+</g></svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="195" viewBox="0 0 850 195" role="img" aria-labelledby="title">
+<title id="title">Roof depth errors above one block - 24 matching camera poses</title>
+<g font-family="sans-serif" fill="#767676" font-size="15">
+<text x="16" y="25">Roof depth errors above one block - 24 matching camera poses</text>
+<text x="16" y="66">Before boundary fixes</text>
+<rect x="260" y="48" width="430.00" height="26" rx="3" fill="#ca8153"/>
+<text x="700.00" y="66">14.000</text>
+<text x="16" y="111">After, each of three runs</text>
+<rect x="260" y="93" width="0.00" height="26" rx="3" fill="#499d88"/>
+<text x="270.00" y="111">0.000</text>
+<text x="16" y="175">Material-only checks missed these errors; this is correctness, not FPS.</text>
+</g></svg>

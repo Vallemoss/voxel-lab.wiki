@@ -244,3 +244,7 @@ terrain/BiomeFields defines deterministic Plains/Highlands influence. Terrain pr
 ## Surface and fluid presentation
 
 TerrainVisual owns bounded CPU sample reuse for exact vertical geometry. SurfaceFeatures constructs shared pixel-run plant prototypes and deterministic supported instances. FeatureRenderer owns their instanced GL buffers. FluidSurface extracts seam-aware fluid faces; FluidRenderer handles opaque lava and sorted transparent water. WaterEffects identifies bounded pool impacts, and WaterEffectRenderer draws animated foam/ripples. Tests remain grouped by subsystem rather than checkpoint number.
+
+## Native and distant visual ownership
+
+The physical region window is distinct from the camera-centered native visual window. Completed full-height native columns own their XZ footprint; distant surface or density tiles fill remaining visual coverage. Pending columns publish atomically. CPU generation ranges share prepared fields without changing generator profile IDs. Surface support has a separate bounded cache, invalidated on local edits. Streaming-Stability documents coverage bounds and acceptance limits.
