@@ -6,11 +6,11 @@ This wiki contains the detailed technical documentation for Voxel Lab, a C++ vox
 
 ## Current documentation baseline
 
-Checkpoint 3.76 adds [visual foundation](Visual-Foundation). adds optional distance fog with cached uniforms and a smooth 32-to-100-unit transition.
+Checkpoint 3.77 adds [visual foundation](Visual-Foundation). connects active gameplay time to the 20-minute day cycle.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current project baseline: [3.76, 0964d68](https://github.com/Vallemoss/voxel-lab/tree/0964d6877ac21a97656394d9effd944551c5bb6b).
+Current project baseline: [3.77, 1211fa9](https://github.com/Vallemoss/voxel-lab/tree/1211fa91a819ef62c6e276b12800f4e5a7032010).
 
 ## Documentation
 

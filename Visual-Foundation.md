@@ -55,3 +55,9 @@ All 54 registered tests passed in Debug, Release, data-only and mesh-demo. OpenG
 adds optional distance fog with cached uniforms and a smooth 32-to-100-unit transition. Fog uses the same horizon palette as the sky and follows the day state. Near-field pixel colors remain sharp. GPU tests compare fogged and unfogged frames. This is a stylized distance blend, not volumetric light transport.
 
 All 55 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL integration passed in Debug and Release. [CPU generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/visual-3-76.json) preserve earlier generator fixtures.
+
+## 3.77 - Expose visual switches and advance the active day night cycle
+
+connects active gameplay time to the 20-minute day cycle. F5 toggles all optional effects, F6 pauses time, F7 toggles lighting, F8 toggles fog and F11 toggles sky. Press transitions prevent repeated toggles while held. Existing camera/edit keys are preserved. Inactive-window pauses do not accumulate time. Disabling effects preserves a playable unlit view; OpenGL Core still uses its required base shaders.
+
+All 56 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL integration passed in Debug and Release. [CPU generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/visual-3-77.json) preserve earlier generator fixtures.

@@ -169,3 +169,5 @@ Inventory, mining duration, placement previews, persistence, partial shapes, tra
 - [x] Checkpoint 3.75 - Render an infinite procedural sky with sun moon and stars.
 
 - [x] Checkpoint 3.76 - Blend distant terrain into the time-dependent horizon.
+
+- [x] Checkpoint 3.77 - Expose visual switches and advance the active day night cycle.
