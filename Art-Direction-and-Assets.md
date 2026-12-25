@@ -28,3 +28,9 @@ Earlier Aseprite-authored 64px and 16px tiles remain historical private studies.
 ## Decoder and ownership
 
 The stb header, license and pinned source record stay under `external/stb/`. Exactly one translation unit enables STB_IMAGE_IMPLEMENTATION with STBI_ONLY_PNG. The shared decoder and atlas extraction are CPU-only. Renderer owns the OpenGL texture array. Third-party notices remain intact.
+
+## Expanded approved material atlas
+
+The atlas now contains 69 active layers at each native tier. Original grass, dirt and former stone artwork remain unchanged; the former stone appears as Cobblestone. Smooth Stone uses the first approved new concept. The second smooth-stone variant stays private and unused. Oak planks, fully liquid lava, vertical water/lava flow and transparent foam/ripple frames extend the original reference direction. Six animations contain eight frames each. Plant assets include one-block grass, two stacked tiles for two-block tall grass and three flowers. Their rendering follows in the surface-feature stage.
+
+Near vertices still occupy four bytes: each axis uses five bits, UV uses two, normal uses three and material uses eight. Material IDs now address the larger array without increasing the vertex stride. The private masters, alternate stone and reproducible frame scripts remain under ignored art/earth-canopy-surface. PNG exports reopen pixel-identically in GIMP.

@@ -224,3 +224,5 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 - [x] Checkpoint 3.101 — Separate deterministic landform fields from biome and surface rules.
 
 - [x] Checkpoint 3.102 — Reuse exact visual samples and compact voxel cell storage.
+
+- [x] Checkpoint 3.103 — Integrate approved material atlases and compact extended material IDs.

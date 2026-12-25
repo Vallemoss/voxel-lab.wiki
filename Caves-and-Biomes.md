@@ -160,3 +160,9 @@ Three interleaved clean Release repetitions use identical profile 8, seed 1337, 
 | cached | 391.16 | 5.54 | 1 |
 
 [Full records](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/volume-cache-6cce229.json). The cache holds at most 4096 chunks (16 MiB of cell payload); it is owned by the render thread and invalidated on local edits. GL upload remains in the timed update scope.
+
+## 3.103 — Integrate approved material atlases and compact extended material IDs
+
+Adds the approved 69-layer native atlases, distinct Stone/Cobblestone, oak planks/logs and animation assets. A revised 32-bit vertex layout retains the four-byte stride while extending material addressing. Stable appended block IDs, session-local drops and log-to-plank processing are validated without changing old saved numeric IDs.
+
+All 11 registered suites passed, covering 79 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [9251be1](https://github.com/Vallemoss/voxel-lab/tree/9251be14e678209dcc2ffa3981fd237079ac68cd).

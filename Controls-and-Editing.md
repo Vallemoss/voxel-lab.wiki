@@ -168,3 +168,7 @@ F12 increases the visual radius by four chunks and Shift-F12 decreases it. The v
 ## Spatial debugging
 
 F3+G toggles cyan chunk and gold region boundaries for the detailed window. F3+H switches the lower-right panel to chunk, local, region and facing information. F3+C copies camera spatial diagnostics to the clipboard only when explicitly pressed. F9 prints player-space coordinates, selection/loading counters and generated biome/feature information. Generated terrain diagnostics do not claim to reflect player edits. F3 released on its own toggles the panel; a modifier chord does not also toggle it.
+
+## Material and processing prototype
+
+Keys 4–8 select Cobblestone, Oak Planks, Oak Log, Sand and Gravel. Breaking Stone collects Cobblestone into the session-local prototype inventory. Breaking a placed Oak Log collects that log; P consumes one collected log and produces four Oak Planks. Creative placement remains unlimited. Inventory is not yet included in world saves. Original block IDs 0–3 remain unchanged; appended IDs are validated when loading edits.
