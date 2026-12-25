@@ -27,3 +27,5 @@
 - [Geography and habitats](Geography-and-Habitats)
 
 - [Cave regressions and surface biomes](Caves-and-Biomes)
+
+- [World generation reference study](Worldgen-Reference-Study)

@@ -136,3 +136,9 @@ All 11 registered suites passed, covering 76 C++ cases and two Python tool suite
 ## Full-height visual cost baseline
 
 A dedicated hidden Release fixture records per-update CPU plus upload time, resident mesh bytes and serialized GPU/host timings for a surface view and an enclosed excavated room. All three runs record the committed clean source revision. This measures the cost of the corrected representation; the old surface-only proxy is not used as an equivalent underground baseline. The automated regression-capture tool now includes vertical material/depth continuity. [Raw records](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/volume-baseline-635b556.json).
+
+## 3.101 — Separate deterministic landform fields from biome and surface rules
+
+Introduces fixed-point 2D/3D gradient noise and independent continentalness, erosion, ridge, climate and drainage-candidate fields. Existing saved profiles and gameplay remain unchanged while the new terrain foundation is validated. The reference study distinguishes public Minecraft-related source from Hytale documentation and records the staged design decisions.
+
+All 11 registered suites passed, covering 77 C++ cases and two Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [5e6f8da](https://github.com/Vallemoss/voxel-lab/tree/5e6f8da5831153ab24ee463db32eee2691f652d1).

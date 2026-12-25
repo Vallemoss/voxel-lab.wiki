@@ -220,3 +220,5 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 - [x] Checkpoint 3.99 — Preserve exact underground geometry across vertical streaming.
 
 - [x] Checkpoint 3.100 — Measure full-height visual costs and guard sealed chunk seams.
+
+- [x] Checkpoint 3.101 — Separate deterministic landform fields from biome and surface rules.
