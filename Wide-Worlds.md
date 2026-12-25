@@ -27,3 +27,9 @@ Paired CPU column timing, three alternating launches per path and 27 samples per
 The default new-world profile is reaches. The eight-region detailed window now follows the player vertically as well as horizontally for profile 7, with hysteresis and the existing transactional mesh publication. Safe spawn, reset, local edits and save restoration work at negative and positive elevations. Legacy worlds retain their original vertical layout. The bounded edit cache remains unchanged and can still refuse shifts when full.
 
 All 63 registered tests passed in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [1770068](https://github.com/Vallemoss/voxel-lab/tree/17700687ec59218f076e4f7a12a7b0e0283fed9e).
+
+## 3.83 — Build textured distant terrain with bounded level-of-detail meshes
+
+Adds CPU-only distant meshes at 1, 2 or 4 block sampling steps. Columns find the actual uppermost generated solid, including surface cave cuts. The representation is still a heightfield, so distant cave interiors and overhangs remain approximate. Repeated UVs retain texel density, directional faces preserve lighting, and layered skirts cover tile/LOD gaps. Near meshes continue to represent editable full voxels. Tests check winding, material ranges, index bounds, signed sampling and invalid coordinates.
+
+All 64 registered tests passed in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [02a831e](https://github.com/Vallemoss/voxel-lab/tree/02a831e7e827a0dc9b12d8bb4ec7f3723aed1f63).
