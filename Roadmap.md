@@ -157,3 +157,5 @@ Inventory, mining duration, placement previews, persistence, partial shapes, tra
 - [x] Checkpoint 3.69 - Restore soil coverage and rename slate to stone.
 
 - [x] Checkpoint 3.70 - Author native low-resolution materials and define quality tiers.
+
+- [x] Checkpoint 3.71 - Render stone from its own authored texture.

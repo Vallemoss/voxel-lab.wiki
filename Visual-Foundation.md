@@ -19,3 +19,9 @@ All 49 registered tests passed in Debug, Release, data-only and mesh-demo. OpenG
 ![Native 16px materials](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/native-low-3-70.png)
 
 Rows list grass top, grass side, dirt, stone; sand, gravel, oak bark, oak end; leaves, coal ore, copper ore, mossy stone. Future assets are authored references and do not imply implemented gameplay. Editable Aseprite masters and the ImageGen concept sheet remain private under art/.
+
+## 3.71 - Render stone from its own authored texture
+
+replaces the procedural blue slate treatment with the original warm-gray 16px stone texture. The existing packed material bit selects a second bound sampler, retaining the four-byte GPU vertex and current draw grouping. Stone remains selectable, breakable and placeable with key 3.
+
+All 50 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL integration passed in Debug and Release. [CPU generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/visual-3-71.json) preserve earlier generator fixtures.

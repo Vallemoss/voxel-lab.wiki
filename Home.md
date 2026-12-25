@@ -6,11 +6,11 @@ This wiki contains the detailed technical documentation for Voxel Lab, a C++ vox
 
 ## Current documentation baseline
 
-Checkpoint 3.70 adds [visual foundation](Visual-Foundation). adds twelve original native 16x16 Aseprite drawings.
+Checkpoint 3.71 adds [visual foundation](Visual-Foundation). replaces the procedural blue slate treatment with the original warm-gray 16px stone texture.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current project baseline: [3.70, 2b0a142](https://github.com/Vallemoss/voxel-lab/tree/2b0a1424907ed8a701c45a9ef47ce6702374b1bb).
+Current project baseline: [3.71, 346c7df](https://github.com/Vallemoss/voxel-lab/tree/346c7dfd8ab28eef9be6b0c723f90122c06ee762).
 
 ## Documentation
 
