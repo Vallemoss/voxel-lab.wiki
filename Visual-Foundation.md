@@ -49,3 +49,9 @@ All 53 registered tests passed in Debug, Release, data-only and mesh-demo. OpenG
 adds a procedural sky background using one full-screen triangle. It follows camera rotation without parallax, with solar gradient, dusk tint, sun, moon and night stars. No cubemap textures are required. The pass preserves depth/cull state, and diagnostics include its draw and non-indexed triangle. Unlit control captures retain their flat clear color.
 
 All 54 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL integration passed in Debug and Release. [CPU generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/visual-3-75.json) preserve earlier generator fixtures.
+
+## 3.76 - Blend distant terrain into the time-dependent horizon
+
+adds optional distance fog with cached uniforms and a smooth 32-to-100-unit transition. Fog uses the same horizon palette as the sky and follows the day state. Near-field pixel colors remain sharp. GPU tests compare fogged and unfogged frames. This is a stylized distance blend, not volumetric light transport.
+
+All 55 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL integration passed in Debug and Release. [CPU generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/visual-3-76.json) preserve earlier generator fixtures.
