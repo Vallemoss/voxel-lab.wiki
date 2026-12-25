@@ -1,0 +1,11 @@
+# Visual foundation
+
+Original pixel art with shared material palettes and readable clusters. Optional lighting supports the artwork.
+
+References consulted in full on 2026-12-25 include [Hytale art introduction](https://hytale.com/news/2025/12/an-introduction-to-making-models-for-hytale), [SLYNYRD top-down tiles](https://raymond-schlitter.squarespace.com/blog/2019/8/27/pixelblog-20-top-down-tiles) and [SLYNYRD side-view tiles](https://www.slynyrd.com/blog/2020/5/21/pixelblog-28-side-view-tiles). These inform readability, coherent texel density, restrained contrast and cluster design. Assets are original. The project uses its own Low/Medium/High density rules.
+
+## 3.69 - Restore soil coverage and rename slate to stone
+
+corrects frontier soil coverage with generator profile 6. Stone ID 3 replaces the slate name without changing saved block IDs. New terrain keeps at least three dirt cells below the top before stone begins at Y <= min(12, surface - 4). Exposed stone is restricted to sampled steep slopes. Biome temperature no longer turns every flat surface into stone. Profile 5 remains frontier-legacy for existing saves and test fixtures.
+
+All 47 registered tests passed in Debug, Release, data-only and mesh-demo. OpenGL integration passed in Debug and Release. [CPU generation samples](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/visual-3-69.json) preserve earlier generator fixtures.
