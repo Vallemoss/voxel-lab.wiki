@@ -19,3 +19,9 @@ All 69 registered tests passed in Debug, Release, data-only and mesh-demo. Exist
 Signed-height worlds now retain up to 32 inactive regions, while legacy profiles retain their existing eight-region contract. The extra dense cell capacity is bounded to one MiB and avoids the previous early cache refusal during a single deep shaft. Activation, transition trimming and save/load share the instance limit. A regression excavates to Y=-254, checks body availability throughout and round-trips the full edit set before resetting. This remains a finite cache, not unbounded persistence.
 
 All 70 registered tests passed in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [3bd5a84](https://github.com/Vallemoss/voxel-lab/tree/3bd5a841787fe6b7744b5e61517a668dff711818).
+
+## 3.92 — Add chunk borders and an extended spatial debug view
+
+Adds F3+G chunk/region wireframes, F3+H compact chunk/local/region/facing information and F3+C explicit clipboard copying. F9 prints the same spatial description. Debug geometry is cached until the loaded center changes, remains disabled by default and restores depth state after drawing. GPU tests verify visible lines and unchanged output after disabling them. Signed coordinate and invalid-input tests protect the diagnostics.
+
+All 71 regression entries passed in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [39a1c2a](https://github.com/Vallemoss/voxel-lab/tree/39a1c2a5ab679d026346e96a92ade00cae1670fc).
