@@ -1,0 +1,492 @@
+Start testing: Dec 26 06:41 Hora oficial do Brasil
+----------------------------------------------------------
+1/13 Testing: mesh_worker_equivalence
+1/13 Test: mesh_worker_equivalence
+Command: "C:/dev/projects/voxel-lab/build/release/mesh_worker_benchmark.exe" "--check"
+Directory: C:/dev/projects/voxel-lab/build/release
+"mesh_worker_equivalence" start time: Dec 26 06:41 Hora oficial do Brasil
+Output:
+----------------------------------------------------------
+round,batch,threads,chunks,ms
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"mesh_worker_equivalence" end time: Dec 26 06:41 Hora oficial do Brasil
+"mesh_worker_equivalence" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/13 Testing: atlas_data
+2/13 Test: atlas_data
+Command: "C:/dev/projects/voxel-lab/build/release/atlas_tests.exe" "C:/dev/projects/voxel-lab"
+Directory: C:/dev/projects/voxel-lab/build/release
+"atlas_data" start time: Dec 26 06:41 Hora oficial do Brasil
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"atlas_data" end time: Dec 26 06:41 Hora oficial do Brasil
+"atlas_data" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/13 Testing: regression.world
+3/13 Test: regression.world
+Command: "C:/dev/projects/voxel-lab/build/release/tests/voxel_world_tests.exe"
+Directory: C:/dev/projects/voxel-lab/build/release/tests
+"regression.world" start time: Dec 26 06:41 Hora oficial do Brasil
+Output:
+----------------------------------------------------------
+[ RUN ] world_changes
+World change tests passed; deduplication, face neighbors, region transitions, resets and incremental equivalence
+[ PASS ] world_changes
+[ RUN ] world
+World tests passed; scene cells: 75; scene blocks: 27; regions: 4
+[ PASS ] world
+[ RUN ] chunk
+Chunk data tests passed; cells per chunk: 4096; chunks per region: 8; cells per region: 32768
+[ PASS ] chunk
+3 durable regression cases passed
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"regression.world" end time: Dec 26 06:41 Hora oficial do Brasil
+"regression.world" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/13 Testing: regression.player
+4/13 Test: regression.player
+Command: "C:/dev/projects/voxel-lab/build/release/tests/voxel_player_tests.exe"
+Directory: C:/dev/projects/voxel-lab/build/release/tests
+"regression.player" start time: Dec 26 06:41 Hora oficial do Brasil
+Output:
+----------------------------------------------------------
+[ RUN ] walk_and_sprint
+[ PASS ] walk_and_sprint
+[ RUN ] view
+View tests passed; adjacent ticks, alpha, safe fallback, visual rays, dual placement guards and unchanged physics
+[ PASS ] view
+[ RUN ] torch_support_removal_and_unknown_border
+[ PASS ] torch_support_removal_and_unknown_border
+[ RUN ] torch_shapes_placement_and_save
+[ PASS ] torch_shapes_placement_and_save
+[ RUN ] sprint_visual_history
+[ PASS ] sprint_visual_history
+[ RUN ] raycast
+Raycast tests passed; centered cells, reach, normals, ties, signed borders, availability, limits and independent box oracle
+[ PASS ] raycast
+[ RUN ] player_scene
+Player scene tests passed; 1055 blocks; 2270 faces; 4540 triangles; 12 indexed draws; four regions; independent original fixture
+[ PASS ] player_scene
+[ RUN ] player_editing
+Player editing tests passed; body-required origin, shoulder protection, allowed contact and no mutation on refusal
+[ PASS ] player_editing
+[ RUN ] physics
+Physics tests passed; fixed ticks, gravity, solid-only support, jump edges, ceiling, pause and rollback
+[ PASS ] physics
+[ RUN ] movement
+Movement tests passed; swept paths, contact, sliding, unknown data, budgets and safe spawn
+[ PASS ] movement
+[ RUN ] hotbar_selection_and_timer
+[ PASS ] hotbar_selection_and_timer
+[ RUN ] editing
+Editing data tests passed
+[ PASS ] editing
+[ RUN ] collision
+Collision data tests passed; player bounds, strict overlap, availability, budgets, borders and 500 oracle queries
+[ PASS ] collision
+13 durable regression cases passed
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"regression.player" end time: Dec 26 06:41 Hora oficial do Brasil
+"regression.player" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/13 Testing: regression.terrain
+5/13 Test: regression.terrain
+Command: "C:/dev/projects/voxel-lab/build/release/tests/voxel_terrain_tests.exe"
+Directory: C:/dev/projects/voxel-lab/build/release/tests
+"regression.terrain" start time: Dec 26 06:41 Hora oficial do Brasil
+Output:
+----------------------------------------------------------
+[ RUN ] uplands
+[ PASS ] uplands
+[ RUN ] terrain_transition
+Terrain transition tests passed: staged ownership, cancellation and moving body
+[ PASS ] terrain_transition
+[ RUN ] terrain_stream
+Streaming terrain: 64659 initial blocks
+Terrain stream tests passed: traversal, seams, cache pressure and safe reset
+[ PASS ] terrain_stream
+[ RUN ] terrain_scene
+Terrain oracle: blocks 15826; represented 3743; faces 4480; triangles 8960; nonempty chunks 8
+Terrain construction, mesh and safe-spawn checks passed
+[ PASS ] terrain_scene
+[ RUN ] terrain_column
+[ PASS ] terrain_column
+[ RUN ] terrain_chunk
+Terrain chunk tests passed; global/local coordinates, signed seams, vertical layers, fixed cells, order and failure preservation
+[ PASS ] terrain_chunk
+[ RUN ] terrain
+Terrain sample: seed 1337; H(0,0)=16; H(-17,15)=18
+Terrain tests passed; seeded heights, signed borders, fixed vectors, sampling order and block layers
+[ PASS ] terrain
+[ RUN ] survey
+[ PASS ] survey
+[ RUN ] surface_survey
+[ PASS ] surface_survey
+[ RUN ] submerged_columns_and_spawn
+[ PASS ] submerged_columns_and_spawn
+[ RUN ] strata
+[ PASS ] strata
+[ RUN ] signed_generation
+[ PASS ] signed_generation
+[ RUN ] vertical_spawn
+[ PASS ] vertical_spawn
+[ RUN ] deep_excavation
+[ PASS ] deep_excavation
+[ RUN ] legacy_frontier
+[ PASS ] legacy_frontier
+[ RUN ] soil_coverage
+[ PASS ] soil_coverage
+[ RUN ] column_equivalence
+[ PASS ] column_equivalence
+[ RUN ] prepared_vertical_ranges
+[ PASS ] prepared_vertical_ranges
+[ RUN ] prepared_physical_regions
+[ PASS ] prepared_physical_regions
+[ RUN ] landscape_materials
+[ PASS ] landscape_materials
+[ RUN ] landscape_fields
+[ PASS ] landscape_fields
+[ RUN ] hollows
+[ PASS ] hollows
+[ RUN ] climate_fields
+[ PASS ] climate_fields
+[ RUN ] biome_generation
+[ PASS ] biome_generation
+[ RUN ] biome_fields
+[ PASS ] biome_fields
+25 durable regression cases passed
+<end of output>
+Test time =   4.82 sec
+----------------------------------------------------------
+Test Passed.
+"regression.terrain" end time: Dec 26 06:41 Hora oficial do Brasil
+"regression.terrain" time elapsed: 00:00:04
+----------------------------------------------------------
+
+6/13 Testing: regression.render
+6/13 Test: regression.render
+Command: "C:/dev/projects/voxel-lab/build/release/tests/voxel_render_tests.exe"
+Directory: C:/dev/projects/voxel-lab/build/release/tests
+"regression.render" start time: Dec 26 06:41 Hora oficial do Brasil
+Output:
+----------------------------------------------------------
+[ RUN ] waterfall_impact_effects
+[ PASS ] waterfall_impact_effects
+[ RUN ] volumetric_surface_features
+[ PASS ] volumetric_surface_features
+[ RUN ] visual_cache_equivalence
+[ PASS ] visual_cache_equivalence
+[ RUN ] vertical_visual_geometry
+[ PASS ] vertical_visual_geometry
+[ RUN ] vegetation_reach_and_lod
+[ PASS ] vegetation_reach_and_lod
+[ RUN ] bounded_source_stable_smoke_and_active_time
+[ PASS ] bounded_source_stable_smoke_and_active_time
+[ RUN ] torch_geometry_bounds_and_registry
+[ PASS ] torch_geometry_bounds_and_registry
+[ RUN ] held_torch_complete_visual_bounds_fit_aspects
+[ PASS ] held_torch_complete_visual_bounds_fit_aspects
+[ RUN ] volumetric_flame_mount_contact_and_closed_winding
+[ PASS ] volumetric_flame_mount_contact_and_closed_winding
+[ RUN ] texture_quality
+[ PASS ] texture_quality
+[ RUN ] asset_density
+[ PASS ] asset_density
+[ RUN ] stone_material
+[ PASS ] stone_material
+[ RUN ] surface_reference
+[ PASS ] surface_reference
+[ RUN ] surface_lod_boundaries
+[ PASS ] surface_lod_boundaries
+[ RUN ] surface_cell_oracle
+[ PASS ] surface_cell_oracle
+[ RUN ] surface
+Surface fixture: 27 blocks; 78 faces; 0 missing-neighbor faces
+Surface tests passed; descriptors, opaque neighbors, seams, provisional faces and coordinate bounds
+[ PASS ] surface
+[ RUN ] sparse_vegetation_support
+[ PASS ] sparse_vegetation_support
+[ RUN ] solid_visual_seams
+[ PASS ] solid_visual_seams
+[ RUN ] packed_normals
+[ PASS ] packed_normals
+[ RUN ] mesh
+Mesh fixture: 312 vertices; 468 indices; 12 batches; 27 represented blocks
+Mesh tests passed; local geometry, UVs, outward winding, indices and materials
+[ PASS ] mesh
+[ RUN ] occluded_sky_rgb_light_and_removal
+[ PASS ] occluded_sky_rgb_light_and_removal
+[ RUN ] light_occupancy_is_separate_from_radiance
+[ PASS ] light_occupancy_is_separate_from_radiance
+[ RUN ] connected_light_corner_graph_diameter
+[ PASS ] connected_light_corner_graph_diameter
+[ RUN ] held_and_placed_torch_emission_identical
+[ PASS ] held_and_placed_torch_emission_identical
+[ RUN ] incremental_plant_placement
+[ PASS ] incremental_plant_placement
+[ RUN ] horizon_scheduling
+[ PASS ] horizon_scheduling
+[ RUN ] horizon_revision_publication
+[ PASS ] horizon_revision_publication
+[ RUN ] distant_geometry
+[ PASS ] distant_geometry
+[ RUN ] horizon_requests
+[ PASS ] horizon_requests
+[ RUN ] horizon_fog
+[ PASS ] horizon_fog
+[ RUN ] edited_horizon
+[ PASS ] edited_horizon
+[ RUN ] horizon_budget
+[ PASS ] horizon_budget
+[ RUN ] frustum
+Frustum tests passed; six planes, contact/flat bounds, perspective, invalid fallback and 2000 corner-oracle comparisons
+[ PASS ] frustum
+[ RUN ] fluid_surface_seams
+[ PASS ] fluid_surface_seams
+[ RUN ] flame_time_based_loop
+[ PASS ] flame_time_based_loop
+[ RUN ] expanded_material_registry
+[ PASS ] expanded_material_registry
+[ RUN ] day_clock
+[ PASS ] day_clock
+[ RUN ] solar_lighting
+[ PASS ] solar_lighting
+[ RUN ] sky_colors
+[ PASS ] sky_colors
+[ RUN ] fog_colors
+[ PASS ] fog_colors
+[ RUN ] environment_switches
+[ PASS ] environment_switches
+[ RUN ] empty_visual_target
+[ PASS ] empty_visual_target
+[ RUN ] cave_lod_density
+[ PASS ] cave_lod_density
+[ RUN ] camera_visual_coverage
+[ PASS ] camera_visual_coverage
+[ RUN ] bounds
+Bounds tests passed; empty/flat geometry, finite inputs, translations, signed chunks and tight mesh bounds
+[ PASS ] bounds
+[ RUN ] bounded_horizon_worker
+[ PASS ] bounded_horizon_worker
+[ RUN ] batched_native_column
+[ PASS ] batched_native_column
+[ RUN ] absent_fluid_target
+[ PASS ] absent_fluid_target
+48 durable regression cases passed
+<end of output>
+Test time =   0.95 sec
+----------------------------------------------------------
+Test Passed.
+"regression.render" end time: Dec 26 06:41 Hora oficial do Brasil
+"regression.render" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/13 Testing: regression.persistence
+7/13 Test: regression.persistence
+Command: "C:/dev/projects/voxel-lab/build/release/tests/voxel_persistence_tests.exe"
+Directory: C:/dev/projects/voxel-lab/build/release/tests
+"regression.persistence" start time: Dec 26 06:41 Hora oficial do Brasil
+Output:
+----------------------------------------------------------
+[ RUN ] edit_capture
+[ PASS ] edit_capture
+[ RUN ] edit_restore
+[ PASS ] edit_restore
+[ RUN ] save_compatibility
+[ PASS ] save_compatibility
+[ RUN ] signed_save
+[ PASS ] signed_save
+[ RUN ] exclusive_files
+[ PASS ] exclusive_files
+[ RUN ] save_validation
+[ PASS ] save_validation
+[ RUN ] portable_codec
+[ PASS ] portable_codec
+[ RUN ] decode_failures
+[ PASS ] decode_failures
+[ RUN ] save_inspection
+[ PASS ] save_inspection
+[ RUN ] biome_roundtrip
+[ PASS ] biome_roundtrip
+10 durable regression cases passed
+<end of output>
+Test time =   0.61 sec
+----------------------------------------------------------
+Test Passed.
+"regression.persistence" end time: Dec 26 06:41 Hora oficial do Brasil
+"regression.persistence" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/13 Testing: regression.diagnostics
+8/13 Test: regression.diagnostics
+Command: "C:/dev/projects/voxel-lab/build/release/tests/voxel_diagnostics_tests.exe"
+Directory: C:/dev/projects/voxel-lab/build/release/tests
+"regression.diagnostics" start time: Dec 26 06:41 Hora oficial do Brasil
+Output:
+----------------------------------------------------------
+[ RUN ] world_view_bounds
+[ PASS ] world_view_bounds
+[ RUN ] view_arguments
+[ PASS ] view_arguments
+[ RUN ] texture_arguments
+[ PASS ] texture_arguments
+[ RUN ] streaming_pending_label
+[ PASS ] streaming_pending_label
+[ RUN ] stats_panel
+[ PASS ] stats_panel
+[ RUN ] performance
+Performance tests passed; aggregation, counters, reset and invalid samples
+[ PASS ] performance
+[ RUN ] host_timing
+Host timing tests passed; optional zero/missing data, accepted-frame association, bounded capture and version-4 export
+[ PASS ] host_timing
+[ RUN ] gpu_timing
+GPU timing data tests passed; delayed association, missing/zero distinction, bounded storage, counter range and final CSV
+[ PASS ] gpu_timing
+[ RUN ] exploration
+[ PASS ] exploration
+[ RUN ] debug_view
+[ PASS ] debug_view
+[ RUN ] benchmark_scene
+Benchmark scene tests passed; arena compatibility, 8/64 islands, exhaustive cells, tight meshes, deterministic reset and invalid preservation
+[ PASS ] benchmark_scene
+[ RUN ] benchmark
+Benchmark tests passed; CLI, warm-up, bounded capture, aborts, raw CSV and non-overwriting reports
+[ PASS ] benchmark
+12 durable regression cases passed
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"regression.diagnostics" end time: Dec 26 06:41 Hora oficial do Brasil
+"regression.diagnostics" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/13 Testing: tools.asset_exports
+9/13 Test: tools.asset_exports
+Command: "C:/msys64/ucrt64/bin/python3.14.exe" "C:/dev/projects/voxel-lab/tests/tools/texture_asset_tests.py"
+Directory: C:/dev/projects/voxel-lab/build/release/tests
+"tools.asset_exports" start time: Dec 26 06:41 Hora oficial do Brasil
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"tools.asset_exports" end time: Dec 26 06:41 Hora oficial do Brasil
+"tools.asset_exports" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/13 Testing: tools.capture_comparison
+10/13 Test: tools.capture_comparison
+Command: "C:/msys64/ucrt64/bin/python3.14.exe" "C:/dev/projects/voxel-lab/tests/tools/compare_exploration_tests.py"
+Directory: C:/dev/projects/voxel-lab/build/release/tests
+"tools.capture_comparison" start time: Dec 26 06:41 Hora oficial do Brasil
+Output:
+----------------------------------------------------------
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.004s
+
+OK
+<end of output>
+Test time =   0.13 sec
+----------------------------------------------------------
+Test Passed.
+"tools.capture_comparison" end time: Dec 26 06:41 Hora oficial do Brasil
+"tools.capture_comparison" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/13 Testing: regression.allocation_failures
+11/13 Test: regression.allocation_failures
+Command: "C:/dev/projects/voxel-lab/build/release/tests/region_allocation_faults.exe"
+Directory: C:/dev/projects/voxel-lab/build/release/tests
+"regression.allocation_failures" start time: Dec 26 06:41 Hora oficial do Brasil
+Output:
+----------------------------------------------------------
+Terrain region tests passed; bounded activation/cache, edit restoration, safe discard, seam updates and allocation rollback
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"regression.allocation_failures" end time: Dec 26 06:41 Hora oficial do Brasil
+"regression.allocation_failures" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/13 Testing: tools.ui_assets
+12/13 Test: tools.ui_assets
+Command: "C:/msys64/ucrt64/bin/python3.14.exe" "C:/dev/projects/voxel-lab/tests/tools/ui_asset_tests.py"
+Directory: C:/dev/projects/voxel-lab/build/release/tests
+"tools.ui_assets" start time: Dec 26 06:41 Hora oficial do Brasil
+Output:
+----------------------------------------------------------
+...
+----------------------------------------------------------------------
+Ran 3 tests in 2.550s
+
+OK
+<end of output>
+Test time =   2.67 sec
+----------------------------------------------------------
+Test Passed.
+"tools.ui_assets" end time: Dec 26 06:41 Hora oficial do Brasil
+"tools.ui_assets" time elapsed: 00:00:02
+----------------------------------------------------------
+
+13/13 Testing: tools.runtime_capture
+13/13 Test: tools.runtime_capture
+Command: "C:/msys64/ucrt64/bin/python3.14.exe" "C:/dev/projects/voxel-lab/tests/tools/runtime_capture_tests.py"
+Directory: C:/dev/projects/voxel-lab/build/release/tests
+"tools.runtime_capture" start time: Dec 26 06:41 Hora oficial do Brasil
+Output:
+----------------------------------------------------------
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.027s
+
+OK
+<end of output>
+Test time =   0.15 sec
+----------------------------------------------------------
+Test Passed.
+"tools.runtime_capture" end time: Dec 26 06:41 Hora oficial do Brasil
+"tools.runtime_capture" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 26 06:41 Hora oficial do Brasil
+
+diagnostics =   0.43 sec*proc
+
+fault-injection =   0.04 sec*proc
+
+persistence =   0.61 sec*proc
+
+player =   0.04 sec*proc
+
+regression =   6.59 sec*proc
+
+render =   0.95 sec*proc
+
+terrain =   4.87 sec*proc
+
+tools =   0.34 sec*proc
+
+world =   0.02 sec*proc
+

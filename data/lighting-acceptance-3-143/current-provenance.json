@@ -1,0 +1,66 @@
+{
+  "engine_revision": "f45ebbc0864f554c48da4467ec8fca1f9e1fcd2e",
+  "engine_status": "clean",
+  "build_info": "// SPDX-FileCopyrightText: 2026 Vallemoss\n// SPDX-License-Identifier: LicenseRef-Voxel-Lab-Local-Use-1.1\n// See LICENSE for local-use permissions and redistribution restrictions.\n\n#ifndef VOXEL_LAB_BUILD_INFO_HPP\n#define VOXEL_LAB_BUILD_INFO_HPP\n\n// Generated at CMake configuration time, not a runtime binary/source fingerprint\ninline constexpr const char* VoxelBuildConfiguration=\"Release\";\ninline constexpr const char* VoxelSourceRevisionAtConfigure=\"f45ebbc0864f554c48da4467ec8fca1f9e1fcd2e\";\ninline constexpr const char* VoxelSourceTreeAtConfigure=\"clean\";\n\n#endif\n",
+  "harness_sha256": "43d4ce3a4ce0360cf071443c3992048aeafe3b9102c99e0bd6ab0fa35c793670",
+  "executable_sha256": "99417a7afe848130325d2b712d24f39b13c428d8a3058401d572c10a68dd84a0",
+  "compile_command": "C:\\msys64\\ucrt64\\bin\\g++.exe -DGLFW_DLL -DGLFW_INCLUDE_NONE -IC:/dev/projects/voxel-lab/src -IC:/dev/projects/voxel-lab/external/stb -IC:/dev/projects/voxel-lab/external/glad/include -O3 -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic -UNDEBUG -o C:/dev/projects/voxel-lab/benchmark-results/acceptance-3-143-current/acceptance.obj -c C:/dev/projects/voxel-lab/tools/lighting_acceptance.cpp -DACCEPTANCE_CURRENT",
+  "link_command": "C:\\WINDOWS\\system32\\cmd.exe /C \"cd . && C:\\msys64\\ucrt64\\bin\\g++.exe -O3 -DNDEBUG     CMakeFiles/torch_gpu_tests.dir/src/app/Camera.cpp.obj CMakeFiles/torch_gpu_tests.dir/src/render/Renderer.cpp.obj CMakeFiles/torch_gpu_tests.dir/src/render/HorizonRenderer.cpp.obj CMakeFiles/torch_gpu_tests.dir/src/render/VolumeRenderer.cpp.obj CMakeFiles/torch_gpu_tests.dir/src/render/FeatureRenderer.cpp.obj CMakeFiles/torch_gpu_tests.dir/src/render/FluidRenderer.cpp.obj CMakeFiles/torch_gpu_tests.dir/src/render/WaterEffectRenderer.cpp.obj CMakeFiles/torch_gpu_tests.dir/src/render/TorchRenderer.cpp.obj CMakeFiles/torch_gpu_tests.dir/src/render/HotbarOverlay.cpp.obj CMakeFiles/torch_gpu_tests.dir/src/render/LocalLighting.cpp.obj C:/dev/projects/voxel-lab/benchmark-results/acceptance-3-143-current/acceptance.obj -o C:/dev/projects/voxel-lab/benchmark-results/acceptance-3-143-current/lighting_acceptance.exe -Wl,--out-implib,libtorch_gpu_tests.dll.a -Wl,--major-image-version,0,--minor-image-version,0  libvoxel_features.a  libvoxel_terrain_visual.a  libvoxel_horizon.a  libvoxel_atlas.a  libvoxel_terrain_stream.a  libvoxel_visibility.a  libvoxel_diagnostics.a  libvoxel_glad.a  C:/msys64/ucrt64/lib/libglfw3.dll.a  libvoxel_mesh.a  libvoxel_surface.a  libvoxel_stb.a  libvoxel_terrain_regions.a  libvoxel_terrain_scene.a  libvoxel_terrain.a  libvoxel_bounds.a  libvoxel_world.a  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 && cd .\"",
+  "assets": {
+    "assets\\ui\\flame_low.png": "799530dcfcb9ee1b0d2acbb6be19f8786caaf3d2bc00fb21fb9e2149b77c9f73",
+    "assets\\ui\\hotbar_concept_isolated.png": "b39cd066491bd1b6c640bb0180fb795283913e672db9d2a3577ca7b4b8d38a3f",
+    "assets\\ui\\hotbar_frame.png": "aeacfb27ec0c9d7636893073a94732d661cbcb9ccfa7ddfc970b75428b6e5e86",
+    "assets\\ui\\hotbar_names.png": "a4c32ed536c08b0da8e2d341b7ff69260f6750066fde6cbbb24547eefcdefce1",
+    "assets\\ui\\hotbar_selection.png": "e80788d5f69fee1d18d87dada2def90570783943bcb8950f820258f04f20a974",
+    "assets\\ui\\smoke_low.png": "9c4dce0c322da79ba31d21765769b9323e55561293589d21a484ca2eb942ca4c",
+    "assets\\ui\\torch_low.png": "ae813f82c69d261dac6c6e5e4c6a388defd37e27a3323bf358f61f9afd91976f",
+    "assets\\textures\\high\\atlas.png": "0abd859c45601545660bfb57d5b5f7a6583f1da31c94e22edcf25b31ad6cc5ac",
+    "assets\\textures\\low\\atlas.png": "abd703b068f31114d8785ac060c7690fd62bbcf1b674b6178f38f50b5a0a3c13",
+    "assets\\textures\\medium\\atlas.png": "7d13b4fc75d66cc77ba6996e0de2337bac15fc1c6bd3ca96ebcdbd402225fd53"
+  },
+  "toolchain": "g++ (Rev7, Built by MSYS2 project) 16.2.0\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "environment_limit": "Other user applications remain open; no other agent builds/renders requested during capture.",
+  "capture_exit_code": 0,
+  "raw_rows": {
+    "cpu": 326,
+    "gpu": 960
+  },
+  "counts": {
+    "terrain_legacy": {
+      "draws": 2,
+      "triangles": 1560,
+      "smoke_particles": 0,
+      "smoke_sources": 0
+    },
+    "terrain_occluded": {
+      "draws": 2,
+      "triangles": 1560,
+      "smoke_particles": 0,
+      "smoke_sources": 0
+    },
+    "terrain_transition": {
+      "draws": 2,
+      "triangles": 1560,
+      "smoke_particles": 0,
+      "smoke_sources": 0
+    },
+    "effects_held": {
+      "draws": 5,
+      "triangles": 2092,
+      "smoke_particles": 1,
+      "smoke_sources": 1
+    },
+    "effects_one": {
+      "draws": 5,
+      "triangles": 2092,
+      "smoke_particles": 1,
+      "smoke_sources": 1
+    },
+    "effects_many": {
+      "draws": 5,
+      "triangles": 10080,
+      "smoke_particles": 20,
+      "smoke_sources": 16
+    }
+  }
+}

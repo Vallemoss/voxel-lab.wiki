@@ -1,0 +1,8 @@
+renderer=NVIDIA GeForce RTX 2060/PCIe/SSE2
+driver=3.3.0 NVIDIA 621.47
+resolution=960x540
+fov=45
+phase=.5
+seed=1337
+vsync=0
+GPUscope=blocking elapsed query excludes CPUfield; effects modes include torch pass

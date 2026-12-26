@@ -1,0 +1,110 @@
+{
+  "revision": "f45ebbc0864f554c48da4467ec8fca1f9e1fcd2e",
+  "source_state": "clean",
+  "build_directory": "C:\\dev\\projects\\voxel-lab\\build\\release",
+  "build_metadata": {
+    "BuildConfiguration": "Release",
+    "SourceRevisionAtConfigure": "f45ebbc0864f554c48da4467ec8fca1f9e1fcd2e",
+    "SourceTreeAtConfigure": "clean"
+  },
+  "checks": [
+    {
+      "name": "cpu",
+      "return_code": 0,
+      "elapsed_seconds": 9.724558300105855,
+      "command": [
+        "ctest",
+        "--test-dir",
+        "C:\\dev\\projects\\voxel-lab\\build\\release",
+        "--output-on-failure",
+        "--no-tests=error"
+      ]
+    },
+    {
+      "name": "hud",
+      "return_code": 0,
+      "elapsed_seconds": 0.3699189000762999,
+      "command": [
+        "C:\\dev\\projects\\voxel-lab\\build\\release\\hud_gpu_tests.exe"
+      ]
+    },
+    {
+      "name": "torch_and_lighting",
+      "return_code": 0,
+      "elapsed_seconds": 1.4031700999476016,
+      "command": [
+        "C:\\dev\\projects\\voxel-lab\\build\\release\\torch_gpu_tests.exe",
+        "C:\\dev\\projects\\voxel-lab\\benchmark-results\\final-3-143-release\\torches"
+      ]
+    },
+    {
+      "name": "graphics",
+      "return_code": 0,
+      "elapsed_seconds": 0.9163590000243858,
+      "command": [
+        "C:\\dev\\projects\\voxel-lab\\build\\release\\terrain_gpu_tests.exe"
+      ]
+    },
+    {
+      "name": "streaming_coverage",
+      "return_code": 0,
+      "elapsed_seconds": 9.560596100054681,
+      "command": [
+        "C:\\dev\\projects\\voxel-lab\\build\\release\\streaming_probe.exe",
+        "C:\\dev\\projects\\voxel-lab\\benchmark-results\\final-3-143-release\\streaming",
+        "--live"
+      ]
+    },
+    {
+      "name": "surface_features_and_liquids",
+      "return_code": 0,
+      "elapsed_seconds": 1.283881300012581,
+      "command": [
+        "C:\\dev\\projects\\voxel-lab\\build\\release\\surface_features_benchmark.exe",
+        "C:\\dev\\projects\\voxel-lab\\benchmark-results\\final-3-143-release\\surface-features",
+        "--smoke"
+      ]
+    },
+    {
+      "name": "sealed_ceiling_and_real_shaft",
+      "return_code": 0,
+      "elapsed_seconds": 0.5880311999935657,
+      "command": [
+        "C:\\dev\\projects\\voxel-lab\\build\\release\\terrain_gpu_tests.exe",
+        "--cave-probe",
+        "C:\\dev\\projects\\voxel-lab\\benchmark-results\\final-3-143-release\\ceiling.rgba"
+      ]
+    },
+    {
+      "name": "rapid_edit_loading",
+      "return_code": 0,
+      "elapsed_seconds": 1.021102000027895,
+      "command": [
+        "C:\\dev\\projects\\voxel-lab\\build\\release\\terrain_gpu_tests.exe",
+        "--fast-dig-probe",
+        "C:\\dev\\projects\\voxel-lab\\benchmark-results\\final-3-143-release\\rapid-edit.txt"
+      ]
+    },
+    {
+      "name": "horizon_and_borders",
+      "return_code": 0,
+      "elapsed_seconds": 0.5515666999854147,
+      "command": [
+        "C:\\dev\\projects\\voxel-lab\\build\\release\\terrain_gpu_tests.exe",
+        "--horizon-probe",
+        "C:\\dev\\projects\\voxel-lab\\benchmark-results\\final-3-143-release\\horizon.rgba"
+      ]
+    },
+    {
+      "name": "vertical_material_continuity",
+      "return_code": 0,
+      "elapsed_seconds": 0.6534385998966172,
+      "command": [
+        "C:\\dev\\projects\\voxel-lab\\build\\release\\terrain_gpu_tests.exe",
+        "--depth-probe",
+        "C:\\dev\\projects\\voxel-lab\\benchmark-results\\final-3-143-release\\vertical-material"
+      ]
+    }
+  ],
+  "passed": true
+}

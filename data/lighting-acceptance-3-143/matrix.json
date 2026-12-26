@@ -1,0 +1,44 @@
+{
+  "release": {
+    "ctest_groups_passed": 13,
+    "source": "f45ebbc",
+    "configuration_metadata": "// SPDX-FileCopyrightText: 2026 Vallemoss\n// SPDX-License-Identifier: LicenseRef-Voxel-Lab-Local-Use-1.1\n// See LICENSE for local-use permissions and redistribution restrictions.\n\n#ifndef VOXEL_LAB_BUILD_INFO_HPP\n#define VOXEL_LAB_BUILD_INFO_HPP\n\n// Generated at CMake configuration time, not a runtime binary/source fingerprint\ninline constexpr const char* VoxelBuildConfiguration=\"Release\";\ninline constexpr const char* VoxelSourceRevisionAtConfigure=\"f45ebbc0864f554c48da4467ec8fca1f9e1fcd2e\";\ninline constexpr const char* VoxelSourceTreeAtConfigure=\"clean\";\n\n#endif\n",
+    "ctest_log": "release-ctest.log"
+  },
+  "debug": {
+    "ctest_groups_passed": 13,
+    "source": "f45ebbc",
+    "configuration_metadata": "// SPDX-FileCopyrightText: 2026 Vallemoss\n// SPDX-License-Identifier: LicenseRef-Voxel-Lab-Local-Use-1.1\n// See LICENSE for local-use permissions and redistribution restrictions.\n\n#ifndef VOXEL_LAB_BUILD_INFO_HPP\n#define VOXEL_LAB_BUILD_INFO_HPP\n\n// Generated at CMake configuration time, not a runtime binary/source fingerprint\ninline constexpr const char* VoxelBuildConfiguration=\"Debug\";\ninline constexpr const char* VoxelSourceRevisionAtConfigure=\"f45ebbc0864f554c48da4467ec8fca1f9e1fcd2e\";\ninline constexpr const char* VoxelSourceTreeAtConfigure=\"clean\";\n\n#endif\n",
+    "ctest_log": "debug-ctest.log",
+    "hud_gpu": "passed, exit0",
+    "torch_gpu": "passed complete expanded runner, exit0",
+    "hud_binary_sha256": "56faf68012d7c1de8bcd367126692d1ddd7d0bd8a594cef8c3b3c8e6c9470139",
+    "torch_binary_sha256": "6a855964526c2ed26e23578a89e9ac9c41adae3b0f667ebef597b7a8fbc9640d",
+    "gpu_output": "benchmark-results/final-3-143-debug-gpu"
+  },
+  "data-only": {
+    "ctest_groups_passed": 13,
+    "source": "f45ebbc",
+    "configuration_metadata": "Data-only has no game BuildInfo; configured from clean f45ebbc, Release data-only.",
+    "ctest_log": "data-only-ctest.log"
+  },
+  "mesh-demo": {
+    "ctest_groups_passed": 13,
+    "source": "f45ebbc",
+    "configuration_metadata": "// SPDX-FileCopyrightText: 2026 Vallemoss\n// SPDX-License-Identifier: LicenseRef-Voxel-Lab-Local-Use-1.1\n// See LICENSE for local-use permissions and redistribution restrictions.\n\n#ifndef VOXEL_LAB_BUILD_INFO_HPP\n#define VOXEL_LAB_BUILD_INFO_HPP\n\n// Generated at CMake configuration time, not a runtime binary/source fingerprint\ninline constexpr const char* VoxelBuildConfiguration=\"Debug\";\ninline constexpr const char* VoxelSourceRevisionAtConfigure=\"f45ebbc0864f554c48da4467ec8fca1f9e1fcd2e\";\ninline constexpr const char* VoxelSourceTreeAtConfigure=\"clean\";\n\n#endif\n",
+    "ctest_log": "mesh-demo-ctest.log",
+    "hud_gpu": "passed, exit0",
+    "torch_gpu": "passed complete expanded runner, exit0",
+    "hud_binary_sha256": "e9c03f2b1e3a6fce1db6e8b72d14faac127753a6b6da223880804130cee3dec2",
+    "torch_binary_sha256": "f79de198d2ec21920770f070c173fd22293c96541c6cb90ec18b5de3be2d056b",
+    "gpu_output": "benchmark-results/final-3-143-mesh-demo-gpu"
+  },
+  "final_readme_only_head": {
+    "revision": "33453a677e7fe3b9db243f63d545b2133337f3d5",
+    "build_info": "// SPDX-FileCopyrightText: 2026 Vallemoss\n// SPDX-License-Identifier: LicenseRef-Voxel-Lab-Local-Use-1.1\n// See LICENSE for local-use permissions and redistribution restrictions.\n\n#ifndef VOXEL_LAB_BUILD_INFO_HPP\n#define VOXEL_LAB_BUILD_INFO_HPP\n\n// Generated at CMake configuration time, not a runtime binary/source fingerprint\ninline constexpr const char* VoxelBuildConfiguration=\"Release\";\ninline constexpr const char* VoxelSourceRevisionAtConfigure=\"33453a677e7fe3b9db243f63d545b2133337f3d5\";\ninline constexpr const char* VoxelSourceTreeAtConfigure=\"clean\";\n\n#endif\n",
+    "voxel_sha256": "600bb16d931b992c53354625a813e4d34ce3c40f32642c0903d7d910004e8d47",
+    "hud_smoke": "passed exit0",
+    "torch_gpu_smoke": "passed exit0",
+    "performance_ancestor": "f45ebbc, preserved commit; no engine change in final README-only record"
+  }
+}

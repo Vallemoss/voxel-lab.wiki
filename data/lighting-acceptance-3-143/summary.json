@@ -1,0 +1,279 @@
+{
+  "baseline": {
+    "cpu,unallocated,cold": {
+      "n": 3,
+      "median": 183.629,
+      "p95": 185.41,
+      "p99": 185.41,
+      "max": 185.41
+    },
+    "cpu,unallocated,full": {
+      "n": 32,
+      "median": 183.67000000000002,
+      "p95": 194.164,
+      "p99": 202.107,
+      "max": 202.107
+    },
+    "cpu,unallocated,column": {
+      "n": 32,
+      "median": 9.4147,
+      "p95": 9.8693,
+      "p99": 10.7155,
+      "max": 10.7155
+    },
+    "cpu,unallocated,move": {
+      "n": 31,
+      "median": 7.3786,
+      "p95": 7.6475,
+      "p99": 7.8319,
+      "max": 7.8319
+    },
+    "cpu,unallocated,held": {
+      "n": 31,
+      "median": 1.9966,
+      "p95": 2.2708,
+      "p99": 2.3872,
+      "max": 2.3872
+    },
+    "cpu,unallocated,idle": {
+      "n": 32,
+      "median": 0.0002,
+      "p95": 0.0003,
+      "p99": 0.0041,
+      "max": 0.0041
+    },
+    "cpu,resident,cold": {
+      "n": 3,
+      "median": 126.346,
+      "p95": 126.747,
+      "p99": 126.747,
+      "max": 126.747
+    },
+    "cpu,resident,full": {
+      "n": 32,
+      "median": 124.39750000000001,
+      "p95": 146.794,
+      "p99": 147.824,
+      "max": 147.824
+    },
+    "cpu,resident,column": {
+      "n": 32,
+      "median": 3.07475,
+      "p95": 3.6661,
+      "p99": 3.8275,
+      "max": 3.8275
+    },
+    "cpu,resident,move": {
+      "n": 31,
+      "median": 7.9326,
+      "p95": 8.7112,
+      "p99": 8.7385,
+      "max": 8.7385
+    },
+    "cpu,resident,held": {
+      "n": 31,
+      "median": 2.6646,
+      "p95": 3.1999,
+      "p99": 6.3722,
+      "max": 6.3722
+    },
+    "cpu,resident,idle": {
+      "n": 32,
+      "median": 0.0002,
+      "p95": 0.0002,
+      "p99": 0.0044,
+      "max": 0.0044
+    },
+    "gpu,,terrain_legacy": {
+      "n": 160,
+      "median": 0.080288,
+      "p95": 0.081888,
+      "p99": 0.150048,
+      "max": 0.15424
+    },
+    "gpu,,terrain_occluded": {
+      "n": 160,
+      "median": 0.104992,
+      "p95": 0.164256,
+      "p99": 0.171456,
+      "max": 0.17408
+    },
+    "gpu,,terrain_transition": {
+      "n": 160,
+      "median": 0.104992,
+      "p95": 0.106752,
+      "p99": 0.167328,
+      "max": 0.171616
+    },
+    "gpu,,effects_held": {
+      "n": 160,
+      "median": 0.11776,
+      "p95": 0.188864,
+      "p99": 0.198656,
+      "max": 0.34816
+    },
+    "gpu,,effects_one": {
+      "n": 160,
+      "median": 0.063392,
+      "p95": 0.097792,
+      "p99": 0.098944,
+      "max": 0.10032
+    },
+    "gpu,,effects_many": {
+      "n": 160,
+      "median": 0.066144,
+      "p95": 0.10528,
+      "p99": 0.108128,
+      "max": 0.108608
+    }
+  },
+  "current": {
+    "cpu,unallocated,cold": {
+      "n": 3,
+      "median": 415.717,
+      "p95": 479.416,
+      "p99": 479.416,
+      "max": 479.416
+    },
+    "cpu,unallocated,full": {
+      "n": 32,
+      "median": 415.24749999999995,
+      "p95": 434.985,
+      "p99": 448.942,
+      "max": 448.942
+    },
+    "cpu,unallocated,column": {
+      "n": 32,
+      "median": 12.70475,
+      "p95": 17.6953,
+      "p99": 19.3961,
+      "max": 19.3961
+    },
+    "cpu,unallocated,move": {
+      "n": 31,
+      "median": 13.065,
+      "p95": 28.3817,
+      "p99": 38.649,
+      "max": 38.649
+    },
+    "cpu,unallocated,held": {
+      "n": 31,
+      "median": 2.5517,
+      "p95": 3.8205,
+      "p99": 3.8423,
+      "max": 3.8423
+    },
+    "cpu,unallocated,idle": {
+      "n": 32,
+      "median": 0.0002,
+      "p95": 0.0004,
+      "p99": 0.0037,
+      "max": 0.0037
+    },
+    "cpu,resident,cold": {
+      "n": 3,
+      "median": 352.941,
+      "p95": 368.097,
+      "p99": 368.097,
+      "max": 368.097
+    },
+    "cpu,resident,full": {
+      "n": 32,
+      "median": 354.656,
+      "p95": 376.035,
+      "p99": 401.858,
+      "max": 401.858
+    },
+    "cpu,resident,column": {
+      "n": 32,
+      "median": 5.266349999999999,
+      "p95": 6.0617,
+      "p99": 6.3995,
+      "max": 6.3995
+    },
+    "cpu,resident,move": {
+      "n": 31,
+      "median": 13.0575,
+      "p95": 14.2832,
+      "p99": 14.5309,
+      "max": 14.5309
+    },
+    "cpu,resident,held": {
+      "n": 31,
+      "median": 2.5245,
+      "p95": 4.6191,
+      "p99": 5.1229,
+      "max": 5.1229
+    },
+    "cpu,resident,idle": {
+      "n": 32,
+      "median": 0.0002,
+      "p95": 0.0004,
+      "p99": 0.006,
+      "max": 0.006
+    },
+    "gpu,,terrain_legacy": {
+      "n": 160,
+      "median": 0.053376,
+      "p95": 0.077664,
+      "p99": 0.085984,
+      "max": 0.086432
+    },
+    "gpu,,terrain_occluded": {
+      "n": 160,
+      "median": 0.181952,
+      "p95": 0.231008,
+      "p99": 0.235488,
+      "max": 0.235616
+    },
+    "gpu,,terrain_transition": {
+      "n": 160,
+      "median": 0.233584,
+      "p95": 0.289728,
+      "p99": 0.319488,
+      "max": 0.324096
+    },
+    "gpu,,effects_held": {
+      "n": 160,
+      "median": 0.161792,
+      "p95": 0.238784,
+      "p99": 0.256,
+      "max": 0.26432
+    },
+    "gpu,,effects_one": {
+      "n": 160,
+      "median": 0.106352,
+      "p95": 0.118496,
+      "p99": 0.119424,
+      "max": 0.120832
+    },
+    "gpu,,effects_many": {
+      "n": 160,
+      "median": 0.1136,
+      "p95": 0.125344,
+      "p99": 0.126976,
+      "max": 0.58528
+    }
+  },
+  "scope": {
+    "cpu": "Natural1337, resident/unallocated, cold3 samples and warm32; move/held excludes only sample0 with rebuilds0; idle retains all rows",
+    "terrain_gpu": "Same sealed780-face fixture, matching terrain atlas hashes, no localRGBsource, cue0;160samples+16warmups; drawFrame only, noHUD/torches/CPUfield",
+    "transition": "Current history texture aliases current field at alpha.5: duplicate-history shader cost, not real anchor movement; baseline has no temporal history",
+    "effects": "Fixed sealed field and geometry +held/one/16torch effect passes. Registry changes without terrain/light rebuild. Quality differs between historical and authored assets; cost accounting, not optimization claim.",
+    "environment": "Sequential baseline then current; no agent builds/art renders during capture; other user apps remained open. No gameplayFPS inference.",
+    "statistics": "Nearest-rank p95/p99;3cold/32warm/160GPU are short controlled series, not long-session reliability estimates."
+  },
+  "final_source_binary": {
+    "revision": "f45ebbc",
+    "build_info": "// SPDX-FileCopyrightText: 2026 Vallemoss\n// SPDX-License-Identifier: LicenseRef-Voxel-Lab-Local-Use-1.1\n// See LICENSE for local-use permissions and redistribution restrictions.\n\n#ifndef VOXEL_LAB_BUILD_INFO_HPP\n#define VOXEL_LAB_BUILD_INFO_HPP\n\n// Generated at CMake configuration time, not a runtime binary/source fingerprint\ninline constexpr const char* VoxelBuildConfiguration=\"Release\";\ninline constexpr const char* VoxelSourceRevisionAtConfigure=\"f45ebbc0864f554c48da4467ec8fca1f9e1fcd2e\";\ninline constexpr const char* VoxelSourceTreeAtConfigure=\"clean\";\n\n#endif\n",
+    "voxel_sha256": "c525265754a353139a7b2179d2e0b36ae3597f43d9d7ea727580e3ec5bab645d",
+    "torch_gpu_sha256": "b3076affdb81e04f7ae4e39bcbff37165e8f603300aa22cade274f062fa099d3"
+  },
+  "screenshot": {
+    "path": "images/final-held-hud-3-143.png",
+    "source_ppm_sha256": "3805a5feba1145d4c888aec9a86b92332f85a500ec0f1f458da7d98458e17ec9",
+    "renderer_executable_sha256": "b3076affdb81e04f7ae4e39bcbff37165e8f603300aa22cade274f062fa099d3",
+    "source_revision": "f45ebbc",
+    "conversion": "GIMP PNG export, same clean Release durable runner"
+  }
+}

@@ -300,3 +300,10 @@ Planning topics: octave layering combines spatial scales; 3D density classifies 
 - Calibrate color at the torch source rather than whitening every emissive channel, which would silently change lava.
 - Share the validated occlusion shader between terrain and bodies. Transform held normals into world space and preserve every touched texture target/unit.
 - Validate geometric and material-specific regions, source removal and contrast, rather than treating one whole-frame mean as readability proof.
+
+
+## Checkpoint 3.143
+
+- Link one hashed measurement harness against separate clean engines; preserve compile/link commands and hashes rather than trusting an old build label.
+- Separate terrain draw cost, history-shader overhead, source-effect presentation and CPU field rebuilds. New effect geometry is not equivalent-output optimization.
+- Keep raw tails and idle/update distinctions. The larger roof footprint measurably increases synchronous hitch risk; document it as an unresolved engineering cost.

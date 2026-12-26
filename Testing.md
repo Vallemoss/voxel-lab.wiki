@@ -433,3 +433,8 @@ The render suite checks all five rigid mount meshes against geometric normals, n
 ## Volumetric fire and smoke (3.141)
 
 Two additional C++ cases verify closed volumetric flame winding/actual head contact and bounded source-stable smoke/active-time behavior. The graphics runner verifies 5 mounts x8frames x8angles, front/hidden terrain, eight effects-off/on frames at four exact viewport sizes, visible low-alpha smoke and complete GL-state restoration. The empty-world held path keeps a valid enabled instance attribute. Smoke budgets include the held source. Tests do not claim physical smoke simulation or continuous source-rank changes.
+
+
+## Final acceptance (3.143)
+
+`tools/compile_lighting_acceptance.py` compiles the versioned common microbenchmark against existing clean historical/current engine objects. Scope, raw samples, binary/asset hashes and nearest-rank percentile rules are linked from [Hotbar and Torches](Hotbar-and-Torches). The clean Release `run_regressions.py --gpu --require-clean` battery passed ten named checks, including the 13 CTest groups. Configuration-specific matrix results accompany the final evidence. Performance regressions from the larger roof footprint and connected reconstruction are explicit; this milestone claims correctness and visual acceptance, not a speedup.

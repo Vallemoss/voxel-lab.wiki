@@ -1,6 +1,6 @@
 # Hotbar, torches and local lighting
 
-Latest runtime contract: checkpoint 3.142 adds a configurable near-only cave visibility cue and occluded body lighting. Checkpoint 3.141 renders the approved bodies and eight cached volumetric fire frames, with bounded analytic smoke. The 3.139 sky-only anchor transition and original hotbar pixels remain intact. Historical sections below retain the earlier implementation contracts.
+Latest measured acceptance is checkpoint 3.143 (clean source f45ebbc). Latest runtime contract: checkpoint 3.142 adds a configurable near-only cave visibility cue and occluded body lighting. Checkpoint 3.141 renders the approved bodies and eight cached volumetric fire frames, with bounded analytic smoke. The 3.139 sky-only anchor transition and original hotbar pixels remain intact. Historical sections below retain the earlier implementation contracts.
 
 Current HUD contract: the concept-faithful correction below supersedes the initial 344×56 reconstructed frame and procedural icon/label presentation. Earlier numbered sections record the initial implementation history.
 
@@ -117,6 +117,44 @@ A fixed 960x540 cave fixture reconstructs geometric regions from depth: near flo
 ![Calibrated cave with held torch and the approved HUD](images/cave-held-hud-3-142.png)
 
 These captures establish this fixture's presentation and structural contrast. They do not establish accessibility on every monitor, physically correct global illumination or universal artistic approval. The dark distant cave remains intentionally difficult to read. Editable Astra masters and authoring scripts are retained privately at `art/earth-canopy-ui/torch-faithful-rebuild`; Git ignore and an empty tracked-art inventory were verified. Runtime PNGs and the generated mesh include remain the public exports; a path-specific Git attribute preserves the include bytes across checkouts.
+
+## 3.143 - Measured acceptance and remaining synchronous cost
+
+The versioned common harness links unchanged clean engine objects from historical `7b64b2e` and final `f45ebbc`. Each executable's SHA256, identical harness hash, compiler/link commands, terrain/tool PNG hashes, clean BuildInfo and OpenGL environment are preserved in [raw samples and provenance](data/lighting-acceptance-3-143/summary.json). The harness compiler is `tools/compile_lighting_acceptance.py`; no historical source edit is required. Captures ran sequentially with no other agent builds/renders. User applications remained open. These short workload series are not gameplay FPS or a long-session reliability study.
+
+**Material limitation:** rebuilding the complete 209^2 roof footprint remains synchronous and can cause visible hitches: current resident full rebuild median 354.66 ms / maximum 401.86 ms; unallocated median 415.25 ms / maximum 448.94 ms. Correctness was preserved at additional CPU/GPU cost. A bounded asynchronous column job is future work; the current implementation is not described as asynchronous or faster.
+
+| Resident CPU workload (ms) | Historical median | Current median | Current p95 | Current p99/max |
+| --- | ---: | ---: | ---: | ---: |
+| cold | 126.3460 | 352.9410 | 368.0970 | 368.0970 |
+| full | 124.3975 | 354.6560 | 376.0350 | 401.8580 |
+| column | 3.0747 | 5.2663 | 6.0617 | 6.3995 |
+| move | 7.9326 | 13.0575 | 14.2832 | 14.5309 |
+| held | 2.6646 | 2.5245 | 4.6191 | 5.1229 |
+| idle | 0.0002 | 0.0002 | 0.0004 | 0.0060 |
+
+Cold has three samples; warm modes have 32, except move/held with 31 actual rebuilds. Raw sample zero is retained but excluded only when it reports zero rebuilds. CPU times include acquisition, propagation and texture publication. Alternating four-cell X shifts read 516 historical versus 836 current new columns. Idle performs no rebuild. Unallocated series and all host timings are retained in the raw data.
+
+| Scoped GPU workload (ms) | Historical median | Current median | Current p95 | Current p99 | Current max |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| terrain_legacy | 0.0803 | 0.0534 | 0.0777 | 0.0860 | 0.0864 |
+| terrain_occluded | 0.1050 | 0.1820 | 0.2310 | 0.2355 | 0.2356 |
+| terrain_transition | 0.1050 | 0.2336 | 0.2897 | 0.3195 | 0.3241 |
+| effects_held | 0.1178 | 0.1618 | 0.2388 | 0.2560 | 0.2643 |
+| effects_one | 0.0634 | 0.1064 | 0.1185 | 0.1194 | 0.1208 |
+| effects_many | 0.0661 | 0.1136 | 0.1253 | 0.1270 | 0.5853 |
+
+Each GPU mode has 160 samples after 16 warmups at 960x540, FOV 45, phase 0.5, VSync off on the recorded RTX 2060/driver. Blocking elapsed queries measure GPU work; CPU field updates and HUD are excluded. Terrain-only uses identical 780-face cave geometry and terrain atlas, with no local RGB source and the presentation cue disabled. `terrain_transition` aliases the current field as history at alpha 0.5: it measures duplicate-history shader work, not actual anchor movement. Historical code has no history path.
+
+Effects modes add held, one placed or sixteen placed torch/effect passes over the same fixed sealed field. Registry changes deliberately do not rebuild terrain or lighting in this microbenchmark. Their historical/approved artwork and geometry differ, so these totals account for added quality, not equivalent-output optimization. Do not subtract them from a separate terrain row. Current held/one totals are 2,092 triangles, five draws and one smoke sprite. Sixteen sources total 10,080 triangles, five draws and twenty smoke sprites. Fire instances every active registered source; the 24-source cap applies to smoke. Global fire triangles scale with placed sources.
+
+![Measured median costs with p95 whiskers](images/lighting-costs-3-143.svg)
+
+![Final clean-source runtime capture](images/final-held-hud-3-143.png)
+
+The final capture is tied to the actual clean Release torch GPU executable hash in the evidence; earlier phase previews retain their development scope.
+
+The clean Release durable runner passed all ten named checks, including the 13 CTest groups, original HUD pixels, expanded torch/light/ROI tests, streaming coverage, liquid/feature integration, cave shaft/ceiling, rapid edits, horizon borders and vertical material continuity. Release, Debug, data-only and mesh-demo each passed all 13 CTest groups. [Configuration logs and metadata](data/lighting-acceptance-3-143/matrix.json) retain the exact scope; Release passed the complete GPU battery, and Debug/mesh-demo also passed the original HUD and complete expanded torch GPU checks. A final README-only descendant 33453a6 was reconfigured/rebuilt clean and passed HUD/torch smoke checks; performance remains attributed to preserved ancestor f45ebbc. The case inventory is 111 registered cases plus three standalone C++ checks (114 total), and four Python CTest groups. Editable Blender/GIMP masters remain private and ignored; runtime exports stay tracked and hash-pinned.
 
 ## Measurement scope and current limits
 

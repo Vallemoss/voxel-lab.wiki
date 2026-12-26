@@ -22,20 +22,21 @@
   "bounds": {
     "flame_prototype_bytes": 330624,
     "smoke_stream_bytes": 6912,
-    "global_sources_including_held": 24,
     "global_particles_including_held": 48,
     "max_per_source": 2,
     "lifetime_seconds": 0.86,
     "distance_fade": [
       20,
       24
-    ]
+    ],
+    "global_smoke_sources_including_held": 24
   },
   "limits": [
     "O(Nplaced) source enumeration; fixed particle/prototype work.",
     "Hard nearest-source rank selection.",
     "New sources join coordinate-seeded aged analytic puff phases.",
-    "Viewport proof samples authored frames/ages at exact FBO sizes, not arbitrary native resize events."
+    "Viewport proof samples authored frames/ages at exact FBO sizes, not arbitrary native resize events.",
+    "Fire renders every registered active source; its submitted triangles scale with source count. The source cap applies to smoke."
   ],
   "runtime_image": "images/held-fire-smoke-3-141.png"
 }
