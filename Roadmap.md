@@ -278,3 +278,5 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 - [x] Checkpoint 3.128 — Validate runtime capture analysis and sprint-speed streaming.
 
 - [x] Checkpoint 3.129: Add nine-slot selection and transient item names.
+
+- [x] Checkpoint 3.130: Author native pixel hotbar and torch assets.
