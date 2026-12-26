@@ -2,7 +2,7 @@
 
 ## DATA TESTS
 
-CTest runs 13 labeled groups: six registered C++ subsystem suites, three standalone C++ checks and four Python tool suites. The current inventory contains 111 C++ regression cases (108 registered cases plus three standalone checks). OpenGL checks are explicit and require a graphics context. Use -V to inspect output on success.
+CTest runs 13 labeled groups: six registered C++ subsystem suites, three standalone C++ checks and four Python tool suites. The current inventory contains 113 C++ regression cases (110 registered cases plus three standalone checks). OpenGL checks are explicit and require a graphics context. Use -V to inspect output on success.
 
 ```powershell
 ctest --test-dir build/debug -V --no-tests=error
@@ -428,3 +428,8 @@ Build `torch_gpu_tests` explicitly and run it from the source root. It includes 
 ## Faithful torch body (3.140)
 
 The render suite checks all five rigid mount meshes against geometric normals, nondegenerate triangle winding, UV range and existing body selection bounds. A separate CPU case projects full visual bounds through five viewport aspects. The torch GPU runner checks eight frames at four exact framebuffer sizes and all five mount states in front of/behind the cave wall. Native desktop resize events are outside that offscreen viewport proof. Asset checks pin the exact approved body PNG and mesh include hashes; the original hotbar pixel hashes are unchanged.
+
+
+## Volumetric fire and smoke (3.141)
+
+Two additional C++ cases verify closed volumetric flame winding/actual head contact and bounded source-stable smoke/active-time behavior. The graphics runner verifies 5 mounts x8frames x8angles, front/hidden terrain, eight effects-off/on frames at four exact viewport sizes, visible low-alpha smoke and complete GL-state restoration. The empty-world held path keeps a valid enabled instance attribute. Smoke budgets include the held source. Tests do not claim physical smoke simulation or continuous source-rank changes.

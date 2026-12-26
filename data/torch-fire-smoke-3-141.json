@@ -1,0 +1,41 @@
+{
+  "checkpoint": "3.141",
+  "source_revision": "21c1a45f25bf24c7bd0d82c8046da9ecdb549530",
+  "assets": {
+    "method": "Exact approved concept-faithful Astra Low32 body and UV mesh export; runtime integration preserves source bytes.",
+    "body_png_sha256": "ae813f82c69d261dac6c6e5e4c6a388defd37e27a3323bf358f61f9afd91976f",
+    "mesh_sha256": "628eb1dfa57f96733c22b95846a3bbc831093f5e2485fb23dfb7651c0c1cbaed",
+    "floor_quads": 67,
+    "wall_quads": 85,
+    "uv_origin": "top left",
+    "masters": "Private Blender and GIMP masters; excluded from public runtime assets",
+    "flame_png_sha256": "799530dcfcb9ee1b0d2acbb6be19f8786caaf3d2bc00fb21fb9e2149b77c9f73",
+    "smoke_png_sha256": "9c4dce0c322da79ba31d21765769b9323e55561293589d21a484ca2eb942ca4c"
+  },
+  "tests": {
+    "ctest_groups": 13,
+    "cpp_cases": 113,
+    "gpu": "5mounts x8frames x8angles;front/hiddenwall;8effectsON/OFFframes x4exactFBOviewports;hostileGLstate",
+    "cpu": "Actualheadtrianglecontact,closedpositivevolume,sourcecaps/timepartitions/pause/stall/hourboundary",
+    "hud": "Originalconceptpixelsunchanged"
+  },
+  "bounds": {
+    "flame_prototype_bytes": 330624,
+    "smoke_stream_bytes": 6912,
+    "global_sources_including_held": 24,
+    "global_particles_including_held": 48,
+    "max_per_source": 2,
+    "lifetime_seconds": 0.86,
+    "distance_fade": [
+      20,
+      24
+    ]
+  },
+  "limits": [
+    "O(Nplaced) source enumeration; fixed particle/prototype work.",
+    "Hard nearest-source rank selection.",
+    "New sources join coordinate-seeded aged analytic puff phases.",
+    "Viewport proof samples authored frames/ages at exact FBO sizes, not arbitrary native resize events."
+  ],
+  "runtime_image": "images/held-fire-smoke-3-141.png"
+}

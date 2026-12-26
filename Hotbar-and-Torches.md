@@ -1,6 +1,6 @@
 # Hotbar, torches and local lighting
 
-Latest runtime contract: checkpoint 3.140 integrates the approved Low32 torch body and its exact UV export after the bounded 3.139 lighting correction. The original hotbar pixels remain unchanged. The old flat flame is retained only until the separate 3.141 volumetric-fire/smoke integration. Earlier numbered sections below record implementation history.
+Latest runtime contract: checkpoint 3.141 renders the approved bodies and eight cached volumetric fire frames, with bounded analytic smoke. The 3.139 sky-only anchor transition and original hotbar pixels remain intact. Historical sections below retain the earlier implementation contracts.
 
 Current HUD contract: the concept-faithful correction below supersedes the initial 344×56 reconstructed frame and procedural icon/label presentation. Earlier numbered sections record the initial implementation history.
 
@@ -79,6 +79,32 @@ The body and fire visual bounds drive held-item translation and, when necessary,
 [Body integration evidence and source hashes](data/torch-body-3-140.json) identify the exact source and runtime scope.
 
 The screenshot contains the old billboard fire: flame fidelity, volume and smoke are explicitly outside this body's checkpoint. The exported future flame arrays are retained unchanged with the model include, but are not rendered yet. Blender/GIMP masters and private authoring metadata remain outside tracked runtime files. Runtime asset hashes are validated by the UI asset suite and recorded in `assets/ui/manifest.json`.
+
+## 3.141 - Render cached volumetric fire and bounded smoke
+
+Eight authored closed flame meshes now replace the camera-facing quad. The 186-259 quads per frame share one immutable prototype VBO (330,624 bytes); world sources supply only cached attachment instances. Animation selects a cached vertex range at 12 fps. Full-sheet UVs are absolute and are never remapped by frame in the shader. Closed counterclockwise surfaces use back-face culling. Fire remains world-up on every wall mount; the held flame translates/scales from its transformed attachment without inheriting the body's roll. CPU rays through the actual head triangles prove attachment overlap for all five mounts and eight frames.
+
+Smoke has its own four-frame straight-alpha path; authored alpha never reaches the old fire cutout threshold, so it is not passed through that cutout shader. Depth testing remains enabled and depth writes are disabled during smoke. Sprites sort from far to near and GL state is restored, including caller blend factors, depth test/write, culling/front-face mode, program, VAO, array buffer and active texture. World smoke is drawn before the held overlay. F5 off hides smoke and preserves the fire/body for raw inspection.
+
+| Budget | Current limit |
+| --- | ---: |
+| Nearby selected sources, including held | 24 |
+| Simultaneous sprites, including held | 48 |
+| Live sprites per source | 2 |
+| Authored lifetime | 0.86 active seconds |
+| Spawn interval | 0.52-0.78 active seconds |
+| Distance fade | 20-24 cells |
+| Smoke stream buffer | 6,912 bytes |
+
+The helper scans the cached placed-source registry in O(N), selects the nearest eligible sources with fixed arrays, and analytically evaluates bounded particle slots. It does not allocate particle objects or voxelize meshes per frame. When held smoke is active, it reserves one source and two sprites from the same global budget. Source rank 24/25 can change abruptly; the distance fade does not make that rank transition continuous. Coordinates/orientation seed each source's emission phase, so a source never inherits another source's aged puffs. A newly placed source intentionally joins its stable phase with already-aged sparse puffs; this is a presentation effect rather than physical combustion simulation. Removing a source removes its smoke immediately.
+
+The visual clock is unwrapped active time. Focus/minimize adds zero time, and each render stall contributes at most 0.25 seconds. CPU checks compare 30/60/144-fps partitions at the same accumulated time, repeated timestamps, invalid input, source removal/caps and the former 3600-second wrap boundary. Frame selection tolerates sub-nanosecond floating accumulation error at exact frame boundaries.
+
+[Source, asset hashes, acceptance and budgets](data/torch-fire-smoke-3-141.json) record the checkpoint scope.
+
+![Volumetric fire and sparse smoke in the runtime](images/held-fire-smoke-3-141.png)
+
+GPU acceptance covers all five mounts, all eight fire frames and eight viewing angles; front/hidden terrain depth; all eight frames at four exact viewport sizes with smoke both off and on; visible smoke pixels; and hostile inherited GL state. Those offscreen tests prove renderer pixels/projection, separately from native window event behavior. The Low32 source PNGs and model include remain byte-identical to the approved exports. Cave material/readability calibration is the next checkpoint.
 
 ## Measurement scope and current limits
 

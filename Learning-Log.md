@@ -284,3 +284,11 @@ Planning topics: octave layering combines spatial scales; 3D density classifies 
 - Import authored UV islands and material geometry unchanged. Repeating large atlas quadrants on every primitive cannot establish concept fidelity.
 - Apply the same rigid yaw to positions, anchors and normals. The authored wall pitch is already present; applying the earlier procedural shear again would distort it.
 - Frame held items from complete visual bounds and test actual pixels across aspects. Offscreen framebuffer checks prove projection behavior, separately from native resize events.
+
+
+## Checkpoint 3.141
+
+- Cache authored closed flame prototypes and instance their attachments. Absolute full-sheet UVs must not receive the former billboard frame remap.
+- Keep wall fire upright and derive contact from real head triangles. A transparent image rectangle is not a flame attachment boundary.
+- Low-alpha smoke needs a dedicated straight-alpha/depth-read path, finite lifetime and a global budget that includes the held source. Restore caller GL state explicitly.
+- Analytic source phases avoid simulation churn and source-rank identity swaps; document aged initial puffs and hard selection limits honestly. Use one shared active clock in code and tests, including pause, stalls and the former hour boundary.
