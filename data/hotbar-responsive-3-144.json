@@ -1,0 +1,229 @@
+{
+  "checkpoint": "3.144",
+  "scope": "Responsive HUD asset/layout validation; isolated offscreen development preview, not gameplay or performance.",
+  "preview": {
+    "path": "images/hotbar-responsive-3-144.png",
+    "sha256": "c1854985abc0c4ee62fb792a42f9589af3ca6453ab6db5c7a2b8c8c414a751e0",
+    "framebuffer": [
+      1920,
+      1080
+    ],
+    "bar_width": 768,
+    "source_state": "dirty development tree based on 33453a6",
+    "visual_review": "Development preview visually checked; no new user approval claimed.",
+    "identical_rgb_to_final_clean_capture": true
+  },
+  "asset_correction": {
+    "changed": 729,
+    "names_rgba_sha256": "2dfabfe768231dccd15641ac2cde476f2de8030e9007ac69e89bc76f39772714",
+    "names_png_sha256": "543a9b9cb195aa96aa1e71f70060cdd4145e40f0b5362d98728b306770beda53",
+    "original_rgba_sha256": "83273832118ae6249e7f223de1b9b622c73dddfb40e9e32bc9d044e41051b9e5",
+    "plate_bounds": [
+      [
+        119,
+        5,
+        264,
+        59
+      ],
+      [
+        133,
+        5,
+        249,
+        59
+      ],
+      [
+        118,
+        5,
+        264,
+        59
+      ],
+      [
+        47,
+        5,
+        335,
+        59
+      ],
+      [
+        65,
+        5,
+        318,
+        59
+      ],
+      [
+        99,
+        5,
+        284,
+        59
+      ],
+      [
+        128,
+        5,
+        254,
+        59
+      ],
+      [
+        105,
+        5,
+        277,
+        59
+      ],
+      [
+        115,
+        5,
+        268,
+        59
+      ]
+    ],
+    "glyph_bounds": [
+      [
+        134,
+        18,
+        249,
+        39
+      ],
+      [
+        148,
+        18,
+        235,
+        39
+      ],
+      [
+        133,
+        18,
+        249,
+        39
+      ],
+      [
+        62,
+        18,
+        320,
+        39
+      ],
+      [
+        80,
+        18,
+        303,
+        39
+      ],
+      [
+        114,
+        18,
+        270,
+        39
+      ],
+      [
+        143,
+        18,
+        239,
+        39
+      ],
+      [
+        120,
+        18,
+        263,
+        39
+      ],
+      [
+        129,
+        18,
+        253,
+        39
+      ]
+    ],
+    "hotbar_frame_png_sha256": "aeacfb27ec0c9d7636893073a94732d661cbcb9ccfa7ddfc970b75428b6e5e86",
+    "hotbar_selection_png_sha256": "e80788d5f69fee1d18d87dada2def90570783943bcb8950f820258f04f20a974",
+    "hotbar_concept_isolated_png_sha256": "b39cd066491bd1b6c640bb0180fb795283913e672db9d2a3577ca7b4b8d38a3f"
+  },
+  "layout": {
+    "usable_width_fraction": 0.4,
+    "reserved_right_subtracted": true,
+    "label_min_source_scale": 0.5625,
+    "label_glyph_height_approx_px": 12,
+    "label_center": "selected slot; clamp to usable viewport",
+    "retained_pointer": "original selected-slot sprite"
+  },
+  "validation_scope": {
+    "cpu_case": "responsive_hotbar_fraction_and_centered_labels",
+    "gpu_fbos": [
+      [
+        1920,
+        1080
+      ],
+      [
+        1280,
+        720
+      ],
+      [
+        960,
+        540
+      ],
+      [
+        640,
+        360
+      ]
+    ],
+    "slots": 9,
+    "alphas": [
+      0,
+      0.5,
+      1
+    ],
+    "reserved_right": [
+      0,
+      180
+    ],
+    "compositions": 216
+  },
+  "private_authoring": "Editable masters and authoring scripts are intentionally excluded.",
+  "final_validation": {
+    "revision": "0a1b849fec051b947b24f2a40fbd052d76b27fbd",
+    "source_state": "clean",
+    "build_metadata": {
+      "BuildConfiguration": "Release",
+      "SourceRevisionAtConfigure": "0a1b849fec051b947b24f2a40fbd052d76b27fbd",
+      "SourceTreeAtConfigure": "clean"
+    },
+    "checks": [
+      {
+        "name": "configure",
+        "return_code": 0
+      },
+      {
+        "name": "build",
+        "return_code": 0
+      },
+      {
+        "name": "build_gpu",
+        "return_code": 0
+      },
+      {
+        "name": "hud",
+        "return_code": 0
+      },
+      {
+        "name": "torch_and_lighting",
+        "return_code": 0
+      }
+    ],
+    "cpu_precommit_same_source": {
+      "passed": true,
+      "ctest_groups": 13,
+      "registered_cpp_cases": 112,
+      "standalone_cpp_checks": 3,
+      "scope": "Executed before documentation/commit; implementation bytes identical to committed source."
+    },
+    "sha256": {
+      "build/release/voxel.exe": "64cdc73a77d633cd76453bcb941ad3dfeafb5ee1378991b3953d8bfb4ae26543",
+      "build/release/hud_gpu_tests.exe": "d0853d72801a5ad402e0430580617a2a8a59a370df6fea999a22b6080e9e6cc5",
+      "build/release/torch_gpu_tests.exe": "4a17dd9047bd070ecb027262ae3fef2189f9c73acc7aeb1c5cb284374317a066",
+      "assets/ui/hotbar_frame.png": "aeacfb27ec0c9d7636893073a94732d661cbcb9ccfa7ddfc970b75428b6e5e86",
+      "assets/ui/hotbar_selection.png": "e80788d5f69fee1d18d87dada2def90570783943bcb8950f820258f04f20a974",
+      "assets/ui/hotbar_names.png": "543a9b9cb195aa96aa1e71f70060cdd4145e40f0b5362d98728b306770beda53",
+      "assets/ui/manifest.json": "a94e05a51a51b833a40321425bda2bb4a748d959e82ed65e03146f01c66d0ffe"
+    },
+    "clean_capture_ppm_sha256": "5a4851582f047c0024d8ce7584fa786dc310c160b5ee2a3f20df87a691e6aa14",
+    "hud_pixels_checked": 12674187,
+    "scope": "Correctness and GL-state smoke checks. Incidental timing samples are not a new accepted performance comparison.",
+    "local_logs": "Ignored benchmark-results/hud-3-144-clean retains configuration/build/test output and validation.json."
+  }
+}

@@ -307,3 +307,11 @@ Planning topics: octave layering combines spatial scales; 3D density classifies 
 - Link one hashed measurement harness against separate clean engines; preserve compile/link commands and hashes rather than trusting an old build label.
 - Separate terrain draw cost, history-shader overhead, source-effect presentation and CPU field rebuilds. New effect geometry is not equivalent-output optimization.
 - Keep raw tails and idle/update distinctions. The larger roof footprint measurably increases synchronous hitch risk; document it as an unresolved engineering cost.
+
+## Checkpoint 3.144
+
+- Express HUD occupancy as a fraction of usable framebuffer width. Preserve the source artwork and give transient labels an independent readability floor.
+- Distinguish the selected-slot pointer from an arrow baked into label art. Removing the latter does not require redesigning the frame or selection sprite.
+- Render regression layouts into actual framebuffer sizes; changing the viewport on a small default framebuffer is not equivalent evidence.
+- Separate static screenshot observations, user-reported settings, unavailable videos, historical mappings and actual source inspection. None alone establishes comparative gameplay performance.
+- Existing asynchronous horizon work does not make local lighting asynchronous. Plan against measured synchronous acquisition and publication costs.

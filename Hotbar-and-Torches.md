@@ -1,8 +1,8 @@
 # Hotbar, torches and local lighting
 
-Latest measured acceptance is checkpoint 3.143 (clean source f45ebbc). Latest runtime contract: checkpoint 3.142 adds a configurable near-only cave visibility cue and occluded body lighting. Checkpoint 3.141 renders the approved bodies and eight cached volumetric fire frames, with bounded analytic smoke. The 3.139 sky-only anchor transition and original hotbar pixels remain intact. Historical sections below retain the earlier implementation contracts.
+Latest measured lighting acceptance is checkpoint 3.143 (clean source f45ebbc). Current HUD sizing is checkpoint 3.144: 40% of usable viewport width, one selected-slot pointer and independently scaled centered names. Checkpoint 3.142 adds a configurable near-only cave visibility cue and occluded body lighting; 3.141 provides approved bodies, cached volumetric fire and bounded analytic smoke. Historical sections below retain earlier implementation contracts.
 
-Current HUD contract: the concept-faithful correction below supersedes the initial 344×56 reconstructed frame and procedural icon/label presentation. Earlier numbered sections record the initial implementation history.
+Current HUD contract: [3.144](#3144---responsive-hotbar-and-one-selection-pointer) supersedes the sizing and label rules in the historical concept-faithful correction below. Its original frame, icons, numbers and selected-slot sprite remain intact.
 
 Original Earth & Canopy art: aged metal, jade accents, oak, flax and warm fire. The approved creative palette has nine slots; a full inventory and character rig remain separate work.
 
@@ -186,7 +186,7 @@ Removing the source restores exactly the previous dark framebuffer. Opening the 
 
 ## Concept-faithful hotbar correction
 
-The initial runtime frame simplified the approved artwork too heavily. The current frame and all nine icons/numbers are extracted from the approved lower concept bar in GIMP. Retained opaque pixels preserve their original RGB values; the PNG has real exterior alpha. The source artwork remains 1328×208 without offline downsampling. Runtime layout uses a 332×52 logical grid, so a 960×540 window displays the bar at 664×104.
+The initial runtime frame simplified the approved artwork too heavily. The current frame and all nine icons/numbers are extracted from the approved lower concept bar in GIMP. Retained opaque pixels preserve their original RGB values; the PNG has real exterior alpha. The source artwork remains 1328×208 without offline downsampling. At that historical checkpoint, runtime layout used an integer-scaled 332x52 logical grid, displaying the bar at 664x104 in a 960x540 window. Checkpoint 3.144 replaces that sizing rule as documented below.
 
 | Asset | Dimensions | Role |
 | --- | --- | --- |
@@ -195,7 +195,7 @@ The initial runtime frame simplified the approved artwork too heavily. The curre
 | assets/ui/hotbar_names.png | 384×720 | Nine separate 80px name cells using Georgia Bold |
 | assets/ui/hotbar_concept_isolated.png | 1328×208 | Isolated original selected-9 artwork and GPU comparison reference |
 
-Only the previous ninth-slot border is neutralized from its neighboring neutral border. The selected sprite restores the original frame wherever it is applied. The name remains visible for 1.5 seconds after a slot change and fades during the final 0.3 seconds. Label cells are centered over the selected slot and clamped inside the HUD width.
+Only the previous ninth-slot border is neutralized from its neighboring neutral border. The selected sprite restores the original frame wherever it is applied. The name remains visible for 1.5 seconds after a slot change and fades during the final 0.3 seconds. At that checkpoint, label cells were clamped inside the HUD width; checkpoint 3.144 permits them beyond the bar while keeping them inside the usable viewport.
 
 The renderer draws two quads while idle and a third while the name is visible. Source images remain immutable on the GPU: switching selection or fading a label changes uniforms, not CPU raster pixels or texture uploads. Explicit texel addressing makes the sampling grid deterministic. The shader restores inherited texture, blend, program, VAO, depth and cull state.
 
@@ -208,3 +208,19 @@ GIMP XCF masters, the original approval board and extraction scripts remain priv
 ![Corrected hotbar in the running renderer](images/hotbar-concept-runtime.png)
 
 The correction is published in source [7b64b2e](https://github.com/Vallemoss/voxel-lab/tree/7b64b2e7b43f3a61ca482beff45235412b539658); the final Release HUD comparison passed after reconfiguration with matching clean-source metadata. [Fidelity evidence and asset hashes](data/hotbar-concept-fidelity.json) identify the exact PNG exports.
+
+## 3.144 - Responsive hotbar and one selection pointer
+
+The bar now targets 40% of the usable framebuffer width, after subtracting the statistics panel's reserved right-hand area. It measures 768px at 1920px, 512px at 1280px and 384px at 960px when no area is reserved. Aspect ratio is retained, with the existing 8px bottom margin. Very short viewports can constrain the width further; the bar remains hidden below 352px usable width or 88px height.
+
+The source frame, icons, slot numbers and selected-slot sprite retain their approved PNG pixels. Only the lower secondary arrow in the name cells was removed: 729 formerly visible alpha pixels across the nine cells. The original pointer attached to the selected slot remains. Name plates are centered over the selected slot, clamped only to the usable viewport, and scaled independently of a small bar. A minimum source scale of 0.5625 keeps the existing glyphs at about 12 framebuffer pixels. The 1.5-second display and final 0.3-second fade are unchanged. This is a narrow asset correction, not a new HUD design.
+
+`HotbarLayout.hpp` supplies the shared CPU layout contract. The new render regression checks fractional width, label centering, viewport bounds and the hidden-size threshold. The OpenGL test renders into four actual framebuffer objects (1920x1080, 1280x720, 960x540 and 640x360), covering nine slots, three label opacities and two reserved widths: 216 compositions. It compares sampled source pixels and retained concept artwork, exercises inherited GL state and can export PPM captures. Asset tests pin the revised name-cell RGBA hash and require the former lower-arrow rows to be transparent.
+
+The accepted development preview and local captures are under the ignored `benchmark-results/hud-3-144-final` and `benchmark-results/hud-3-144-scene` directories; private authoring masters remain under `art/`. These changes do not modify terrain generation, physics or lighting. The measured 3.143 lighting limits still apply. See [reference analysis and the provisional next ten stages](Worldgen-Reference-Study#comparison-and-engineering-review-2026-12-26).
+
+![Responsive hotbar in a 1920x1080 offscreen framebuffer](images/hotbar-responsive-3-144.png)
+
+This isolated HUD capture uses a flat test background, not a gameplay scene or a performance measurement. [Asset hashes, alpha-mask scope and capture provenance](data/hotbar-responsive-3-144.json) preserve its evidence.
+
+Final source [0a1b849](https://github.com/Vallemoss/voxel-lab/tree/0a1b849fec051b947b24f2a40fbd052d76b27fbd) was reconfigured and rebuilt in Release with matching clean BuildInfo metadata. HUD and expanded torch/lighting GPU checks passed; the HUD runner checked 12,674,187 pixels across its 216 compositions. The documented PNG is RGB-identical to the final clean 1920x1080 framebuffer capture. All 13 CTest groups passed before the commit with identical implementation bytes (112 registered C++ cases plus three standalone checks). This 3.144 validation does not repeat the historical four-configuration matrix or establish new performance results.

@@ -1,0 +1,24 @@
+{
+  "scope": "Read-only local class metadata and bytecode member/call references; no decompilation, game execution or profiling.",
+  "artifact": {
+    "release": "26.3",
+    "size_bytes": 41483720,
+    "sha256": "4508d006323f24fa02876310c192d739af56516eb259000ac50f0909a68c9a2d",
+    "stable": true,
+    "build_time": "2026-09-15T11:20:48Z",
+    "java_version": 25,
+    "world_version": 5023,
+    "protocol": 777
+  },
+  "inspection": {
+    "classes": 30,
+    "missing_targets": 0,
+    "classfile_version": "69.0",
+    "private_metadata_evidence_sha256": "1c87cc0e57b86ee2ef6ea9c100793fce4b065ea841b3a0d1b5e69bb8901f8c4e"
+  },
+  "limits": [
+    "Not a complete source audit",
+    "Runtime backend, active mod versions and screenshot settings unverified",
+    "No binary, assets, decompiled bodies or private filesystem paths included"
+  ]
+}

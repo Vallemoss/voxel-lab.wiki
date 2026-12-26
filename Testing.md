@@ -398,7 +398,7 @@ CPU regressions are grouped by world, player, terrain, rendering, persistence an
 
 ## Current regression workflow
 
-Eleven registered CTest suites group durable world, player, terrain, rendering, persistence, diagnostics, allocation-fault, atlas, worker-equivalence and Python-tool checks. Historical checkpoint numbers are replaced by descriptive contracts; tests/manifest.json records the source migration. Allocation failure injection stays process-isolated because it overrides global allocation operators. GPU probes are explicit and are not part of data-only builds.
+Thirteen registered CTest groups cover durable world, player, terrain, rendering, persistence, diagnostics, allocation-fault, atlas, worker-equivalence and four Python-tool suites. Historical checkpoint numbers are replaced by descriptive contracts; tests/manifest.json records the source migration. Allocation failure injection stays process-isolated because it overrides global allocation operators. GPU probes are explicit and are not part of data-only builds.
 
 Run ctest --test-dir build/release --output-on-failure for the complete CPU battery. Add -L terrain or another subsystem label for focused checks. A suite executable accepts --list and --case <name>. Build terrain_gpu_tests explicitly, then run python tools/run_regressions.py --build-dir build/release --output benchmark-results/new-validation --gpu --require-clean for a combined provenance-aware capture. Destinations are never overwritten. Reconfigure and rebuild after a commit when a clean benchmark of that revision is required; this is not necessary after every documentation-only commit.
 
@@ -438,3 +438,17 @@ Two additional C++ cases verify closed volumetric flame winding/actual head cont
 ## Final acceptance (3.143)
 
 `tools/compile_lighting_acceptance.py` compiles the versioned common microbenchmark against existing clean historical/current engine objects. Scope, raw samples, binary/asset hashes and nearest-rank percentile rules are linked from [Hotbar and Torches](Hotbar-and-Torches). The clean Release `run_regressions.py --gpu --require-clean` battery passed ten named checks, including the 13 CTest groups. Configuration-specific matrix results accompany the final evidence. Performance regressions from the larger roof footprint and connected reconstruction are explicit; this milestone claims correctness and visual acceptance, not a speedup.
+
+## Responsive HUD (3.144)
+
+`responsive_hotbar_fraction_and_centered_labels` checks 40% usable-width sizing and centered labels independently of OpenGL. The explicit `hud_gpu_tests` target checks 216 compositions in four actual framebuffer sizes, including all nine slots, alpha 0/0.5/1 and reserved-right widths 0/180. The name-cell asset hash and transparent lower-arrow rows are checked by `tools.ui_assets`. Run from the repository root:
+
+```powershell
+cmake --build build/release --target hud_gpu_tests torch_gpu_tests --parallel 2
+.\build\release\hud_gpu_tests.exe benchmark-results/new-responsive-hud
+.\build\release\torch_gpu_tests.exe
+```
+
+Use a fresh capture directory. Native window-resize events and subjective readability on every display remain outside this offscreen pixel proof.
+
+Checkpoint 3.144 passed all 13 Release CTest groups before the commit with the same implementation bytes. Final clean-source Release reconfiguration/build at `0a1b849` and both HUD/torch GPU checks passed; [hashes and exact scope](data/hotbar-responsive-3-144.json) distinguish these checks from historical configuration matrices.

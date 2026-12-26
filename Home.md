@@ -10,7 +10,7 @@ Checkpoints 3.129–3.138 add the approved [fantasy hotbar, animated held/placed
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current project baseline: [3.138 with HUD fidelity correction, 7b64b2e](https://github.com/Vallemoss/voxel-lab/tree/7b64b2e7b43f3a61ca482beff45235412b539658).
+Current project baseline: checkpoint 3.144, with a [40% responsive hotbar and one selected-slot pointer](Hotbar-and-Torches#3144---responsive-hotbar-and-one-selection-pointer). [Measured lighting acceptance](Hotbar-and-Torches#3143---measured-acceptance-and-remaining-synchronous-cost) retains the synchronous-update limitation; the [reference study](Worldgen-Reference-Study#comparison-and-engineering-review-2026-12-26) informs the provisional next stages.
 
 The hotbar now uses the [original approved concept extracted as PNG](Hotbar-and-Torches#concept-faithful-hotbar-correction), preserving its frame and icon artwork.
 
@@ -33,6 +33,7 @@ The current environment artwork uses reference-derived GIMP textures in 16/32/64
 | [Testing](https://github.com/Vallemoss/voxel-lab/wiki/Testing) | Data tests and current interactive acceptance checks. |
 | [Art Direction and Assets](https://github.com/Vallemoss/voxel-lab/wiki/Art-Direction-and-Assets) | Visual commitments, texture quality tiers and asset workflow. |
 | [Roadmap](https://github.com/Vallemoss/voxel-lab/wiki/Roadmap) | Completed features and planned work. |
+| [World generation reference study](Worldgen-Reference-Study) | Screenshot scope, public engine evidence and engineering priorities. |
 | [Performance Diagnostics](https://github.com/Vallemoss/voxel-lab/wiki/Performance-Diagnostics) | Interactive cadence, controlled capture commands, raw CSVs and measurement scopes. |
 | [Benchmark History](https://github.com/Vallemoss/voxel-lab/wiki/Benchmark-History) | Comparison charts, latest results and links to preserved historical observations. |
 | [Benchmark Environment](https://github.com/Vallemoss/voxel-lab/wiki/Benchmark-Environment) | Reference hardware, driver, sources and unrecorded settings. |

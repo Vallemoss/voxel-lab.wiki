@@ -300,3 +300,31 @@ Full inventory, mining duration, placement previews, arbitrary partial-block sha
 - [x] Checkpoint 3.138: Validate the hotbar and torch lighting integration.
 
 - [ ] Add diffuse indirect light transport and separately measured advanced-lighting presets.
+
+### Completed acceptance and HUD corrections
+
+- [x] Checkpoint 3.139 - Preserve connected local-light sampling, distant-mesh provenance and bounded sky transitions.
+- [x] Checkpoint 3.140 - Integrate faithful authored torch bodies and validate mounting/projection.
+- [x] Checkpoint 3.141 - Instance volumetric fire and bounded smoke with source-stable animation.
+- [x] Checkpoint 3.142 - Calibrate cave readability, torch color and occluded body lighting.
+- [x] Checkpoint 3.143 - Record isolated clean-engine costs, tails, provenance and the regression matrix; retain the synchronous roof-update limitation.
+- [x] Checkpoint 3.144 - Size the hotbar to 40% usable width, retain one selected-slot pointer, center readable labels and document the reference review.
+
+### Proposed next ten checkpoints
+
+This sequence is provisional. Dependencies and measured acceptance gates determine whether a stage proceeds or needs revision. These items are not implemented in 3.144. [Evidence and architecture review](Worldgen-Reference-Study#comparison-and-engineering-review-2026-12-26) separates existing worker support, measured lighting costs and screenshot observations.
+
+| Checkpoint | Proposed work | Acceptance gate |
+| --- | --- | --- |
+| 3.145 | Attribute end-to-end frame time and local-light work during walking, sprinting, torch changes, edits and view radii 12/16/24/32. | Repeat fixed routes and configurations; report p95, p99, maximum, update counts, coverage and CPU/GPU scopes with clean-source provenance. Separate steady state, startup and invalidation. |
+| 3.146 | Make roof-column acquisition bounded and publish complete coverage transactionally. | Retain old valid coverage until replacement is complete; compare every published result with the synchronous reference after edits and signed-coordinate shifts; record per-frame work and worst-case completion latency. |
+| 3.147 | Move eligible lighting work onto immutable snapshots with revisions and cancellation. | No OpenGL calls from workers; reject stale results after edits, teleports and repeated requests; compare final fields with the reference and measure queue/memory bounds and frame tails. |
+| 3.148 | Expose requested, prepared and presented view radius during runtime changes from 12 to 32. | Exercise rapid increases/decreases; retain ready geometry, bound queues, measure time to fill and verify collision remains based on authoritative nearby data. |
+| 3.149 | Harden exact/1/2/4-block LOD transitions and ownership. | Use moving-camera material/depth oracles across surface, cave and edited fixtures, signed boundaries and all supported radii; distinguish approximation from missing geometry. |
+| 3.150 | Make horizon fog follow verified coverage and day/night/cave context. | Paired fog-on/off and coverage probes show valid geometry without exposed holes; record visibility and scoped GPU cost under fixed lighting and view settings. |
+| 3.151 | Add seeded landform surveys for elevation, slope, soil/rock, moisture and drainage candidates. | Produce near/far overlays and deterministic fixtures across seeds; retain saved-profile behavior and explicit generator-version guards. |
+| 3.152 | Prototype a new version of geological provinces, ridges, valleys, foothills and a watershed graph. | Check signed boundaries, province/relief distributions and connected outlets; preserve old generators. Describe a controlled generative model, without claiming tectonic simulation. |
+| 3.153 | Derive soil/rock layering from slope, curvature, lithology and deposition context. | Publish material/depth coverage histograms and Plains/Highlands transition fixtures; reject subterranean grass and broad unintended exposure bands; test near/far agreement. |
+| 3.154 | Connect rivers/basins and add sparse clustered vegetation and fantasy habitat layers after hydrology. | Validate downstream/basin connectivity and deterministic placement, distinguish standing water from dynamic flow, then capture paired visual and performance evidence against the accepted baseline. |
+
+Advanced indirect lighting, broader inventory/gameplay and additional fauna remain separate goals. This plan targets measured bottlenecks and coherent geography without a promised speedup factor.
