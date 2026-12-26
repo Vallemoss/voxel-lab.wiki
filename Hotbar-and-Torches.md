@@ -13,3 +13,7 @@ GIMP-authored transparent runtime PNGs preserve the approved bronze/jade frame a
 ## 3.131 — Render the approved fantasy hotbar
 
 The bottom-centered HUD uses an integer-scaled transparent GIMP frame, cached isometric previews sampled from the actual Low material atlas, nine numbers, amber selection cues and transient bitmap names. One blended quad draws the HUD; icons are not rerendered as 3D models every frame. Windows below 344×88 omit the bar rather than crop controls. A full inventory, menus and character rig remain deferred.
+
+## 3.132 — Add supported non-cube torch block states
+
+Appended IDs 11–15 encode the floor and four wall mounts without changing existing IDs or version-1 save records. New builds read older saves; older builds reject unknown torch IDs. Torches are non-collidable and do not hide adjacent cube faces. A slab intersection targets the actual torch body inside its DDA cell; selection bounds follow the shape. Placement requires a full opaque support and rejects ceilings. CPU tests cover ray misses through empty cell space, placement and all five saved states.
