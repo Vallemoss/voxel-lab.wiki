@@ -21,3 +21,7 @@ Appended IDs 11–15 encode the floor and four wall mounts without changing exis
 ## 3.133 — Render solid torch bodies and the held item
 
 One cached world batch renders floor/wall oak handles, charred heads, flax bands and copper mounts. The selected torch has a first-person model without requiring character animation. The registry refreshes after edits or a committed stream shift, rather than scanning world storage every frame. Geometry tests check native UV bounds, mount bounds and signed-coordinate lookup. The Low32 tool atlas is shared by held and placed models; higher tool tiers remain future art work.
+
+## 3.134 — Animate held and placed torch flames
+
+Eight alpha-cutout frames advance at 12 fps from active elapsed time, independently of render FPS. Placed flames face the camera; the held flame shares the first-person transform. All placed bodies and all placed flames each use one cached batch; a held torch adds one body and one flame draw. No per-torch CPU particle simulation, transparent sorting or mandatory bloom is introduced. The flame remains visible in raw/unlit art-inspection mode.
