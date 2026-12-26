@@ -31,3 +31,5 @@
 - [World generation reference study](Worldgen-Reference-Study)
 
 - [Surface materials and fluids](Surface-Materials-and-Fluids)
+
+* [Hotbar and torches](Hotbar-and-Torches)

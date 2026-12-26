@@ -50,3 +50,7 @@ Stored descending Water that meets an open lateral water body creates bounded im
 ## Surface material and fluid validation
 
 [Surface materials and fluids](Surface-Materials-and-Fluids) collects the approved atlas decisions, supported vegetation modes, liquid/effect limitations, transparent GPU chart, raw clean captures and three-seed surface coverage audit.
+
+## Approved fantasy HUD and torch
+
+The native hotbar uses aged bronze, leaf/knot accents and small jade insets outside readable dark cells. The amber frame persists; the English item name appears briefly after selection. Runtime PNGs are in assets/ui; native GIMP XCF masters remain private in art/earth-canopy-ui. Torch tool art starts at Low32 independently of block quality. Eight native 32×32 cutout flame frames loop at 12 fps.

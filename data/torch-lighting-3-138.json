@@ -1,0 +1,222 @@
+{
+  "recorded_utc": "2026-12-26T01:42:07.353514+00:00",
+  "source_revision": "1bd57abbdc8865b2c4b0ff27ab233ac74dbc150e",
+  "source_state": "clean",
+  "build_metadata": {
+    "BuildConfiguration": "Release",
+    "SourceRevisionAtConfigure": "1bd57abbdc8865b2c4b0ff27ab233ac74dbc150e",
+    "SourceTreeAtConfigure": "clean"
+  },
+  "os": "Windows-11-10.0.26300-SP0",
+  "driver_query": "621.47, NVIDIA GeForce RTX 2060, 6144 MiB",
+  "gpu": "NVIDIA GeForce RTX 2060/PCIe/SSE2",
+  "binary_sha256": {
+    "voxel.exe": "ad6c82e8d08cfbadf7b29d6c892c43995e83afe7254bf6cb6bea1ab65c420871",
+    "lighting_benchmark.exe": "51ff280194a9632ba5a335c046bd780a92e607e664fa51dbf281025ead8999ed",
+    "torch_gpu_tests.exe": "931c914c89adbb4c2fa4a71118546dae37d12f9a5b4944e5c8f139ee42215f35"
+  },
+  "cpu_scope": "LocalLighting.update host wall time including CPU field construction and GL upload submission; GPU completion is not included.",
+  "cpu_protocol": "Natural seed 1337; 8 invalidations per mode, 3 sequential runs. Unallocated and resident controls are distinct workloads. Full clears roof and cell caches; column invalidates one column and neighboring cell chunks. Values summarize repeated invalidations without changing terrain.",
+  "gpu_scope": "drawFrame only, sealed fixture, 960x540, VSync off, 16 warmup draws and 100 blocking GL_TIME_ELAPSED queries per mode. Excludes torch model, HUD and statistics passes; not gameplay FPS.",
+  "lighting_runs": [
+    {
+      "run": 1,
+      "workload": "unallocated",
+      "mode": "full",
+      "cold_ms": 191.772,
+      "median_ms": 190.108,
+      "max_ms": 203.072,
+      "column_reads": 133128,
+      "updates": 8
+    },
+    {
+      "run": 1,
+      "workload": "unallocated",
+      "mode": "column",
+      "cold_ms": 184.615,
+      "median_ms": 9.4851,
+      "max_ms": 10.3845,
+      "column_reads": 8,
+      "updates": 8
+    },
+    {
+      "run": 1,
+      "workload": "resident",
+      "mode": "full",
+      "cold_ms": 124.092,
+      "median_ms": 124.684,
+      "max_ms": 126.17,
+      "column_reads": 133128,
+      "updates": 8
+    },
+    {
+      "run": 1,
+      "workload": "resident",
+      "mode": "column",
+      "cold_ms": 132.149,
+      "median_ms": 3.0942,
+      "max_ms": 6.139,
+      "column_reads": 8,
+      "updates": 8
+    },
+    {
+      "run": 2,
+      "workload": "unallocated",
+      "mode": "full",
+      "cold_ms": 187.817,
+      "median_ms": 187.24,
+      "max_ms": 225.869,
+      "column_reads": 133128,
+      "updates": 8
+    },
+    {
+      "run": 2,
+      "workload": "unallocated",
+      "mode": "column",
+      "cold_ms": 183.738,
+      "median_ms": 9.6939,
+      "max_ms": 9.8384,
+      "column_reads": 8,
+      "updates": 8
+    },
+    {
+      "run": 2,
+      "workload": "resident",
+      "mode": "full",
+      "cold_ms": 124.05,
+      "median_ms": 123.602,
+      "max_ms": 128.482,
+      "column_reads": 133128,
+      "updates": 8
+    },
+    {
+      "run": 2,
+      "workload": "resident",
+      "mode": "column",
+      "cold_ms": 129.043,
+      "median_ms": 3.5622,
+      "max_ms": 5.0225,
+      "column_reads": 8,
+      "updates": 8
+    },
+    {
+      "run": 3,
+      "workload": "unallocated",
+      "mode": "full",
+      "cold_ms": 187.456,
+      "median_ms": 185.203,
+      "max_ms": 185.9,
+      "column_reads": 133128,
+      "updates": 8
+    },
+    {
+      "run": 3,
+      "workload": "unallocated",
+      "mode": "column",
+      "cold_ms": 184.143,
+      "median_ms": 9.5304,
+      "max_ms": 9.8648,
+      "column_reads": 8,
+      "updates": 8
+    },
+    {
+      "run": 3,
+      "workload": "resident",
+      "mode": "full",
+      "cold_ms": 124.264,
+      "median_ms": 124.656,
+      "max_ms": 135.488,
+      "column_reads": 133128,
+      "updates": 8
+    },
+    {
+      "run": 3,
+      "workload": "resident",
+      "mode": "column",
+      "cold_ms": 126.25,
+      "median_ms": 2.9978,
+      "max_ms": 3.3036,
+      "column_reads": 8,
+      "updates": 8
+    }
+  ],
+  "shader_gpu": [
+    {
+      "mode": "legacy",
+      "median_ms": "0.027712",
+      "samples": "100"
+    },
+    {
+      "mode": "occluded",
+      "median_ms": "0.034816",
+      "samples": "100"
+    }
+  ],
+  "visual_checks": {
+    "gpu": "NVIDIA GeForce RTX 2060/PCIe/SSE2",
+    "dark_mean": 2.51777,
+    "placed_mean": 51.8512,
+    "held_mean": 41.5018,
+    "removed_identical": true,
+    "last_build_ms": 3.7041
+  },
+  "regressions": [
+    {
+      "name": "cpu",
+      "return_code": 0,
+      "elapsed_seconds": 7.592431399971247
+    },
+    {
+      "name": "hud",
+      "return_code": 0,
+      "elapsed_seconds": 0.35167360003106296
+    },
+    {
+      "name": "torch_and_lighting",
+      "return_code": 0,
+      "elapsed_seconds": 0.5129880999447778
+    },
+    {
+      "name": "graphics",
+      "return_code": 0,
+      "elapsed_seconds": 0.6066787000745535
+    },
+    {
+      "name": "streaming_coverage",
+      "return_code": 0,
+      "elapsed_seconds": 9.002211200073361
+    },
+    {
+      "name": "surface_features_and_liquids",
+      "return_code": 0,
+      "elapsed_seconds": 0.8516729000257328
+    },
+    {
+      "name": "sealed_ceiling_and_real_shaft",
+      "return_code": 0,
+      "elapsed_seconds": 0.5390536999329925
+    },
+    {
+      "name": "rapid_edit_loading",
+      "return_code": 0,
+      "elapsed_seconds": 0.8671125000109896
+    },
+    {
+      "name": "horizon_and_borders",
+      "return_code": 0,
+      "elapsed_seconds": 0.5931517999852076
+    },
+    {
+      "name": "vertical_material_continuity",
+      "return_code": 0,
+      "elapsed_seconds": 0.6371993999928236
+    }
+  ],
+  "configuration_checks": {
+    "Release": "13/13 CTest groups passed with assertions active",
+    "Debug": "13/13 CTest groups passed with assertions active",
+    "data-only": "13/13 CTest groups passed with assertions active",
+    "mesh-demo": "13/13 CTest groups passed with assertions active"
+  },
+  "cpp_cases": 108
+}

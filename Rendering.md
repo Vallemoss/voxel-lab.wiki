@@ -216,3 +216,7 @@ These are steady-clock host durations. Driver submission may block, and the GPU 
 ## Statistics overlay
 
 F3 enables a lazily allocated, opaque RGBA8 bitmap on a read framebuffer. The panel uses a small original bitmap alphabet. Its top row is stored first. A flipped nearest-neighbor blit places the panel above the lower-right margin of the default single-sample framebuffer without writing depth. Windows too small to protect the crosshair omit the pass. CPU tests cover placement, empty and oversize values. The integration test reads the panel back and compares its RGB pixels and surrounding scene against independent buffers.
+
+## Occluded sky and torch lighting
+
+[Hotbar and torches](Hotbar-and-Torches) describes the bounded sky/RGB field, direct roof map, torch passes and quality limits. The field preserves the four-byte terrain vertex format. This local emission/skylight stage is not a completed diffuse-bounce GI solution.

@@ -1,5 +1,8 @@
 # Benchmark History
 
+Latest: [3.138 hotbar and torch lighting](Hotbar-and-Torches#clean-source-acceptance-and-measurements) adds separately scoped resident/unallocated CPU invalidation controls and a 960×540 cave shader comparison. [Raw evidence](data/torch-lighting-3-138.json) identifies clean source 1bd57ab. These results are not directly comparable to the earlier exploration FPS series.
+
+
 ## Streaming stability - checkpoints 3.109-3.118
 
 [Streaming stability](Streaming-Stability) records reproduced roof-depth errors, clean moving-camera acceptance, vegetation coverage and equivalent-work CPU measurements. Transparent charts and raw metadata distinguish correctness, construction cost and approximate distant LOD from interactive FPS.

@@ -39,3 +39,34 @@ The interactive renderer samples an occluded sky/RGB field and a cached 129×129
 Breaking a known support removes adjacent mounted torches through tracked World mutations. Unavailable supports are retained until they can be queried. Geometry/light registries refresh after edits, reset or committed stream changes. Local lighting now uses four-cell anchors and invalidates only the edited roof column; moving emissive sources still follow the camera cell. An explicit full-invalidation control remains available for paired measurements in lighting_benchmark. CPU tests cover shared supports and unknown signed-region borders. The update path remains synchronous; measured costs and future work budgets must be reported rather than described as asynchronous.
 
 The unallocated Natural-world lighting workload exposed repeated 3D density evaluation. A bounded 128-chunk cell cache now reuses exact generated/stored cells. In the same Release executable (RTX 2060, seed 1337, eight repeated invalidations), full cache invalidation had a 191.96 ms median versus 9.84 ms for one-column/neighbor-chunk invalidation. Cold initialization was 189–233 ms. This is a deliberately unallocated CPU-heavy fixture, not gameplay FPS; normal resident-world and idle-path measurements are separate. Both cache modes still passed the cave/removal GPU checks. Raw local observations: benchmark-results/lighting-3-137-cached.csv.
+
+## 3.138 — Validate the hotbar and torch lighting integration
+
+The durable GPU runner now covers HUD state/size behavior and sealed-cave, placed-source, held-source and exact-removal rendering. Placed torches use the same projection as terrain; the held model has a separate compact first-person presentation. The HUD reserves space for optional diagnostics and restores texture, blend and depth/cull state. Release, Debug, data-only and mesh-demo builds keep CPU assertions active. The test inventory contains 108 C++ cases plus asset/capture-tool suites. Native assets and private XCF masters are retained; no character rig or full inventory is required. Advanced indirect GI, directional shadow maps, smooth voxel light reconstruction and asynchronous/budgeted light jobs remain future measured work.
+
+## Measurement scope and current limits
+
+Interactive geometry counters include world and held torch draws; HUD and statistics-panel passes are excluded. The 33³ light field follows the player in four-cell anchors, while the held source follows the current camera cell. The 129² roof map covers the nearby exact-terrain footprint; distant LOD retains an approximate direct-sky fallback. Placed torch models currently follow active World residency; retained edits restore their models when the region becomes active again. Light rebuilds are synchronous and cold initialization can take over 100 ms. Smooth light sampling, a budgeted worker path, general block-state storage, character hands and a full inventory remain separate work.
+
+## Clean-source acceptance and measurements
+
+Source [1bd57ab](https://github.com/Vallemoss/voxel-lab/tree/1bd57abbdc8865b2c4b0ff27ab233ac74dbc150e), Release, clean configuration snapshot; NVIDIA RTX 2060, driver 621.47. All 10 durable CPU/GPU runner checks passed. The 13 CTest groups passed separately in Release, Debug, data-only and mesh-demo. Both dedicated HUD/torch graphics tests passed in Debug as well. [Machine-readable evidence](data/torch-lighting-3-138.json) includes scopes, binaries, repeated observations and provenance.
+
+![Lighting workload controls](images/torch-lighting-3-138.svg)
+
+| CPU workload | Full cache invalidation | Edited-column invalidation |
+| --- | ---: | ---: |
+| Unallocated Natural terrain | 187.24 ms | 9.53 ms |
+| Resident terrain regions | 124.66 ms | 3.09 ms |
+
+CPU values are medians of the three per-run medians, with eight forced invalidations per mode and no terrain change. Resident and unallocated cases must not be combined. Cold initialization is reported in the evidence and excluded from these warm-update medians. Cache retention does not remove the synchronous-update limitation.
+
+The same sealed 960×540 cave geometry took 0.0277 ms with legacy lighting and 0.0348 ms with occluded lighting in the scoped GPU test. Each mode has 100 samples after 16 warmup draws; VSync is off. Blocking query retrieval is outside GPU elapsed time. This measures drawFrame, excluding HUD/torch-model passes and CPU field updates; it is not a gameplay FPS claim.
+
+![Approved HUD and held torch in the running renderer](images/torch-hotbar-3-138.png)
+
+| Sealed cave without a source | Same cave with the held source |
+| --- | --- |
+| ![Sealed darkness](images/torch-cave-dark-3-138.png) | ![Held torch emission](images/torch-cave-held-3-138.png) |
+
+Removing the source restores exactly the previous dark framebuffer. Opening the roof increases skylight; closing it restores darkness. Signed-border source removal and front/behind-wall depth behavior are covered by the GPU regression.

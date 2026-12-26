@@ -82,8 +82,8 @@ Checked features have been implemented and tested; the green check marker highli
 - [x] ✅ Prototype seeded 3D density/noise for caves, arches and overhangs, including hybrid 2D/3D generation.
 - [x] ✅ Version richer generation rules and validate seams, materials, cave connectivity and safe spawn.
 - [ ] Add ore distribution.
-- [ ] Add biome variation.
-- [ ] Save and load worlds.
+- [x] Add versioned Plains/Highlands biome variation; further biome content remains planned.
+- [x] Save and load bounded edited worlds locally.
 - [ ] Version save files and test migrations with sample worlds.
 
 ### Characters and animation
@@ -98,8 +98,9 @@ Checked features have been implemented and tested; the green check marker highli
 
 - [x] ✅ Cull back-facing triangles of full opaque cubes.
 
-- [ ] Add basic material lighting.
-- [ ] Add directional sunlight and shadows.
+- [x] Add directional material lighting, occluded skylight and local RGB emission.
+- [x] Add directional sunlight.
+- [ ] Add directional shadow maps.
 - [ ] Explore atmosphere and water effects with adjustable quality settings.
 - [x] ✅ Record FPS and average/maximum frame times in a throttled window title and console summary.
 - [x] ✅ Export raw frame-interval samples and contextual run summaries for repeatable render comparisons.
@@ -120,7 +121,8 @@ Checked features have been implemented and tested; the green check marker highli
 - [x] ✅ Collect repeated static-render captures and summarize per-run variation.
 - [x] ✅ Export a repeatable flat generated-world walk with cadence, loading and memory data.
 - [x] ✅ Measure the cost of generating and rebuilding chunks.
-- [ ] Evaluate multithreaded CPU generation and meshing with bounded queues, reusable workers and stale-result checks.
+- [x] Add bounded background distant-horizon construction and stale-result checks.
+- [ ] Extend measured worker scheduling to detailed generation, meshing and lighting.
 - [x] ✅ Optimize confirmed bottlenecks and record before-and-after results.
 - [ ] Compare against a documented Minecraft Java setup with optimization mods.
 - [ ] Validate releases from a clean checkout.
@@ -128,9 +130,9 @@ Checked features have been implemented and tested; the green check marker highli
 
 ## NEXT DEVELOPMENT MILESTONES
 
-Checkpoint 3.88 expands visual reach to 12–32 chunks, with signed terrain, vertical near streaming and adaptive fog. Next candidates include hydrology/water, biome transitions, a larger durable edit store and measured far-terrain batching or hierarchy.
+Checkpoint 3.138 completes the first fantasy hotbar and held/placed torch integration. Next lighting candidates are time-budgeted or background field updates, smooth occlusion-aware reconstruction, diffuse bounce and directional shadows. Terrain/hydrology and a larger durable edit store remain separate measured work.
 
-Inventory, mining duration, placement previews, partial shapes, transparency, greedy merging, occlusion culling, advanced lighting and worker-thread rebuilding remain separate work. Prototype local save/load and optional directional lighting are implemented. Non-cube shapes will need intersection tests within the traversed cell, rather than accepting every occupied cell as a full cube.
+Full inventory, mining duration, placement previews, arbitrary partial-block shapes, greedy merging, occlusion culling and advanced indirect lighting remain separate work. Local save/load, directional lighting, static fluid transparency, torch body ray bounds and a bounded horizon worker are implemented. Detailed-mesh and light worker scheduling remain pending.
 
 - [x] ? Checkpoint 3.58 ? Define bounded versioned world edit snapshots.
 
@@ -294,3 +296,7 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 - [x] Checkpoint 3.136: Apply cave occlusion and held-torch light in the terrain shader.
 
 - [x] Checkpoint 3.137: Retain sky caches and remove unsupported torches.
+
+- [x] Checkpoint 3.138: Validate the hotbar and torch lighting integration.
+
+- [ ] Add diffuse indirect light transport and separately measured advanced-lighting presets.

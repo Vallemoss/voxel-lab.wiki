@@ -260,3 +260,12 @@ Planning topics: octave layering combines spatial scales; 3D density classifies 
 - Bound the largest index separately from the length of the index list. Verify quantization with decoded buffers and frame readbacks.
 - Measure synchronized worker batches separately from the live rendering loop.
 - Keep peak intervals visible alongside typical and percentile results. A host call can include time spent waiting.
+
+## Checkpoints 3.129–3.138
+
+- Separate item identity, placed orientation, collision shape and ray bounds. Appended IDs preserve older saves in the new reader.
+- Use elapsed time for both flame frames and transient HUD labels. Cache material previews instead of rendering item models every frame.
+- Distinguish skylight/emission propagation from diffuse-bounce GI and directional shadow maps. Roof visibility prevents uniform surface brightness inside sealed caves.
+- Validate removal as well as creation: restored roofs and removed light sources must restore the previous image.
+- Attribute CPU time to data acquisition and invalidation. Reusing exact chunks removes repeated 3D density sampling; compare resident and unallocated controls separately.
+- Use the same near/far/FOV projection for terrain and placed models to preserve depth occlusion. Keep the held-item projection independent.

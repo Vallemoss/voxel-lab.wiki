@@ -252,3 +252,7 @@ The physical region window is distinct from the camera-centered native visual wi
 ## Bounded background horizon construction
 
 HorizonWorker owns one CPU thread, fixed two-entry request/result rings and immutable region snapshots. HorizonCache revisions gate publication; only the render thread uploads buffers. Native and decorative caches have separate invalidation contracts. Runtime-Performance-and-Movement documents live budgets and measurement scopes.
+
+## Hotbar and local lighting ownership
+
+player/Hotbar.hpp owns palette selection and its transient label timer without graphics dependencies. world/Torch.hpp defines appended orientation IDs and body bounds; TorchSupport applies tracked support removal. TorchGeometry and LightVolume provide testable CPU geometry and lighting data. The interactive application owns HotbarOverlay, TorchRenderer and LocalLighting and releases their GPU objects before context teardown. Lighting column/cell caches are bounded and invalidated by edits. No lighting job reads mutable World data from a background thread at this stage.

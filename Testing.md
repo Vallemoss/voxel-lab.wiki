@@ -403,3 +403,16 @@ Eleven registered CTest suites group durable world, player, terrain, rendering, 
 Run ctest --test-dir build/release --output-on-failure for the complete CPU battery. Add -L terrain or another subsystem label for focused checks. A suite executable accepts --list and --case <name>. Build terrain_gpu_tests explicitly, then run python tools/run_regressions.py --build-dir build/release --output benchmark-results/new-validation --gpu --require-clean for a combined provenance-aware capture. Destinations are never overwritten. Reconfigure and rebuild after a commit when a clean benchmark of that revision is required; this is not necessary after every documentation-only commit.
 
 Manual acceptance: dig a narrow shaft, look up from below and through a real opening, repeat rapid downward edits, return to the surface, toggle F3+G at negative chunk coordinates, and compare Plains/Highlands. Automated probes cover their underlying contracts; visual acceptance remains a separate check.
+
+## HUD and torch regression
+
+Build the explicit hud_gpu_tests and torch_gpu_tests targets before running tools/run_regressions.py with --gpu. Both need a desktop OpenGL 3.3 context. Torch checks compare sealed darkness, placed and held sources, exact source removal and raw/unlit output. The ordinary CTest suites remain usable without graphics.
+
+```powershell
+cmake --build build/release --target terrain_gpu_tests hud_gpu_tests torch_gpu_tests streaming_probe surface_features_benchmark --parallel 2
+python tools/run_regressions.py --build-dir build/release --output benchmark-results/torch-validation --gpu --require-clean
+cmake --build build/release --target lighting_benchmark --parallel 2
+.\build\release\lighting_benchmark.exe
+```
+
+Reconfigure and rebuild after committing when --require-clean is used. This refreshes configuration-time provenance; it does not require a new source commit for every local capture.

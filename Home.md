@@ -6,11 +6,11 @@ This wiki contains the detailed technical documentation for Voxel Lab, a C++ vox
 
 ## Current documentation baseline
 
-Checkpoints 3.119–3.128 add [runtime attribution, bounded background horizon construction and sprint](Runtime-Performance-and-Movement), while preserving [streaming correctness](Streaming-Stability). Earlier pages retain historical captures.
+Checkpoints 3.129–3.138 add the approved [fantasy hotbar, animated held/placed torches and occluded local lighting](Hotbar-and-Torches). The [runtime attribution and sprint baseline](Runtime-Performance-and-Movement) and [streaming contracts](Streaming-Stability) remain covered by regression tests. Earlier pages retain historical captures.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current project baseline: [3.128, 81be994](https://github.com/Vallemoss/voxel-lab/tree/81be9945622c712043379c5ffbebd78e39565e62).
+Current project baseline: [3.138, 1bd57ab](https://github.com/Vallemoss/voxel-lab/tree/1bd57abbdc8865b2c4b0ff27ab233ac74dbc150e).
 
 The current environment artwork uses reference-derived GIMP textures in 16/32/64px, with [continuous tile borders and atlas batching](Texture-Atlas).
 
@@ -19,6 +19,7 @@ The current environment artwork uses reference-derived GIMP textures in 16/32/64
 | Page | Contents |
 | --- | --- |
 | [Getting Started](https://github.com/Vallemoss/voxel-lab/wiki/Getting-Started) | Install dependencies, configure CMake, build, run and set up IntelliSense. |
+| [Hotbar and torches](Hotbar-and-Torches) | Creative palette, native HUD art, torch states, animation and bounded occluded lighting. |
 | [Wide worlds](Wide-Worlds) | Visual radius, vertical streaming, LOD, fog and measured costs. |
 | [Geography and habitats](Geography-and-Habitats) | Planned real landforms, biome controls and habitat-aware fantasy fauna. |
 | [Architecture](https://github.com/Vallemoss/voxel-lab/wiki/Architecture) | Source tree, module boundaries and technical direction. |

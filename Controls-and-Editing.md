@@ -188,3 +188,7 @@ F9 also prints native visual-column coverage, pending native slices and distant 
 ## Exploration movement, 3.120
 
 Walking speed is 6 blocks/s; holding either Shift while moving raises horizontal speed to 10 blocks/s. Diagonal input shares the same speed budget. Shift+F12 remains a view-distance chord and suppresses sprint for that frame. Fixed-tick gravity, jump height and swept collision remain unchanged. Sprint does not persist after releasing Shift or losing cursor capture.
+
+## Hotbar and torches
+
+Keys 1–9 or the mouse wheel select the nine-slot creative palette while captured. Slot 9 shows the held torch and enables its animated flame and local light. The item name fades after selection; the selected border remains. Right click places a floor or wall torch against full opaque support. Left click breaks it; removing support also removes mounted torches. No stack quantities or full inventory UI are included.
