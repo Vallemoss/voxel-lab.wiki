@@ -25,3 +25,7 @@ One cached world batch renders floor/wall oak handles, charred heads, flax bands
 ## 3.134 — Animate held and placed torch flames
 
 Eight alpha-cutout frames advance at 12 fps from active elapsed time, independently of render FPS. Placed flames face the camera; the held flame shares the first-person transform. All placed bodies and all placed flames each use one cached batch; a held torch adds one body and one flame draw. No per-torch CPU particle simulation, transparent sorting or mandatory bloom is introduced. The flame remains visible in raw/unlit art-inspection mode.
+
+## 3.135 — Compute occluded skylight and RGB voxel emission
+
+A graphics-independent 33³ local field stores four 0–15 channels: sky, red, green and blue. Direct sky requires an unobstructed column; six-neighbor propagation attenuates around corners and stops at opaque or unavailable cells. Torches, lava and the held torch seed emission. Complete replacement recomputation removes stale light after source removal. Tests cover sealed cavities, daylight, full separating walls, signed coordinates, unknown cells and held-source removal. This is voxel skylight plus emissive propagation, not a complete diffuse-bounce GI implementation.

@@ -288,3 +288,5 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 - [x] Checkpoint 3.133: Render solid torch bodies and the held item.
 
 - [x] Checkpoint 3.134: Animate held and placed torch flames.
+
+- [x] Checkpoint 3.135: Compute occluded skylight and RGB voxel emission.
