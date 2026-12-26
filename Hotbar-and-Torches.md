@@ -29,3 +29,7 @@ Eight alpha-cutout frames advance at 12 fps from active elapsed time, independen
 ## 3.135 — Compute occluded skylight and RGB voxel emission
 
 A graphics-independent 33³ local field stores four 0–15 channels: sky, red, green and blue. Direct sky requires an unobstructed column; six-neighbor propagation attenuates around corners and stops at opaque or unavailable cells. Torches, lava and the held torch seed emission. Complete replacement recomputation removes stale light after source removal. Tests cover sealed cavities, daylight, full separating walls, signed coordinates, unknown cells and held-source removal. This is voxel skylight plus emissive propagation, not a complete diffuse-bounce GI implementation.
+
+## 3.136 — Apply cave occlusion and held-torch light in the terrain shader
+
+The interactive renderer samples an occluded sky/RGB field and a cached 129×129 opaque-column roof map. The held torch participates as a moving emissive source; changing slots removes that source. Sky and local light are sampled on the air side of each face, preserving the four-byte terrain vertex format. Lava remains self-lit. F5 off or F7 off preserves raw/unlit inspection; normal lit caves receive only a small visibility floor when no sky or source reaches them. The detailed light field has a bounded 16-cell radius; distant LOD uses direct roof visibility, not full cave light propagation. Sun-direction shadow maps, diffuse bounce GI and higher tool tiers remain pending.
