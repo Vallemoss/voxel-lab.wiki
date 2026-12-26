@@ -277,3 +277,10 @@ Planning topics: octave layering combines spatial scales; 3D density classifies 
 - Reconstruct voxel light through connected air corners; rejecting only solid taps does not prove diagonal isolation. An exhaustive small graph is useful evidence for a shader traversal bound.
 - A spatial boundary blend alone does not prevent camera-anchor publication pops. Blend only sky in active time, keep RGB current, queue rapid anchors and cancel history on geometry changes.
 - A fixed-camera regression must require positive daylight as well as image identity; identical darkness is not continuity acceptance. Record added footprint and synchronous costs explicitly.
+
+
+## Checkpoint 3.140
+
+- Import authored UV islands and material geometry unchanged. Repeating large atlas quadrants on every primitive cannot establish concept fidelity.
+- Apply the same rigid yaw to positions, anchors and normals. The authored wall pitch is already present; applying the earlier procedural shear again would distort it.
+- Frame held items from complete visual bounds and test actual pixels across aspects. Offscreen framebuffer checks prove projection behavior, separately from native resize events.

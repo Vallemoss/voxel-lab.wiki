@@ -2,7 +2,7 @@
 
 ## DATA TESTS
 
-CTest runs 13 labeled groups: six registered C++ subsystem suites, three standalone C++ checks and four Python tool suites. The current inventory contains 110 C++ regression cases (107 registered cases plus three standalone checks). OpenGL checks are explicit and require a graphics context. Use -V to inspect output on success.
+CTest runs 13 labeled groups: six registered C++ subsystem suites, three standalone C++ checks and four Python tool suites. The current inventory contains 111 C++ regression cases (108 registered cases plus three standalone checks). OpenGL checks are explicit and require a graphics context. Use -V to inspect output on success.
 
 ```powershell
 ctest --test-dir build/debug -V --no-tests=error
@@ -423,3 +423,8 @@ The HUD GPU regression also compares sampled opaque pixels with the original con
 ## Lighting continuity (3.139)
 
 Build `torch_gpu_tests` explicitly and run it from the source root. It includes actual terrain-shader probes for heightfield/cave provenance, native plant-root roof coverage, unequal-channel interpolation, solid markers, wall/corner connectivity and sky-only temporal publication. A separate real-mesh/native-plant scene requires positive daylight and identical fixed-camera output across six signed light anchors. The `regression.render` suite adds a separate-occupancy case and exhaustive cube-graph diameter proof. Source/roof removal and the original HUD pixel comparison remain required. See [Hotbar and Torches](Hotbar-and-Torches) for the bounded transition and measurement limits.
+
+
+## Faithful torch body (3.140)
+
+The render suite checks all five rigid mount meshes against geometric normals, nondegenerate triangle winding, UV range and existing body selection bounds. A separate CPU case projects full visual bounds through five viewport aspects. The torch GPU runner checks eight frames at four exact framebuffer sizes and all five mount states in front of/behind the cave wall. Native desktop resize events are outside that offscreen viewport proof. Asset checks pin the exact approved body PNG and mesh include hashes; the original hotbar pixel hashes are unchanged.

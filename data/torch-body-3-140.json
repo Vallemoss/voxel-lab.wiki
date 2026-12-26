@@ -1,0 +1,25 @@
+{
+  "checkpoint": "3.140",
+  "source_revision": "a3cc693bd4667d8c8b6379e4a02eb2eed9a34920",
+  "source_status_after_commit": "clean",
+  "scope": "Approved body and native texture; legacy billboard fire remains until3.141.",
+  "asset_provenance": {
+    "method": "Exact approved concept-faithful Astra Low32 body and UV mesh export; runtime integration preserves source bytes.",
+    "body_png_sha256": "ae813f82c69d261dac6c6e5e4c6a388defd37e27a3323bf358f61f9afd91976f",
+    "mesh_sha256": "628eb1dfa57f96733c22b95846a3bbc831093f5e2485fb23dfb7651c0c1cbaed",
+    "floor_quads": 67,
+    "wall_quads": 85,
+    "uv_origin": "top left",
+    "masters": "Private Blender and GIMP masters; excluded from public runtime assets"
+  },
+  "tests": {
+    "ctest_groups": 13,
+    "cpp_cases": 111,
+    "mount_depth": "5mounts x8legacyframes, front/hidden",
+    "held_viewports": "8legacyframes x4exactFBOviewports; no native resize event claim",
+    "triangle_normals_uv_and_body_bounds": "all5mounts",
+    "hud_original_pixels": "passed"
+  },
+  "private_masters": "Blender/GIMP authoring files and metadata remain private.",
+  "runtime_image": "images/held-model-3-140.png"
+}
