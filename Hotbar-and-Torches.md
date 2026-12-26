@@ -1,6 +1,6 @@
 # Hotbar, torches and local lighting
 
-Latest runtime contract: checkpoint 3.141 renders the approved bodies and eight cached volumetric fire frames, with bounded analytic smoke. The 3.139 sky-only anchor transition and original hotbar pixels remain intact. Historical sections below retain the earlier implementation contracts.
+Latest runtime contract: checkpoint 3.142 adds a configurable near-only cave visibility cue and occluded body lighting. Checkpoint 3.141 renders the approved bodies and eight cached volumetric fire frames, with bounded analytic smoke. The 3.139 sky-only anchor transition and original hotbar pixels remain intact. Historical sections below retain the earlier implementation contracts.
 
 Current HUD contract: the concept-faithful correction below supersedes the initial 344×56 reconstructed frame and procedural icon/label presentation. Earlier numbered sections record the initial implementation history.
 
@@ -96,7 +96,7 @@ Smoke has its own four-frame straight-alpha path; authored alpha never reaches t
 | Distance fade | 20-24 cells |
 | Smoke stream buffer | 6,912 bytes |
 
-The helper scans the cached placed-source registry in O(N), selects the nearest eligible sources with fixed arrays, and analytically evaluates bounded particle slots. It does not allocate particle objects or voxelize meshes per frame. When held smoke is active, it reserves one source and two sprites from the same global budget. Source rank 24/25 can change abruptly; the distance fade does not make that rank transition continuous. Coordinates/orientation seed each source's emission phase, so a source never inherits another source's aged puffs. A newly placed source intentionally joins its stable phase with already-aged sparse puffs; this is a presentation effect rather than physical combustion simulation. Removing a source removes its smoke immediately.
+Fire renders all registered active placed sources; its triangles scale with their count. Only smoke is limited to 24 selected sources. The helper scans the cached placed-source registry in O(N), selects the nearest eligible sources with fixed arrays, and analytically evaluates bounded particle slots. It does not allocate particle objects or voxelize meshes per frame. When held smoke is active, it reserves one source and two sprites from the same global budget. Source rank 24/25 can change abruptly; the distance fade does not make that rank transition continuous. Coordinates/orientation seed each source's emission phase, so a source never inherits another source's aged puffs. A newly placed source intentionally joins its stable phase with already-aged sparse puffs; this is a presentation effect rather than physical combustion simulation. Removing a source removes its smoke immediately.
 
 The visual clock is unwrapped active time. Focus/minimize adds zero time, and each render stall contributes at most 0.25 seconds. CPU checks compare 30/60/144-fps partitions at the same accumulated time, repeated timestamps, invalid input, source removal/caps and the former 3600-second wrap boundary. Frame selection tolerates sub-nanosecond floating accumulation error at exact frame boundaries.
 
@@ -105,6 +105,18 @@ The visual clock is unwrapped active time. Focus/minimize adds zero time, and ea
 ![Volumetric fire and sparse smoke in the runtime](images/held-fire-smoke-3-141.png)
 
 GPU acceptance covers all five mounts, all eight fire frames and eight viewing angles; front/hidden terrain depth; all eight frames at four exact viewport sizes with smoke both off and on; visible smoke pixels; and hostile inherited GL state. Those offscreen tests prove renderer pixels/projection, separately from native window event behavior. The Low32 source PNGs and model include remain byte-identical to the approved exports. Cave material/readability calibration is the next checkpoint.
+
+## 3.142 - Calibrate dark but readable nearby caves
+
+A configurable `Environment::caveVisibility` presentation cue defaults to 0.045 in linear illumination. It fades from four to eighteen cells, with restrained face/view orientation cues. Setting it to zero disables it. It does not seed sky/RGB, alter propagation, pass through walls or provide distant daylight. The physical sealed-cave light field remains dark. Raw F5/F7 output bypasses it, and directly daylit exterior pixels are unchanged.
+
+Held and placed torches share RGB levels 15/14/12, verified by equal propagated fields. The existing emission exponent and lava levels 15/7/1 are preserved; no global RGB whitening changes other sources. Body materials now sample the same shared occluded-light reconstruction as terrain, with world-space held normals and complete restoration of touched texture bindings. The body is not self-emissive; the flame remains emissive. The held body samples the camera's local field as a bounded first-person approximation.
+
+A fixed 960x540 cave fixture reconstructs geometric regions from depth: near floor, near side wall, distant geometry and the opening. Without a torch, their mean RGB8 values are 13.97, 5.09, 2.48 and 188.24 respectively. These are region observations, not a global brightness target. The held source increases nearby floor visibility with an R/G ratio of 1.28; material-specific G/R is 0.729 for stone and 0.834 for grass. Tests require material separation, nearby improvement and a darker distant region. Source removal restores the original image exactly; disabling the presentation cue lowers the near floor, while raw/daylit controls remain identical.
+
+![Calibrated cave with held torch and the approved HUD](images/cave-held-hud-3-142.png)
+
+These captures establish this fixture's presentation and structural contrast. They do not establish accessibility on every monitor, physically correct global illumination or universal artistic approval. The dark distant cave remains intentionally difficult to read. Editable Astra masters and authoring scripts are retained privately at `art/earth-canopy-ui/torch-faithful-rebuild`; Git ignore and an empty tracked-art inventory were verified. Runtime PNGs and the generated mesh include remain the public exports; a path-specific Git attribute preserves the include bytes across checkouts.
 
 ## Measurement scope and current limits
 

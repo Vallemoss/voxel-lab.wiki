@@ -292,3 +292,11 @@ Planning topics: octave layering combines spatial scales; 3D density classifies 
 - Keep wall fire upright and derive contact from real head triangles. A transparent image rectangle is not a flame attachment boundary.
 - Low-alpha smoke needs a dedicated straight-alpha/depth-read path, finite lifetime and a global budget that includes the held source. Restore caller GL state explicitly.
 - Analytic source phases avoid simulation churn and source-rank identity swaps; document aged initial puffs and hard selection limits honestly. Use one shared active clock in code and tests, including pause, stalls and the former hour boundary.
+
+
+## Checkpoint 3.142
+
+- Separate configurable near-field readability cues from propagated illumination; retain distant darkness and raw/daylight controls.
+- Calibrate color at the torch source rather than whitening every emissive channel, which would silently change lava.
+- Share the validated occlusion shader between terrain and bodies. Transform held normals into world space and preserve every touched texture target/unit.
+- Validate geometric and material-specific regions, source removal and contrast, rather than treating one whole-frame mean as readability proof.

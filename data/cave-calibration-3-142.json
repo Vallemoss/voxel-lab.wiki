@@ -1,0 +1,39 @@
+{
+  "checkpoint": "3.142",
+  "revision": "25f2a3b77eb90622d19efa3a100fedec1ea4795d",
+  "tests": {
+    "ctest_groups": 13,
+    "cpp_cases": 114,
+    "gpu": "Passed complete torch/lighting/ROI/GLbinding battery; opening pixels unchanged with held torch."
+  },
+  "rois": {
+    "none_floor": 13.9719,
+    "none_wall": 5.08709,
+    "none_far": 2.4801,
+    "opening": 188.243,
+    "held_floor_red_green": 1.2801,
+    "stone_green_red": 0.728838,
+    "grass_green_red": 0.834219
+  },
+  "presentation_cue": {
+    "linear_default": 0.045,
+    "near_fade_cells": [
+      4,
+      18
+    ],
+    "configurable": "Environment::caveVisibility=0 disables",
+    "physical_light": false
+  },
+  "torch_rgb": [
+    15,
+    14,
+    12
+  ],
+  "lava_rgb_unchanged": [
+    15,
+    7,
+    1
+  ],
+  "held_body_light": "Camera-field approximation with world-space normals",
+  "private_masters": "art/earth-canopy-ui/torch-faithful-rebuild, ignored/untracked"
+}

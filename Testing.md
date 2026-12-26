@@ -2,7 +2,7 @@
 
 ## DATA TESTS
 
-CTest runs 13 labeled groups: six registered C++ subsystem suites, three standalone C++ checks and four Python tool suites. The current inventory contains 113 C++ regression cases (110 registered cases plus three standalone checks). OpenGL checks are explicit and require a graphics context. Use -V to inspect output on success.
+CTest runs 13 labeled groups: six registered C++ subsystem suites, three standalone C++ checks and four Python tool suites. The current inventory contains 114 C++ regression cases (111 registered cases plus three standalone checks). OpenGL checks are explicit and require a graphics context. Use -V to inspect output on success.
 
 ```powershell
 ctest --test-dir build/debug -V --no-tests=error
