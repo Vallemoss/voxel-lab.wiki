@@ -49,3 +49,9 @@ All 11 registered suites passed, covering 98 C++ cases and 2 Python tool suites 
 A persistent worker accepts at most two horizon jobs or uncollected results. Each job owns a filtered immutable snapshot of relevant stored regions and a generation revision. Surface and cave geometry stay CPU-only; OpenGL remains on the main thread. Queue bounds, snapshot isolation and synchronous equivalence are tested before gameplay integration.
 
 All 11 registered suites passed, covering 99 C++ cases and 2 Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [9ac8adf](https://github.com/Vallemoss/voxel-lab/tree/9ac8adf5ecd21684e155169d7a13123104192b9e).
+
+## 3.127 — Build distant geometry asynchronously with revision-safe publication
+
+Gameplay now submits bounded horizon jobs to the persistent worker and uploads only current-revision results on the OpenGL thread. Camera, settings and edit revisions reject stale work. Native work can process eight cached slices under a soft one-millisecond budget. The runtime survey follows the same policy; live cave/native coverage remains a separate GPU acceptance check.
+
+All 11 registered suites passed, covering 100 C++ cases and 2 Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [40ceaea](https://github.com/Vallemoss/voxel-lab/tree/40ceaeabaa5be32a9052fdae0a8f918aa55c2c32).
