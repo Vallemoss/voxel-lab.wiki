@@ -168,3 +168,17 @@ name, driver_version, temperature.gpu, utilization.gpu [%]; NVIDIA GeForce RTX 2
 Captures ran on the reference PC recorded in Benchmark-Environment. CPU frequency and background applications were not controlled. Three alternating repetitions reduce ordering bias but do not establish a controlled comparison with Minecraft or a universal hardware speedup. No texture resolution or near-world coverage was reduced.
 
 [Raw frames, configuration and source provenance](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/runtime-3-128.json) · [Computed statistics](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/runtime-3-128-summary.json)
+
+## Follow-up on the 32-chunk tail event
+
+The first paced 32-chunk run contained a 141.073 ms frame. Its recorded host components include 42.267 ms of physical loading and 95.532 ms of draw submission; GPU draw time for that sample is 7.285 ms. This attributes elapsed intervals, not a root cause. Scheduling, driver behavior and in-process work were not isolated sufficiently to assign causality.
+
+Two additional clean runs use the same executable, seed, 1920×1080 target, 1,200-frame route and paced 10-block/s traversal. No sample is removed.
+
+| Run | Mean work, ms | P99 work, ms | Peak work, ms | Final far queue |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 4.185 | 12.235 | 141.073 | 65 |
+| 2 | 6.424 | 15.289 | 27.461 | 65 |
+| 3 | 6.661 | 15.996 | 45.605 | 65 |
+
+The repeats measure session variability. They do not erase the first event, establish an operating-system cause or certify stutter-free play at radius 32. Large physical/native cache fills and render-submission stalls remain explicit profiling targets. A nonzero final far queue includes unfinished requested LOD work and is separate from native neighborhood correctness.
