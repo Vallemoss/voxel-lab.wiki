@@ -7695,5 +7695,7 @@
       "columns": "97",
       "far_pending": "56"
     }
-  ]
+  ],
+  "resolution_status": "Requested window dimensions; actual default framebuffer was constrained by the desktop work area. Excluded from final comparisons.",
+  "superseded_by": "data/runtime-3-128.json"
 }

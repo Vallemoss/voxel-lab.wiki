@@ -2,7 +2,7 @@
 
 ## DATA TESTS
 
-CTest runs 11 labeled subsystem/tool suites covering 92 C++ regression cases and two Python tool suites. OpenGL checks are explicit and require a graphics context. Use -V to inspect output on success.
+CTest runs 12 labeled subsystem/tool suites covering 102 C++ regression cases and three Python tool suites. OpenGL checks are explicit and require a graphics context. Use -V to inspect output on success.
 
 ```powershell
 ctest --test-dir build/debug -V --no-tests=error

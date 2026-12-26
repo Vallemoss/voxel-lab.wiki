@@ -6,7 +6,7 @@ This wiki contains the detailed technical documentation for Voxel Lab, a C++ vox
 
 ## Current documentation baseline
 
-Checkpoints 3.109-3.118 stabilize [streaming and visual coverage](Streaming-Stability), remove artificial cave walls, widen camera-centered exact geometry and reduce vegetation density. Earlier benchmark pages retain their historical revisions.
+Checkpoints 3.119–3.128 add [runtime attribution, bounded background horizon construction and sprint](Runtime-Performance-and-Movement), while preserving [streaming correctness](Streaming-Stability). Earlier pages retain historical captures.
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 

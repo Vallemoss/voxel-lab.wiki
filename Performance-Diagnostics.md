@@ -293,3 +293,7 @@ Run `.\build\release\wide_world_benchmark.exe benchmark-results\my-new-wide-capt
 ## Provenance-aware regression captures
 
 The headless CPU suites and explicit OpenGL fixtures can be recorded with tools/run_regressions.py. --require-clean verifies that the current source revision and state match generated build metadata. The output stores validation.json, command logs and probe artifacts in a new local directory. Validation elapsed time is separate from frame or GPU performance. [The current data](Caves-and-Biomes) include paired horizon schedules and independent biome baselines.
+
+## Runtime optimization, 3.119–3.128
+
+[Runtime performance and movement](Runtime-Performance-and-Movement) separates main-thread construction, asynchronous horizon work, settled draw cost and sprint-speed streaming. Transparent charts, raw frames and configuration provenance preserve timing spikes and pending-work counts. Walking is 6 blocks/s and held-Shift sprint is 10 blocks/s.

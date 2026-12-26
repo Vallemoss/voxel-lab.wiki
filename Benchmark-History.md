@@ -93,3 +93,7 @@ Only matched settings are compared; historical interactive/capped/different-scen
 ## Surface material and fluid validation
 
 [Surface materials and fluids](Surface-Materials-and-Fluids) collects the approved atlas decisions, supported vegetation modes, liquid/effect limitations, transparent GPU chart, raw clean captures and three-seed surface coverage audit.
+
+## Runtime optimization, 3.119–3.128
+
+[Runtime performance and movement](Runtime-Performance-and-Movement) separates main-thread construction, asynchronous horizon work, settled draw cost and sprint-speed streaming. Transparent charts, raw frames and configuration provenance preserve timing spikes and pending-work counts. Walking is 6 blocks/s and held-Shift sprint is 10 blocks/s.

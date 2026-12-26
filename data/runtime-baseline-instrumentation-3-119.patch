@@ -1,0 +1,47 @@
+diff --git a/tools/runtime_benchmark.cpp b/tools/runtime_benchmark.cpp
+index fdd45cf..2008e3b 100644
+--- a/tools/runtime_benchmark.cpp
++++ b/tools/runtime_benchmark.cpp
+@@ -22,6 +22,23 @@
+ namespace {
+ using Clock=std::chrono::steady_clock;
+ double ms(Clock::time_point a,Clock::time_point b){return std::chrono::duration<double,std::milli>(b-a).count();}
++struct CaptureTarget {
++ GLuint framebuffer=0,color=0,depth=0;
++ bool initialize(int width,int height){
++  glGenFramebuffers(1,&framebuffer);glBindFramebuffer(GL_FRAMEBUFFER,framebuffer);
++  glGenTextures(1,&color);glBindTexture(GL_TEXTURE_2D,color);
++  glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA8,width,height,0,GL_RGBA,GL_UNSIGNED_BYTE,nullptr);
++  glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_NEAREST);glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,GL_NEAREST);
++  glFramebufferTexture2D(GL_FRAMEBUFFER,GL_COLOR_ATTACHMENT0,GL_TEXTURE_2D,color,0);
++  glGenRenderbuffers(1,&depth);glBindRenderbuffer(GL_RENDERBUFFER,depth);glRenderbufferStorage(GL_RENDERBUFFER,GL_DEPTH_COMPONENT24,width,height);
++  glFramebufferRenderbuffer(GL_FRAMEBUFFER,GL_DEPTH_ATTACHMENT,GL_RENDERBUFFER,depth);
++  GLenum attachment=GL_COLOR_ATTACHMENT0;glDrawBuffers(1,&attachment);
++  GLint actualWidth=0,actualHeight=0;glGetRenderbufferParameteriv(GL_RENDERBUFFER,GL_RENDERBUFFER_WIDTH,&actualWidth);glGetRenderbufferParameteriv(GL_RENDERBUFFER,GL_RENDERBUFFER_HEIGHT,&actualHeight);
++  return actualWidth==width&&actualHeight==height&&glCheckFramebufferStatus(GL_FRAMEBUFFER)==GL_FRAMEBUFFER_COMPLETE&&glGetError()==GL_NO_ERROR;
++ }
++ void release(){glBindFramebuffer(GL_FRAMEBUFFER,0);glDeleteRenderbuffers(1,&depth);glDeleteTextures(1,&color);glDeleteFramebuffers(1,&framebuffer);framebuffer=color=depth=0;}
++};
++
+ struct Row {double frame,loading,volume,horizon,plants,water,draw,swap,gpu=-1;RenderCounters counters;std::size_t columns,farPending;};
+ struct Query {GLuint name=0;int row=-1;bool pending=false;};
+ }
+@@ -37,7 +54,8 @@ int main(int argc,char** argv){
+  if(!validViewDistance(radius)||width<320||width>3840||height<180||height>2160||frames<1||frames>3600||plants<0||plants>2)return 2;
+  const std::filesystem::path root(argv[1]);assert(std::filesystem::create_directories(root));
+  assert(glfwInit());glfwWindowHint(GLFW_VISIBLE,GLFW_FALSE);glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR,3);glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR,3);glfwWindowHint(GLFW_OPENGL_PROFILE,GLFW_OPENGL_CORE_PROFILE);
+- auto* window=glfwCreateWindow(width,height,"Natural runtime component capture",nullptr,nullptr);assert(window);glfwMakeContextCurrent(window);assert(gladLoadGL(glfwGetProcAddress));glfwSwapInterval(0);
++ auto* window=glfwCreateWindow(320,180,"Natural runtime component capture",nullptr,nullptr);assert(window);glfwMakeContextCurrent(window);assert(gladLoadGL(glfwGetProcAddress));glfwSwapInterval(0);
++ CaptureTarget target;assert(target.initialize(width,height));
+  TerrainStream stream(terrainPreset(TerrainProfile::Natural,1337));PlayerBody body;assert(resetTerrainStream(stream,body)==StreamStatus::Updated);
+  RendererState r;r.exactRadiusChunks=4;r.vegetationMode=VegetationQuality(plants);r.environment.effectsEnabled=true;assert(initializeRenderer(r,stream.regions.active));r.horizon.source=&stream.regions;
+  TerrainLoading loading;CameraState camera;camera.yawDegrees=0;camera.pitchDegrees=-12;
+@@ -72,6 +90,6 @@ int main(int argc,char** argv){
+  collect(true);for(auto& q:queries)glDeleteQueries(1,&q.name);
+  std::ofstream csv(root/"frames.csv");csv<<"frame,frame_ms,loading_ms,volume_ms,horizon_ms,plants_ms,water_ms,draw_ms,swap_ms,gpu_ms,draws,triangles,columns,far_pending\n";
+  for(std::size_t i=0;i<rows.size();++i){auto& x=rows[i];csv<<i<<','<<x.frame<<','<<x.loading<<','<<x.volume<<','<<x.horizon<<','<<x.plants<<','<<x.water<<','<<x.draw<<','<<x.swap<<',';if(x.gpu>=0)csv<<x.gpu;csv<<','<<x.counters.drawCalls<<','<<submittedTriangles(x.counters)<<','<<x.columns<<','<<x.farPending<<'\n';}
+- std::ofstream meta(root/"metadata.txt");meta<<"revision="<<VoxelSourceRevisionAtConfigure<<"\nstate="<<VoxelSourceTreeAtConfigure<<"\nbuild="<<VoxelBuildConfiguration<<"\nrenderer="<<glGetString(GL_RENDERER)<<"\nwidth="<<width<<"\nheight="<<height<<"\nradius="<<radius<<"\nplants="<<plants<<"\nframes="<<frames<<"\nmoving="<<moving<<"\nroute_speed=8\nscope=natural camera survey; all visual updates and physical streaming; no player physics or overlay; asynchronous GPU queries; requested swap 0\n";
+- loading.cancel();shutdownRenderer(r);glfwDestroyWindow(window);glfwTerminate();std::cout<<"RUNTIME_CAPTURE "<<frames<<" frames radius="<<radius<<" moving="<<moving<<'\n';
++ std::ofstream meta(root/"metadata.txt");meta<<"revision="<<VoxelSourceRevisionAtConfigure<<"\nstate="<<VoxelSourceTreeAtConfigure<<"\nbuild="<<VoxelBuildConfiguration<<"\nrenderer="<<glGetString(GL_RENDERER)<<"\nengine_reference=e6af091d13cfea76288c333688c8d6135eb717ff\nrender_target=offscreen_rgba8_depth24\nwindow=320x180\nwidth="<<width<<"\nheight="<<height<<"\nradius="<<radius<<"\nplants="<<plants<<"\nframes="<<frames<<"\nmoving="<<moving<<"\nroute_speed=8\nscope=offscreen natural camera survey; all visual updates and physical streaming; no player physics or overlay; asynchronous GPU queries; requested swap 0\n";
++ loading.cancel();shutdownRenderer(r);target.release();glfwDestroyWindow(window);glfwTerminate();std::cout<<"RUNTIME_CAPTURE "<<frames<<" frames radius="<<radius<<" moving="<<moving<<'\n';
+ }

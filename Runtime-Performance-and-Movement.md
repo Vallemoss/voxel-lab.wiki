@@ -87,3 +87,84 @@ The runtime fixture moves a deterministic camera above natural terrain, runs phy
 Unpaced captures are a work-pressure test: they advance one simulated 1/60-second route step for each rendered frame, regardless of wall time. Their pending work and geometry counters must be inspected before comparing timings. They cannot establish interactive FPS or fully equivalent per-frame geometry. GPU results may be unavailable when the query ring is busy; missing values are retained rather than replaced with zero.
 
 A clean capture records the source/build revision after reconfiguration. Editing documentation later does not invalidate the captured historical code revision. GPU and host durations overlap; they must not be added together.
+
+## Final clean captures
+
+Source [81be994](https://github.com/Vallemoss/voxel-lab/tree/81be9945622c712043379c5ffbebd78e39565e62). The three before/after repetitions alternate executable order. Each unpaced run records 960 frames after 32 warm-up frames, following the same 128-block simulated route at 8 blocks/s. The before engine is checkpoint 3.119, rebuilt in an isolated detached worktree with only the same exact-resolution offscreen instrumentation. Its local capture revision is recorded in the data; [the complete instrumentation-only patch](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/runtime-baseline-instrumentation-3-119.patch) makes that reference reproducible. No engine logic is changed in that reference. Optimized synchronous runs use current code with --sync-horizon; worker runs use the default current policy. Physical and native loading budgets differ by design.
+
+All runs use Natural seed 1337, Low textures, effects enabled, volumetric vegetation and a hidden 1920×1080 framebuffer with requested swap interval zero. The initial window-sized diagnostics were excluded because desktop work-area constraints made the actual framebuffer smaller than requested. This is component attribution and a work-pressure test, not a measured maximized-desktop FPS result. The pace of unpaced simulated traversal differs from wall-clock traversal. Pending geometry and submissions are therefore reported alongside timing.
+
+| Configuration | Mean work, ms | Median work, ms | P99 work, ms | Peak work, ms |
+| --- | ---: | ---: | ---: | ---: |
+| Before (3.119) | 6.241 | 5.542 | 22.480 | 28.752 |
+| Optimized / synchronous | 3.000 | 1.343 | 14.052 | 14.892 |
+| Optimized / worker | 1.805 | 1.142 | 10.765 | 14.024 |
+
+Values are medians of each run statistic. Percentiles use nearest-rank selection, preserving spikes; they are not averages of instantaneous FPS.
+
+![Main-thread work](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/runtime-3-128-work.svg)
+
+| Stage | Before mean, ms | Optimized sync mean, ms | Optimized worker mean, ms |
+| --- | ---: | ---: | ---: |
+| Physical loading | 0.2141 | 0.1742 | 0.1814 |
+| Native meshes | 2.5579 | 0.4273 | 0.4436 |
+| Distant horizon | 0.9612 | 0.9272 | 0.0245 |
+| Vegetation | 0.3455 | 0.0125 | 0.0127 |
+| Water effects | 0.0134 | 0.0131 | 0.0138 |
+| Draw submission | 0.4913 | 0.3921 | 0.4307 |
+
+| Stage | Before P99, ms | Worker path P99, ms | Before peak, ms | Worker path peak, ms |
+| --- | ---: | ---: | ---: | ---: |
+| Physical loading | 4.535 | 8.527 | 19.346 | 9.587 |
+| Native meshes | 5.801 | 6.103 | 6.634 | 8.694 |
+| Distant horizon | 4.037 | 0.252 | 7.116 | 1.059 |
+| Vegetation | 11.377 | 0.397 | 22.203 | 0.456 |
+| Water effects | 0.486 | 0.485 | 0.526 | 0.907 |
+| Draw submission | 1.518 | 1.284 | 4.323 | 3.693 |
+
+Prepared native batches reduce average work but can concentrate it into a cache-fill frame; the native P99 is not assumed to improve. Physical loading also changes the distribution of its work. Remaining native/cache-fill and physical-generation peaks are visible here and are candidates for a later measured scheduling change. No hard one-millisecond ceiling is claimed.
+
+![Attribution](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/images/runtime-3-128-components.svg)
+
+### Work completeness and geometry
+
+| Run | Final far queue | Native columns, min–max | Draws, min–max | Triangles, min–max | Worker completions / stale results |
+| --- | ---: | --- | --- | --- | --- |
+| Before (3.119), run 1 | 56 | 81–119 | 145–222 | 125983–206787 | synchronous |
+| Before (3.119), run 2 | 56 | 81–119 | 145–222 | 125983–206787 | synchronous |
+| Before (3.119), run 3 | 56 | 81–119 | 145–222 | 125655–206787 | synchronous |
+| Optimized / synchronous, run 1 | 56 | 81–90 | 167–222 | 140865–206787 | 0 / 0 |
+| Optimized / synchronous, run 2 | 56 | 81–90 | 167–222 | 140865–206787 | 0 / 0 |
+| Optimized / synchronous, run 3 | 56 | 81–90 | 167–222 | 140865–206787 | 0 / 0 |
+| Optimized / worker, run 1 | 58 | 81–90 | 167–222 | 140865–206787 | 414 / 0 |
+| Optimized / worker, run 2 | 59 | 81–90 | 167–222 | 140865–206787 | 413 / 0 |
+| Optimized / worker, run 3 | 59 | 81–90 | 167–222 | 140865–206787 | 413 / 0 |
+
+The dynamic workload does not claim identical per-frame submissions. Native correctness remains governed by the source-ray and moving-coverage tests. Static captures below finish geometry construction before measurement and provide an equivalent-pose rendering reference. Collected background-result build elapsed time is included in raw summaries, overlaps main-thread work and is not CPU-cycle accounting. Jobs still queued/running at capture end are not included in that elapsed sum; pending counts remain visible.
+
+### Settled distance scaling
+
+| Radius | Executable | Mean host work, ms | Mean GPU draw, ms | Draws | Triangles |
+| --- | --- | ---: | ---: | --- | --- |
+| 12 | before | 1.189 | 0.796 | 222–222 | 206787–206787 |
+| 12 | after | 1.086 | 0.718 | 222–222 | 206787–206787 |
+| 32 | before | 2.857 | 1.319 | 930–930 | 427879–427879 |
+| 32 | after | 2.599 | 1.153 | 930–930 | 427879–427879 |
+
+Each static capture contains 240 measured frames. Draw and triangle ranges agree between executables at each radius. These short single captures are scaling observations rather than a repeated-run speedup claim.
+
+### Paced sprint survey
+
+Radius 12: 1200 updates at simulated 10 blocks/s, paced to leave approximately 1/60 second between updates; mean work 1.678 ms, P99 10.080 ms, peak 12.234 ms, final distant queue 0. Sleep is excluded from frame_ms. The survey runs visual and physical streaming, not player-body physics.
+
+Radius 32: 1200 updates at simulated 10 blocks/s, paced to leave approximately 1/60 second between updates; mean work 4.185 ms, P99 12.235 ms, peak 141.073 ms, final distant queue 65. Sleep is excluded from frame_ms. The survey runs visual and physical streaming, not player-body physics.
+
+Clean durable acceptance passed all 8 CPU/GPU battery entries, including 281 source-ray/material checks, zero missing native-neighborhood updates along the sprint-speed cave route, stale-result rejection after rapid edits, ceiling ownership, liquid/material animation and vertical continuity. The previously documented approximate far-grid difference remains 1; this series does not claim to eliminate every distant LOD approximation.
+
+### Reproducibility and limits
+
+name, driver_version, temperature.gpu, utilization.gpu [%]; NVIDIA GeForce RTX 2060, 621.47, 53.40, 0 %
+
+Captures ran on the reference PC recorded in Benchmark-Environment. CPU frequency and background applications were not controlled. Three alternating repetitions reduce ordering bias but do not establish a controlled comparison with Minecraft or a universal hardware speedup. No texture resolution or near-world coverage was reduced.
+
+[Raw frames, configuration and source provenance](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/runtime-3-128.json) · [Computed statistics](https://raw.githubusercontent.com/wiki/Vallemoss/voxel-lab/data/runtime-3-128-summary.json)
