@@ -1,0 +1,716 @@
+{
+  "source": "b91c4d8",
+  "scope": "480-frame camera survey, prewarmed geometry; cold-light startup, local light and torch included; physics/HUD excluded",
+  "groups": [
+    {
+      "radius": 12,
+      "speed": 6,
+      "runs": 3,
+      "frame": {
+        "count": 1440,
+        "mean": 3.2621429861111113,
+        "median": 0.6606,
+        "p95": 7.6652,
+        "p99": 16.8959,
+        "max": 427.009
+      },
+      "lighting": {
+        "count": 1440,
+        "mean": 2.0649310416666666,
+        "median": 0.0003,
+        "p95": 3.7021,
+        "p99": 14.0349,
+        "max": 389.996
+      },
+      "gpu": {
+        "count": 1440,
+        "mean": 0.35910984166666665,
+        "median": 0.21904,
+        "p95": 0.652928,
+        "p99": 0.834464,
+        "max": 7.15725
+      },
+      "min_coverage": 11,
+      "updates": 132,
+      "phases": {
+        "startup": {
+          "count": 3,
+          "mean": 397.45933333333335,
+          "median": 396.979,
+          "p95": 427.009,
+          "p99": 427.009,
+          "max": 427.009
+        },
+        "steady": {
+          "count": 1407,
+          "mean": 1.5257314143567875,
+          "median": 0.6449,
+          "p95": 5.2258,
+          "p99": 15.451,
+          "max": 27.8387
+        },
+        "invalidation": {
+          "count": 30,
+          "mean": 45.28012666666667,
+          "median": 10.9456,
+          "p95": 348.514,
+          "p99": 354.682,
+          "max": 354.682
+        }
+      }
+    },
+    {
+      "radius": 12,
+      "speed": 10,
+      "runs": 3,
+      "frame": {
+        "count": 1440,
+        "mean": 3.965071875,
+        "median": 1.02265,
+        "p95": 11.4223,
+        "p99": 18.2875,
+        "max": 380.599
+      },
+      "lighting": {
+        "count": 1440,
+        "mean": 2.4406245833333333,
+        "median": 0.0003,
+        "p95": 6.3985,
+        "p99": 14.995,
+        "max": 363.942
+      },
+      "gpu": {
+        "count": 1440,
+        "mean": 0.39931271805555557,
+        "median": 0.266208,
+        "p95": 0.694496,
+        "p99": 5.80554,
+        "max": 7.31549
+      },
+      "min_coverage": 10,
+      "updates": 207,
+      "phases": {
+        "startup": {
+          "count": 3,
+          "mean": 373.20233333333334,
+          "median": 370.408,
+          "p95": 380.599,
+          "p99": 380.599,
+          "max": 380.599
+        },
+        "steady": {
+          "count": 1404,
+          "mean": 2.2696672364672366,
+          "median": 0.99495,
+          "p95": 9.8539,
+          "p99": 16.1992,
+          "max": 30.1943
+        },
+        "invalidation": {
+          "count": 33,
+          "mean": 42.52980909090909,
+          "median": 11.4223,
+          "p95": 349.865,
+          "p99": 351.95,
+          "max": 351.95
+        }
+      }
+    },
+    {
+      "radius": 16,
+      "speed": 6,
+      "runs": 3,
+      "frame": {
+        "count": 1440,
+        "mean": 3.4258311805555555,
+        "median": 0.79735,
+        "p95": 9.6495,
+        "p99": 18.4808,
+        "max": 384.263
+      },
+      "lighting": {
+        "count": 1440,
+        "mean": 2.077501875,
+        "median": 0.0003,
+        "p95": 3.8083,
+        "p99": 14.1748,
+        "max": 369.19
+      },
+      "gpu": {
+        "count": 1440,
+        "mean": 0.35253935694444444,
+        "median": 0.244096,
+        "p95": 0.752128,
+        "p99": 0.89088,
+        "max": 6.77056
+      },
+      "min_coverage": 15,
+      "updates": 132,
+      "phases": {
+        "startup": {
+          "count": 3,
+          "mean": 375.44866666666667,
+          "median": 372.524,
+          "p95": 384.263,
+          "p99": 384.263,
+          "max": 384.263
+        },
+        "steady": {
+          "count": 1407,
+          "mean": 1.7201488272921108,
+          "median": 0.7826,
+          "p95": 6.2253,
+          "p99": 15.9913,
+          "max": 30.1739
+        },
+        "invalidation": {
+          "count": 30,
+          "mean": 46.22005,
+          "median": 11.498249999999999,
+          "p95": 353.712,
+          "p99": 354.936,
+          "max": 354.936
+        }
+      }
+    },
+    {
+      "radius": 16,
+      "speed": 10,
+      "runs": 3,
+      "frame": {
+        "count": 1440,
+        "mean": 4.195713472222222,
+        "median": 1.1423,
+        "p95": 12.5129,
+        "p99": 19.3007,
+        "max": 394.59
+      },
+      "lighting": {
+        "count": 1440,
+        "mean": 2.499181875,
+        "median": 0.0004,
+        "p95": 6.6773,
+        "p99": 16.8961,
+        "max": 378.265
+      },
+      "gpu": {
+        "count": 1440,
+        "mean": 0.4443102861111111,
+        "median": 0.25432,
+        "p95": 0.796896,
+        "p99": 6.52704,
+        "max": 7.4895
+      },
+      "min_coverage": 14,
+      "updates": 207,
+      "phases": {
+        "startup": {
+          "count": 3,
+          "mean": 380.1343333333333,
+          "median": 375.539,
+          "p95": 394.59,
+          "p99": 394.59,
+          "max": 394.59
+        },
+        "steady": {
+          "count": 1404,
+          "mean": 2.4568511396011394,
+          "median": 1.1188,
+          "p95": 10.3823,
+          "p99": 16.5972,
+          "max": 49.4276
+        },
+        "invalidation": {
+          "count": 33,
+          "mean": 44.00016363636364,
+          "median": 12.0667,
+          "p95": 353.479,
+          "p99": 376.505,
+          "max": 376.505
+        }
+      }
+    },
+    {
+      "radius": 24,
+      "speed": 6,
+      "runs": 3,
+      "frame": {
+        "count": 1440,
+        "mean": 3.7991929166666667,
+        "median": 1.2505000000000002,
+        "p95": 8.722,
+        "p99": 17.688,
+        "max": 389.828
+      },
+      "lighting": {
+        "count": 1440,
+        "mean": 2.0973572916666665,
+        "median": 0.0003,
+        "p95": 3.9178,
+        "p99": 13.9491,
+        "max": 384.739
+      },
+      "gpu": {
+        "count": 1440,
+        "mean": 0.4010388763888889,
+        "median": 0.247808,
+        "p95": 0.770048,
+        "p99": 3.31632,
+        "max": 11.0673
+      },
+      "min_coverage": 21,
+      "updates": 132,
+      "phases": {
+        "startup": {
+          "count": 3,
+          "mean": 372.74833333333333,
+          "median": 374.152,
+          "p95": 376.309,
+          "p99": 376.309,
+          "max": 376.309
+        },
+        "steady": {
+          "count": 1407,
+          "mean": 2.069451030561478,
+          "median": 1.2234,
+          "p95": 6.5995,
+          "p99": 16.0421,
+          "max": 29.9943
+        },
+        "invalidation": {
+          "count": 30,
+          "mean": 48.02917333333333,
+          "median": 13.7729,
+          "p95": 350.668,
+          "p99": 389.828,
+          "max": 389.828
+        }
+      }
+    },
+    {
+      "radius": 24,
+      "speed": 10,
+      "runs": 3,
+      "frame": {
+        "count": 1440,
+        "mean": 4.422395972222223,
+        "median": 1.57765,
+        "p95": 12.485,
+        "p99": 17.2237,
+        "max": 382.687
+      },
+      "lighting": {
+        "count": 1440,
+        "mean": 2.4424014583333333,
+        "median": 0.0003,
+        "p95": 6.1991,
+        "p99": 14.7328,
+        "max": 367.047
+      },
+      "gpu": {
+        "count": 1440,
+        "mean": 0.6067406069444444,
+        "median": 0.362496,
+        "p95": 1.02624,
+        "p99": 4.40522,
+        "max": 9.804
+      },
+      "min_coverage": 19,
+      "updates": 207,
+      "phases": {
+        "startup": {
+          "count": 3,
+          "mean": 376.70133333333337,
+          "median": 376.156,
+          "p95": 382.687,
+          "p99": 382.687,
+          "max": 382.687
+        },
+        "steady": {
+          "count": 1404,
+          "mean": 2.7249309116809117,
+          "median": 1.5583,
+          "p95": 10.1858,
+          "p99": 16.707,
+          "max": 30.2187
+        },
+        "invalidation": {
+          "count": 33,
+          "mean": 42.798278787878786,
+          "median": 12.44,
+          "p95": 350.645,
+          "p99": 352.261,
+          "max": 352.261
+        }
+      }
+    },
+    {
+      "radius": 32,
+      "speed": 6,
+      "runs": 3,
+      "frame": {
+        "count": 1440,
+        "mean": 4.834371527777778,
+        "median": 2.1265,
+        "p95": 11.6078,
+        "p99": 23.4384,
+        "max": 388.05
+      },
+      "lighting": {
+        "count": 1440,
+        "mean": 2.1240196527777777,
+        "median": 0.0004,
+        "p95": 4.1403,
+        "p99": 14.8714,
+        "max": 370.331
+      },
+      "gpu": {
+        "count": 1440,
+        "mean": 0.6094256277777778,
+        "median": 0.30928,
+        "p95": 1.09565,
+        "p99": 4.92954,
+        "max": 11.7842
+      },
+      "min_coverage": 31,
+      "updates": 132,
+      "phases": {
+        "startup": {
+          "count": 3,
+          "mean": 381.31933333333336,
+          "median": 378.005,
+          "p95": 388.05,
+          "p99": 388.05,
+          "max": 388.05
+        },
+        "steady": {
+          "count": 1407,
+          "mean": 3.0805340440653874,
+          "median": 2.0897,
+          "p95": 8.3822,
+          "p99": 18.446,
+          "max": 33.0729
+        },
+        "invalidation": {
+          "count": 30,
+          "mean": 49.44085333333333,
+          "median": 14.29925,
+          "p95": 356.96,
+          "p99": 362.893,
+          "max": 362.893
+        }
+      }
+    },
+    {
+      "radius": 32,
+      "speed": 10,
+      "runs": 3,
+      "frame": {
+        "count": 1440,
+        "mean": 5.6560347916666665,
+        "median": 2.5731,
+        "p95": 14.4487,
+        "p99": 23.7862,
+        "max": 406.346
+      },
+      "lighting": {
+        "count": 1440,
+        "mean": 2.58172875,
+        "median": 0.0004,
+        "p95": 6.4542,
+        "p99": 19.4895,
+        "max": 388.332
+      },
+      "gpu": {
+        "count": 1440,
+        "mean": 0.42311737222222223,
+        "median": 0.316272,
+        "p95": 0.899968,
+        "p99": 1.60771,
+        "max": 10.6732
+      },
+      "min_coverage": 28,
+      "updates": 207,
+      "phases": {
+        "startup": {
+          "count": 3,
+          "mean": 388.6426666666667,
+          "median": 385.016,
+          "p95": 406.346,
+          "p99": 406.346,
+          "max": 406.346
+        },
+        "steady": {
+          "count": 1404,
+          "mean": 3.8814077635327635,
+          "median": 2.5381,
+          "p95": 11.6138,
+          "p99": 21.0977,
+          "max": 65.0259
+        },
+        "invalidation": {
+          "count": 33,
+          "mean": 46.341381818181816,
+          "median": 13.6398,
+          "p95": 356.798,
+          "p99": 390.935,
+          "max": 390.935
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "name": "runtime-145-r12-s10-run1",
+      "sha256": {
+        "frames.csv": "5fda7787cdb712f7c24a2651b9c3252b4d54b094f962415c58cb87d13ae72b04",
+        "metadata.txt": "16567469e7d75a2097dd76f779015ab6e8c5c2552bf022a487bb8d37d91944e7"
+      },
+      "revision": "b91c4d8bd8e275e4d76e5b61275b5054e25c2356",
+      "state": "clean",
+      "driver": "3.3.0 NVIDIA 621.47"
+    },
+    {
+      "name": "runtime-145-r12-s10-run2",
+      "sha256": {
+        "frames.csv": "2908e34327dcd5b1b45c27b752e8958c1e5eb81fb64fd0187315d734a0af923d",
+        "metadata.txt": "16567469e7d75a2097dd76f779015ab6e8c5c2552bf022a487bb8d37d91944e7"
+      },
+      "revision": "b91c4d8bd8e275e4d76e5b61275b5054e25c2356",
+      "state": "clean",
+      "driver": "3.3.0 NVIDIA 621.47"
+    },
+    {
+      "name": "runtime-145-r12-s10-run3",
+      "sha256": {
+        "frames.csv": "898c83efcf13b79df36b9ba555b0cb52aaffd57bf6b78e8f302ae70aa1441d88",
+        "metadata.txt": "16567469e7d75a2097dd76f779015ab6e8c5c2552bf022a487bb8d37d91944e7"
+      },
+      "revision": "b91c4d8bd8e275e4d76e5b61275b5054e25c2356",
+      "state": "clean",
+      "driver": "3.3.0 NVIDIA 621.47"
+    },
+    {
+      "name": "runtime-145-r12-s6-run1",
+      "sha256": {
+        "frames.csv": "bd1579c33da6807cb9a0fe8cec78e095446277bbc732383699bf0811a9a73331",
+        "metadata.txt": "d1d7ffa2357c1f7e3186246129b76d5f8a473e989a78a8adffb8c9e3d0554e0f"
+      },
+      "revision": "b91c4d8bd8e275e4d76e5b61275b5054e25c2356",
+      "state": "clean",
+      "driver": "3.3.0 NVIDIA 621.47"
+    },
+    {
+      "name": "runtime-145-r12-s6-run2",
+      "sha256": {
+        "frames.csv": "340101be68700f4f4031a27ece752c27cc2911294164d73ef0e4b0a63db5a956",
+        "metadata.txt": "d1d7ffa2357c1f7e3186246129b76d5f8a473e989a78a8adffb8c9e3d0554e0f"
+      },
+      "revision": "b91c4d8bd8e275e4d76e5b61275b5054e25c2356",
+      "state": "clean",
+      "driver": "3.3.0 NVIDIA 621.47"
+    },
+    {
+      "name": "runtime-145-r12-s6-run3",
+      "sha256": {
+        "frames.csv": "a13ea8a32b153861c0d2fb69564303205a972276b8dd8049058e39a19579f3e1",
+        "metadata.txt": "d1d7ffa2357c1f7e3186246129b76d5f8a473e989a78a8adffb8c9e3d0554e0f"
+      },
+      "revision": "b91c4d8bd8e275e4d76e5b61275b5054e25c2356",
+      "state": "clean",
+      "driver": "3.3.0 NVIDIA 621.47"
+    },
+    {
+      "name": "runtime-145-r16-s10-run1",
+      "sha256": {
+        "frames.csv": "5ccc6aad239ff3182e018689b77fe05311637d799e82ebdca65d8df956a3aaa1",
+        "metadata.txt": "6063dd337471020c90b56a2b4df82d0006f14b44f6dbfafb492efda45e59166a"
+      },
+      "revision": "b91c4d8bd8e275e4d76e5b61275b5054e25c2356",
+      "state": "clean",
+      "driver": "3.3.0 NVIDIA 621.47"
+    },
+    {
+      "name": "runtime-145-r16-s10-run2",
+      "sha256": {
+        "frames.csv": "c495997640aa823f300b8955c54e1a546dff9b8999aaa9adb9a3c6e64f8dc015",
+        "metadata.txt": "6063dd337471020c90b56a2b4df82d0006f14b44f6dbfafb492efda45e59166a"
+      },
+      "revision": "b91c4d8bd8e275e4d76e5b61275b5054e25c2356",
+      "state": "clean",
+      "driver": "3.3.0 NVIDIA 621.47"
+    },
+    {
+      "name": "runtime-145-r16-s10-run3",
+      "sha256": {
+        "frames.csv": "93607146491bc17e9df69e52585fb0676fadc80c44e997e69d0d264a1ee5fec8",
+        "metadata.txt": "6063dd337471020c90b56a2b4df82d0006f14b44f6dbfafb492efda45e59166a"
+      },
+      "revision": "b91c4d8bd8e275e4d76e5b61275b5054e25c2356",
+      "state": "clean",
+      "driver": "3.3.0 NVIDIA 621.47"
+    },
+    {
+      "name": "runtime-145-r16-s6-run1",
+      "sha256": {
+        "frames.csv": "10ad9965d13f1f1f40be4124cecc38bfe2a5fb18b8cf7cb54015b08926aff24e",
+        "metadata.txt": "5643a6b0e491a9dc8199777e8c8cab22bacdb81534255454ec9fe52347a43850"
+      },
+      "revision": "b91c4d8bd8e275e4d76e5b61275b5054e25c2356",
+      "state": "clean",
+      "driver": "3.3.0 NVIDIA 621.47"
+    },
+    {
+      "name": "runtime-145-r16-s6-run2",
+      "sha256": {
+        "frames.csv": "c30008879297ec791856abe21e82897b162a59687c0e5fa044c057d3ccf3842a",
+        "metadata.txt": "5643a6b0e491a9dc8199777e8c8cab22bacdb81534255454ec9fe52347a43850"
+      },
+      "revision": "b91c4d8bd8e275e4d76e5b61275b5054e25c2356",
+      "state": "clean",
+      "driver": "3.3.0 NVIDIA 621.47"
+    },
+    {
+      "name": "runtime-145-r16-s6-run3",
+      "sha256": {
+        "frames.csv": "90a11f21f2238bf7f824b642608fc593678b7a06947a6718314eb159ffeb5b0f",
+        "metadata.txt": "5643a6b0e491a9dc8199777e8c8cab22bacdb81534255454ec9fe52347a43850"
+      },
+      "revision": "b91c4d8bd8e275e4d76e5b61275b5054e25c2356",
+      "state": "clean",
+      "driver": "3.3.0 NVIDIA 621.47"
+    },
+    {
+      "name": "runtime-145-r24-s10-run1",
+      "sha256": {
+        "frames.csv": "d61fd886b3ea9e2d8af353146f1db830600527293a4105f64d5e26d61755b05b",
+        "metadata.txt": "d04ca24bf53d7ee7774910f7a9847e018c322d7164e7875cccffb9b069b024ab"
+      },
+      "revision": "b91c4d8bd8e275e4d76e5b61275b5054e25c2356",
+      "state": "clean",
+      "driver": "3.3.0 NVIDIA 621.47"
+    },
+    {
+      "name": "runtime-145-r24-s10-run2",
+      "sha256": {
+        "frames.csv": "550c3c39dab01f096a5d488f06b3023762eafa842adfe9d41cab8533ed490e06",
+        "metadata.txt": "d04ca24bf53d7ee7774910f7a9847e018c322d7164e7875cccffb9b069b024ab"
+      },
+      "revision": "b91c4d8bd8e275e4d76e5b61275b5054e25c2356",
+      "state": "clean",
+      "driver": "3.3.0 NVIDIA 621.47"
+    },
+    {
+      "name": "runtime-145-r24-s10-run3",
+      "sha256": {
+        "frames.csv": "e464eb622f0bc9e0ae8a2c2c46db985ac101fa7341c14d095d35ebaecee615eb",
+        "metadata.txt": "d04ca24bf53d7ee7774910f7a9847e018c322d7164e7875cccffb9b069b024ab"
+      },
+      "revision": "b91c4d8bd8e275e4d76e5b61275b5054e25c2356",
+      "state": "clean",
+      "driver": "3.3.0 NVIDIA 621.47"
+    },
+    {
+      "name": "runtime-145-r24-s6-run1",
+      "sha256": {
+        "frames.csv": "ebf2fdb7fc649aa24218b0402eb6a0a88a73f4d36bd57f8c64a699d493e043ae",
+        "metadata.txt": "68b87da8bc64d9a898e52e91066af8f42289f6ab570d7ade60522b586300a02b"
+      },
+      "revision": "b91c4d8bd8e275e4d76e5b61275b5054e25c2356",
+      "state": "clean",
+      "driver": "3.3.0 NVIDIA 621.47"
+    },
+    {
+      "name": "runtime-145-r24-s6-run2",
+      "sha256": {
+        "frames.csv": "d0fed1ae749fad46a988fa98f53fa1c9d8b8e787db0814f7c01304b9b01c8c5f",
+        "metadata.txt": "68b87da8bc64d9a898e52e91066af8f42289f6ab570d7ade60522b586300a02b"
+      },
+      "revision": "b91c4d8bd8e275e4d76e5b61275b5054e25c2356",
+      "state": "clean",
+      "driver": "3.3.0 NVIDIA 621.47"
+    },
+    {
+      "name": "runtime-145-r24-s6-run3",
+      "sha256": {
+        "frames.csv": "6e0a2759c75f42bfeb32377de418c3e63ca17acee86f04493bc02e8f81f72392",
+        "metadata.txt": "68b87da8bc64d9a898e52e91066af8f42289f6ab570d7ade60522b586300a02b"
+      },
+      "revision": "b91c4d8bd8e275e4d76e5b61275b5054e25c2356",
+      "state": "clean",
+      "driver": "3.3.0 NVIDIA 621.47"
+    },
+    {
+      "name": "runtime-145-r32-s10-run1",
+      "sha256": {
+        "frames.csv": "35e19b8abd0381ed86ba47388a7e44f0c2455b8fcc46e085c7d55cfb328b378a",
+        "metadata.txt": "54fabcf3074d12e42229ecd72131bf3fe1936b84b7b56b7b446753324b93dd9b"
+      },
+      "revision": "b91c4d8bd8e275e4d76e5b61275b5054e25c2356",
+      "state": "clean",
+      "driver": "3.3.0 NVIDIA 621.47"
+    },
+    {
+      "name": "runtime-145-r32-s10-run2",
+      "sha256": {
+        "frames.csv": "9fdcb8759390166116f550c3a979122b997470f93c31e0488ec767fbad3d60a0",
+        "metadata.txt": "54fabcf3074d12e42229ecd72131bf3fe1936b84b7b56b7b446753324b93dd9b"
+      },
+      "revision": "b91c4d8bd8e275e4d76e5b61275b5054e25c2356",
+      "state": "clean",
+      "driver": "3.3.0 NVIDIA 621.47"
+    },
+    {
+      "name": "runtime-145-r32-s10-run3",
+      "sha256": {
+        "frames.csv": "67fc48d231b7e5d796c4967881375f24c310a672e06e1431d91b8bb10cc64321",
+        "metadata.txt": "54fabcf3074d12e42229ecd72131bf3fe1936b84b7b56b7b446753324b93dd9b"
+      },
+      "revision": "b91c4d8bd8e275e4d76e5b61275b5054e25c2356",
+      "state": "clean",
+      "driver": "3.3.0 NVIDIA 621.47"
+    },
+    {
+      "name": "runtime-145-r32-s6-run1",
+      "sha256": {
+        "frames.csv": "ca385b4904b271e9a3125fd114561c4b701b126816c5c057112bee829db22472",
+        "metadata.txt": "b52cb9d1a49f81e33dd58af4b4f6785cc2ddce4dba798b27518b87f1e5ababa5"
+      },
+      "revision": "b91c4d8bd8e275e4d76e5b61275b5054e25c2356",
+      "state": "clean",
+      "driver": "3.3.0 NVIDIA 621.47"
+    },
+    {
+      "name": "runtime-145-r32-s6-run2",
+      "sha256": {
+        "frames.csv": "530ad3f7cfb730bbdb1b23eb2f265e831450acfbd4483cb8bd0812d2fd524966",
+        "metadata.txt": "b52cb9d1a49f81e33dd58af4b4f6785cc2ddce4dba798b27518b87f1e5ababa5"
+      },
+      "revision": "b91c4d8bd8e275e4d76e5b61275b5054e25c2356",
+      "state": "clean",
+      "driver": "3.3.0 NVIDIA 621.47"
+    },
+    {
+      "name": "runtime-145-r32-s6-run3",
+      "sha256": {
+        "frames.csv": "446c32e6ea06dd7ab9f943de8ac8bfcea3f7559ada4021c4b15b34f1d3a50761",
+        "metadata.txt": "b52cb9d1a49f81e33dd58af4b4f6785cc2ddce4dba798b27518b87f1e5ababa5"
+      },
+      "revision": "b91c4d8bd8e275e4d76e5b61275b5054e25c2356",
+      "state": "clean",
+      "driver": "3.3.0 NVIDIA 621.47"
+    }
+  ],
+  "binaries": {
+    "build\\release\\runtime_benchmark.exe": "d06ca01555acc263ed8834d80da32b1a8d98942e4424668c2c620ce458ec581e",
+    "build\\release\\hud_gpu_tests.exe": "d0853d72801a5ad402e0430580617a2a8a59a370df6fea999a22b6080e9e6cc5",
+    "build\\release\\torch_gpu_tests.exe": "6062fe8fed9a1f2ab347318effd564d11169f6e73e35b1a93245cfa688335473"
+  },
+  "runtime_build_info": "// SPDX-FileCopyrightText: 2026 Vallemoss\n// SPDX-License-Identifier: LicenseRef-Voxel-Lab-Local-Use-1.1\n// See LICENSE for local-use permissions and redistribution restrictions.\n\n#ifndef VOXEL_LAB_BUILD_INFO_HPP\n#define VOXEL_LAB_BUILD_INFO_HPP\n\n// Generated at CMake configuration time, not a runtime binary/source fingerprint\ninline constexpr const char* VoxelBuildConfiguration=\"Release\";\ninline constexpr const char* VoxelSourceRevisionAtConfigure=\"b91c4d8bd8e275e4d76e5b61275b5054e25c2356\";\ninline constexpr const char* VoxelSourceTreeAtConfigure=\"clean\";\n\n#endif\n",
+  "validation": {
+    "release_ctest_groups": "13/13 passed",
+    "hud_gpu": "passed 12674187 pixel checks",
+    "torch_gpu": "passed full continuity/daylight/body/fire/cave fixture",
+    "validation_scope": "functional tests completed before final clean runtime configure; configure-time metadata for GPU test executables can differ from measured runtime binary; no GPU performance comparisons from functional logs"
+  }
+}

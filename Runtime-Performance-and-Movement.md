@@ -182,3 +182,30 @@ Two additional clean runs use the same executable, seed, 1920×1080 target, 1,20
 | 3 | 6.661 | 15.996 | 45.605 | 65 |
 
 The repeats measure session variability. They do not erase the first event, establish an operating-system cause or certify stutter-free play at radius 32. Large physical/native cache fills and render-submission stalls remain explicit profiling targets. A nonzero final far queue includes unfinished requested LOD work and is separate from native neighborhood correctness.
+
+## 3.145 - Lighting-aware runtime attribution
+
+The deterministic natural-world camera survey now runs the real LocalLighting update and TorchRenderer passes, in addition to physical region streaming and all existing visual updates. It excludes fixed-tick player physics, HUD and statistics overlays. The measured frame interval starts after event polling/query collection and ends after swap; optional pacing sleeps outside it. GPU elapsed queries remain asynchronous, and missing samples stay distinct from zero.
+
+Use `runtime_benchmark.exe benchmark-results/new-route --radius 12 --speed 6 --frames 480 --events`; repeat at 16/24/32 and speed10. Seed1337, FOV45, Low texture atlas, 960x540 offscreen RGBA8/depth24, swap interval0 and camera path are fixed. The event schedule removes/restores one exact source cell at frames90/91 modulo180, toggles held light every120 frames and fully invalidates at frame240 modulo240. Edits check writes, restore the original material and invalidate volume/plant/water/horizon/prepared streaming data and mesh changes. This is a camera-route fixture, not a player interaction recording.
+
+CSV includes independent lighting host time, cache-miss roof acquisition, field construction excluding roof acquisition, GL upload calls, rebuild/column/propagation counts and complete far coverage. Field packing, cache eviction and bookkeeping remain within lighting host time outside those subscopes. CPU scopes do not measure GPU upload completion. Cache-hit roof lookups do not call the attribution clock; two clock reads per acquired column still add instrumentation overhead. Startup, invalidation and steady phases retain separate p95/p99/max distributions. Initial terrain/mesh preparation is outside the row series; row0 includes cold lighting.
+
+The prior runtime tool omitted local lighting and torch passes. Historical partial captures are not equivalent to these rows. The summarizer rejects different lighting, event, scope, horizon scheduling, seed and FOV contracts. The new clean3.145 scope will be the reference for3.146/147. Existing clean0a1b849 lighting microbenchmark provenance remains archived locally under ignored benchmark-results/checkpoints-3-145-154/baseline-0a1b849. Its roof volume/footprint is unchanged.
+
+Validation: Release13 CTest groups and dedicated HUD/torch GPU fixtures are required, along with repeated captures and clean configure-time source metadata. Raw captures remain local and ignored; this record makes no speedup claim.
+
+Clean Release source `b91c4d8` produced24 launches (3 per radius/speed),480 samples each, on the recorded RTX2060 driver4.6.0 NVIDIA621.47. [Compact summaries and raw-file hashes](data/runtime-lighting-3-145.json) retain provenance and separate phase tails. Other user applications remained open; timings include host scheduling. The pooled all-phase results below deliberately retain cold/full-light invalidation stalls; startup is cold light over already prepared geometry. GPU values are separate elapsed-draw medians and must not be subtracted from host totals.
+
+| Radius | Speed | Frame p95 ms | Frame p99 ms | Frame max ms | Light p99 ms | Light max ms | Minimum far coverage | GPU median ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 12 | 6 | 7.665 | 16.896 | 427.009 | 14.035 | 389.996 | 11 | 0.2190 |
+| 12 | 10 | 11.422 | 18.288 | 380.599 | 14.995 | 363.942 | 10 | 0.2662 |
+| 16 | 6 | 9.649 | 18.481 | 384.263 | 14.175 | 369.190 | 15 | 0.2441 |
+| 16 | 10 | 12.513 | 19.301 | 394.590 | 16.896 | 378.265 | 14 | 0.2543 |
+| 24 | 6 | 8.722 | 17.688 | 389.828 | 13.949 | 384.739 | 21 | 0.2478 |
+| 24 | 10 | 12.485 | 17.224 | 382.687 | 14.733 | 367.047 | 19 | 0.3625 |
+| 32 | 6 | 11.608 | 23.438 | 388.050 | 14.871 | 370.331 | 31 | 0.3093 |
+| 32 | 10 | 14.449 | 23.786 | 406.346 | 19.489 | 388.332 | 28 | 0.3163 |
+
+Walking/sprinting routes request6/10 blocks per simulated second. Complete rings trail requested radius during motion, so requested radius is not proof of ready geometry. Lighting peaks remain synchronous and are the optimization target, not an accepted frame budget. A soft1ms roof-acquisition budget will be evaluated separately; completion latency, field cost and valid publication remain acceptance conditions. The13 ReleaseCTest groups and dedicated HUD/torchGPU checks passed.

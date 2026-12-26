@@ -316,7 +316,7 @@ This sequence is provisional. Dependencies and measured acceptance gates determi
 
 | Checkpoint | Proposed work | Acceptance gate |
 | --- | --- | --- |
-| 3.145 | Attribute end-to-end frame time and local-light work during walking, sprinting, torch changes, edits and view radii 12/16/24/32. | Repeat fixed routes and configurations; report p95, p99, maximum, update counts, coverage and CPU/GPU scopes with clean-source provenance. Separate steady state, startup and invalidation. |
+| 3.145 (completed) | Attribute end-to-end frame time and local-light work during walking, sprinting, torch changes, edits and view radii 12/16/24/32. | Repeat fixed routes and configurations; report p95, p99, maximum, update counts, coverage and CPU/GPU scopes with clean-source provenance. Separate steady state, startup and invalidation. |
 | 3.146 | Make roof-column acquisition bounded and publish complete coverage transactionally. | Retain old valid coverage until replacement is complete; compare every published result with the synchronous reference after edits and signed-coordinate shifts; record per-frame work and worst-case completion latency. |
 | 3.147 | Move eligible lighting work onto immutable snapshots with revisions and cancellation. | No OpenGL calls from workers; reject stale results after edits, teleports and repeated requests; compare final fields with the reference and measure queue/memory bounds and frame tails. |
 | 3.148 | Expose requested, prepared and presented view radius during runtime changes from 12 to 32. | Exercise rapid increases/decreases; retain ready geometry, bound queues, measure time to fill and verify collision remains based on authoritative nearby data. |
