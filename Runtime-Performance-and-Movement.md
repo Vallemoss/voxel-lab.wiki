@@ -37,3 +37,9 @@ All 11 registered suites passed, covering 96 C++ cases and two Python tool suite
 The native mesh cache can now generate all signed vertical slices from prepared column fields, reusing the range sampler already checked against all thirteen generators. Stored active and retained edits override generated cells before publication. The batching mode is enabled only for native rendering, retaining the bounded chunk cache and independent plant behavior.
 
 All 11 registered suites passed, covering 97 C++ cases and 2 Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [b6146f1](https://github.com/Vallemoss/voxel-lab/tree/b6146f10acc5e7540bf2405506252f88a2c8f6e7).
+
+## 3.125 — Sample plant support cells without generating complete voxel chunks
+
+Entering vegetation cells now read authoritative stored support directly or classify just the required generated cells using the known column height. This removes full-chunk generation from plant refresh. The redundant plant voxel cache is removed; the bounded placement cache remains. Independent full-chunk queries verify pointwise support across terrain profiles and edits.
+
+All 11 registered suites passed, covering 98 C++ cases and 2 Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [53e29a0](https://github.com/Vallemoss/voxel-lab/tree/53e29a071aa1a4454d51532e7ef12136b6cb3b35).
