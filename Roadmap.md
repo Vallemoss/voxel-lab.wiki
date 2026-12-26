@@ -292,3 +292,5 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 - [x] Checkpoint 3.135: Compute occluded skylight and RGB voxel emission.
 
 - [x] Checkpoint 3.136: Apply cave occlusion and held-torch light in the terrain shader.
+
+- [x] Checkpoint 3.137: Retain sky caches and remove unsupported torches.
