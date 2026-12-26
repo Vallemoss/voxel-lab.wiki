@@ -284,3 +284,5 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 - [x] Checkpoint 3.131: Render the approved fantasy hotbar.
 
 - [x] Checkpoint 3.132: Add supported non-cube torch block states.
+
+- [x] Checkpoint 3.133: Render solid torch bodies and the held item.

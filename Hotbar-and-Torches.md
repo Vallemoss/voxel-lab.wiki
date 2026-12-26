@@ -17,3 +17,7 @@ The bottom-centered HUD uses an integer-scaled transparent GIMP frame, cached is
 ## 3.132 — Add supported non-cube torch block states
 
 Appended IDs 11–15 encode the floor and four wall mounts without changing existing IDs or version-1 save records. New builds read older saves; older builds reject unknown torch IDs. Torches are non-collidable and do not hide adjacent cube faces. A slab intersection targets the actual torch body inside its DDA cell; selection bounds follow the shape. Placement requires a full opaque support and rejects ceilings. CPU tests cover ray misses through empty cell space, placement and all five saved states.
+
+## 3.133 — Render solid torch bodies and the held item
+
+One cached world batch renders floor/wall oak handles, charred heads, flax bands and copper mounts. The selected torch has a first-person model without requiring character animation. The registry refreshes after edits or a committed stream shift, rather than scanning world storage every frame. Geometry tests check native UV bounds, mount bounds and signed-coordinate lookup. The Low32 tool atlas is shared by held and placed models; higher tool tiers remain future art work.
