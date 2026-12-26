@@ -1,0 +1,49 @@
+{
+  "checkpoint": "3.139",
+  "source_revision": "7c12ccf2416c9760a7c381ee96dbd0aed79399da",
+  "source_status_at_capture": "clean",
+  "configuration": "Release, MSYS2 UCRT64, OpenGL 3.3 core, assertions active in regression targets",
+  "tests": {
+    "ctest_groups_passed": 13,
+    "registered_cpp_cases": 107,
+    "standalone_cpp_checks": 3,
+    "hud_pixel_state": "passed",
+    "torch_cave_lighting_gpu": "passed",
+    "fixed_camera_daylight_native_plants": "identical at anchors -4,0,4,28,36,64; positive daylight required",
+    "covered_sky_before_first_mid_settled": [
+      255,
+      255,
+      127,
+      0
+    ]
+  },
+  "bounds": {
+    "light_cells_per_axis": 33,
+    "rgba8_volume_bytes_each": 143748,
+    "maximum_volume_textures": 2,
+    "roof_cells_per_axis": 209,
+    "roof_columns": 43681,
+    "roof_bytes": 174724,
+    "new_columns_per_four_cell_x_shift": 836,
+    "cell_cache_limit_chunks": 128,
+    "sky_transition_active_seconds": 0.15
+  },
+  "binaries": {
+    "torch_gpu_tests_sha256": "862e937f981af5a03c2f80f9c31689c139fd6cba7805155f0693f0b579808b06",
+    "voxel_sha256": "ef516ced319b80c67e7f890fb511b7ddaf17e073ea3bafd88c8d4c92ee7df2f5"
+  },
+  "capture": "benchmark-results/lighting-continuity-3-139-clean (local ignored output)",
+  "published_image": {
+    "path": "images/daylight-lighting-3-139.png",
+    "sha256": "36e13b5d08887b679869f48e91245e45293aa83b393e450bbf3221fb4b4d4df4",
+    "conversion": "GIMP PNG export from the same deterministic real-scene PPM; no geometry or artwork edit"
+  },
+  "measurement_scope": "Earlier implementation timings are observational; final controlled source-paired median/tail capture remains checkpoint 3.143.",
+  "limitations": [
+    "Finite scattered-sky domain remains camera dependent after transition convergence.",
+    "Previous sky never supplies RGB and is discarded on geometry invalidation.",
+    "Rapid ordinary anchors wait for current transition; >8-cell axis teleports reset.",
+    "Sources outside the local volume are not imported.",
+    "Cave artistic visibility floor and torch color are unchanged."
+  ]
+}

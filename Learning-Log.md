@@ -269,3 +269,11 @@ Planning topics: octave layering combines spatial scales; 3D density classifies 
 - Validate removal as well as creation: restored roofs and removed light sources must restore the previous image.
 - Attribute CPU time to data acquisition and invalidation. Reusing exact chunks removes repeated 3D density sampling; compare resident and unallocated controls separately.
 - Use the same near/far/FOV projection for terrain and placed models to preserve depth occlusion. Keep the held-item projection independent.
+
+
+## Checkpoint 3.139
+
+- Preserve mesh provenance through GPU upload: a coarse exterior heightfield and a density cave proxy have different skylight contracts even when they share the distant-geometry draw path.
+- Reconstruct voxel light through connected air corners; rejecting only solid taps does not prove diagonal isolation. An exhaustive small graph is useful evidence for a shader traversal bound.
+- A spatial boundary blend alone does not prevent camera-anchor publication pops. Blend only sky in active time, keep RGB current, queue rapid anchors and cancel history on geometry changes.
+- A fixed-camera regression must require positive daylight as well as image identity; identical darkness is not continuity acceptance. Record added footprint and synchronous costs explicitly.

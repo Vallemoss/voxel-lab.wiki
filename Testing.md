@@ -2,7 +2,7 @@
 
 ## DATA TESTS
 
-CTest runs 12 labeled subsystem/tool suites covering 102 C++ regression cases and three Python tool suites. OpenGL checks are explicit and require a graphics context. Use -V to inspect output on success.
+CTest runs 13 labeled groups: six registered C++ subsystem suites, three standalone C++ checks and four Python tool suites. The current inventory contains 110 C++ regression cases (107 registered cases plus three standalone checks). OpenGL checks are explicit and require a graphics context. Use -V to inspect output on success.
 
 ```powershell
 ctest --test-dir build/debug -V --no-tests=error
@@ -418,3 +418,8 @@ cmake --build build/release --target lighting_benchmark --parallel 2
 Reconfigure and rebuild after committing when --require-clean is used. This refreshes configuration-time provenance; it does not require a new source commit for every local capture.
 
 The HUD GPU regression also compares sampled opaque pixels with the original concept crop and the nine translated selection compositions. The asset suite verifies full PNG scanline reconstruction, checksums, color/alpha hashes, transparent corners and opaque slot interiors. These checks protect art fidelity as well as functional selection behavior.
+
+
+## Lighting continuity (3.139)
+
+Build `torch_gpu_tests` explicitly and run it from the source root. It includes actual terrain-shader probes for heightfield/cave provenance, native plant-root roof coverage, unequal-channel interpolation, solid markers, wall/corner connectivity and sky-only temporal publication. A separate real-mesh/native-plant scene requires positive daylight and identical fixed-camera output across six signed light anchors. The `regression.render` suite adds a separate-occupancy case and exhaustive cube-graph diameter proof. Source/roof removal and the original HUD pixel comparison remain required. See [Hotbar and Torches](Hotbar-and-Torches) for the bounded transition and measurement limits.
