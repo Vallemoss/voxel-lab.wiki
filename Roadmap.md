@@ -270,3 +270,5 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 - [x] Checkpoint 3.124 — Prepare native vertical columns with shared terrain fields.
 
 - [x] Checkpoint 3.125 — Sample plant support cells without generating complete voxel chunks.
+
+- [x] Checkpoint 3.126 — Add a bounded persistent CPU worker for horizon geometry.
