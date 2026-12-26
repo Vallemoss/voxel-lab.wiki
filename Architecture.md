@@ -248,3 +248,7 @@ TerrainVisual owns bounded CPU sample reuse for exact vertical geometry. Surface
 ## Native and distant visual ownership
 
 The physical region window is distinct from the camera-centered native visual window. Completed full-height native columns own their XZ footprint; distant surface or density tiles fill remaining visual coverage. Pending columns publish atomically. CPU generation ranges share prepared fields without changing generator profile IDs. Surface support has a separate bounded cache, invalidated on local edits. Streaming-Stability documents coverage bounds and acceptance limits.
+
+## Bounded background horizon construction
+
+HorizonWorker owns one CPU thread, fixed two-entry request/result rings and immutable region snapshots. HorizonCache revisions gate publication; only the render thread uploads buffers. Native and decorative caches have separate invalidation contracts. Runtime-Performance-and-Movement documents live budgets and measurement scopes.

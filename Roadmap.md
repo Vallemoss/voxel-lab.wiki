@@ -274,3 +274,5 @@ Inventory, mining duration, placement previews, partial shapes, transparency, gr
 - [x] Checkpoint 3.126 — Add a bounded persistent CPU worker for horizon geometry.
 
 - [x] Checkpoint 3.127 — Build distant geometry asynchronously with revision-safe publication.
+
+- [x] Checkpoint 3.128 — Validate runtime capture analysis and sprint-speed streaming.

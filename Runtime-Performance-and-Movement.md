@@ -55,3 +55,35 @@ All 11 registered suites passed, covering 99 C++ cases and 2 Python tool suites 
 Gameplay now submits bounded horizon jobs to the persistent worker and uploads only current-revision results on the OpenGL thread. Camera, settings and edit revisions reject stale work. Native work can process eight cached slices under a soft one-millisecond budget. The runtime survey follows the same policy; live cave/native coverage remains a separate GPU acceptance check.
 
 All 11 registered suites passed, covering 100 C++ cases and 2 Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [40ceaea](https://github.com/Vallemoss/voxel-lab/tree/40ceaeabaa5be32a9052fdae0a8f918aa55c2c32).
+
+## 3.128 — Validate runtime capture analysis and sprint-speed streaming
+
+The durable runtime analyzer validates source provenance, matching configurations, frame ordering and finite timings. Missing GPU results remain distinct from valid zero samples; tail percentiles are retained. Physical-region generation reuses prepared vertical fields, verified against independent chunk sampling. Visual-history limits include sprint speed. An exact-resolution offscreen target avoids desktop work-area clipping during captures. The full GPU battery and a ten-block-per-second camera survey verify the optimized path.
+
+All 12 registered suites passed, covering 102 C++ cases and 3 Python tool suites in Debug, Release, data-only and mesh-demo. Existing OpenGL integration passed in Debug and Release. Source [81be994](https://github.com/Vallemoss/voxel-lab/tree/81be9945622c712043379c5ffbebd78e39565e62).
+
+## Current movement and work contracts
+
+Walking covers 6 blocks/s. Hold either Shift with captured movement for 10 blocks/s sprint; release Shift to return to walking. Digital diagonals share one speed budget. Shift+F12 remains a distance shortcut. Fixed-tick gravity, jump trajectories, swept collisions and camera interpolation have dedicated tests.
+
+The exact visual radius remains four chunks around the camera: nine-by-nine full-height columns. Completed columns keep ownership until the replacement target is ready. The native live work budget is eight slices and a soft one millisecond per frame; a single slice or cache fill may exceed that time. This is not a hard real-time guarantee.
+
+Vegetation placements retain overlapping four-block-cell results and invalidate local edits. Support queries consult stored cells first and otherwise classify individual generated cells. The separate full-chunk plant cache was removed.
+
+The distant horizon uses one persistent CPU worker and at most two outstanding jobs/results. Jobs own immutable snapshots of only spatially relevant stored regions. Revisions reject results from earlier camera windows, settings or edits. Main-thread publication and GPU upload stay bounded; worker elapsed build time and rejected-result counts are recorded separately. Native geometry, collision and editing remain authoritative.
+
+## Capture commands
+
+Build Release from the project root, including runtime_benchmark and terrain_gpu_tests. Each capture needs a new output directory:
+```powershell
+.\build\release\runtime_benchmark.exe benchmark-results/runtime-01 --width 1920 --height 1080 --radius 12 --frames 480
+.\build\release\runtime_benchmark.exe benchmark-results/runtime-sprint-01 --width 1920 --height 1080 --radius 32 --speed 10 --frames 480 --pace60
+python tools/summarize_runtime.py benchmark-results/runtime-01 --require-clean --output benchmark-results/runtime-01-summary.json
+python tools/run_regressions.py --build-dir build/release --gpu --require-clean --output benchmark-results/runtime-validation-01
+```
+
+The runtime fixture moves a deterministic camera above natural terrain, runs physical streaming and all visual updates, and uses asynchronous OpenGL queries. An RGBA8/depth24 framebuffer fixes the render resolution independently of the desktop work area. It does not measure player physics, the desktop overlay or interactive input. Effects and volumetric vegetation are enabled by default; --plants 0/1/2 selects off/flat/volumetric. --static holds the camera. --sync-horizon retains a synchronous reference. --pace60 leaves time between updates for background work; its sleep interval is excluded from frame_ms.
+
+Unpaced captures are a work-pressure test: they advance one simulated 1/60-second route step for each rendered frame, regardless of wall time. Their pending work and geometry counters must be inspected before comparing timings. They cannot establish interactive FPS or fully equivalent per-frame geometry. GPU results may be unavailable when the query ring is busy; missing values are retained rather than replaced with zero.
+
+A clean capture records the source/build revision after reconfiguration. Editing documentation later does not invalidate the captured historical code revision. GPU and host durations overlap; they must not be added together.
