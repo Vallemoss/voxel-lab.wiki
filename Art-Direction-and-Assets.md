@@ -54,3 +54,7 @@ Stored descending Water that meets an open lateral water body creates bounded im
 ## Approved fantasy HUD and torch
 
 The native hotbar uses aged bronze, leaf/knot accents and small jade insets outside readable dark cells. The amber frame persists; the English item name appears briefly after selection. Runtime PNGs are in assets/ui; native GIMP XCF masters remain private in art/earth-canopy-ui. Torch tool art starts at Low32 independently of block quality. Eight native 32×32 cutout flame frames loop at 12 fps.
+
+## Hotbar fidelity correction
+
+The initial geometric reconstruction is superseded by [direct extraction of the approved concept](Hotbar-and-Torches#concept-faithful-hotbar-correction). The original frame, sculpted bronze borders, jade insets, olive leaves, painted item icons and serif slot numbers remain in the runtime PNG. Separate selection and name sprites preserve dynamic behavior. Native source dimensions are 1328×208, independent of block texture quality; the source is not forced into a low-resolution block-texture grid.

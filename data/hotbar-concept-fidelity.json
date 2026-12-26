@@ -1,0 +1,93 @@
+{
+  "source_revision": "7b64b2e7b43f3a61ca482beff45235412b539658",
+  "source_state": "clean",
+  "scope": "HUD concept fidelity correction after checkpoint 3.138",
+  "asset_manifest": {
+    "style": "Earth & Canopy",
+    "author": "Vallemoss",
+    "tool": "GIMP 3 extraction from the approved ImageGen concept",
+    "hotbar_frame": [
+      1328,
+      208
+    ],
+    "torch_low": [
+      32,
+      32
+    ],
+    "flame_low": {
+      "size": [
+        256,
+        32
+      ],
+      "frames": 8,
+      "fps": 12
+    },
+    "masters": "Private art/earth-canopy-ui (Git-ignored)",
+    "selection_name_seconds": 1.5,
+    "hotbar_selection": [
+      120,
+      176
+    ],
+    "hotbar_concept_isolated": [
+      1328,
+      208
+    ],
+    "hotbar_names": [
+      384,
+      720
+    ],
+    "hotbar_layout": {
+      "logical_width": 332,
+      "logical_height": 52,
+      "source_pixels_per_logical_pixel": 4,
+      "slot_origin_x": 106,
+      "slot_stride_x": 124,
+      "selection_origin_y": 0,
+      "selection_width": 120,
+      "name_cell_height": 80,
+      "name_font": "Georgia Bold",
+      "name_widths": [
+        146,
+        117,
+        147,
+        289,
+        254,
+        186,
+        127,
+        173,
+        154
+      ]
+    },
+    "hotbar_provenance": {
+      "method": "Exact original crop, exterior alpha mask and separated selection; no resampling of the frame or item artwork",
+      "approved_crop": [
+        104,
+        684,
+        1328,
+        208
+      ],
+      "original_rgb_preserved": true,
+      "source_sha256": "3708a2308099c8f9cb7f17ca7e18e3e019c8d6b4dc8957f126a9fed1dc0ef2da",
+      "isolated_rgba_sha256": "a6daa2a18b14bfe33f192e22d1394cae77e767785eaeec8a5712f5eea1ed8d18",
+      "frame_rgba_sha256": "5e2973d14f5e995e13443952e6eede158a1bbc3c4c0c6d566a99d40ee857c199",
+      "selection_rgba_sha256": "d2f927a36db4a92c26733ebd370a93949ea91bb8c301944d9abd4373a7a26ec3",
+      "neutralization": "Only the previous ninth-slot border is replaced from its neutral neighboring border; item icons and slot numbers are retained."
+    }
+  },
+  "png_sha256": {
+    "hotbar_frame.png": "aeacfb27ec0c9d7636893073a94732d661cbcb9ccfa7ddfc970b75428b6e5e86",
+    "hotbar_selection.png": "e80788d5f69fee1d18d87dada2def90570783943bcb8950f820258f04f20a974",
+    "hotbar_names.png": "a4c32ed536c08b0da8e2d341b7ff69260f6750066fde6cbbb24547eefcdefce1",
+    "hotbar_concept_isolated.png": "b39cd066491bd1b6c640bb0180fb795283913e672db9d2a3577ca7b4b8d38a3f"
+  },
+  "checks": {
+    "release_ctest": "13/13 groups passed before commit",
+    "rgba_integrity": "PNG checksums, dimensions, opaque cells and original pixel hashes passed",
+    "release_hud_gpu": "Passed after the final commit with matching clean build metadata; selected-9 reference and all nine layer compositions",
+    "debug_hud_gpu": "Passed",
+    "mesh_demo_hud_gpu": "Passed",
+    "release_torch_gpu": "Passed; existing cave, held light and removal contracts preserved"
+  },
+  "current_art_status": "Original concept approved; corrected runtime capture is supplied for review. No new user visual approval is implied.",
+  "gpu_policy": "Two quads while idle, three while the name is visible; no frame/label texture reupload during selection or fade"
+}

@@ -10,7 +10,9 @@ Checkpoints 3.129–3.138 add the approved [fantasy hotbar, animated held/placed
 
 Source at migration: [checkpoint 3.21, 1556a31](https://github.com/Vallemoss/voxel-lab/tree/1556a314e637800a48b7e2e29e5444f4b63beac9). Future pages may evolve separately from the game code; the source commit identifies this starting point.
 
-Current project baseline: [3.138, 1bd57ab](https://github.com/Vallemoss/voxel-lab/tree/1bd57abbdc8865b2c4b0ff27ab233ac74dbc150e).
+Current project baseline: [3.138 with HUD fidelity correction, 7b64b2e](https://github.com/Vallemoss/voxel-lab/tree/7b64b2e7b43f3a61ca482beff45235412b539658).
+
+The hotbar now uses the [original approved concept extracted as PNG](Hotbar-and-Torches#concept-faithful-hotbar-correction), preserving its frame and icon artwork.
 
 The current environment artwork uses reference-derived GIMP textures in 16/32/64px, with [continuous tile borders and atlas batching](Texture-Atlas).
 

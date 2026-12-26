@@ -1,5 +1,7 @@
 # Hotbar, torches and local lighting
 
+Current HUD contract: the concept-faithful correction below supersedes the initial 344×56 reconstructed frame and procedural icon/label presentation. Earlier numbered sections record the initial implementation history.
+
 Original Earth & Canopy art: aged metal, jade accents, oak, flax and warm fire. The approved creative palette has nine slots; a full inventory and character rig remain separate work.
 
 ## 3.129 — Add nine-slot selection and transient item names
@@ -70,3 +72,29 @@ The same sealed 960×540 cave geometry took 0.0277 ms with legacy lighting and 0
 | ![Sealed darkness](images/torch-cave-dark-3-138.png) | ![Held torch emission](images/torch-cave-held-3-138.png) |
 
 Removing the source restores exactly the previous dark framebuffer. Opening the roof increases skylight; closing it restores darkness. Signed-border source removal and front/behind-wall depth behavior are covered by the GPU regression.
+
+
+## Concept-faithful hotbar correction
+
+The initial runtime frame simplified the approved artwork too heavily. The current frame and all nine icons/numbers are extracted from the approved lower concept bar in GIMP. Retained opaque pixels preserve their original RGB values; the PNG has real exterior alpha. The source artwork remains 1328×208 without offline downsampling. Runtime layout uses a 332×52 logical grid, so a 960×540 window displays the bar at 664×104.
+
+| Asset | Dimensions | Role |
+| --- | --- | --- |
+| assets/ui/hotbar_frame.png | 1328×208 | Neutral frame with original icons/numbers |
+| assets/ui/hotbar_selection.png | 120×176 | Original selected frame and pointer, translated between slots |
+| assets/ui/hotbar_names.png | 384×720 | Nine separate 80px name cells using Georgia Bold |
+| assets/ui/hotbar_concept_isolated.png | 1328×208 | Isolated original selected-9 artwork and GPU comparison reference |
+
+Only the previous ninth-slot border is neutralized from its neighboring neutral border. The selected sprite restores the original frame wherever it is applied. The name remains visible for 1.5 seconds after a slot change and fades during the final 0.3 seconds. Label cells are centered over the selected slot and clamped inside the HUD width.
+
+The renderer draws two quads while idle and a third while the name is visible. Source images remain immutable on the GPU: switching selection or fading a label changes uniforms, not CPU raster pixels or texture uploads. Explicit texel addressing makes the sampling grid deterministic. The shader restores inherited texture, blend, program, VAO, depth and cull state.
+
+Asset tests verify PNG checksums, RGBA dimensions, pixel hashes, transparent corners and opaque slot interiors. The OpenGL test compares the selected-9 result with the isolated approved crop, compares all nine selections with their source layers and exercises small/large window layouts and GL-state restoration. Release CTest and HUD/torch GPU checks passed; the HUD check also passed in Debug and mesh-demo.
+
+GIMP XCF masters, the original approval board and extraction scripts remain private under art/earth-canopy-ui. This correction does not change torch behavior, world generation or the existing lighting measurements.
+
+![Original concept extracted as a transparent PNG](images/hotbar-concept-isolated.png)
+
+![Corrected hotbar in the running renderer](images/hotbar-concept-runtime.png)
+
+The correction is published in source [7b64b2e](https://github.com/Vallemoss/voxel-lab/tree/7b64b2e7b43f3a61ca482beff45235412b539658); the final Release HUD comparison passed after reconfiguration with matching clean-source metadata. [Fidelity evidence and asset hashes](data/hotbar-concept-fidelity.json) identify the exact PNG exports.

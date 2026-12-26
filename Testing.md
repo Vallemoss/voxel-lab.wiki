@@ -416,3 +416,5 @@ cmake --build build/release --target lighting_benchmark --parallel 2
 ```
 
 Reconfigure and rebuild after committing when --require-clean is used. This refreshes configuration-time provenance; it does not require a new source commit for every local capture.
+
+The HUD GPU regression also compares sampled opaque pixels with the original concept crop and the nine translated selection compositions. The asset suite verifies full PNG scanline reconstruction, checksums, color/alpha hashes, transparent corners and opaque slot interiors. These checks protect art fidelity as well as functional selection behavior.
